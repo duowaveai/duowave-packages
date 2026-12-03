@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>3D-модели — деталь, которую строит компьютер</title>
+  <!-- Свой знак: изометрический кубик с отверстием и метками размера, как на чертеже. Сплошные заливки и явная
+       stroke-opacity: ImageMagick (MSVG) не рисует градиенты и обводки без неё. -->
+  <rect width="512" height="512" fill="#2F6F8F"/>
+  <!-- грани кубика -->
+  <polygon points="256,110 396,190 256,270 116,190" fill="#BFE4F2"/>
+  <polygon points="116,190 256,270 256,420 116,340" fill="#7FBFD8"/>
+  <polygon points="396,190 256,270 256,420 396,340" fill="#5AA3C2"/>
+  <!-- сквозное отверстие сверху -->
+  <ellipse cx="256" cy="190" rx="46" ry="26" fill="#2F6F8F"/>
+  <!-- рёбра -->
+  <polyline points="116,190 256,110 396,190 256,270 116,190 116,340 256,420 396,340 396,190" fill="none" stroke="#FFFFFF" stroke-opacity="1" stroke-width="8" stroke-linejoin="round"/>
+  <line x1="256" y1="270" x2="256" y2="420" stroke="#FFFFFF" stroke-opacity="1" stroke-width="8"/>
+  <!-- метка размера, как на чертеже -->
+  <line x1="92" y1="208" x2="92" y2="358" stroke="#FFD166" stroke-opacity="1" stroke-width="8" stroke-linecap="round"/>
+  <line x1="78" y1="208" x2="106" y2="208" stroke="#FFD166" stroke-opacity="1" stroke-width="8" stroke-linecap="round"/>
+  <line x1="78" y1="358" x2="106" y2="358" stroke="#FFD166" stroke-opacity="1" stroke-width="8" stroke-linecap="round"/>
+</svg>

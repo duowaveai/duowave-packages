@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "kind": "app",
+  "runtime": "node",
+  "node": { "entry": "server.mjs" },
+  "id": "p-549df03648cf",
+  "version": "0.1.0",
+  "title": "3D-модели",
+  "description": "Скажите, что сделать: подставку, кружку, коробку или крючок. Компьютер построит 3D-модель в миллиметрах. Её можно покрутить в окне, поправить словами, скачать для 3D-принтера или открыть в Blender. Работает только на компьютере.",
+  "languages": ["ru", "en"],
+  "locales": {
+    "en": {
+      "title": "3D models",
+      "description": "Say what to make: a stand, a mug, a box or a hook. The computer builds a 3D model in millimetres. You can turn it in the window, fix it in words, download it for a 3D printer or open it in Blender. Works on the computer only.",
+      "settings": {
+        "blenderPath": { "title": "Path to Blender, if it was not found by itself" }
+      }
+    }
+  },
+  "license": "GPL-3.0-or-later",
+  "icon": "avatar.webp",
+  "api": "^2",
+  "runs": ["pc"],
+  "prefer": "home",
+  "budget": { "memoryMb": 192, "filesMb": 512, "tasks": 2 },
+  "permissions": ["call:system/brain", "call:device/screen"],
+  "health": { "path": "/health", "intervalS": 15 },
+  "settings": [
+    { "key": "blenderPath", "type": "string", "title": "Путь к Blender, если он не нашёлся сам", "optional": true }
+  ],
+  "contributes": {
+    "tools": [
+      {
+        "name": "model_3d_guide",
+        "description": "3D modelling language and recipes. Call once before writing a 3D model script.",
+        "handler": "guide",
+        "input": { "type": "object", "properties": {} },
+        "annotations": { "readOnlyHint": true }
+      },
+      {
+        "name": "model_3d_make",
+        "description": "Make a new 3D model (a part to print, a stand, a box…) from a script, sizes in mm; shows it on the computer.",
+        "handler": "make",
+        "input": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string", "description": "short name, in the person's words" },
+            "script": { "type": "string", "description": "the whole script" }
+          },
+          "required": ["title", "script"]
+        }
+      },
+      {
+        "name": "model_3d_change",
+        "description": "Change the current 3D model: the whole corrected script becomes its next version.",
+        "handler": "change",
+        "input": {
+          "type": "object",
+          "properties": { "script": { "type": "string", "description": "the whole script" } },
+          "required": ["script"]
+        }
+      },
+      {
+        "name": "model_3d_undo",
+        "description": "Back to the previous version of the current 3D model.",
+        "handler": "back",
+        "input": { "type": "object", "properties": {} }
+      },
+      {
+        "name": "model_3d_show",
+        "description": "Show a 3D model on the computer and give its script and size; without model, the current one.",
+        "handler": "show",
+        "input": {
+          "type": "object",
+          "properties": { "model": { "type": "string", "description": "its name, in the person's words" } }
+        }
+      },
+      {
+        "name": "model_3d_export",
+        "description": "Save the current 3D model as a file: 3mf (to print), stl, glb, obj or step.",
+        "handler": "exportTool",
+        "input": {
+          "type": "object",
+          "properties": { "format": { "type": "string", "enum": ["3mf", "stl", "glb", "obj", "step"] } },
+          "required": ["format"]
+        }
+      }
+    ],
+    "panel": {
+      "sections": [{ "id": "models", "title": "3D-модели", "icon": "package" }],
+      "cards": [{ "id": "current", "title": "3D-модель", "function": "card", "size": "large", "icon": "package" }],
+      "calls": ["state", "select", "undo", "remove", "exportFile", "blueprint", "showScreen", "blender", "openBlender", "saveBlend", "ask", "card"]
+    }
+  }
+}
