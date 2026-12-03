@@ -4,7 +4,7 @@
   "runtime": "node",
   "node": { "entry": "server.mjs" },
   "id": "p-549df03648cf",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "title": "3D-модели",
   "description": "Скажите, что сделать: подставку, кружку, коробку или крючок. Компьютер построит 3D-модель в миллиметрах. Её можно покрутить в окне, поправить словами, скачать для 3D-принтера или открыть в Blender. Работает только на компьютере.",
   "languages": ["ru", "en"],
@@ -31,15 +31,28 @@
   "contributes": {
     "tools": [
       {
+        "name": "model_3d_order",
+        "description": "Make a 3D model (a part to print, a stand, a mug, a box…) or change the current one from the person's wish; the computer designs it in the background and shows it. Use this for every 3D model request.",
+        "handler": "order",
+        "input": {
+          "type": "object",
+          "properties": {
+            "wish": { "type": "string", "description": "the whole wish with sizes, in the person's words" },
+            "change": { "type": "boolean", "description": "true: change the current model; else a new one" }
+          },
+          "required": ["wish"]
+        }
+      },
+      {
         "name": "model_3d_guide",
-        "description": "3D modelling language and recipes. Call once before writing a 3D model script.",
+        "description": "3D script language and recipes, only to write a script yourself with model_3d_make.",
         "handler": "guide",
         "input": { "type": "object", "properties": {} },
         "annotations": { "readOnlyHint": true }
       },
       {
         "name": "model_3d_make",
-        "description": "Make a new 3D model (a part to print, a stand, a box…) from a script, sizes in mm; shows it on the computer.",
+        "description": "Save a new 3D model from a whole script you wrote (sizes in mm); else use model_3d_order.",
         "handler": "make",
         "input": {
           "type": "object",
@@ -52,7 +65,7 @@
       },
       {
         "name": "model_3d_change",
-        "description": "Change the current 3D model: the whole corrected script becomes its next version.",
+        "description": "Save the whole corrected script as the current 3D model's next version; else use model_3d_order.",
         "handler": "change",
         "input": {
           "type": "object",

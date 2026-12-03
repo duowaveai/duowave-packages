@@ -3,6 +3,7 @@
 //   node tests/run.mjs --record   write the regression facts (tests/regression-facts.json) from this engine
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -163,6 +164,55 @@ await test('the program answers its tools by HTTP (as the gateway calls them)', 
         assert.match(JSON.parse((await call('blueprint', { slug: 'podstavka' })).body), /<svg/);
     } finally {
         child.kill();
+        rmSync(files, { recursive: true, force: true });
+        rmSync(data, { recursive: true, force: true });
+    }
+});
+
+await test('a wish in words goes to the brain\'s agent as a long task (a spoken answer is never cut)', async () => {
+    const files = mkdtempSync(join(tmpdir(), 'models3d-files-'));
+    const data = mkdtempSync(join(tmpdir(), 'models3d-data-'));
+    const port = 20_000 + Math.floor(Math.random() * 20_000);
+    const token = 'test-token';
+    const seen = [];
+    let agentDone;
+    const agentCalled = new Promise((resolve) => (agentDone = resolve));
+    const gateway = createServer(async (request, response) => {
+        let body = '';
+        for await (const chunk of request) body += chunk;
+        const input = body ? JSON.parse(body) : null;
+        seen.push([request.method, request.url, input]);
+        if (request.url === '/api/v1/apps/host/tasks') return response.writeHead(200).end(JSON.stringify({ id: 't1' }));
+        if (request.url === '/api/v1/apps/host/call/bus.call' && input.handle === 'agent') {
+            agentDone(input.input);
+            return response.writeHead(200).end(JSON.stringify({ text: 'Готово', steps: 3 }));
+        }
+        response.writeHead(200).end('{}');
+    });
+    await new Promise((resolve) => gateway.listen(0, '127.0.0.1', resolve));
+    const child = spawn(process.execPath, [join(ROOT, 'server.mjs')], {
+        env: { PATH: process.env.PATH, PORT: String(port), DUOWAVE_URL: `http://127.0.0.1:${gateway.address().port}`, DUOWAVE_APP_TOKEN: token, DUOWAVE_APP_FILES: files, DUOWAVE_APP_DATA: data },
+        stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    try {
+        for (let tries = 0; tries < 50; tries += 1) {
+            try {
+                if ((await fetch(`http://127.0.0.1:${port}/health`)).ok) break;
+            } catch {
+                await new Promise((resolve) => setTimeout(resolve, 100));
+            }
+        }
+        const answer = await fetch(`http://127.0.0.1:${port}/call/order`, { method: 'POST', headers: { authorization: `Bearer ${token}` }, body: JSON.stringify({ wish: 'кружка на триста миллилитров' }) });
+        assert.match(JSON.parse(await answer.text()), /^STARTED a new model \(task t1\)/);
+        const agent = await agentCalled;
+        assert.equal(agent.task, 'кружка на триста миллилитров');
+        assert.deepEqual(agent.tools, ['model_3d_guide', 'model_3d_make', 'model_3d_change', 'model_3d_undo']);
+        assert.match(agent.system, /model_3d_make/);
+        const manifest = JSON.parse(readFileSync(join(ROOT, 'manifest.json'), 'utf8'));
+        for (const name of agent.tools) assert.ok(manifest.contributes.tools.some((tool) => tool.name === name), `${name} is in the manifest`);
+    } finally {
+        child.kill();
+        gateway.close();
         rmSync(files, { recursive: true, force: true });
         rmSync(data, { recursive: true, force: true });
     }

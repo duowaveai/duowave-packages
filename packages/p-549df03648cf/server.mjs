@@ -77,6 +77,37 @@ async function saveVersion({ slug, title, script, words }) {
     return { ok: true, meta, text: factsForModel(meta, result, shown) };
 }
 
+/**
+ * A wish in words, designed by the brain's agent with this app's tools as a long task: a model script is far longer
+ * than a spoken answer may be (the gateway cuts a voice turn at a few hundred tokens), so voice, chat and the window
+ * hand the wish over and the agent writes the script with room of its own. The model opens on the computer when saved.
+ */
+async function designInBackground(text, { fresh = false } = {}) {
+    const words = String(text ?? '').trim().slice(0, 1000);
+    if (!words) throw new Error(L('Напишите, что сделать', 'Write what to do'));
+    const slug = fresh ? null : library.current;
+    const meta = slug ? library.meta(slug) : null;
+    const system = [
+        'You make and change 3D models in DuoWave\'s app «3D-модели» with its tools. Sizes are millimetres.',
+        'The wish may be speech in any language: numbers and units may come as words. Turn every size into millimetres.',
+        'Call model_3d_guide before your first script. Send the WHOLE script each time.',
+        meta
+            ? `The current model is «${meta.title}», ${meta.size.join(' x ')} mm. Its script:\n${library.script(slug)}\nTo change it call model_3d_change; for a new object call model_3d_make.`
+            : 'Make a new object: call model_3d_make.',
+        'If forma refuses a script, fix it and call again. When done, answer in one short sentence in the language of the request.',
+    ].join('\n');
+    return asTask(L('3D-модель', '3D model'), words.slice(0, 120), async () => {
+        const answer = await letter('system/brain', 'agent', {
+            task: words,
+            system,
+            tools: ['model_3d_guide', 'model_3d_make', 'model_3d_change', 'model_3d_undo'],
+            maxSteps: 10,
+            maxMinutes: 5,
+        });
+        return { text: String(answer?.text ?? '').slice(0, 1000) };
+    });
+}
+
 /** The model a call names (`model`: its slug or words of its title), or the current one. */
 function pick(model) {
     const wanted = String(model ?? '').trim().toLowerCase();
@@ -145,6 +176,14 @@ const calls = {
 
     async guide() {
         return `${await spec()}\n\n${RECIPES}`;
+    },
+
+    /** A wish in words from the conversation: designed in the background, so a spoken answer is never cut. */
+    async order({ wish, change }) {
+        const changing = change === true && !!library.current;
+        const started = await designInBackground(wish, { fresh: !changing });
+        const what = changing ? `a change of «${library.meta(library.current).title}»` : 'a new model';
+        return `STARTED ${what} (task ${started.task}): the computer designs it now, a minute or two, and it opens on the computer screen and in the app window «3D-модели» when ready. Tell the person in one short sentence that it is being made and will appear on the computer. Do not describe the model yourself.`;
     },
 
     async make({ title, script }) {
@@ -263,26 +302,7 @@ const calls = {
 
     /** «Что изменить» in the window: the words go to the brain's agent with this app's tools, as a long task. */
     async ask({ text }) {
-        const words = String(text ?? '').trim().slice(0, 1000);
-        if (!words) throw new Error(L('Напишите, что сделать', 'Write what to do'));
-        const slug = library.current;
-        const meta = slug ? library.meta(slug) : null;
-        const system = [
-            'You make and change 3D models in DuoWave\'s app «3D-модели» with its tools. Sizes are millimetres.',
-            'Call model_3d_guide before your first script. Send the WHOLE script each time.',
-            meta ? `The current model is «${meta.title}», ${meta.size.join(' x ')} mm. Its script:\n${library.script(slug)}\nTo change it call model_3d_change; for a new object call model_3d_make.` : 'There is no model yet: call model_3d_make.',
-            'When done, answer in one short sentence in the language of the request.',
-        ].join('\n');
-        return asTask(L('3D-модель', '3D model'), words.slice(0, 120), async () => {
-            const answer = await letter('system/brain', 'agent', {
-                task: words,
-                system,
-                tools: ['model_3d_guide', 'model_3d_make', 'model_3d_change', 'model_3d_undo'],
-                maxSteps: 10,
-                maxMinutes: 5,
-            });
-            return { text: String(answer?.text ?? '').slice(0, 1000) };
-        });
+        return designInBackground(text);
     },
 
     // ——— The desk card ———
