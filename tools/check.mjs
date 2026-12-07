@@ -1603,7 +1603,7 @@ function checkDependencies(files, runtime, result) {
   if (!lockFile) {
     if (runtimeDeps.length) {
       errors.push(
-        `package.json называет зависимости (${named(runtimeDeps)}), а package-lock.json нет — без него шлюз ничего не поставит: соберите его (npm install --package-lock-only) и положите в пакет`,
+        `package.json называет зависимости (${named(runtimeDeps)}), а package-lock.json нет — без него шлюз ничего не установит: соберите его (npm install --package-lock-only) и положите в пакет`,
       );
     }
     return;
@@ -1653,7 +1653,7 @@ function checkDependencies(files, runtime, result) {
     if (typeof entry.resolved !== 'string' || !entry.resolved.startsWith('https://registry.npmjs.org/')) foreign.push(name);
     if (typeof entry.integrity !== 'string' || !/^sha(1|256|384|512)-/.test(entry.integrity)) unchecked.push(name);
   }
-  if (linked.length) errors.push(`package-lock.json: ${named(linked)} — не пакет из реестра (рабочая область или ссылка на папку): шлюз такое не поставит`);
+  if (linked.length) errors.push(`package-lock.json: ${named(linked)} — не пакет из реестра (рабочая область или ссылка на папку): шлюз такое не установит`);
   if (foreign.length) errors.push(`package-lock.json: не из https://registry.npmjs.org/ — ${named(foreign)}: шлюз ставит зависимости только оттуда`);
   if (unchecked.length) errors.push(`package-lock.json: без integrity — ${named(unchecked)}: npm не сверит, что скачал`);
   for (const name of scripts) warnings.push(`${name}: сценарий установки не запустится: шлюз ставит без сценариев — годится, только если у пакета готовые сборки`);

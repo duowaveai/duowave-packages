@@ -29,7 +29,7 @@ async function engine() {
         remotion = { bundle: bundler.bundle, ...renderer };
         return remotion;
     } catch (error) {
-        throw new Error(L(`движка картинки нет (Remotion не поставлен): ${error.message}`, `no picture engine (Remotion is not installed): ${error.message}`));
+        throw new Error(L(`движка картинки нет (Remotion не установлен): ${error.message}`, `no picture engine (Remotion is not installed): ${error.message}`));
     }
 }
 

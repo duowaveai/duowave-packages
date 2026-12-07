@@ -353,7 +353,7 @@ export const calls = {
                 }
             }
             const { list, found } = await voiceByName(rest.join(' '));
-            if (!found) return { say: list.length ? L(`Какой голос? Есть: ${list.slice(0, 5).map((one) => one.title ?? one.id).join(', ')}.`, `Which voice? There are: ${list.slice(0, 5).map((one) => one.title ?? one.id).join(', ')}.`) : L('Голосов на компьютере пока нет: поставьте голос в пульте — «Персонаж», «Голос».', 'No voices on the computer yet: install one in the panel — “Character”, “Voice”.') };
+            if (!found) return { say: list.length ? L(`Какой голос? Есть: ${list.slice(0, 5).map((one) => one.title ?? one.id).join(', ')}.`, `Which voice? There are: ${list.slice(0, 5).map((one) => one.title ?? one.id).join(', ')}.`) : L('Голосов на компьютере пока нет: установите голос в пульте — «Персонаж», «Голос».', 'No voices on the computer yet: install one in the panel — “Character”, “Voice”.') };
             const licence = found.publish ? '' : L(': только для себя, публиковать с ним нельзя', ': for yourself only, it may not be published');
             if (role === 'narrator') {
                 await calls.configure({ voice: found });

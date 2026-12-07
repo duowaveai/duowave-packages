@@ -250,7 +250,7 @@ def cmd_candidates(args) -> None:
     text = (args.text or spec["reference"]).strip()
     runtime = cs / "runtime" / "omnivoice"
     if not engine_ready(cs, "omnivoice"):
-        die(f"OmniVoice не установлен в {runtime} — поставьте его в пульте шлюза: «Модели» → «Голос»")
+        die(f"OmniVoice не установлен в {runtime} — установите его в пульте шлюза: «Модели» → «Голос»")
 
     audio = voicelab_audio()
     from voicelab.engines import pick_device, prepare_environment

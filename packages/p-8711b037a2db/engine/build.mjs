@@ -361,7 +361,7 @@ export async function shoot(task, { wish, prepared } = {}) {
         // Голосов нет совсем: серия всё равно собирается — немым черновиком, с фоном и субтитрами; голос ей даст
         // «Озвучить», когда он появится. Сценарий и деньги на модель не пропадают.
         draft = true;
-        note = [note, L('Немой черновик: голосов нет. Поставьте голос («Персонаж» → «Голос») или вставьте ключ ElevenLabs в пульте («Голос» → «Облачные голоса») — и «Озвучить».', 'Silent draft: no voices. Install a voice (“Character” → “Voice”) or paste an ElevenLabs key in the panel (“Voice” → “Cloud voices”) — then “Voice it”.')].filter(Boolean).join(' ');
+        note = [note, L('Немой черновик: голосов нет. Установите голос («Персонаж» → «Голос») или вставьте ключ ElevenLabs в пульте («Голос» → «Облачные голоса») — и «Озвучить».', 'Silent draft: no voices. Install a voice (“Character” → “Voice”) or paste an ElevenLabs key in the panel (“Voice” → “Cloud voices”) — then “Voice it”.')].filter(Boolean).join(' ');
         log('warn', `серия ${id}: голосов нет — немой черновик`);
         await task.step(26, L('Голосов нет — собираю немой черновик', 'No voices — making a silent draft'));
         credits = await voiceEpisode(dir, info, voice, { silent: true, progress: (share, text) => task.tick(26 + share * 18, text) });

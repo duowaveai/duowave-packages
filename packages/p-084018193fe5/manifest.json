@@ -2,10 +2,10 @@
   "schema": 1,
   "kind": "agent",
   "id": "p-084018193fe5",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "api": "^1",
   "title": "Codex CLI",
-  "description": "Агент для кода от OpenAI: сам читает и правит файлы рабочей папки и запускает команды в своей песочнице. DuoWave запускает Codex, который вы поставили и в который вошли сами, — по Agent Client Protocol, через переходник codex-acp.",
+  "description": "Агент для кода от OpenAI: сам читает и правит файлы рабочей папки и запускает команды в своей песочнице. DuoWave запускает Codex, который вы установили и в который вошли сами, — по Agent Client Protocol, через переходник codex-acp.",
   "languages": ["ru", "en"],
   "locales": {
     "en": {

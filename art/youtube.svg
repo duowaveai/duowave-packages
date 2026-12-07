@@ -1,16 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <title>YouTube — кнопка «играть» и звук</title>
-  <!-- Свой знак, не значок YouTube: круглая кнопка «играть» и волны звука. Малиново-красный тон. Сплошные заливки;
-       у обводок явное stroke-opacity="1". -->
-  <rect width="512" height="512" fill="#E2455A"/>
-  <circle cx="230" cy="270" r="230" fill="#FFFFFF" fill-opacity="0.08"/>
-  <circle cx="230" cy="270" r="160" fill="#FFFFFF" fill-opacity="0.06"/>
-
-  <!-- волны звука справа -->
-  <path d="M388 196 A100 100 0 0 1 388 344" fill="none" stroke="#FFD3D9" stroke-opacity="1" stroke-width="28" stroke-linecap="round"/>
-  <path d="M432 150 A170 170 0 0 1 432 390" fill="none" stroke="#FFE9EC" stroke-opacity="1" stroke-width="28" stroke-linecap="round"/>
-  <!-- кнопка: тень, круг, треугольник -->
-  <circle cx="232" cy="296" r="136" fill="#7A1426" fill-opacity="0.35"/>
-  <circle cx="232" cy="274" r="136" fill="#FFFFFF"/>
-  <path d="M196 212 L196 336 L304 274 Z" fill="#E2455A" stroke="#E2455A" stroke-opacity="1" stroke-width="20" stroke-linejoin="round"/>
+  <title>YouTube — знак YouTube</title>
+  <!-- Знак YouTube из Simple Icons 16.36.0 (CC0): красный, кнопка «играть» белая. Стеклянная тёмная плитка, как у значков пульта (выбор владельца 07.12). Сплошные заливки:
+       ImageMagick (MSVG) не рисует градиенты. -->
+  <rect width="512" height="512" fill="#2B2C31"/>
+  <g transform="translate(112 112) scale(12)"><path d="M 9.6 8.4 L 16.2 12 L 9.6 15.6 Z" fill="#FFFFFF"/></g>
+  <g transform="translate(112 112) scale(12)"><path d="M 23.498 6.186 a 3.016 3.016 0 0 0 -2.122 -2.136 C 19.505 3.545 12 3.545 12 3.545 s -7.505 0 -9.377 .505 A 3.017 3.017 0 0 0 .502 6.186 C 0 8.07 0 12 0 12 s 0 3.93 .502 5.814 a 3.016 3.016 0 0 0 2.122 2.136 c 1.871 .505 9.376 .505 9.376 .505 s 7.505 0 9.377 -.505 a 3.015 3.015 0 0 0 2.122 -2.136 C 24 15.93 24 12 24 12 s 0 -3.93 -.502 -5.814 z M 9.545 15.568 V 8.432 L 15.818 12 l -6.273 3.568 z" fill="#FF0000"/></g>
 </svg>

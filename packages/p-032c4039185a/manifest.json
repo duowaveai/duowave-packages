@@ -2,10 +2,10 @@
   "schema": 1,
   "kind": "agent",
   "id": "p-032c4039185a",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "api": "^1",
   "title": "OpenCode",
-  "description": "Открытый агент для кода: работает с моделями разных провайдеров, вход и ключи — в самом OpenCode. DuoWave запускает OpenCode, который вы поставили сами, — по Agent Client Protocol.",
+  "description": "Открытый агент для кода: работает с моделями разных провайдеров, вход и ключи — в самом OpenCode. DuoWave запускает OpenCode, который вы установили сами, — по Agent Client Protocol.",
   "languages": ["ru", "en"],
   "locales": {
     "en": {

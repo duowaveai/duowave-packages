@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Junie — знак Junie</title>
+  <!-- Знак Junie (JetBrains) из LobeHub Icons 1.102.0 (MIT), цвет бренда #47E054. Стеклянная тёмная плитка, как у значков пульта (выбор владельца 07.12). Сплошные заливки:
+       ImageMagick (MSVG) не рисует градиенты. -->
+  <rect width="512" height="512" fill="#2B2C31"/>
+  <g transform="translate(112 112) scale(12)"><path d="M 24 9.333 C 24 18.666 20 24 9.333 24 H 8 v -8 h 1.333 C 14 16 16 14 16 9.333 V 8 h 8 v 1.333 z M 8 16 H 0 V 8 h 8 v 8 z M 16 8 H 8 V 0 h 8 v 8 z" fill="#47E054"/></g>
+</svg>

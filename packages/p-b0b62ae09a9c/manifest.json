@@ -2,10 +2,10 @@
   "schema": 1,
   "kind": "agent",
   "id": "p-b0b62ae09a9c",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "api": "^1",
   "title": "Junie",
-  "description": "Агент для кода от JetBrains: сам читает и правит файлы рабочей папки и запускает команды, спрашивая разрешение. DuoWave запускает Junie, которую вы поставили и в которую вошли сами (подписка JetBrains AI или своя модель), — по Agent Client Protocol.",
+  "description": "Агент для кода от JetBrains: сам читает и правит файлы рабочей папки и запускает команды, спрашивая разрешение. DuoWave запускает Junie, которую вы установили и в которую вошли сами (подписка JetBrains AI или своя модель), — по Agent Client Protocol.",
   "languages": ["ru", "en"],
   "locales": {
     "en": {
@@ -14,6 +14,7 @@
     }
   },
   "runs": ["pc"],
+  "icon": "avatar.webp",
   "license": "Apache-2.0 (карточка); программа Junie — по условиям JetBrains AI Service",
   "site": "https://junie.jetbrains.com",
   "terms": "https://jb.gg/ai-tos",

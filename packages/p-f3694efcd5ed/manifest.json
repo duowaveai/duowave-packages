@@ -5,7 +5,7 @@
   "version": "1.0.1",
   "api": "^1",
   "title": "Factory Droid",
-  "description": "Агент для кода от Factory: сам читает и правит файлы рабочей папки и запускает команды. DuoWave запускает Droid, который вы поставили и в который вошли сами, — по Agent Client Protocol.",
+  "description": "Агент для кода от Factory: сам читает и правит файлы рабочей папки и запускает команды. DuoWave запускает Droid, который вы установили и в который вошли сами, — по Agent Client Protocol.",
   "languages": ["ru", "en"],
   "locales": {
     "en": {

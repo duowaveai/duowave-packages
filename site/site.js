@@ -275,7 +275,7 @@
     if (pkg.permissions && pkg.permissions.length) facts.push(['Права', [pkg.permissions.map(rightWords).join(' · ')]]);
     // Карточка агента: программу ставит человек сам, вход — в самой программе.
     if (pkg.agent) {
-      if (pkg.agent.program && pkg.agent.program.install) facts.push(['Поставить', [pkg.agent.program.install]]);
+      if (pkg.agent.program && pkg.agent.program.install) facts.push(['Установить', [pkg.agent.program.install]]);
       if (pkg.agent.signin && pkg.agent.signin.hint) facts.push(['Вход', [pkg.agent.signin.hint]]);
       if (pkg.agent.asks === false) facts.push(['Вопросы', ['делает всё без вопросов перед командами']]);
       if (pkg.agent.terms) facts.push(['Условия', [pkg.agent.terms]]);
