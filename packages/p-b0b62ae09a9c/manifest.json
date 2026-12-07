@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "agent",
+  "id": "p-b0b62ae09a9c",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Junie",
+  "description": "Агент для кода от JetBrains: сам читает и правит файлы рабочей папки и запускает команды, спрашивая разрешение. DuoWave запускает Junie, которую вы поставили и в которую вошли сами (подписка JetBrains AI или своя модель), — по Agent Client Protocol.",
+  "languages": ["ru", "en"],
+  "locales": {
+    "en": {
+      "title": "Junie",
+      "description": "JetBrains' coding agent: it reads and changes the work folder's files and runs commands, asking first. DuoWave runs the Junie you installed and signed in to yourself (a JetBrains AI subscription or your own model) — over the Agent Client Protocol."
+    }
+  },
+  "runs": ["pc"],
+  "license": "Apache-2.0 (карточка); программа Junie — по условиям JetBrains AI Service",
+  "site": "https://junie.jetbrains.com",
+  "terms": "https://jb.gg/ai-tos",
+  "program": {
+    "name": "junie",
+    "install": "curl -fsSL https://junie.jetbrains.com/install.sh | bash",
+    "check": ["--version"]
+  },
+  "acp": { "command": ["--acp", "true", "--skip-update-check"], "protocol": 1 },
+  "signin": { "hint": "junie — войдите в JetBrains-аккаунт или выберите свою модель командой /model" },
+  "model": { "choose": false, "via": "agent" },
+  "resume": "junie --resume --session-id {session}"
+}
