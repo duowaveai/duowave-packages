@@ -458,6 +458,17 @@ PACKAGES_FEED_URL=off                                  # не ходить в с
 жалобам, `updatedAt` — дата сверки. Подписывается тем же ключом, что лента:
 `scripts/sign-catalog.sh dist/reach.json` (шлюз с ключами без подписи файл не берёт — работает на своей копии).
 
+## Speech language packs — `site/packs`
+
+The words a gateway hears and says in each language (the gateway's docs/plans/multilingual-speech.md): four kinds,
+`commands`, `talk`, `sense` and `thinking`, one file per language, and `packs/index.json` with each pack's version,
+format, status and sha256. They are not written here: the gateway's `node scripts/packs/bundle-language.mjs <this
+repository>/site` writes `site/packs/` from its `gateway/locales/`, and the build puts it in `dist/packs/`. `pages.yml`
+signs `dist/packs/index.json` with the catalog's key. A gateway takes a pack only when that signature holds against
+`packages.pub` and the pack's hash is the one the index names, and only a newer version than the one it has. Russian
+and English are also built into the gateway; the other languages come only from here, as drafts written by a model
+until someone who speaks the language checks them.
+
 ## Установка на колонку одной командой — `station.sh`
 
 Сайт держит и файлы установки DuoWave прямо с колонки. Человек зашёл на колонку по SSH и вводит там

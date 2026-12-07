@@ -60,8 +60,10 @@ jobs:
           key="$RUNNER_TEMP/packages.key"
           printf '%s\n' "$PACKAGES_SECRET_KEY" > "$key"
           # catalog.json, and reach.json beside it («где что работает»): a gateway with the catalog's keys takes
-          # reach.json only with reach.json.minisig that holds, as it does the feed.
-          for file in dist/catalog.json dist/reach.json; do
+          # reach.json only with reach.json.minisig that holds, as it does the feed. packs/index.json: the speech
+          # language packs (site/packs, written by the gateway's scripts/packs/bundle-language.mjs); a gateway takes a
+          # pack only when this index's signature holds and the pack's sha256 is the one it names.
+          for file in dist/catalog.json dist/reach.json dist/packs/index.json; do
             [ -f "$file" ] || continue
             printf '%s\n' "$PACKAGES_KEY_PASSWORD" | minisign -S -s "$key" -m "$file" \
               -x "$file.minisig" -t "duowave catalog $(date -u +%Y-%m-%dT%H:%M:%SZ)"
@@ -74,7 +76,7 @@ jobs:
         run: |
           keys=$(tr -d '\r' < packages.pub | grep -v -e '^untrusted comment:' -e '^[[:space:]]*$' || true)
           [ -n "$keys" ] || { echo "::error::packages.pub has no key"; exit 1; }
-          for file in dist/catalog.json dist/reach.json; do
+          for file in dist/catalog.json dist/reach.json dist/packs/index.json; do
             [ -f "$file" ] || continue
             signed=
             for key in $keys; do
@@ -90,7 +92,8 @@ jobs:
         if: env.SIGNING != 'true'
         run: >-
           echo "::warning::no PACKAGES_SECRET_KEY in the secrets: catalog.json is unsigned, so the build left out every
-          plugin and app, and gateways with the catalog's keys install no code from it"
+          plugin and app, and gateways with the catalog's keys install no code from it; packs/index.json is unsigned
+          too, so they take no language pack from this site"
       # The station's one-line install (tools/station.sh): the gateway's latest station.sh and the station build it
       # names, put on the site once the build's signature holds against gateway-updates.pub and its version and checksum
       # match the script. The station takes them over plain HTTP (its busybox has no TLS) from get.duowave.app, a
