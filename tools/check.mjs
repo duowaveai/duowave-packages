@@ -100,7 +100,7 @@ export function codeMinGateway(manifest) {
 /** С какой версии шлюз держит приложение с `resident` запущенным (и знает `system/player`). */
 export const RESIDENT_MIN_GATEWAY = '0.13.0';
 /** Платформы сборок `targets`, которые называет шлюз (`manifest::platform()`, сборки Node в src/apps/node.rs). */
-export const PLATFORMS = ['darwin-arm64', 'darwin-x86_64', 'linux-aarch64', 'linux-x86_64'];
+export const PLATFORMS = ['darwin-arm64', 'darwin-x86_64', 'linux-aarch64', 'linux-x86_64', 'windows-x86_64'];
 /** Модели голоса, под которые пакет может нести снимки; неизвестные шлюз пропускает. */
 export const ENGINES = {
   omnivoice: { title: 'OmniVoice', diskMb: 4000 },
