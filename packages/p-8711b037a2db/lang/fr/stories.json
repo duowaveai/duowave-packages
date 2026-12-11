@@ -1,0 +1,10 @@
+{
+  "stories": [
+    {"id":"gardien","title":"Le Gardien","genre":"horreur","look":"glass","pitch":"On t’a engagé pour une semaine comme gardien d’un refuge dans les Alpes. Payé le triple. Une seule règle : après minuit, n’ouvre jamais la porte."},
+    {"id":"boussole","title":"La Boussole","genre":"aventure","look":"riso","pitch":"En pleine tempête au large de la Bretagne, tu trouves un bateau sans personne à bord. Sa boussole n’indique pas le nord, elle pointe vers toi."},
+    {"id":"treizieme","title":"Le Treizième","genre":"mystère","look":"ink","pitch":"L’ascenseur de ton immeuble s’est arrêté au treizième étage. L’immeuble en compte douze."},
+    {"id":"signal","title":"Le Signal","genre":"science-fiction","look":"pixel","pitch":"Tu tiens une station au bord du désert. Ce soir, la radio a répondu pour la première fois depuis un an. Avec ta voix."},
+    {"id":"archives","title":"Les Archives","genre":"policier","look":"papercut","pitch":"Aux archives municipales, on t’a remis un dossier classé il y a quarante ans. Sur la dernière page, il y a ta signature."},
+    {"id":"operateur","title":"L’Opérateur","genre":"thriller","look":"ascii","pitch":"Garde de nuit, seul au pupitre. Une ligne s’affiche à l’écran : « n’éteins pas la lumière, ils ne voient que dans le noir »."}
+  ]
+}

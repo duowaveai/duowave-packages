@@ -1,0 +1,10 @@
+{
+  "stories": [
+    {"id":"watchman","title":"Der Hüttenwart","genre":"horror","look":"glass","pitch":"Man hat dich für eine Woche als Wächter einer Berghütte in den Alpen angeheuert. Dreifacher Lohn. Eine Regel: Nach Mitternacht öffnest du die Tür nicht."},
+    {"id":"compass","title":"Der Kompass","genre":"abenteuer","look":"riso","pitch":"Im Sturm auf der Nordsee findest du ein Boot, an Bord ist niemand. Sein Kompass zeigt nicht nach Norden, sondern auf dich."},
+    {"id":"thirteen","title":"Dreizehn","genre":"mystery","look":"ink","pitch":"Der Aufzug in deinem Wohnblock hält im dreizehnten Stock. Das Haus hat zwölf."},
+    {"id":"signal","title":"Das Signal","genre":"science-fiction","look":"pixel","pitch":"Du betreust eine Wetterstation auf einer einsamen Hallig. Heute Nacht hat das Funkgerät zum ersten Mal seit einem Jahr geantwortet. Mit deiner Stimme."},
+    {"id":"archive","title":"Die Akte","genre":"krimi","look":"papercut","pitch":"Im Stadtarchiv gibt man dir eine Akte, die vor vierzig Jahren geschlossen wurde. Auf der letzten Seite steht deine Unterschrift."},
+    {"id":"operator","title":"Die Leitstelle","genre":"thriller","look":"ascii","pitch":"Nachtschicht, du sitzt allein am Pult der Leitstelle. Auf dem Bildschirm erscheint eine Zeile: „Mach das Licht nicht aus, sie sehen nur im Dunkeln“."}
+  ]
+}

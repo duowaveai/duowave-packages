@@ -6,15 +6,21 @@
   "version": "0.1.2",
   "title": "AirPlay 2",
   "description": "Колонка — приёмник AirPlay 2: iPhone, iPad и Mac играют на неё музыку и любой звук. Заиграл телефон — колонка замолкает сама; голосом: «пауза», «продолжай», «дальше», «назад». Только для колонки.",
-  "languages": [
-    "ru",
-    "en"
-  ],
+  "languages": ["ru", "en", "de", "es", "fr", "pt", "uk", "tr", "bn", "hi", "id", "tl", "ur", "vi"],
   "locales": {
-    "en": {
-      "title": "AirPlay 2",
-      "description": "The speaker becomes an AirPlay 2 receiver: iPhone, iPad and Mac play music and any sound on it. When the phone starts playing, the speaker falls silent itself; by voice: “pause”, “resume”, “next”, “back”. Speaker only."
-    }
+    "en": {"title":"AirPlay 2","description":"The speaker becomes an AirPlay 2 receiver: iPhone, iPad and Mac play music and any sound on it. When the phone starts playing, the speaker falls silent itself; by voice: “pause”, “resume”, “next”, “back”. Speaker only."},
+    "de": {"title":"AirPlay 2","description":"Der Lautsprecher wird zum AirPlay-2-Empfänger: iPhone, iPad und Mac spielen Musik und jeden Ton darauf ab. Sobald das Handy abspielt, verstummt der Lautsprecher von selbst; per Stimme: „Pause“, „weiter“, „nächstes“, „zurück“. Nur für den Lautsprecher."},
+    "es": {"title":"AirPlay 2","description":"El altavoz se convierte en un receptor AirPlay 2: el iPhone, el iPad y el Mac reproducen en él música y cualquier sonido. Cuando el teléfono empieza a reproducir, el altavoz se calla solo; por voz: «pausa», «sigue», «siguiente», «atrás». Solo para el altavoz."},
+    "fr": {"title":"AirPlay 2","description":"L’enceinte devient un récepteur AirPlay 2 : iPhone, iPad et Mac y diffusent de la musique et n’importe quel son. Quand le téléphone se met à jouer, l’enceinte se tait d’elle-même ; à la voix : « pause », « reprends », « suivant », « retour ». Enceinte uniquement."},
+    "pt": {"title":"AirPlay 2","description":"A caixa de som vira um receptor AirPlay 2: iPhone, iPad e Mac tocam música e qualquer som nela. Quando o celular começa a tocar, a caixa de som se cala sozinha; por voz: “pausa”, “continuar”, “próxima”, “voltar”. Só na caixa de som."},
+    "uk": {"title":"AirPlay 2","description":"Колонка стає приймачем AirPlay 2: iPhone, iPad і Mac відтворюють на ній музику й будь-який звук. Коли телефон починає грати, колонка сама замовкає. Голосом: «пауза», «продовжи», «далі», «назад». Лише для колонки."},
+    "tr": {"title":"AirPlay 2","description":"Hoparlör bir AirPlay 2 alıcısına dönüşür: iPhone, iPad ve Mac onun üzerinden müzik ve her türlü sesi çalar. Telefon çalmaya başlayınca hoparlör kendiliğinden susar. Sesle: “duraklat”, “devam et”, “sonraki”, “geri”. Yalnızca hoparlör için."},
+    "bn": {"title":"AirPlay 2","description":"স্পিকারটি AirPlay 2 রিসিভার হয়ে যায়: iPhone, iPad আর Mac এতে গান ও যেকোনো শব্দ চালাতে পারে। ফোনে কিছু বাজতে শুরু করলে স্পিকার নিজেই চুপ হয়ে যায়; কণ্ঠে বলুন: “থামো”, “আবার চালাও”, “পরেরটা”, “আগেরটা”। শুধু স্পিকারের জন্য।"},
+    "hi": {"title":"AirPlay 2","description":"स्पीकर AirPlay 2 रिसीवर बन जाता है: iPhone, iPad और Mac उस पर गाने और कोई भी आवाज़ चला सकते हैं। फ़ोन पर कुछ चलते ही स्पीकर ख़ुद चुप हो जाता है; बोलकर: “रोको”, “चलाओ”, “अगला”, “पिछला”। सिर्फ़ स्पीकर के लिए।"},
+    "id": {"title":"AirPlay 2","description":"Speaker menjadi penerima AirPlay 2: iPhone, iPad, dan Mac bisa memutar musik dan suara apa pun lewat speaker. Saat ponsel mulai memutar, speaker otomatis diam; dengan suara: “jeda”, “lanjutkan”, “berikutnya”, “kembali”. Khusus speaker."},
+    "tl": {"title":"AirPlay 2","description":"Nagiging AirPlay 2 receiver ang speaker: makakapagpatugtog dito ng musika at kahit anong tunog ang iPhone, iPad at Mac. Kapag nagsimulang magpatugtog ang phone, kusang tatahimik ang speaker. Sa boses: “pause”, “ituloy”, “susunod”, “bumalik”. Para sa speaker lang."},
+    "ur": {"title":"AirPlay 2","description":"اسپیکر AirPlay 2 ریسیور بن جاتا ہے: iPhone، iPad اور Mac اس پر موسیقی اور کوئی بھی آواز چلاتے ہیں۔ فون چلانا شروع کرے تو اسپیکر خود خاموش ہو جاتا ہے؛ آواز سے: “روکو”، “چلاؤ”، “اگلا”، “پچھلا”۔ صرف اسپیکر کے لیے۔"},
+    "vi": {"title":"AirPlay 2","description":"Loa trở thành bộ thu AirPlay 2: iPhone, iPad và Mac phát nhạc và mọi âm thanh qua loa. Khi điện thoại bắt đầu phát, loa tự im lặng; bằng giọng nói: “tạm dừng”, “tiếp tục”, “bài tiếp”, “bài trước”. Chỉ dành cho loa."}
   },
   "license": "Apache-2.0; декодер AAC — LGPL-3.0 (SOURCE.md)",
   "icon": "avatar.webp",

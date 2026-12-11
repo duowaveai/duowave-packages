@@ -3,6 +3,8 @@
 // DUOWAVE_APP_TOKEN, DUOWAVE_APP_ID, DUOWAVE_APP_DATA (its own data), DUOWAVE_APP_FILES (its folder on the bus — the
 // window and the media engine see it), DUOWAVE_CARD_PARTS (the card parts this gateway's panel draws).
 
+import { WORDS } from './words.mjs';
+
 const env = process.env;
 
 export const APP = {
@@ -62,7 +64,7 @@ export async function settings() {
     return answer?.ok && answer.body && typeof answer.body === 'object' ? answer.body : {};
 }
 
-// ——— The home's language: Russian or English, read again at most every 20 s ———
+// ——— The home's language, read again at most every 20 s: Russian and English in the code, the others in words.mjs ———
 
 let locale = 'ru';
 let readAt = 0;
@@ -80,8 +82,26 @@ export async function refreshLocale() {
     return locale;
 }
 
-/** Words in the home's language: `L('Готово', 'Done')`. */
-export const L = (ru, en) => (locale === 'ru' ? ru : en);
+/** The home's language now: `ru`, `en`, `de`… */
+export const homeLocale = () => locale;
+
+/**
+ * Words in the home's language: `L('Готово', 'Done')`, `L('Модель «{title}»', 'The model “{title}”', { title })`. A
+ * language other than Russian and English takes its words from words.mjs by the English text, else English.
+ */
+export function L(ru, en, params) {
+    const text = locale === 'ru' ? ru : locale === 'en' ? en : (WORDS[locale]?.[en] ?? en);
+    return params ? text.replace(/\{(\w+)\}/g, (all, name) => (Object.hasOwn(params, name) ? String(params[name]) : all)) : text;
+}
+
+/** The decimal mark of the home's language: «3,5» or «3.5». */
+export function decimalMark() {
+    try {
+        return new Intl.NumberFormat(locale).formatToParts(1.5).find((part) => part.type === 'decimal')?.value ?? '.';
+    } catch {
+        return '.';
+    }
+}
 
 // ——— A long task of the gateway: the window follows it (useTask) ———
 

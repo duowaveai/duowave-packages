@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 import { castFromAnswer, castText, voicesText } from './cast.mjs';
 import { Cancelled, letter, log } from './host.mjs';
-import { L } from './i18n.mjs';
+import { L, LANGUAGE_NAMES } from './i18n.mjs';
 
 const PACKAGE = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const LOOK_IDS = ['ink', 'riso', 'pixel', 'papercut', 'glass', 'ascii'];
@@ -26,7 +26,7 @@ export function setCatalog() {
 
 function rules(lang) {
     const file = join(PACKAGE, 'lang', lang, 'writing.md');
-    return existsSync(file) ? readFileSync(file, 'utf8') : readFileSync(join(PACKAGE, 'lang', 'ru', 'writing.md'), 'utf8');
+    return existsSync(file) ? readFileSync(file, 'utf8') : readFileSync(join(PACKAGE, 'lang', lang === 'ru' ? 'ru' : 'en', 'writing.md'), 'utf8');
 }
 
 const FORMAT = `Ответь одним JSON-объектом такого вида (без пояснений вокруг):
@@ -179,9 +179,11 @@ export async function writeEpisode({ state, series, world, n, after, look, lang 
     if (!catalog.length) throw new Error('в пакете нет библиотеки декораций (remotion/sets/catalog.json)');
     const system = `${rules(lang)}\n\n## Формат ответа\n\n${FORMAT}\n\n## Декорации облика «${look}»\n\n${catalogText(catalog, look)}`;
     const parts = [];
-    if (n === 1) parts.push(`Новый сериал, серия 1. Завязка: ${pitch ?? 'выбери сам'}. Облик: ${look}. Язык: ${lang}.`);
+    // The language by its own name too: the whole episode (title, lines, fork) is written in it.
+    const tongue = lang === 'ru' ? lang : `${lang} (${LANGUAGE_NAMES[lang] ?? lang}): весь текст серии — название, реплики, развилка — на этом языке`;
+    if (n === 1) parts.push(`Новый сериал, серия 1. Завязка: ${pitch ?? 'выбери сам'}. Облик: ${look}. Язык: ${tongue}.`);
     else {
-        parts.push(`Сериал «${series.title}», серия ${n}. Облик: ${look}. Язык: ${lang}.`);
+        parts.push(`Сериал «${series.title}», серия ${n}. Облик: ${look}. Язык: ${tongue}.`);
         if (world) parts.push(`Мир сериала:\n${world}`);
         parts.push(`Прошлые серии:\n${previous(state, series.id)}`);
         if (after) parts.push(`Эта серия идёт после развилки серии ${after.n}: ${after.q}. Покажи обе ветки (branches).`);
@@ -229,5 +231,5 @@ export async function writeEpisode({ state, series, world, n, after, look, lang 
             log('warn', `сценарий серии ${n}, попытка ${attempt}: ${error.message}`);
         }
     }
-    throw new Error(L(`сценарий не получился дважды: ${lastError}`, `the script failed twice: ${lastError}`));
+    throw new Error(L('сценарий не получился дважды: {lastError}', 'the script failed twice: {lastError}', { lastError }));
 }

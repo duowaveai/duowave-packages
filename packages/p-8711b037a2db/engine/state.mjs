@@ -80,7 +80,7 @@ export function update(change) {
 
 export function findEpisode(state, id) {
     const episode = state.episodes.find((one) => one.id === id);
-    if (!episode) throw new Error(L(`нет серии ${id}`, `no episode ${id}`));
+    if (!episode) throw new Error(L('нет серии {id}', 'no episode {id}', { id }));
     return episode;
 }
 
@@ -145,13 +145,13 @@ export function taste(state) {
     };
     const looks = tally('look');
     const directions = tally('direction');
-    if (looks) lines.push(L(`облики: ${looks}`, `looks: ${looks}`));
-    if (directions) lines.push(L(`направления: ${directions}`, `directions: ${directions}`));
+    if (looks) lines.push(L('облики: {looks}', 'looks: {looks}', { looks }));
+    if (directions) lines.push(L('направления: {directions}', 'directions: {directions}', { directions }));
     const reasons = new Map();
     for (const episode of state.episodes) for (const reason of episode.reasons ?? []) reasons.set(reason, (reasons.get(reason) ?? 0) + 1);
-    if (reasons.size) lines.push(L(`не нравится: ${[...reasons].map(([reason, n]) => `${reason} ×${n}`).join(', ')}`, `dislikes: ${[...reasons].map(([reason, n]) => `${reason} ×${n}`).join(', ')}`));
+    if (reasons.size) lines.push(L('не нравится: {value}', 'dislikes: {value}', { value: [...reasons].map(([reason, n]) => `${reason} ×${n}`).join(', ') }));
     for (const episode of state.episodes) if (episode.note) lines.push(`«${episode.title}»: ${episode.note}`);
-    for (const wish of new Set(state.events.filter((event) => event.type === 'wish').map((event) => event.value))) lines.push(L(`пожелание: ${wish}`, `wish: ${wish}`));
+    for (const wish of new Set(state.events.filter((event) => event.type === 'wish').map((event) => event.value))) lines.push(L('пожелание: {wish}', 'wish: {wish}', { wish }));
     return lines;
 }
 

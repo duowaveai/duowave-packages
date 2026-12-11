@@ -1,9 +1,37 @@
-// «Лента» говорит на языке дома (docs/plugins/AUTHORING.md, «Языки»): тексты для людей — парами по языкам прямо там,
-// где их говорят (`pick({ ru, en })`, `L(ru, en)`). Язык дома шлюз даёт по `GET /api/v1/apps/host/locale`; его меняют в
-// «Настройках» пульта — перечитывается перед ответом, не чаще раза в 20 секунд. Языков у «Ленты» два: русский и
-// английский; любой другой язык дома читает английский.
+// «Лента» говорит на языке дома (docs/plugins/AUTHORING.md, «Языки»). Тексты для людей — парами прямо там, где их
+// говорят: `L(ru, en, params)`. Русский и английский — в коде; остальные языки — в lang/<код>/words.json по английскому
+// тексту («Episode ready: “{title}”, episode {n}.» → перевод с теми же {местами}). Нет перевода — по-английски. Язык
+// дома шлюз даёт по `GET /api/v1/apps/host/locale`; его меняют в «Настройках» пульта — перечитывается перед ответом,
+// не чаще раза в 20 секунд.
+
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { APP, host } from './host.mjs';
+
+const PACKAGE = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+/** The languages the feed speaks: the command packs' ones; each has lang/<code>/ (stories, writing rules, words). */
+export const LANGUAGES = ['ru', 'en', 'de', 'es', 'fr', 'pt', 'uk', 'tr', 'bn', 'hi', 'id', 'tl', 'ur', 'vi'];
+
+/** A language's own name, for the model's prompt and the window's choice. */
+export const LANGUAGE_NAMES = {
+    ru: 'Русский',
+    en: 'English',
+    de: 'Deutsch',
+    es: 'Español',
+    fr: 'Français',
+    pt: 'Português',
+    uk: 'Українська',
+    tr: 'Türkçe',
+    bn: 'বাংলা',
+    hi: 'हिन्दी',
+    id: 'Bahasa Indonesia',
+    tl: 'Tagalog',
+    ur: 'اردو',
+    vi: 'Tiếng Việt',
+};
 
 let now = 'ru';
 let readAt = 0;
@@ -24,27 +52,57 @@ export async function refreshLocale({ force = false } = {}) {
     return now;
 }
 
-/** Язык дома сейчас: `ru`, `en`… */
+/** Язык дома сейчас: `ru`, `en`, `de`… */
 export const locale = () => now;
 
-/** Говорим ли по-английски: всё, кроме русского. */
+/** A language the feed has (lang/<code>/): the code itself, else English. */
+export const known = (code) => (LANGUAGES.includes(code) ? code : 'en');
+
+/** Говорим ли не по-русски. */
 export const english = () => now !== 'ru';
 
-/** Текст на языке дома из пары `{ ru, en }`. */
-export function pick(variants) {
-    return english() ? (variants.en ?? variants.ru) : (variants.ru ?? variants.en);
+const cache = new Map();
+
+/** A language's file in lang/<code>/ as JSON (words.json, commands.json); none — {}. Read once. */
+export function langFile(code, name) {
+    const key = `${code}/${name}`;
+    if (!cache.has(key)) {
+        const file = join(PACKAGE, 'lang', code, name);
+        let value = {};
+        try {
+            if (existsSync(file)) value = JSON.parse(readFileSync(file, 'utf8'));
+        } catch {
+            value = {};
+        }
+        cache.set(key, value);
+    }
+    return cache.get(key);
 }
 
-/** Короче: `L('Готово', 'Done')`. */
-export const L = (ru, en) => (english() ? en : ru);
+/** `{name}` in a text → params.name. */
+export function fill(text, params) {
+    if (!params) return text;
+    return String(text).replace(/\{(\w+)\}/g, (all, name) => (Object.hasOwn(params, name) ? String(params[name] ?? '') : all));
+}
 
-/** Форма числа: русская (1 серия, 2 серии, 5 серий) или английская (1 episode, 2 episodes). */
-export function plural(count, ru, en) {
-    if (english()) return count === 1 ? en[0] : en[1];
-    const n = Math.abs(count) % 100;
-    const last = n % 10;
-    if (n > 10 && n < 20) return ru[2];
-    if (last === 1) return ru[0];
-    if (last >= 2 && last <= 4) return ru[1];
-    return ru[2];
+/** A text in a language: Russian and English as given, the others from lang/<code>/words.json by the English text. */
+export function inLanguage(code, ru, en, params) {
+    const text = code === 'ru' ? ru : code === 'en' || !LANGUAGES.includes(code) ? en : (langFile(code, 'words.json')[en] ?? en);
+    return fill(text, params);
+}
+
+/** Текст на языке дома: `L('Готово', 'Done')`, `L('Серия {n}', 'Episode {n}', { n })`. */
+export const L = (ru, en, params) => inLanguage(now, ru, en, params);
+
+/** Текст на языке дома из вариантов `{ ru, en, de… }`: нет его языка — английский, затем русский. */
+export function pick(variants) {
+    return variants[now] ?? (now === 'ru' ? variants.ru ?? variants.en : variants.en ?? variants.ru);
+}
+
+/** Quotes of a language around a title: «…» in ru/uk/fr, „…“ in de, “…” elsewhere. */
+export function quote(text, code = now) {
+    if (code === 'ru' || code === 'uk') return `«${text}»`;
+    if (code === 'fr') return `« ${text} »`;
+    if (code === 'de') return `„${text}“`;
+    return `“${text}”`;
 }

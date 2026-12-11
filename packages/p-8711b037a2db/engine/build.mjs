@@ -12,8 +12,8 @@ import { browserReady, bundleOnce, composition, finish, poster, renderRemote, re
 import { baseSounds } from './sound.mjs';
 import { currentSeries, episodeDir, episodesOf, load, prune, seriesDir, taste, update } from './state.mjs';
 import { castOf, castPaid, castVoice, castVoices, mergeCast, oneVoice } from './cast.mjs';
-import { L } from './i18n.mjs';
-import { NO_VOICE, cloudFallback, creditsAhead, gatewayVoices, voiceEpisode } from './voice.mjs';
+import { L, LANGUAGE_NAMES } from './i18n.mjs';
+import { NO_VOICE, cloudFallback, creditsAhead, gatewayVoices, speaks, voiceEpisode, voiceLanguage } from './voice.mjs';
 import { writeEpisode } from './writer.mjs';
 
 const write = (file, value) => writeFileSync(file, `${JSON.stringify(value, null, 1)}\n`);
@@ -38,7 +38,8 @@ async function asData({ state, series, n, id, dir, after, wish, world, task }) {
     // Состав голосов: в первой серии (или пока его нет, или пожелание про голос) модель подбирает его из голосов шлюза.
     const cast = castOf(series, state.voice);
     const choosing = n === 1 || !series.cast || /голос|voice/i.test(`${wish ?? ''} ${n === 1 ? series.pitch ?? '' : ''}`);
-    const voices = choosing ? await gatewayVoices().catch((error) => (log('info', `голоса для состава: ${error.message}`), [])) : [];
+    // Only voices that speak the story's language (a cloud voice speaks any): a German story never gets a Russian voice.
+    const voices = choosing ? (await gatewayVoices().catch((error) => (log('info', `голоса для состава: ${error.message}`), []))).filter((voice) => fitsStory(voice, state.lang)) : [];
     // Ответ модели сразу проверяет библиотека картинки: её слова об ошибке идут модели во вторую попытку.
     const serveUrl = await bundleOnce();
     const check = async (episode) => {
@@ -125,6 +126,35 @@ async function asDirector({ state, series, n, id, dir, after, wish, world, task 
 }
 
 /**
+ * Whether a voice may read a story in `lang`. Russian and English stories keep today's way (any voice reads them);
+ * in the other languages a computer voice must speak the language (its Piper name says it), a cloud voice speaks any.
+ */
+function fitsStory(voice, lang) {
+    return lang === 'ru' || lang === 'en' || speaks(voice, lang);
+}
+
+/**
+ * The cast for a story's language: a narrator who does not speak it gives way to a computer voice that does (free, at
+ * home; a paid cloud voice is never taken on its own); the second voice and the characters who do not speak it give way
+ * to the narrator. No voice speaks the language — null: the episode plays with subtitles only (owner's decision 12.12).
+ */
+async function castForLanguage(cast, lang, { cloudAllowed = false } = {}) {
+    if (lang === 'ru' || lang === 'en') return cast;
+    let narrator = cast.narrator;
+    if (!fitsStory(narrator, lang)) {
+        const list = await gatewayVoices().catch(() => []);
+        const computer = list.filter((voice) => voice.kind === 'computer');
+        // As in every language: no computer voices at all — the gateway's cloud voice reads, within the budget.
+        const cloud = !computer.length && cloudAllowed ? list.find((voice) => voice.kind !== 'computer') : null;
+        narrator = castVoice(computer.find((voice) => voiceLanguage(voice) === lang) ?? cloud) ?? null;
+        if (!narrator) return null;
+    }
+    const keep = (voice) => (voice && fitsStory(voice, lang) ? voice : null);
+    const characters = Object.fromEntries(Object.entries(cast.characters ?? {}).filter(([, voice]) => keep(voice)));
+    return { narrator, second: keep(cast.second) ?? narrator, characters };
+}
+
+/**
  * Голос серии для окна и поста: рассказчик, а если кто-то из состава только для себя — он (его и называет предупреждение
  * «только для себя» в «Поделиться»); публиковать можно, когда можно всем.
  */
@@ -159,10 +189,15 @@ function revoiceCast(series, voice) {
 export async function revoice(task, { id, voice }) {
     const state = load();
     const episode = state.episodes.find((one) => one.id === id);
-    if (!episode) throw new Error(L(`нет серии ${id}`, `no episode ${id}`));
+    if (!episode) throw new Error(L('нет серии {id}', 'no episode {id}', { id }));
     const dir = episodeDir(id);
     const info = readJson(join(dir, 'episode.json'));
     // Состав сериала с этим рассказчиком (переозвучка голосом, который можно публиковать, меняет и тех, кого нельзя).
+    const lang = info.lang ?? episode.lang ?? 'ru';
+    // A voice that does not speak the episode's language would read it with another tongue's sounds.
+    if (voice.kind !== 'recording' && !fitsStory(voice, lang)) {
+        throw new Error(L('голос {voice} не говорит на языке «{language}»', 'the voice {voice} does not speak {language}', { voice: voice.title ?? voice.id, language: LANGUAGE_NAMES[lang] ?? lang }));
+    }
     let cast = revoiceCast(state.series.find((one) => one.id === episode.series), voice);
     await task.step(3, voice.kind === 'recording' ? L('Ставлю вашу запись', 'Putting in your recording') : L('Переозвучиваю', 'Re-voicing'));
     rmSync(join(dir, 'audio'), { recursive: true, force: true });
@@ -180,7 +215,7 @@ export async function revoice(task, { id, voice }) {
         update((fresh) => {
             fresh.voice = cloud;
         });
-        await task.step(5, L(`Озвучиваю облачным голосом: ${voice.title}`, `Voicing with a cloud voice: ${voice.title}`));
+        await task.step(5, L('Озвучиваю облачным голосом: {title}', 'Voicing with a cloud voice: {title}', { title: voice.title }));
         rmSync(join(dir, 'audio'), { recursive: true, force: true });
         credits = await voiceEpisode(dir, info, cast, { progress: (share, text) => task.tick(5 + share * 28, text) });
     }
@@ -191,7 +226,7 @@ export async function revoice(task, { id, voice }) {
     const mode = info.mode === 'code' ? 'code' : 'data';
     const props = mode === 'data' ? { episode: readJson(join(dir, 'data.json')) } : {};
     const comp = await renderVideo(serveUrl, mode === 'data' ? 'data' : id, props, raw, {
-        progress: (share) => task.tick(40 + share * 50, L(`Рисую серию заново — ${Math.round(share * 100)} %`, `Drawing the episode again — ${Math.round(share * 100)} %`)),
+        progress: (share) => task.tick(40 + share * 50, L('Рисую серию заново — {percent} %', 'Drawing the episode again — {percent} %', { percent: Math.round(share * 100) })),
         cancelled: () => task.cancelled,
         waiting: () => task.tick(40, L('Жду: дорисовывается копия для отправки', 'Waiting: the copy to send is being drawn')),
     });
@@ -209,7 +244,9 @@ export async function revoice(task, { id, voice }) {
         Object.assign(own, { voice: kept, voices: voice.kind === 'recording' ? [kept] : castVoices(cast), durationSec: checked.durationSec, checks: checked.checks, choiceAt: comp?.props?.choiceAt ?? own.choiceAt, branchTimes: comp?.props?.branchTimes ?? own.branchTimes });
         // Был немым черновиком — теперь с голосом: пометка и слова о черновике уходят.
         own.silent = silent;
-        if (typeof own.note === 'string') own.note = own.note.replace(/\s*(Немой черновик|Silent draft):[^]*$/, '').trim() || null;
+        if (typeof own.note === 'string' && own.draftNote) own.note = own.note.replace(own.draftNote, '').trim() || null;
+        else if (typeof own.note === 'string') own.note = own.note.replace(/\s*(Немой черновик|Silent draft):[^]*$/, '').trim() || null;
+        own.draftNote = null;
         own.credits = (own.credits ?? 0) + credits;
         fresh.budget.spentCredits += credits;
     });
@@ -288,7 +325,7 @@ export async function shoot(task, { wish, prepared } = {}) {
     let note = null;
     if (mode === 'director' && state.budget.day === today() && state.budget.episodesToday >= perDay) {
         mode = 'data';
-        note = L(`Режиссёр сегодня уже снял ${perDay} серий (потолок в день) — эта снята обычным режимом.`, `The director has already shot ${perDay} episodes today (the daily cap) — this one was shot in normal mode.`);
+        note = L('Режиссёр сегодня уже снял {perDay} серий (потолок в день) — эта снята обычным режимом.', 'The director has already shot {perDay} episodes today (the daily cap) — this one was shot in normal mode.', { perDay });
     }
     await task.step(2, L('Пишу серию', 'Writing the episode'));
     let written = null;
@@ -332,13 +369,31 @@ export async function shoot(task, { wish, prepared } = {}) {
     if (castPaid(cast)) {
         const ahead = creditsAhead(dir, info);
         if (ahead > state.budget.perEpisodeCredits) {
-            throw new Error(L(`озвучка — ~${ahead} знаков платного голоса, больше потолка на серию (${state.budget.perEpisodeCredits})`, `voicing — ~${ahead} characters of a paid voice, over the cap per episode (${state.budget.perEpisodeCredits})`));
+            throw new Error(L('озвучка — ~{ahead} знаков платного голоса, больше потолка на серию ({perEpisodeCredits})', 'voicing — ~{ahead} characters of a paid voice, over the cap per episode ({perEpisodeCredits})', { ahead, perEpisodeCredits: state.budget.perEpisodeCredits }));
         }
     }
     let credits;
     let draft = false;
+    let draftNote = null;
+    const spoken = await castForLanguage(cast, state.lang, { cloudAllowed: creditsAhead(dir, info) <= state.budget.perEpisodeCredits });
+    if (!spoken) {
+        // No voice speaks the story's language: the episode is drawn with subtitles only, no error.
+        draft = true;
+        draftNote = L(
+            'Голоса на языке «{language}» нет: серия идёт с субтитрами. Голос появится — «Озвучить».',
+            'No voice speaks {language}: the episode plays with subtitles. When a voice is there — “Voice it”.',
+            { language: LANGUAGE_NAMES[state.lang] ?? state.lang },
+        );
+        note = [note, draftNote].filter(Boolean).join(' ');
+        log('info', `серия ${id}: нет голоса на языке ${state.lang} — субтитры без голоса`);
+        await task.step(26, L('Голоса на этом языке нет — серия с субтитрами', 'No voice in this language — an episode with subtitles'));
+        credits = await voiceEpisode(dir, info, voice, { silent: true, progress: (share, text) => task.tick(26 + share * 18, text) });
+    } else {
+        cast = spoken;
+        voice = cast.narrator;
+    }
     try {
-        credits = await voiceEpisode(dir, info, cast, { progress: (share, text) => task.tick(24 + share * 20, text) });
+        if (!draft) credits = await voiceEpisode(dir, info, cast, { progress: (share, text) => task.tick(24 + share * 20, text) });
     } catch (error) {
         if (error instanceof Cancelled || !NO_VOICE.test(String(error?.message ?? error))) throw error;
         // Голосов компьютера нет. У шлюза есть облачный голос (ключ ElevenLabs в пульте) — серию озвучивает он, и его
@@ -351,9 +406,9 @@ export async function shoot(task, { wish, prepared } = {}) {
             update((fresh) => {
                 fresh.voice = cloud;
             });
-            note = [note, L(`Голоса компьютера нет — озвучил облачный голос: ${voice.title}; он теперь голос «Ленты».`, `No computer voice — a cloud voice voiced it: ${voice.title}; it is now the Feed’s voice.`)].filter(Boolean).join(' ');
+            note = [note, L('Голоса компьютера нет — озвучил облачный голос: {title}; он теперь голос «Ленты».', 'No computer voice — a cloud voice voiced it: {title}; it is now the Feed’s voice.', { title: voice.title })].filter(Boolean).join(' ');
             log('info', `серия ${id}: голосов компьютера нет — озвучивает облачный голос (${voice.title})`);
-            await task.step(26, L(`Озвучиваю облачным голосом: ${voice.title}`, `Voicing with a cloud voice: ${voice.title}`));
+            await task.step(26, L('Озвучиваю облачным голосом: {title}', 'Voicing with a cloud voice: {title}', { title: voice.title }));
             credits = await voiceEpisode(dir, info, cast, { progress: (share, text) => task.tick(26 + share * 18, text) });
         }
     }
@@ -361,7 +416,8 @@ export async function shoot(task, { wish, prepared } = {}) {
         // Голосов нет совсем: серия всё равно собирается — немым черновиком, с фоном и субтитрами; голос ей даст
         // «Озвучить», когда он появится. Сценарий и деньги на модель не пропадают.
         draft = true;
-        note = [note, L('Немой черновик: голосов нет. Установите голос («Персонаж» → «Голос») или вставьте ключ ElevenLabs в пульте («Голос» → «Облачные голоса») — и «Озвучить».', 'Silent draft: no voices. Install a voice (“Character” → “Voice”) or paste an ElevenLabs key in the panel (“Voice” → “Cloud voices”) — then “Voice it”.')].filter(Boolean).join(' ');
+        draftNote = L('Немой черновик: голосов нет. Установите голос («Персонаж» → «Голос») или вставьте ключ ElevenLabs в пульте («Голос» → «Облачные голоса») — и «Озвучить».', 'Silent draft: no voices. Install a voice (“Character” → “Voice”) or paste an ElevenLabs key in the panel (“Voice” → “Cloud voices”) — then “Voice it”.');
+        note = [note, draftNote].filter(Boolean).join(' ');
         log('warn', `серия ${id}: голосов нет — немой черновик`);
         await task.step(26, L('Голосов нет — собираю немой черновик', 'No voices — making a silent draft'));
         credits = await voiceEpisode(dir, info, voice, { silent: true, progress: (share, text) => task.tick(26 + share * 18, text) });
@@ -382,7 +438,7 @@ export async function shoot(task, { wish, prepared } = {}) {
         await task.step(55, L('Рисую серию', 'Drawing the episode'));
         const props = mode === 'data' ? { episode: readJson(join(dir, 'data.json')) } : {};
         comp = await renderVideo(serveUrl, mode === 'data' ? 'data' : id, props, raw, {
-            progress: (share) => task.tick(55 + share * 37, L(`Рисую серию — ${Math.round(share * 100)} %`, `Drawing the episode — ${Math.round(share * 100)} %`)),
+            progress: (share) => task.tick(55 + share * 37, L('Рисую серию — {percent} %', 'Drawing the episode — {percent} %', { percent: Math.round(share * 100) })),
             cancelled: () => task.cancelled,
             waiting: () => task.tick(55, L('Жду: дорисовывается копия для отправки', 'Waiting: the copy to send is being drawn')),
         });
@@ -423,6 +479,7 @@ export async function shoot(task, { wish, prepared } = {}) {
         wrong: mode === 'data' ? (readJson(join(dir, 'data.json')).branches?.wrong ?? null) : (info.wrong ?? null),
         linesText: lines.map((line) => line.text).join(' ').slice(0, 1500),
         note,
+        draftNote,
     };
     update((fresh) => {
         fresh.episodes = [...fresh.episodes.filter((one) => one.id !== id), episode];
@@ -441,7 +498,7 @@ export async function shoot(task, { wish, prepared } = {}) {
         prune(fresh);
     });
     if (options.announce !== false) {
-        const words = L(`Серия готова: «${episode.title}», серия ${n}.`, `Episode ready: “${episode.title}”, episode ${n}.`);
+        const words = L('Серия готова: «{title}», серия {n}.', 'Episode ready: “{title}”, episode {n}.', { title: episode.title, n });
         await say(words);
         await notify(`${words} ${episode.logline ?? ''}`.trim());
     }

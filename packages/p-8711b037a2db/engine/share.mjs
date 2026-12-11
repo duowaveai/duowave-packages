@@ -11,7 +11,7 @@ import { join } from 'node:path';
 
 import { duration, run, tools } from './ffmpeg.mjs';
 import { bundleOnce, renderPicture, renderVideo } from './render.mjs';
-import { L } from './i18n.mjs';
+import { L, inLanguage } from './i18n.mjs';
 import { episodeDir, folder } from './state.mjs';
 
 const DAY = 24 * 3600 * 1000;
@@ -127,23 +127,23 @@ export async function shareCard(episode, { progress = () => {} } = {}) {
 
 /** Готовый текст к посту: название, о чём, развилка, строка о голосе (лицензии CC BY требуют автора). */
 export function postText(episode, lang = 'ru') {
-    const en = lang === 'en';
-    const lines = [`${episode.title} — ${en ? 'episode' : 'серия'} ${episode.n}`];
+    const W = (ru, en, params) => inLanguage(lang, ru, en, params);
+    const lines = [W('{title} — серия {n}', '{title} — episode {n}', { title: episode.title, n: episode.n })];
     if (episode.logline) lines.push(episode.logline);
     if (episode.choice) {
         lines.push('');
         lines.push(episode.choice.q);
         lines.push(`① ${episode.choice.a.title}`);
         lines.push(`② ${episode.choice.b.title}`);
-        lines.push(en ? 'Comment: ① or ②' : 'Пиши в комментариях: ① или ②');
+        lines.push(W('Пиши в комментариях: ① или ②', 'Comment: ① or ②'));
     }
     // Голоса серии — весь состав (рассказчик, второй голос, персонажи): лицензии CC BY требуют назвать каждый.
     const voices = Array.isArray(episode.voices) && episode.voices.length ? episode.voices : episode.voice ? [episode.voice] : [];
     if (voices.length) {
         lines.push('');
-        const label = voices.length > 1 ? (en ? 'Voices' : 'Голоса') : en ? 'Voice' : 'Голос';
+        const label = voices.length > 1 ? W('Голоса', 'Voices') : W('Голос', 'Voice');
         lines.push(`${label}: ${voices.map((voice) => `${voice.title ?? voice.id}${voice.license ? `, ${voice.license}` : ''}`).join('; ')}`);
     }
-    lines.push(en ? 'Shot on my computer with DuoWave · duowave.ai' : 'Снято на моём компьютере в DuoWave · duowave.ai');
+    lines.push(W('Снято на моём компьютере в DuoWave · duowave.ai', 'Shot on my computer with DuoWave · duowave.ai'));
     return lines.join('\n');
 }

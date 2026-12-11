@@ -1,0 +1,258 @@
+{
+ "help": [
+  "bantu",
+  "perintah",
+  "bisa apa"
+ ],
+ "stop": [
+  "stop",
+  "berhenti",
+  "henti",
+  "batal",
+  "cukup"
+ ],
+ "whatsNew": [
+  "apa yang baru",
+  "ada yang baru",
+  "ada apa",
+  "apa yang ada"
+ ],
+ "about": [
+  "tentang",
+  "soal",
+  "mengenai"
+ ],
+ "newWords": [
+  "baru",
+  "lain"
+ ],
+ "storyWords": [
+  "cerita",
+  "kisah",
+  "serial"
+ ],
+ "choose": [
+  "pilih",
+  "memilih",
+  "opsi"
+ ],
+ "first": [
+  "pertama",
+  "kesatu",
+  "satu"
+ ],
+ "second": [
+  "kedua",
+  "dua"
+ ],
+ "like": [
+  "suka",
+  "senang",
+  "bagus",
+  "keren",
+  "mantap",
+  "hebat",
+  "seru"
+ ],
+ "dislike": [
+  "jelek",
+  "buruk",
+  "bosan",
+  "membosan",
+  "benci",
+  "payah"
+ ],
+ "negation": [
+  "tidak",
+  "tak",
+  "nggak",
+  "gak",
+  "enggak",
+  "ga",
+  "bukan",
+  "jangan",
+  "kurang"
+ ],
+ "model": [
+  "model"
+ ],
+ "brain": [
+  "otak"
+ ],
+ "smart": [
+  "pintar",
+  "cerdas",
+  "bawaan",
+  "default"
+ ],
+ "fast": [
+  "cepat",
+  "kilat"
+ ],
+ "director": [
+  "sutradara"
+ ],
+ "normal": [
+  "normal",
+  "biasa",
+  "sederhana"
+ ],
+ "voice": [
+  "suara",
+  "narasi"
+ ],
+ "narrator": [
+  "narator",
+  "pencerita"
+ ],
+ "memory": [
+  "memori",
+  "ingatan"
+ ],
+ "off": [
+  "matikan",
+  "nonaktif",
+  "tanpa"
+ ],
+ "keep": [
+  "simpan",
+  "menyimpan",
+  "sisakan"
+ ],
+ "ahead": [
+  "duluan",
+  "lebih dulu",
+  "terlebih dahulu",
+  "lebih awal"
+ ],
+ "night": [
+  "pagi",
+  "malam"
+ ],
+ "start": [
+  "mulai",
+  "memulai",
+  "nyalakan",
+  "jalankan",
+  "ayo"
+ ],
+ "next": [
+  "lanjut",
+  "melanjutkan",
+  "berikut",
+  "selanjutnya",
+  "syuting",
+  "rekam"
+ ],
+ "telegram": [
+  "telegram"
+ ],
+ "link": [
+  "tautan",
+  "link"
+ ],
+ "season": [
+  "musim",
+  "season"
+ ],
+ "series": [
+  "serial",
+  "ganti",
+  "beralih",
+  "tonton",
+  "kembali"
+ ],
+ "forget": [
+  "lupa",
+  "melupakan"
+ ],
+ "ratings": [
+  "nilai",
+  "penilaian",
+  "rating"
+ ],
+ "wishes": [
+  "keinginan",
+  "permintaan",
+  "harapan"
+ ],
+ "filler": [
+  "tolong",
+  "dong",
+  "ya",
+  "yah",
+  "sih",
+  "deh",
+  "aja",
+  "saja",
+  "episode",
+  "episodenya",
+  "yang",
+  "dan",
+  "tapi",
+  "itu",
+  "ini",
+  "feed",
+  "model",
+  "coba",
+  "biar"
+ ],
+ "reasons": {
+  "boring": [
+   "bosan",
+   "membosan",
+   "monoton",
+   "garing"
+  ],
+  "confusing": [
+   "bingung",
+   "membingung",
+   "rumit",
+   "ruwet"
+  ],
+  "scary": [
+   "seram",
+   "serem",
+   "takut",
+   "menakut",
+   "ngeri"
+  ],
+  "voice": [
+   "suara",
+   "narator"
+  ],
+  "picture": [
+   "gambar",
+   "visual",
+   "grafis"
+  ],
+  "long": [
+   "panjang",
+   "lama",
+   "bertele"
+  ],
+  "notMine": [
+   "selera",
+   "cocok",
+   "bukan gaya"
+  ]
+ },
+ "numbers": {
+  "satu": 1,
+  "dua": 2,
+  "tiga": 3,
+  "empat": 4,
+  "lima": 5,
+  "enam": 6,
+  "tujuh": 7,
+  "delapan": 8,
+  "sembilan": 9,
+  "sepuluh": 10,
+  "lima belas": 15,
+  "dua puluh": 20,
+  "tiga puluh": 30,
+  "empat puluh": 40,
+  "lima puluh": 50,
+  "seratus": 100
+ }
+}

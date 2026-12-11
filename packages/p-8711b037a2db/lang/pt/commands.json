@@ -1,0 +1,297 @@
+{
+ "help": [
+  "ajud",
+  "comando"
+ ],
+ "stop": [
+  "cancel",
+  "parar",
+  "basta",
+  "chega",
+  "interromp"
+ ],
+ "whatsNew": [
+  "o que há de novo",
+  "o que tem de novo",
+  "que há de novo",
+  "novidade",
+  "o que tem"
+ ],
+ "about": [
+  "sobre",
+  "acerca"
+ ],
+ "newWords": [
+  "novo",
+  "nova",
+  "outro",
+  "outra"
+ ],
+ "storyWords": [
+  "histór",
+  "histor",
+  "série",
+  "serie"
+ ],
+ "choose": [
+  "escolh",
+  "opção",
+  "opcao",
+  "opçõ",
+  "alternativ"
+ ],
+ "first": [
+  "primeir",
+  "um",
+  "uma"
+ ],
+ "second": [
+  "segund",
+  "dois",
+  "duas"
+ ],
+ "like": [
+  "gost",
+  "ador",
+  "ótim",
+  "otim",
+  "legal",
+  "curt",
+  "incrív",
+  "incriv",
+  "bacana"
+ ],
+ "dislike": [
+  "ruim",
+  "chato",
+  "chata",
+  "péssim",
+  "pessim",
+  "odei",
+  "detest",
+  "entedi"
+ ],
+ "negation": [
+  "não",
+  "nao",
+  "nem",
+  "nunca"
+ ],
+ "model": [
+  "model"
+ ],
+ "brain": [
+  "cérebro",
+  "cerebro"
+ ],
+ "smart": [
+  "intelig",
+  "padrão",
+  "padrao",
+  "habitual"
+ ],
+ "fast": [
+  "rápid",
+  "rapid",
+  "ligeir"
+ ],
+ "director": [
+  "diretor",
+  "direção",
+  "direcao",
+  "realizador"
+ ],
+ "normal": [
+  "normal",
+  "simples",
+  "comum"
+ ],
+ "voice": [
+  "voz",
+  "vozes",
+  "narraç",
+  "narrac",
+  "dubl"
+ ],
+ "narrator": [
+  "narrador",
+  "locutor"
+ ],
+ "memory": [
+  "memória",
+  "memoria"
+ ],
+ "off": [
+  "deslig",
+  "desativ",
+  "desabilit"
+ ],
+ "keep": [
+  "guard",
+  "manter",
+  "mantenh",
+  "armazen"
+ ],
+ "ahead": [
+  "antecedênc",
+  "antecedenc",
+  "adiant",
+  "antecip"
+ ],
+ "night": [
+  "manhã",
+  "noite"
+ ],
+ "start": [
+  "começ",
+  "comec",
+  "inici",
+  "ligue",
+  "ligar",
+  "vamos"
+ ],
+ "next": [
+  "próxim",
+  "proxim",
+  "continu",
+  "seguinte",
+  "avanç",
+  "avanc",
+  "grava",
+  "filma"
+ ],
+ "telegram": [
+  "telegram"
+ ],
+ "link": [
+  "link"
+ ],
+ "season": [
+  "temporad"
+ ],
+ "series": [
+  "série",
+  "serie",
+  "troca",
+  "trocar",
+  "mudar",
+  "volta",
+  "voltar",
+  "assist"
+ ],
+ "forget": [
+  "esquec",
+  "esqueç"
+ ],
+ "ratings": [
+  "avaliaç",
+  "avaliac",
+  "notas"
+ ],
+ "wishes": [
+  "desej",
+  "pedid"
+ ],
+ "filler": [
+  "por",
+  "favor",
+  "episódio",
+  "episodio",
+  "o",
+  "a",
+  "os",
+  "as",
+  "e",
+  "mas",
+  "só",
+  "so",
+  "apenas",
+  "feed",
+  "modelo",
+  "de",
+  "do",
+  "da",
+  "no",
+  "na",
+  "que",
+  "pra",
+  "para",
+  "faz",
+  "faça"
+ ],
+ "reasons": {
+  "boring": [
+   "chat",
+   "entedi",
+   "monóton",
+   "monoton",
+   "sem graça",
+   "parad"
+  ],
+  "confusing": [
+   "confus",
+   "complicad",
+   "enrolad",
+   "difícil de entender"
+  ],
+  "scary": [
+   "assust",
+   "medo",
+   "terror",
+   "horripil",
+   "sinistr"
+  ],
+  "voice": [
+   "voz",
+   "vozes",
+   "narraç",
+   "narrac",
+   "dublag"
+  ],
+  "picture": [
+   "imag",
+   "desenh",
+   "visual",
+   "gráfic",
+   "grafic",
+   "feio",
+   "feia"
+  ],
+  "long": [
+   "long",
+   "demor",
+   "comprid",
+   "lent",
+   "arrastad"
+  ],
+  "notMine": [
+   "não é pra mim",
+   "não é para mim",
+   "não é a minha praia",
+   "não é meu estilo",
+   "não curto"
+  ]
+ },
+ "numbers": {
+  "um": 1,
+  "uma": 1,
+  "dois": 2,
+  "duas": 2,
+  "três": 3,
+  "tres": 3,
+  "quatro": 4,
+  "cinco": 5,
+  "seis": 6,
+  "sete": 7,
+  "oito": 8,
+  "nove": 9,
+  "dez": 10,
+  "quinze": 15,
+  "vinte": 20,
+  "trinta": 30,
+  "quarenta": 40,
+  "cinquenta": 50,
+  "cem": 100,
+  "cento": 100
+ }
+}

@@ -96,7 +96,8 @@ export type DataEpisode = {
   id: string;
   series: string;
   n: number;
-  lang: 'ru' | 'en';
+  /** The episode's language: one of lang/<code>/ (lib/words.ts). */
+  lang: string;
   look: LookId;
   pacing: DataPacing;
   /** Плашка вверху слева: счётчик и ресурс — ["ДЕНЬ 3", "ВОДА 40 %"]. */

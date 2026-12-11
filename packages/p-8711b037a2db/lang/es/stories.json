@@ -1,0 +1,10 @@
+{
+  "stories": [
+    {"id":"watchman","title":"El guarda","genre":"terror","look":"glass","pitch":"Te contrataron una semana para cuidar un refugio en la sierra. Te pagan el triple. Una sola regla: después de medianoche, nunca abras la puerta."},
+    {"id":"compass","title":"La brújula","genre":"aventura","look":"riso","pitch":"En plena tormenta encuentras una barca sin nadie a bordo. Su brújula no apunta al norte, sino a ti."},
+    {"id":"thirteen","title":"El trece","genre":"misterio","look":"ink","pitch":"El ascensor de tu edificio se detuvo en el piso trece. El edificio tiene doce."},
+    {"id":"signal","title":"La señal","genre":"ciencia-ficción","look":"pixel","pitch":"Cuidas una estación al borde del desierto. Esta noche la radio contestó por primera vez en un año. Con tu voz."},
+    {"id":"archive","title":"El archivo","genre":"policiaco","look":"papercut","pitch":"El archivo municipal te entregó un caso cerrado hace cuarenta años. En la última página está tu firma."},
+    {"id":"operator","title":"La operadora","genre":"suspense","look":"ascii","pitch":"Turno de noche, sola ante la consola. Una línea en la pantalla: «no apagues las luces, solo ven en la oscuridad»."}
+  ]
+}

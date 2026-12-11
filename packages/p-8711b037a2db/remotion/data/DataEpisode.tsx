@@ -8,6 +8,7 @@ import { LOOKS, type LookDef } from '../looks/index';
 import { CATALOG, SetView } from '../sets/index';
 import { computeTimes, engineTimes, pacingOf, problemsOf, stateAt, type DataTimes } from './times';
 import type { BedItem, ChoiceVariant, DataEpisode } from './types';
+import { words } from '../lib/words';
 
 // Серия данными («Обычно»): планы — камера на декорации из библиотеки, события — по репликам и словам, плашка,
 // субтитры, голос, фон под голосом, «КОНЕЦ» и перемотка для «обе ветки», карточки развилки с отсчётом.
@@ -160,8 +161,8 @@ export const DataEpisodeView: React.FC<DataProps> = ({ episode: ep, tl, draft = 
       {/* «КОНЕЦ» неверной ветки и перемотка */}
       {ended && (
         <AbsoluteFill style={{ background: '#050406', alignItems: 'center', justifyContent: 'center', paddingRight: 150 }}>
-          <div style={{ fontFamily: look.display, fontWeight: 900, fontSize: lang === 'en' ? 130 : 150, letterSpacing: '0.08em', color: look.ui.alarm, opacity: ramp(t, times.ends.find(([a, b]) => t >= a && t < b)![0], times.ends.find(([a, b]) => t >= a && t < b)![0] + 0.15) }}>
-            {lang === 'en' ? 'THE END' : 'КОНЕЦ'}
+          <div style={{ fontFamily: look.display, fontWeight: 900, fontSize: lang === 'ru' ? 150 : 130, letterSpacing: '0.08em', color: look.ui.alarm, opacity: ramp(t, times.ends.find(([a, b]) => t >= a && t < b)![0], times.ends.find(([a, b]) => t >= a && t < b)![0] + 0.15) }}>
+            {words(lang).end}
           </div>
         </AbsoluteFill>
       )}
@@ -215,7 +216,7 @@ export const DataEpisodeView: React.FC<DataProps> = ({ episode: ep, tl, draft = 
       )}
       {draft && (
         <div style={{ position: 'absolute', right: 40, top: 150, fontFamily: look.hud.font, fontWeight: 700, fontSize: 26, color: 'rgba(255,255,255,.6)', textShadow: '0 2px 8px rgba(0,0,0,.8)' }}>
-          {lang === 'en' ? 'draft, no sound' : 'черновик без звука'}
+          {words(lang).draft}
         </div>
       )}
     </AbsoluteFill>

@@ -1,0 +1,301 @@
+{
+ "help": [
+  "ayud",
+  "comando",
+  "qué sabes hacer",
+  "qué puedes hacer"
+ ],
+ "stop": [
+  "parar",
+  "detén",
+  "deten",
+  "alto",
+  "cancel",
+  "basta",
+  "suficiente",
+  "stop"
+ ],
+ "whatsNew": [
+  "qué hay",
+  "que hay",
+  "qué novedad",
+  "novedades"
+ ],
+ "about": [
+  "sobre",
+  "acerca"
+ ],
+ "newWords": [
+  "nuev",
+  "otra",
+  "otro",
+  "distint"
+ ],
+ "storyWords": [
+  "histori",
+  "serie",
+  "relato"
+ ],
+ "choose": [
+  "elij",
+  "eleg",
+  "escoj",
+  "escog",
+  "opción",
+  "opcion",
+  "me quedo"
+ ],
+ "first": [
+  "primer",
+  "uno"
+ ],
+ "second": [
+  "segund",
+  "dos"
+ ],
+ "like": [
+  "me gust",
+  "me encant",
+  "genial",
+  "buenísim",
+  "buenisim",
+  "chulo",
+  "guay",
+  "increíble",
+  "increible",
+  "excelente"
+ ],
+ "dislike": [
+  "malo",
+  "mala",
+  "aburr",
+  "odio",
+  "horrible",
+  "fatal",
+  "pésim",
+  "pesim"
+ ],
+ "negation": [
+  "no",
+  "nada",
+  "nunca",
+  "ni"
+ ],
+ "model": [
+  "model"
+ ],
+ "brain": [
+  "cerebr"
+ ],
+ "smart": [
+  "list",
+  "intelig",
+  "normal",
+  "predetermin",
+  "habitual"
+ ],
+ "fast": [
+  "rápid",
+  "rapid",
+  "veloz"
+ ],
+ "director": [
+  "direct"
+ ],
+ "normal": [
+  "normal",
+  "simple",
+  "sencill"
+ ],
+ "voice": [
+  "voz",
+  "voces",
+  "narración",
+  "narracion",
+  "locución",
+  "locucion"
+ ],
+ "narrator": [
+  "narrador",
+  "locutor"
+ ],
+ "memory": [
+  "memoria"
+ ],
+ "off": [
+  "apag",
+  "desactiv",
+  "quita",
+  "sin"
+ ],
+ "keep": [
+  "guard",
+  "conserv",
+  "mantén",
+  "manten"
+ ],
+ "ahead": [
+  "adelantad",
+  "antemano"
+ ],
+ "night": [
+  "mañana",
+  "manana",
+  "noche"
+ ],
+ "start": [
+  "empie",
+  "empez",
+  "comien",
+  "comenz",
+  "enciend",
+  "encend",
+  "activ",
+  "vamos",
+  "arranc",
+  "inici"
+ ],
+ "next": [
+  "siguient",
+  "sigue",
+  "segui",
+  "continú",
+  "continu",
+  "rued",
+  "roda",
+  "adelante"
+ ],
+ "telegram": [
+  "telegram"
+ ],
+ "link": [
+  "enlace",
+  "link",
+  "vínculo",
+  "vinculo"
+ ],
+ "season": [
+  "temporad"
+ ],
+ "series": [
+  "serie",
+  "cambia",
+  "cambiar",
+  "vuelve",
+  "volver",
+  "regres",
+  "mira",
+  "ver la",
+  "ver el"
+ ],
+ "forget": [
+  "olvid",
+  "borra"
+ ],
+ "ratings": [
+  "valorac",
+  "puntuac",
+  "notas",
+  "calificac"
+ ],
+ "wishes": [
+  "deseo",
+  "pedido",
+  "preferenc"
+ ],
+ "filler": [
+  "por",
+  "favor",
+  "porfa",
+  "episodio",
+  "el",
+  "la",
+  "los",
+  "las",
+  "un",
+  "una",
+  "y",
+  "pero",
+  "solo",
+  "sólo",
+  "feed",
+  "modelo",
+  "que",
+  "oye",
+  "del",
+  "al",
+  "lo"
+ ],
+ "reasons": {
+  "boring": [
+   "aburr",
+   "lent",
+   "pesad",
+   "sosa",
+   "soso"
+  ],
+  "confusing": [
+   "confus",
+   "lío",
+   "lio",
+   "enreda",
+   "entiend",
+   "raro"
+  ],
+  "scary": [
+   "miedo",
+   "aterr",
+   "terror",
+   "asust",
+   "espant"
+  ],
+  "voice": [
+   "voz",
+   "voces",
+   "narrador",
+   "locutor"
+  ],
+  "picture": [
+   "imagen",
+   "dibujo",
+   "gráfic",
+   "grafic",
+   "visual",
+   "feo",
+   "fea"
+  ],
+  "long": [
+   "larg",
+   "eterno",
+   "dura mucho"
+  ],
+  "notMine": [
+   "lo mío",
+   "lo mio",
+   "mi estilo",
+   "mi rollo",
+   "mi tipo"
+  ]
+ },
+ "numbers": {
+  "uno": 1,
+  "una": 1,
+  "un": 1,
+  "dos": 2,
+  "tres": 3,
+  "cuatro": 4,
+  "cinco": 5,
+  "seis": 6,
+  "siete": 7,
+  "ocho": 8,
+  "nueve": 9,
+  "diez": 10,
+  "quince": 15,
+  "veinte": 20,
+  "treinta": 30,
+  "cuarenta": 40,
+  "cincuenta": 50,
+  "cien": 100,
+  "ciento": 100
+ }
+}

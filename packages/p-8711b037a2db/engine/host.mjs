@@ -126,14 +126,14 @@ export class Task {
         const timer = setInterval(() => {
             const seconds = Math.round((Date.now() - started) / 1000);
             const share = 1 - Math.exp(-seconds / expectedSec);
-            this.tick(from + (to - from) * share, L(`${text} · ${seconds} с`, `${text} · ${seconds} s`));
+            this.tick(from + (to - from) * share, L('{text} · {seconds} с', '{text} · {seconds} s', { text, seconds }));
         }, 3000);
         return () => clearInterval(timer);
     }
 
     static async start(title, text) {
         const answer = await host('POST', '/api/v1/apps/host/tasks', { title, text, percent: 0 });
-        if (!answer.ok) throw new Error(answer.body?.error ?? L(`задача не начата: HTTP ${answer.status}`, `the task did not start: HTTP ${answer.status}`));
+        if (!answer.ok) throw new Error(answer.body?.error ?? L('задача не начата: HTTP {status}', 'the task did not start: HTTP {status}', { status: answer.status }));
         return new Task(answer.body.id, title);
     }
 

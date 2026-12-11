@@ -1,0 +1,10 @@
+{
+  "stories": [
+    {"id":"watchman","title":"Penjaga Vila","genre":"horor","look":"glass","pitch":"Kamu disewa seminggu untuk menjaga vila di pegunungan Dieng. Bayarannya tiga kali lipat. Aturannya cuma satu: lewat tengah malam, jangan pernah buka pintu."},
+    {"id":"compass","title":"Kompas","genre":"petualangan","look":"riso","pitch":"Di tengah badai di Selat Sunda, kamu menemukan perahu tanpa seorang pun di atasnya. Kompasnya tidak menunjuk ke utara, tapi ke arahmu."},
+    {"id":"thirteen","title":"Lantai Tiga Belas","genre":"misteri","look":"ink","pitch":"Lift di apartemenmu berhenti di lantai tiga belas. Gedung itu cuma punya dua belas lantai."},
+    {"id":"signal","title":"Sinyal","genre":"sci-fi","look":"pixel","pitch":"Kamu menjaga stasiun pemantau di tepi lautan pasir. Malam ini, untuk pertama kalinya dalam setahun, radio menjawab. Dengan suaramu."},
+    {"id":"archive","title":"Arsip","genre":"detektif","look":"papercut","pitch":"Arsip kota memberimu berkas kasus yang ditutup empat puluh tahun lalu. Di halaman terakhir ada tanda tanganmu."},
+    {"id":"operator","title":"Operator","genre":"thriller","look":"ascii","pitch":"Sif malam, sendirian di depan konsol. Di layar muncul satu baris: “jangan padamkan lampu, mereka cuma bisa melihat dalam gelap”."}
+  ]
+}

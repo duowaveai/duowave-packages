@@ -2,12 +2,14 @@ import React from 'react';
 import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Circled, fonts } from '../lib/kit';
 import { DARK, Divi, LIME } from './Divi';
+import { words } from '../lib/words';
 
 // Знак, плашка и заставка копии для отправки (решения 4–6 и 17 плана «Ленты»): только в том, что уходит наружу.
 // Кадр 1080×1920; движок рендерит копию в масштабе 2/3 (720p). Каждая часть есть и отдельно — прозрачной картинкой
 // или клипом (композиции mark, plaque, outro) — для быстрого пути движка через ffmpeg.
 
-export type ShareLang = 'ru' | 'en';
+/** The episode's language: one of lang/<code>/ (lib/words.ts). */
+export type ShareLang = string;
 export const MARK = { w: 212, h: 163 };
 /** Где стоит знак: 0–5 с — слева посередине, с 5-й секунды — справа ниже (как у ТикТока). */
 export const MARK_AT = {
@@ -45,9 +47,9 @@ export const PlaqueBadge: React.FC<{ lang: ShareLang; style?: React.CSSPropertie
         fontFamily: fonts.ui, fontWeight: 600, fontSize: 40, lineHeight: 1, letterSpacing: '-0.01em', whiteSpace: 'nowrap', boxShadow: '0 6px 24px rgba(0,0,0,.35)', ...style,
       }}
     >
-      <span>{lang === 'en' ? 'Comment:' : 'Пиши в комментариях:'}</span>
+      <span>{words(lang).comment}</span>
       {c(1)}
-      <span>{lang === 'en' ? 'or' : 'или'}</span>
+      <span>{words(lang).or}</span>
       {c(2)}
     </div>
   );

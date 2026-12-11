@@ -2,16 +2,25 @@
   "schema": 1,
   "kind": "agent",
   "id": "p-032c4039185a",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "api": "^1",
   "title": "OpenCode",
   "description": "Открытый агент для кода: работает с моделями разных провайдеров, вход и ключи — в самом OpenCode. DuoWave запускает OpenCode, который вы установили сами, — по Agent Client Protocol.",
-  "languages": ["ru", "en"],
+  "languages": ["ru", "en", "de", "es", "fr", "pt", "uk", "tr", "bn", "hi", "id", "tl", "ur", "vi"],
   "locales": {
-    "en": {
-      "title": "OpenCode",
-      "description": "An open coding agent: it works with models of many providers, its sign-in and keys stay in OpenCode itself. DuoWave runs the OpenCode you installed yourself — over the Agent Client Protocol."
-    }
+    "en": {"title":"OpenCode","description":"An open coding agent: it works with models of many providers, its sign-in and keys stay in OpenCode itself. DuoWave runs the OpenCode you installed yourself — over the Agent Client Protocol."},
+    "de": {"title":"OpenCode","description":"Ein offener Coding-Agent: Er arbeitet mit Modellen vieler Anbieter, Anmeldung und Schlüssel bleiben in OpenCode selbst. DuoWave startet das OpenCode, das Sie selbst installiert haben, über das Agent Client Protocol."},
+    "es": {"title":"OpenCode","description":"Un agente de programación abierto: trabaja con modelos de muchos proveedores, y su inicio de sesión y sus claves se quedan en el propio OpenCode. DuoWave ejecuta el OpenCode que instalaste tú, mediante el Agent Client Protocol."},
+    "fr": {"title":"OpenCode","description":"Un agent de code ouvert : il fonctionne avec les modèles de nombreux fournisseurs, sa connexion et ses clés restent dans OpenCode lui-même. DuoWave lance l’OpenCode que vous avez installé vous-même, via l’Agent Client Protocol."},
+    "pt": {"title":"OpenCode","description":"Um agente de programação aberto: funciona com modelos de vários provedores, e o login e as chaves ficam no próprio OpenCode. O DuoWave executa o OpenCode que você mesmo instalou, pelo Agent Client Protocol."},
+    "uk": {"title":"OpenCode","description":"Відкритий агент для програмування: працює з моделями багатьох постачальників, а вхід і ключі залишаються в самому OpenCode. DuoWave запускає OpenCode, який ви встановили самі, через Agent Client Protocol."},
+    "tr": {"title":"OpenCode","description":"Açık bir kodlama ajanı: birçok sağlayıcının modelleriyle çalışır, girişi ve anahtarları OpenCode’un kendisinde kalır. DuoWave, kendi kurduğun OpenCode’u Agent Client Protocol üzerinden çalıştırır."},
+    "bn": {"title":"OpenCode","description":"একটি ওপেন কোডিং এজেন্ট: অনেক প্রোভাইডারের মডেলের সাথে কাজ করে, এর সাইন-ইন আর কী OpenCode-এর ভেতরেই থাকে। আপনি নিজে যে OpenCode ইনস্টল করেছেন, DuoWave সেটাই চালায়, Agent Client Protocol-এর মাধ্যমে।"},
+    "hi": {"title":"OpenCode","description":"एक ओपन कोडिंग एजेंट: यह कई प्रोवाइडर्स के मॉडल के साथ काम करता है, इसका साइन-इन और keys OpenCode में ही रहते हैं। DuoWave आपका ख़ुद इंस्टॉल किया हुआ OpenCode चलाता है, Agent Client Protocol के ज़रिए।"},
+    "id": {"title":"OpenCode","description":"Agen pemrograman terbuka: bekerja dengan model dari banyak penyedia, login dan kuncinya tetap di OpenCode sendiri. DuoWave menjalankan OpenCode yang kamu pasang sendiri, lewat Agent Client Protocol."},
+    "tl": {"title":"OpenCode","description":"Isang open na coding agent: gumagana ito sa mga modelo ng maraming provider, at nasa OpenCode mismo ang sign-in at mga key nito. Pinapatakbo ng DuoWave ang OpenCode na ikaw mismo ang nag-install, sa pamamagitan ng Agent Client Protocol."},
+    "ur": {"title":"OpenCode","description":"ایک اوپن کوڈنگ ایجنٹ: کئی کمپنیوں کے ماڈلز کے ساتھ کام کرتا ہے، اس کا سائن اِن اور کلیدیں OpenCode ہی میں رہتی ہیں۔ DuoWave آپ کا خود انسٹال کیا ہوا OpenCode چلاتا ہے — Agent Client Protocol کے ذریعے۔"},
+    "vi": {"title":"OpenCode","description":"Một tác tử lập trình mã nguồn mở: làm việc với mô hình của nhiều nhà cung cấp, việc đăng nhập và khóa vẫn nằm trong chính OpenCode. DuoWave chạy bản OpenCode bạn tự cài, qua Agent Client Protocol."}
   },
   "runs": ["pc"],
   "license": "Apache-2.0 (карточка); программа OpenCode — MIT",

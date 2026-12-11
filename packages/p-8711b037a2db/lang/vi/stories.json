@@ -1,0 +1,10 @@
+{
+  "stories": [
+    {"id":"watchman","title":"Người canh nhà","genre":"kinh dị","look":"glass","pitch":"Bạn được thuê canh một căn nhà gỗ trên núi Sa Pa trong một tuần. Lương gấp ba. Chỉ một luật: sau nửa đêm, tuyệt đối không mở cửa."},
+    {"id":"compass","title":"La bàn","genre":"phiêu lưu","look":"riso","pitch":"Giữa cơn bão ngoài khơi, bạn gặp một chiếc ghe không một bóng người. La bàn trên ghe không chỉ hướng bắc, mà chỉ thẳng vào bạn."},
+    {"id":"thirteen","title":"Tầng mười ba","genre":"bí ẩn","look":"ink","pitch":"Thang máy chung cư nhà bạn dừng ở tầng mười ba. Tòa nhà chỉ có mười hai tầng."},
+    {"id":"signal","title":"Tín hiệu","genre":"viễn tưởng","look":"pixel","pitch":"Bạn trực một trạm quan trắc giữa đồi cát miền Trung. Đêm nay, lần đầu sau một năm, bộ đàm có người trả lời. Bằng giọng của bạn."},
+    {"id":"archive","title":"Hồ sơ cũ","genre":"trinh thám","look":"papercut","pitch":"Kho lưu trữ thành phố giao cho bạn một vụ án đã khép lại từ bốn mươi năm trước. Ở trang cuối có chữ ký của bạn."},
+    {"id":"operator","title":"Ca trực đêm","genre":"giật gân","look":"ascii","pitch":"Ca đêm, một mình bên bàn điều khiển. Trên màn hình hiện một dòng: “đừng tắt đèn, chúng chỉ nhìn thấy trong bóng tối”."}
+  ]
+}

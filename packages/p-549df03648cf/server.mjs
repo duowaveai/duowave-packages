@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { findBlender, openInBlender, saveBlend } from './blender.mjs';
-import { APP, L, asTask, letter, log, refreshLocale, settings, touched } from './host.mjs';
+import { APP, L, asTask, decimalMark, letter, log, refreshLocale, settings, touched } from './host.mjs';
 import { FORMATS, Library, evaluate, spec } from './models.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -28,7 +28,7 @@ function serial(work) {
     return next;
 }
 
-const mm = (size) => size.map((value) => String(value).replace('.', L(',', '.'))).join(' × ');
+const mm = (size) => size.map((value) => String(value).replace('.', decimalMark())).join(' × ');
 
 /** The facts of a saved version, for the model (English, short) — it answers the person from them. */
 function factsForModel(meta, result, shown) {
@@ -248,7 +248,7 @@ const calls = {
 
     async undo() {
         const answer = await serial(undo);
-        if (!answer.ok) throw new Error(L('Прошлую версию не вернуть: ', 'The previous version cannot come back: ') + answer.text);
+        if (!answer.ok) throw new Error(L('Прошлую версию не вернуть: {why}', 'The previous version cannot come back: {why}', { why: answer.text }));
         return stateOf();
     },
 
@@ -293,7 +293,7 @@ const calls = {
         if (!path) throw new Error(L('Blender не найден на этом компьютере', 'Blender is not found on this computer'));
         const id = slug ?? library.current;
         const meta = library.meta(id);
-        return asTask(L('Файл .blend', 'A .blend file'), L(`Blender сохраняет «${meta.title}»`, `Blender saves “${meta.title}”`), async () => {
+        return asTask(L('Файл .blend', 'A .blend file'), L('Blender сохраняет «{title}»', 'Blender saves “{title}”', { title: meta.title }), async () => {
             await saveBlend(path, join(library.folder(id), 'model.glb'), join(library.folder(id), `${id}.blend`));
             touched('exported');
             return { file: library.path(id, `${id}.blend`) };
@@ -322,7 +322,7 @@ const calls = {
         const card = {
             cap: caption,
             buttons: meta.version > 1 ? [{ text: L('Прошлая версия', 'Previous version'), tap: 'undo' }] : [],
-            say: L(`Модель «${meta.title}», ${meta.size.join(' на ')} миллиметров.`, `The model “${meta.title}”, ${meta.size.join(' by ')} millimetres.`),
+            say: L('Модель «{title}», {x} на {y} на {z} миллиметров.', 'The model “{title}”, {x} by {y} by {z} millimetres.', { title: meta.title, x: meta.size[0], y: meta.size[1], z: meta.size[2] }),
         };
         if (APP.parts.has('model3d') && has('model.glb')) {
             card.model3d = { name: library.path(slug, 'model.glb'), caption: undefined };

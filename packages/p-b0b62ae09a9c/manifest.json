@@ -2,16 +2,25 @@
   "schema": 1,
   "kind": "agent",
   "id": "p-b0b62ae09a9c",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "api": "^1",
   "title": "Junie",
   "description": "Агент для кода от JetBrains: сам читает и правит файлы рабочей папки и запускает команды, спрашивая разрешение. DuoWave запускает Junie, которую вы установили и в которую вошли сами (подписка JetBrains AI или своя модель), — по Agent Client Protocol.",
-  "languages": ["ru", "en"],
+  "languages": ["ru", "en", "de", "es", "fr", "pt", "uk", "tr", "bn", "hi", "id", "tl", "ur", "vi"],
   "locales": {
-    "en": {
-      "title": "Junie",
-      "description": "JetBrains' coding agent: it reads and changes the work folder's files and runs commands, asking first. DuoWave runs the Junie you installed and signed in to yourself (a JetBrains AI subscription or your own model) — over the Agent Client Protocol."
-    }
+    "en": {"title":"Junie","description":"JetBrains' coding agent: it reads and changes the work folder's files and runs commands, asking first. DuoWave runs the Junie you installed and signed in to yourself (a JetBrains AI subscription or your own model) — over the Agent Client Protocol."},
+    "de": {"title":"Junie","description":"Der Coding-Agent von JetBrains: Er liest und ändert die Dateien des Arbeitsordners und führt Befehle aus, fragt aber vorher. DuoWave startet die Junie, die Sie selbst installiert und bei der Sie sich angemeldet haben (ein JetBrains-AI-Abo oder Ihr eigenes Modell), über das Agent Client Protocol."},
+    "es": {"title":"Junie","description":"El agente de programación de JetBrains: lee y cambia los archivos de la carpeta de trabajo y ejecuta comandos, preguntando antes. DuoWave ejecuta el Junie que instalaste y en el que iniciaste sesión tú (una suscripción a JetBrains AI o tu propio modelo), mediante el Agent Client Protocol."},
+    "fr": {"title":"Junie","description":"L’agent de code de JetBrains : il lit et modifie les fichiers du dossier de travail et lance des commandes, en demandant d’abord. DuoWave lance la Junie que vous avez installée et à laquelle vous vous êtes connecté vous-même (un abonnement JetBrains AI ou votre propre modèle), via l’Agent Client Protocol."},
+    "pt": {"title":"Junie","description":"O agente de programação da JetBrains: lê e altera os arquivos da pasta de trabalho e executa comandos, sempre perguntando antes. O DuoWave executa o Junie que você mesmo instalou e no qual fez login (uma assinatura JetBrains AI ou o seu próprio modelo), pelo Agent Client Protocol."},
+    "uk": {"title":"Junie","description":"Агент для програмування від JetBrains: читає й змінює файли робочої теки та виконує команди, спершу питаючи дозволу. DuoWave запускає Junie, який ви самі встановили й у який увійшли (передплата JetBrains AI або власна модель), через Agent Client Protocol."},
+    "tr": {"title":"Junie","description":"JetBrains’in kodlama ajanı: çalışma klasöründeki dosyaları okur ve değiştirir, komutları önce sorarak çalıştırır. DuoWave, kendi kurup giriş yaptığın Junie’yi (JetBrains AI aboneliği ya da kendi modelin) Agent Client Protocol üzerinden çalıştırır."},
+    "bn": {"title":"Junie","description":"JetBrains-এর কোডিং এজেন্ট: কাজের ফোল্ডারের ফাইল পড়ে ও বদলায়, আর আগে জিজ্ঞেস করে কমান্ড চালায়। আপনি নিজে যে Junie ইনস্টল করে সাইন ইন করেছেন (JetBrains AI সাবস্ক্রিপশন বা আপনার নিজের মডেল), DuoWave সেটাই চালায়, Agent Client Protocol-এর মাধ্যমে।"},
+    "hi": {"title":"Junie","description":"JetBrains का कोडिंग एजेंट: यह काम वाले फ़ोल्डर की फ़ाइलें पढ़ता और बदलता है और कमांड चलाता है, पहले पूछकर। DuoWave वही Junie चलाता है जिसे आपने ख़ुद इंस्टॉल करके साइन-इन किया है (JetBrains AI सब्सक्रिप्शन या आपका अपना मॉडल), Agent Client Protocol के ज़रिए।"},
+    "id": {"title":"Junie","description":"Agen pemrograman dari JetBrains: membaca dan mengubah file di folder kerja serta menjalankan perintah, setelah bertanya dulu. DuoWave menjalankan Junie yang kamu pasang dan login-kan sendiri (langganan JetBrains AI atau model milikmu sendiri), lewat Agent Client Protocol."},
+    "tl": {"title":"Junie","description":"Ang coding agent ng JetBrains: binabasa at binabago nito ang mga file sa work folder at nagpapatakbo ng mga command, pero nagtatanong muna. Pinapatakbo ng DuoWave ang Junie na ikaw mismo ang nag-install at nag-sign in (JetBrains AI subscription o sarili mong modelo), sa pamamagitan ng Agent Client Protocol."},
+    "ur": {"title":"Junie","description":"JetBrains کا کوڈنگ ایجنٹ: کام کے فولڈر کی فائلیں پڑھتا اور بدلتا ہے اور کمانڈز چلاتا ہے، پہلے پوچھ کر۔ DuoWave وہ Junie چلاتا ہے جو آپ نے خود انسٹال کیا اور جس میں سائن اِن کیا (JetBrains AI سبسکرپشن یا آپ کا اپنا ماڈل) — Agent Client Protocol کے ذریعے۔"},
+    "vi": {"title":"Junie","description":"Tác tử lập trình của JetBrains: đọc và sửa tệp trong thư mục làm việc, chạy lệnh nhưng hỏi bạn trước. DuoWave chạy bản Junie bạn tự cài và tự đăng nhập (gói JetBrains AI hoặc mô hình của riêng bạn), qua Agent Client Protocol."}
   },
   "runs": ["pc"],
   "icon": "avatar.webp",

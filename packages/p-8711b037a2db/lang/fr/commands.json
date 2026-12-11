@@ -1,0 +1,269 @@
+{
+ "help": [
+  "aide",
+  "comman"
+ ],
+ "stop": [
+  "stop",
+  "arrêt",
+  "arret",
+  "annul",
+  "suffit",
+  "assez"
+ ],
+ "whatsNew": [
+  "quoi de neuf",
+  "quoi de nouveau",
+  "du nouveau",
+  "il y a quoi"
+ ],
+ "about": [
+  "sur",
+  "à propos de",
+  "avec"
+ ],
+ "newWords": [
+  "nouve",
+  "autre"
+ ],
+ "storyWords": [
+  "histoir",
+  "série",
+  "serie",
+  "feuilleton"
+ ],
+ "choose": [
+  "chois",
+  "option",
+  "variante"
+ ],
+ "first": [
+  "premi",
+  "un",
+  "une"
+ ],
+ "second": [
+  "deuxi",
+  "second",
+  "deux"
+ ],
+ "like": [
+  "aime",
+  "adore",
+  "super",
+  "génial",
+  "genial",
+  "excellent",
+  "chouette",
+  "bravo"
+ ],
+ "dislike": [
+  "nul",
+  "mauvais",
+  "ennuy",
+  "déteste",
+  "deteste",
+  "bof"
+ ],
+ "negation": [
+  "ne",
+  "pas",
+  "n",
+  "non",
+  "jamais"
+ ],
+ "model": [
+  "modèl",
+  "modele"
+ ],
+ "brain": [
+  "cerveau"
+ ],
+ "smart": [
+  "intellig",
+  "défaut",
+  "defaut",
+  "habituel"
+ ],
+ "fast": [
+  "rapid",
+  "vite"
+ ],
+ "director": [
+  "réalisat",
+  "realisat",
+  "metteur en scène"
+ ],
+ "normal": [
+  "normal",
+  "simple",
+  "habituel"
+ ],
+ "voice": [
+  "voix",
+  "narration",
+  "doublage"
+ ],
+ "narrator": [
+  "narrateur",
+  "narratrice",
+  "conteur",
+  "conteuse"
+ ],
+ "memory": [
+  "mémoire",
+  "memoire"
+ ],
+ "off": [
+  "désactiv",
+  "desactiv",
+  "étein",
+  "etein",
+  "coupe",
+  "sans"
+ ],
+ "keep": [
+  "garde",
+  "conserv",
+  "stock"
+ ],
+ "ahead": [
+  "avance"
+ ],
+ "night": [
+  "matin",
+  "nuit"
+ ],
+ "start": [
+  "commenc",
+  "démarr",
+  "demarr",
+  "lance",
+  "allume",
+  "activ",
+  "on y va",
+  "vas y"
+ ],
+ "next": [
+  "suiv",
+  "suite",
+  "continu",
+  "encore",
+  "tourne"
+ ],
+ "telegram": [
+  "telegram",
+  "télégram"
+ ],
+ "link": [
+  "lien"
+ ],
+ "season": [
+  "saison"
+ ],
+ "series": [
+  "série",
+  "serie",
+  "change",
+  "passe à",
+  "reviens",
+  "retour",
+  "regard"
+ ],
+ "forget": [
+  "oubli"
+ ],
+ "ratings": [
+  "notes",
+  "notation",
+  "évaluation",
+  "evaluation"
+ ],
+ "wishes": [
+  "souhait",
+  "envie",
+  "désir",
+  "desir"
+ ],
+ "filler": [
+  "svp",
+  "stp",
+  "plait",
+  "plaît",
+  "vous",
+  "te",
+  "épisode",
+  "episode",
+  "le",
+  "la",
+  "les",
+  "et",
+  "mais",
+  "juste",
+  "seulement",
+  "fil",
+  "modèle",
+  "de",
+  "du",
+  "des",
+  "alors"
+ ],
+ "reasons": {
+  "boring": [
+   "ennuy",
+   "monoton",
+   "lent"
+  ],
+  "confusing": [
+   "confus",
+   "compri",
+   "compren",
+   "flou",
+   "embrouill"
+  ],
+  "scary": [
+   "peur",
+   "effray",
+   "terrifi",
+   "angoiss"
+  ],
+  "voice": [
+   "voix",
+   "doublage"
+  ],
+  "picture": [
+   "image",
+   "dessin",
+   "visuel"
+  ],
+  "long": [
+   "long",
+   "longueur"
+  ],
+  "notMine": [
+   "pas pour moi",
+   "pas mon truc",
+   "pas mon genre",
+   "pas mon style"
+  ]
+ },
+ "numbers": {
+  "un": 1,
+  "une": 1,
+  "deux": 2,
+  "trois": 3,
+  "quatre": 4,
+  "cinq": 5,
+  "six": 6,
+  "sept": 7,
+  "huit": 8,
+  "neuf": 9,
+  "dix": 10,
+  "quinze": 15,
+  "vingt": 20,
+  "trente": 30,
+  "quarante": 40,
+  "cinquante": 50,
+  "cent": 100
+ }
+}

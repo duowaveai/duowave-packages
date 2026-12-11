@@ -8,7 +8,7 @@
 // character_end_times_seconds } } — формат ElevenLabs. `file` — имя звука рядом (голоса компьютера дают WAV:
 // "03.wav"); без него — "<id>.mp3".
 
-export type Lang = 'en' | 'ru' | 'es';
+export type Lang = string;
 export type Word = { text: string; start: number; end: number };
 /** `clip` — какой кусок файла звучит, секунды от начала файла; `role` — чей голос (из voice.<lang>.json). */
 export type Line = { id: string; text: string; start: number; end: number; audio: string; clip: [number, number]; words: Word[]; role?: string };

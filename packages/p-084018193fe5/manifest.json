@@ -2,16 +2,25 @@
   "schema": 1,
   "kind": "agent",
   "id": "p-084018193fe5",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "api": "^1",
   "title": "Codex CLI",
   "description": "Агент для кода от OpenAI: сам читает и правит файлы рабочей папки и запускает команды в своей песочнице. DuoWave запускает Codex, который вы установили и в который вошли сами, — по Agent Client Protocol, через переходник codex-acp.",
-  "languages": ["ru", "en"],
+  "languages": ["ru", "en", "de", "es", "fr", "pt", "uk", "tr", "bn", "hi", "id", "tl", "ur", "vi"],
   "locales": {
-    "en": {
-      "title": "Codex CLI",
-      "description": "OpenAI's coding agent: it reads and changes the work folder's files and runs commands in its own sandbox. DuoWave runs the Codex you installed and signed in to yourself — over the Agent Client Protocol, through the codex-acp adapter."
-    }
+    "en": {"title":"Codex CLI","description":"OpenAI's coding agent: it reads and changes the work folder's files and runs commands in its own sandbox. DuoWave runs the Codex you installed and signed in to yourself — over the Agent Client Protocol, through the codex-acp adapter."},
+    "de": {"title":"Codex CLI","description":"Der Coding-Agent von OpenAI: Er liest und ändert die Dateien des Arbeitsordners und führt Befehle in seiner eigenen Sandbox aus. DuoWave startet das Codex, das Sie selbst installiert und bei dem Sie sich angemeldet haben, über das Agent Client Protocol und den Adapter codex-acp."},
+    "es": {"title":"Codex CLI","description":"El agente de programación de OpenAI: lee y cambia los archivos de la carpeta de trabajo y ejecuta comandos en su propio entorno aislado. DuoWave ejecuta el Codex que instalaste y en el que iniciaste sesión tú, mediante el Agent Client Protocol, a través del adaptador codex-acp."},
+    "fr": {"title":"Codex CLI","description":"L’agent de code d’OpenAI : il lit et modifie les fichiers du dossier de travail et lance des commandes dans son propre bac à sable. DuoWave lance le Codex que vous avez installé et auquel vous vous êtes connecté vous-même, via l’Agent Client Protocol, grâce à l’adaptateur codex-acp."},
+    "pt": {"title":"Codex CLI","description":"O agente de programação da OpenAI: lê e altera os arquivos da pasta de trabalho e executa comandos na sua própria sandbox. O DuoWave executa o Codex que você mesmo instalou e no qual fez login, pelo Agent Client Protocol, através do adaptador codex-acp."},
+    "uk": {"title":"Codex CLI","description":"Агент для програмування від OpenAI: читає й змінює файли робочої теки та виконує команди у власній пісочниці. DuoWave запускає Codex, який ви самі встановили й у який увійшли, через Agent Client Protocol і адаптер codex-acp."},
+    "tr": {"title":"Codex CLI","description":"OpenAI’ın kodlama ajanı: çalışma klasöründeki dosyaları okur ve değiştirir, komutları kendi korumalı alanında çalıştırır. DuoWave, kendi kurup giriş yaptığın Codex’i Agent Client Protocol üzerinden, codex-acp bağdaştırıcısıyla çalıştırır."},
+    "bn": {"title":"Codex CLI","description":"OpenAI-এর কোডিং এজেন্ট: কাজের ফোল্ডারের ফাইল পড়ে ও বদলায়, আর নিজের স্যান্ডবক্সে কমান্ড চালায়। আপনি নিজে যে Codex ইনস্টল করে সাইন ইন করেছেন, DuoWave সেটাই চালায়, Agent Client Protocol-এর মাধ্যমে, codex-acp অ্যাডাপ্টার দিয়ে।"},
+    "hi": {"title":"Codex CLI","description":"OpenAI का कोडिंग एजेंट: यह काम वाले फ़ोल्डर की फ़ाइलें पढ़ता और बदलता है और अपने सैंडबॉक्स में कमांड चलाता है। DuoWave वही Codex चलाता है जिसे आपने ख़ुद इंस्टॉल करके साइन-इन किया है, Agent Client Protocol के ज़रिए, codex-acp एडैप्टर से।"},
+    "id": {"title":"Codex CLI","description":"Agen pemrograman dari OpenAI: membaca dan mengubah file di folder kerja serta menjalankan perintah di sandbox-nya sendiri. DuoWave menjalankan Codex yang kamu pasang dan login-kan sendiri, lewat Agent Client Protocol, melalui adaptor codex-acp."},
+    "tl": {"title":"Codex CLI","description":"Ang coding agent ng OpenAI: binabasa at binabago nito ang mga file sa work folder at nagpapatakbo ng mga command sa sarili nitong sandbox. Pinapatakbo ng DuoWave ang Codex na ikaw mismo ang nag-install at nag-sign in, sa pamamagitan ng Agent Client Protocol, gamit ang codex-acp adapter."},
+    "ur": {"title":"Codex CLI","description":"OpenAI کا کوڈنگ ایجنٹ: کام کے فولڈر کی فائلیں پڑھتا اور بدلتا ہے اور اپنے سینڈ باکس میں کمانڈز چلاتا ہے۔ DuoWave وہ Codex چلاتا ہے جو آپ نے خود انسٹال کیا اور جس میں سائن اِن کیا — Agent Client Protocol کے ذریعے، codex-acp اڈاپٹر سے۔"},
+    "vi": {"title":"Codex CLI","description":"Tác tử lập trình của OpenAI: đọc và sửa tệp trong thư mục làm việc, chạy lệnh trong hộp cát riêng. DuoWave chạy bản Codex bạn tự cài và tự đăng nhập, qua Agent Client Protocol, thông qua bộ chuyển đổi codex-acp."}
   },
   "runs": ["pc"],
   "license": "Apache-2.0 (карточка); Codex CLI и переходник codex-acp — Apache-2.0",

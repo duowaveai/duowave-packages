@@ -1,0 +1,298 @@
+{
+ "help": [
+  "tulong",
+  "tulungan",
+  "utos",
+  "paano"
+ ],
+ "stop": [
+  "tigil",
+  "itigil",
+  "hinto",
+  "ihinto",
+  "kansel",
+  "tama na"
+ ],
+ "whatsNew": [
+  "ano ang bago",
+  "anong bago",
+  "ano ang meron",
+  "anong meron",
+  "may bago ba",
+  "ano ang nasa"
+ ],
+ "about": [
+  "tungkol"
+ ],
+ "newWords": [
+  "bago",
+  "bagong",
+  "ibang"
+ ],
+ "storyWords": [
+  "kuwento",
+  "kwento",
+  "istorya",
+  "serye"
+ ],
+ "choose": [
+  "pili",
+  "pinili",
+  "pinipili",
+  "piliin",
+  "pipiliin",
+  "pumili",
+  "opsyon",
+  "option"
+ ],
+ "first": [
+  "una",
+  "unang",
+  "isa"
+ ],
+ "second": [
+  "pangalawa",
+  "ikalawa",
+  "dalawa"
+ ],
+ "like": [
+  "gusto",
+  "nagustuhan",
+  "maganda",
+  "ganda",
+  "astig",
+  "galing",
+  "magaling",
+  "bet"
+ ],
+ "dislike": [
+  "ayaw",
+  "ayoko",
+  "pangit",
+  "panget",
+  "boring",
+  "nakakabagot",
+  "nakakainip"
+ ],
+ "negation": [
+  "hindi",
+  "di",
+  "huwag",
+  "wag"
+ ],
+ "model": [
+  "modelo"
+ ],
+ "brain": [
+  "utak"
+ ],
+ "smart": [
+  "matalino",
+  "talino",
+  "karaniwan"
+ ],
+ "fast": [
+  "mabilis",
+  "bilis",
+  "bilisan"
+ ],
+ "director": [
+  "direktor"
+ ],
+ "normal": [
+  "normal",
+  "simple",
+  "simpleng"
+ ],
+ "voice": [
+  "boses",
+  "tinig",
+  "pagboses",
+  "bosesan"
+ ],
+ "narrator": [
+  "narrator",
+  "tagapagsalaysay",
+  "tagakuwento"
+ ],
+ "memory": [
+  "memorya",
+  "alaala"
+ ],
+ "off": [
+  "patayin",
+  "patay",
+  "wala",
+  "hindi gamitin"
+ ],
+ "keep": [
+  "itago",
+  "tago",
+  "panatilihin",
+  "imbak"
+ ],
+ "ahead": [
+  "maaga",
+  "agad"
+ ],
+ "night": [
+  "umaga",
+  "gabi",
+  "magdamag"
+ ],
+ "start": [
+  "simula",
+  "simulan",
+  "umpisa",
+  "umpisahan",
+  "buksan",
+  "tara"
+ ],
+ "next": [
+  "susunod",
+  "sunod",
+  "tuloy",
+  "ituloy",
+  "kunan",
+  "kumuha",
+  "dagdag"
+ ],
+ "telegram": [
+  "telegram"
+ ],
+ "link": [
+  "link"
+ ],
+ "season": [
+  "season",
+  "yugto"
+ ],
+ "series": [
+  "serye",
+  "palitan",
+  "lipat",
+  "lumipat",
+  "bumalik",
+  "balikan",
+  "panoorin",
+  "manood"
+ ],
+ "forget": [
+  "kalimutan",
+  "limutin",
+  "kalimot"
+ ],
+ "ratings": [
+  "rating",
+  "marka",
+  "grado"
+ ],
+ "wishes": [
+  "hiling",
+  "kahilingan",
+  "hiniling"
+ ],
+ "filler": [
+  "paki",
+  "pakiusap",
+  "po",
+  "naman",
+  "ang",
+  "ng",
+  "sa",
+  "na",
+  "at",
+  "pero",
+  "lang",
+  "nga",
+  "yung",
+  "ung",
+  "mga",
+  "ko",
+  "mo",
+  "ay",
+  "episode",
+  "feed",
+  "modelo"
+ ],
+ "reasons": {
+  "boring": [
+   "boring",
+   "bagot",
+   "nakakabagot",
+   "inip",
+   "nakakainip",
+   "nakakaantok"
+  ],
+  "confusing": [
+   "lito",
+   "nakakalito",
+   "gulo",
+   "magulo",
+   "maintindihan",
+   "naintindihan"
+  ],
+  "scary": [
+   "takot",
+   "nakakatakot",
+   "kilabot",
+   "nakakakilabot"
+  ],
+  "voice": [
+   "boses",
+   "tinig"
+  ],
+  "picture": [
+   "larawan",
+   "itsura",
+   "hitsura",
+   "drawing",
+   "visual",
+   "kulay"
+  ],
+  "long": [
+   "haba",
+   "mahaba",
+   "tagal",
+   "matagal"
+  ],
+  "notMine": [
+   "hindi para sa akin",
+   "hindi ko trip",
+   "hindi ko type",
+   "hindi bagay"
+  ]
+ },
+ "numbers": {
+  "isa": 1,
+  "isang": 1,
+  "dalawa": 2,
+  "dalawang": 2,
+  "tatlo": 3,
+  "tatlong": 3,
+  "apat": 4,
+  "lima": 5,
+  "limang": 5,
+  "anim": 6,
+  "pito": 7,
+  "pitong": 7,
+  "walo": 8,
+  "walong": 8,
+  "siyam": 9,
+  "sampu": 10,
+  "sampung": 10,
+  "labinlima": 15,
+  "labinlimang": 15,
+  "dalawampu": 20,
+  "dalawampung": 20,
+  "tatlumpu": 30,
+  "tatlumpung": 30,
+  "apatnapu": 40,
+  "apatnapung": 40,
+  "limampu": 50,
+  "limampung": 50,
+  "sandaan": 100,
+  "isandaan": 100,
+  "sandaang": 100
+ }
+}

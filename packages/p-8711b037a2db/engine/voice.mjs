@@ -22,6 +22,24 @@ import { RATE, encodeWav, treatVoice } from './sound.mjs';
 /** Голосов нет совсем — серию можно собрать немым черновиком. Слова шлюза на языке дома: русские и английские. */
 export const NO_VOICE = /голосов (компьютера )?нет|сервер голоса не настроен|no (computer )?voices|voice server is not set up/i;
 
+/**
+ * The language a voice speaks, by the gateway's own rule (`voice_language` in own_speech.rs): a computer voice says it
+ * by its Piper name (`piper/en_US-lessac-medium` → `en`); a name that says none (Piper's Russian voices, Silero, the
+ * voice lab's) speaks Russian. A cloud voice (ElevenLabs' multilingual model), a recording or silence — null: any.
+ */
+export function voiceLanguage(voice) {
+    if (!voice?.id || (voice.kind ?? 'computer') !== 'computer') return null;
+    const [model, name = ''] = String(voice.id).split('/');
+    const named = model === 'piper' ? /^([a-z]{2,3})_[A-Z]{2,3}-/.exec(name) : null;
+    return named ? named[1] : 'ru';
+}
+
+/** Whether a voice can read a text in `lang`. */
+export function speaks(voice, lang) {
+    const own = voiceLanguage(voice);
+    return own === null || own === lang;
+}
+
 /** Голос шлюза — голос «Ленты»: компьютера или облачный (ElevenLabs), с лицензией и «можно публиковать». */
 export function feedVoice(card) {
     const provider = card?.provider ?? 'computer';
@@ -188,7 +206,7 @@ export async function voiceEpisode(dir, info, voiceOrCast, { progress = () => {}
         // Озвучено тем же голосом (вторая попытка после срыва) — не заново; другим голосом или тишиной — заново.
         if (existsSync(meta) && !only?.includes(line.id) && voiceOf(meta) === (silent ? 'silent' : own.id)) continue;
         const spoken = line.speak ?? line.text;
-        progress(index / lines.length, silent ? L(`Немой черновик: реплика ${index} из ${lines.length}`, `Silent draft: line ${index} of ${lines.length}`) : L(`Озвучиваю реплику ${index} из ${lines.length}`, `Voicing line ${index} of ${lines.length}`));
+        progress(index / lines.length, silent ? L('Немой черновик: реплика {index} из {length}', 'Silent draft: line {index} of {length}', { index, length: lines.length }) : L('Озвучиваю реплику {index} из {length}', 'Voicing line {index} of {length}', { index, length: lines.length }));
         if (silent) {
             silentLine(audio, line, meta);
             continue;
@@ -200,7 +218,7 @@ export async function voiceEpisode(dir, info, voiceOrCast, { progress = () => {}
         if (own.kind === 'recording') {
             // Своя запись: файл из окна записи уже в папке — копируем на место реплики.
             const recorded = own.files?.[line.id];
-            if (!recorded) throw new Error(L(`для реплики ${line.id} нет записи своим голосом`, `line ${line.id} has no recording in your own voice`));
+            if (!recorded) throw new Error(L('для реплики {id} нет записи своим голосом', 'line {id} has no recording in your own voice', { id: line.id }));
             file = `${line.id}.wav`;
             copyFileSync(join(folder(), recorded), join(audio, file));
         } else {

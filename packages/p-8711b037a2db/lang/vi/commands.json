@@ -1,0 +1,274 @@
+{
+ "help": [
+  "giúp",
+  "trợ giúp",
+  "lệnh",
+  "hướng dẫn"
+ ],
+ "stop": [
+  "dừng",
+  "ngừng",
+  "hủy",
+  "huỷ",
+  "thôi",
+  "đủ rồi"
+ ],
+ "whatsNew": [
+  "có gì mới",
+  "có gì",
+  "gì mới"
+ ],
+ "about": [
+  "về"
+ ],
+ "newWords": [
+  "mới",
+  "khác"
+ ],
+ "storyWords": [
+  "câu chuyện",
+  "chuyện",
+  "truyện",
+  "loạt phim",
+  "phim"
+ ],
+ "choose": [
+  "chọn",
+  "lựa chọn",
+  "phương án"
+ ],
+ "first": [
+  "thứ nhất",
+  "đầu tiên",
+  "số một",
+  "một"
+ ],
+ "second": [
+  "thứ hai",
+  "số hai",
+  "hai"
+ ],
+ "like": [
+  "thích",
+  "hay quá",
+  "hay lắm",
+  "tuyệt",
+  "đỉnh",
+  "yêu"
+ ],
+ "dislike": [
+  "chán",
+  "dở",
+  "tệ",
+  "ghét",
+  "nhạt"
+ ],
+ "negation": [
+  "không",
+  "chẳng",
+  "chả",
+  "đừng",
+  "chưa"
+ ],
+ "model": [
+  "mô hình",
+  "model"
+ ],
+ "brain": [
+  "bộ não",
+  "não"
+ ],
+ "smart": [
+  "thông minh",
+  "mặc định"
+ ],
+ "fast": [
+  "nhanh"
+ ],
+ "director": [
+  "đạo diễn"
+ ],
+ "normal": [
+  "bình thường",
+  "thường",
+  "đơn giản"
+ ],
+ "voice": [
+  "giọng",
+  "lồng tiếng",
+  "thuyết minh"
+ ],
+ "narrator": [
+  "người kể chuyện",
+  "người kể",
+  "người dẫn chuyện"
+ ],
+ "memory": [
+  "bộ nhớ",
+  "trí nhớ"
+ ],
+ "off": [
+  "tắt",
+  "vô hiệu",
+  "không dùng"
+ ],
+ "keep": [
+  "giữ",
+  "lưu"
+ ],
+ "ahead": [
+  "quay sẵn",
+  "làm sẵn",
+  "quay trước",
+  "sẵn"
+ ],
+ "night": [
+  "sáng mai",
+  "buổi sáng",
+  "ban đêm",
+  "đêm"
+ ],
+ "start": [
+  "bắt đầu",
+  "bật",
+  "khởi động",
+  "chạy",
+  "mở",
+  "đi nào"
+ ],
+ "next": [
+  "tiếp",
+  "tiếp theo",
+  "tiếp tục",
+  "nữa",
+  "quay tiếp",
+  "quay tập"
+ ],
+ "telegram": [
+  "telegram"
+ ],
+ "link": [
+  "liên kết",
+  "đường dẫn",
+  "link"
+ ],
+ "season": [
+  "mùa"
+ ],
+ "series": [
+  "loạt phim",
+  "chuyển sang",
+  "chuyển",
+  "xem",
+  "quay lại",
+  "trở lại"
+ ],
+ "forget": [
+  "quên",
+  "xóa",
+  "xoá"
+ ],
+ "ratings": [
+  "đánh giá",
+  "điểm"
+ ],
+ "wishes": [
+  "mong muốn",
+  "ý muốn",
+  "điều ước"
+ ],
+ "filler": [
+  "làm",
+  "ơn",
+  "vui",
+  "lòng",
+  "nhé",
+  "nha",
+  "nhá",
+  "đi",
+  "hãy",
+  "cho",
+  "tôi",
+  "mình",
+  "tập",
+  "và",
+  "nhưng",
+  "chỉ",
+  "thì",
+  "là",
+  "bảng",
+  "tin",
+  "mô",
+  "hình",
+  "cái",
+  "những",
+  "các"
+ ],
+ "reasons": {
+  "boring": [
+   "chán",
+   "nhạt",
+   "buồn ngủ",
+   "tẻ nhạt"
+  ],
+  "confusing": [
+   "khó hiểu",
+   "không hiểu",
+   "rối",
+   "lộn xộn"
+  ],
+  "scary": [
+   "sợ",
+   "đáng sợ",
+   "rùng rợn",
+   "ghê"
+  ],
+  "voice": [
+   "giọng",
+   "lồng tiếng",
+   "thuyết minh"
+  ],
+  "picture": [
+   "hình",
+   "hình ảnh",
+   "hình vẽ",
+   "màu"
+  ],
+  "long": [
+   "dài",
+   "lê thê",
+   "lâu"
+  ],
+  "notMine": [
+   "không hợp",
+   "không phải gu",
+   "không hợp gu",
+   "không phải kiểu"
+  ]
+ },
+ "numbers": {
+  "một": 1,
+  "mốt": 1,
+  "hai": 2,
+  "ba": 3,
+  "bốn": 4,
+  "tư": 4,
+  "năm": 5,
+  "lăm": 5,
+  "sáu": 6,
+  "bảy": 7,
+  "bẩy": 7,
+  "tám": 8,
+  "chín": 9,
+  "mười": 10,
+  "mười lăm": 15,
+  "hai mươi": 20,
+  "hai chục": 20,
+  "ba mươi": 30,
+  "ba chục": 30,
+  "bốn mươi": 40,
+  "năm mươi": 50,
+  "một trăm": 100,
+  "trăm": 100
+ }
+}

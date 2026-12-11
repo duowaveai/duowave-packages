@@ -1,0 +1,10 @@
+{
+  "stories": [
+    {"id":"watchman","title":"O Vigia","genre":"terror","look":"glass","pitch":"Você foi contratado por uma semana para vigiar uma pousada isolada na serra. Pagamento triplo. Uma única regra: depois da meia-noite, nunca abra a porta."},
+    {"id":"compass","title":"A Bússola","genre":"aventura","look":"riso","pitch":"No meio da tempestade, você encontra um barco de pesca sem ninguém a bordo. A bússola dele não aponta para o norte, mas para você."},
+    {"id":"thirteen","title":"Treze","genre":"mistério","look":"ink","pitch":"O elevador do seu prédio parou no décimo terceiro andar. O prédio tem doze."},
+    {"id":"signal","title":"O Sinal","genre":"ficção","look":"pixel","pitch":"Você cuida de uma estação de rádio perdida no sertão. Esta noite, pela primeira vez em um ano, alguém respondeu. Com a sua voz."},
+    {"id":"archive","title":"O Arquivo","genre":"policial","look":"papercut","pitch":"O arquivo municipal entregou a você um inquérito encerrado há quarenta anos. Na última página está a sua assinatura."},
+    {"id":"operator","title":"O Operador","genre":"suspense","look":"ascii","pitch":"Plantão da madrugada, você sozinho na central. Uma linha na tela: “não apague as luzes, eles só enxergam no escuro”."}
+  ]
+}

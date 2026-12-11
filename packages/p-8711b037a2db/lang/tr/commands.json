@@ -1,0 +1,241 @@
+{
+ "help": [
+  "yardım",
+  "komut"
+ ],
+ "stop": [
+  "dur",
+  "iptal",
+  "yeter",
+  "vazgeç"
+ ],
+ "whatsNew": [
+  "ne var",
+  "ne yeni",
+  "neler var",
+  "yeni ne",
+  "neler oluyor"
+ ],
+ "about": [
+  "hakkında",
+  "konusu",
+  "üzerine"
+ ],
+ "newWords": [
+  "yeni",
+  "başka"
+ ],
+ "storyWords": [
+  "hikâye",
+  "hikaye",
+  "dizi"
+ ],
+ "choose": [
+  "seç",
+  "seçenek"
+ ],
+ "first": [
+  "birinci",
+  "ilk"
+ ],
+ "second": [
+  "ikinci",
+  "iki"
+ ],
+ "like": [
+  "beğendi",
+  "beğeniyor",
+  "sevdi",
+  "seviyor",
+  "harika",
+  "süper",
+  "güzel",
+  "hoşuma gitti"
+ ],
+ "dislike": [
+  "beğenmedi",
+  "beğenmiyor",
+  "sevmedi",
+  "sevmiyor",
+  "kötü",
+  "sıkıcı",
+  "berbat",
+  "nefret",
+  "hoşuma gitmedi"
+ ],
+ "negation": [
+  "değil",
+  "hayır",
+  "yok"
+ ],
+ "model": [
+  "model"
+ ],
+ "brain": [
+  "beyin",
+  "beyn"
+ ],
+ "smart": [
+  "akıllı",
+  "varsayılan",
+  "olağan"
+ ],
+ "fast": [
+  "hızlı",
+  "çabuk"
+ ],
+ "director": [
+  "yönetmen"
+ ],
+ "normal": [
+  "normal",
+  "basit",
+  "sade"
+ ],
+ "voice": [
+  "ses",
+  "seslendir"
+ ],
+ "narrator": [
+  "anlatıcı",
+  "spiker"
+ ],
+ "memory": [
+  "hafıza",
+  "bellek",
+  "belleğ"
+ ],
+ "off": [
+  "kapat",
+  "kapalı",
+  "devre dışı",
+  "olmadan"
+ ],
+ "keep": [
+  "sakla",
+  "tut"
+ ],
+ "ahead": [
+  "önceden",
+  "şimdiden",
+  "peşin"
+ ],
+ "night": [
+  "sabah",
+  "gece"
+ ],
+ "start": [
+  "başla",
+  "çalıştır",
+  "hadi"
+ ],
+ "next": [
+  "sonraki",
+  "sıradaki",
+  "devam",
+  "ileri",
+  "çek"
+ ],
+ "telegram": [
+  "telegram"
+ ],
+ "link": [
+  "bağlantı",
+  "link"
+ ],
+ "season": [
+  "sezon"
+ ],
+ "series": [
+  "dizi",
+  "geç",
+  "izle",
+  "geri dön"
+ ],
+ "forget": [
+  "unut"
+ ],
+ "ratings": [
+  "puan",
+  "değerlendirme"
+ ],
+ "wishes": [
+  "dilek",
+  "istek"
+ ],
+ "filler": [
+  "lütfen",
+  "bölüm",
+  "bölümü",
+  "bölümde",
+  "bir",
+  "ve",
+  "ama",
+  "sadece",
+  "şu",
+  "bu",
+  "da",
+  "de",
+  "akış",
+  "akışta",
+  "akışı",
+  "model"
+ ],
+ "reasons": {
+  "boring": [
+   "sıkıcı",
+   "sıkıl",
+   "yavan"
+  ],
+  "confusing": [
+   "karışık",
+   "anlaşılmaz",
+   "anlamadım",
+   "kafa karış"
+  ],
+  "scary": [
+   "korku",
+   "korkut",
+   "ürkütücü"
+  ],
+  "voice": [
+   "ses",
+   "seslendirme"
+  ],
+  "picture": [
+   "görüntü",
+   "resim",
+   "çizim",
+   "görsel"
+  ],
+  "long": [
+   "uzun"
+  ],
+  "notMine": [
+   "bana göre değil",
+   "tarzım değil",
+   "benlik değil",
+   "ilgimi çekmedi"
+  ]
+ },
+ "numbers": {
+  "bir": 1,
+  "tek": 1,
+  "iki": 2,
+  "üç": 3,
+  "dört": 4,
+  "beş": 5,
+  "altı": 6,
+  "yedi": 7,
+  "sekiz": 8,
+  "dokuz": 9,
+  "on": 10,
+  "on beş": 15,
+  "onbeş": 15,
+  "yirmi": 20,
+  "otuz": 30,
+  "kırk": 40,
+  "elli": 50,
+  "yüz": 100
+ }
+}

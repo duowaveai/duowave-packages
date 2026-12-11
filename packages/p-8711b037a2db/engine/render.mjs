@@ -29,7 +29,7 @@ async function engine() {
         remotion = { bundle: bundler.bundle, ...renderer };
         return remotion;
     } catch (error) {
-        throw new Error(L(`движка картинки нет (Remotion не установлен): ${error.message}`, `no picture engine (Remotion is not installed): ${error.message}`));
+        throw new Error(L('движка картинки нет (Remotion не установлен): {message}', 'no picture engine (Remotion is not installed): {message}', { message: error.message }));
     }
 }
 
@@ -248,7 +248,7 @@ export async function renderRemote(server, key, dir, id, mode, output, { progres
             headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
             body: JSON.stringify({ id, mode, files }),
         });
-        if (!answer.ok) throw new Error(L(`сервер рендера: HTTP ${answer.status} ${(await answer.text()).slice(0, 300)}`, `render server: HTTP ${answer.status} ${(await answer.text()).slice(0, 300)}`));
+        if (!answer.ok) throw new Error(L('сервер рендера: HTTP {status} {value}', 'render server: HTTP {status} {value}', { status: answer.status, value: (await answer.text()).slice(0, 300) }));
         writeFileSync(output, Buffer.from(await answer.arrayBuffer()));
         const props = JSON.parse(Buffer.from(answer.headers.get('x-feed-props') ?? 'e30=', 'base64').toString('utf8'));
         return { props, durationInFrames: props.frames ?? null };

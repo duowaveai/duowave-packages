@@ -10,6 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { letter, log } from './host.mjs';
+import { LANGUAGE_NAMES } from './i18n.mjs';
 import { setCatalog } from './writer.mjs';
 
 const PACKAGE = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -47,7 +48,7 @@ export function instructions(lang) {
         '',
         '## Правила текста',
         '',
-        read(join(PACKAGE, 'lang', lang, 'writing.md')) || read(join(PACKAGE, 'lang', 'ru', 'writing.md')),
+        read(join(PACKAGE, 'lang', lang, 'writing.md')) || read(join(PACKAGE, 'lang', lang === 'ru' ? 'ru' : 'en', 'writing.md')),
         '',
         '## Библиотека',
         '',
@@ -68,7 +69,7 @@ export function instructions(lang) {
 /** Серия кодом от агента; ответ — что агент сказал, сколько шагов. Ошибка — если файлов серии нет. */
 export async function directEpisode({ id, series, n, look, lang = 'ru', pitch, world, previous, taste, wish, after, model, signal }) {
     const task = [
-        `Сними серию ${id}: сериал «${series.title}» (id ${series.id}), серия ${n}, облик ${look}, язык ${lang}.`,
+        `Сними серию ${id}: сериал «${series.title}» (id ${series.id}), серия ${n}, облик ${look}, язык ${lang}${lang === 'ru' ? '' : ` (${LANGUAGE_NAMES[lang] ?? lang}): весь текст серии — на этом языке`}.`,
         n === 1 ? `Завязка: ${pitch ?? 'выбери сам'}.` : `Мир сериала:\n${world ?? ''}\n\nПрошлые серии:\n${previous ?? ''}`,
         after ? `Эта серия идёт после развилки серии ${after.n}: ${after.q}. Покажи обе ветки: неверную до «КОНЕЦ», перемотку и верную.` : '',
         taste?.length ? `Вкус зрителя:\n${taste.join('\n')}` : '',

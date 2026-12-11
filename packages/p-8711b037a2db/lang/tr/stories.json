@@ -1,0 +1,10 @@
+{
+  "stories": [
+    {"id":"watchman","title":"Bekçi","genre":"korku","look":"glass","pitch":"Bir haftalığına Kaçkarlar’da bir yayla evine bekçi tutuldun. Üç kat yevmiye. Tek kural: gece yarısından sonra kapıyı asla açma."},
+    {"id":"compass","title":"Pusula","genre":"macera","look":"riso","pitch":"Fırtınada içinde kimsenin olmadığı bir tekne buluyorsun. Pusulası kuzeyi değil, seni gösteriyor."},
+    {"id":"thirteen","title":"On Üç","genre":"gizem","look":"ink","pitch":"Apartmanının asansörü on üçüncü katta durdu. Bina on iki katlı."},
+    {"id":"signal","title":"Sinyal","genre":"bilimkurgu","look":"pixel","pitch":"Tuz Gölü’nün kıyısında ıssız bir istasyonda tek başına nöbet tutuyorsun. Bu gece telsiz bir yıldır ilk kez cevap verdi. Senin sesinle."},
+    {"id":"archive","title":"Arşiv","genre":"polisiye","look":"papercut","pitch":"Belediye arşivi sana kırk yıl önce kapanmış bir dosya verdi. Son sayfada senin imzan var."},
+    {"id":"operator","title":"Operatör","genre":"gerilim","look":"ascii","pitch":"Gece vardiyası, konsolda yalnızsın. Ekranda bir satır: “ışıkları kapatma, onlar yalnızca karanlıkta görür”."}
+  ]
+}

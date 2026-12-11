@@ -2,6 +2,7 @@ import React from 'react';
 import { AbsoluteFill, Img, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { fonts } from '../lib/kit';
 import { DARK, Divi } from './Divi';
+import { episodeHead } from '../lib/words';
 import { MARK_SWITCH, Mark, OUTRO, Plaque, PlaqueBadge, Outro, type ShareLang } from './parts';
 
 // Копия для отправки: серия как есть + знак (0–5 с слева посередине, с 5-й секунды справа ниже) + плашка
@@ -51,7 +52,7 @@ export type CardProps = { frame: string; title: string; n: number; q?: string; l
 
 /** Карточка серии вместо ролика: последний кадр серии, название и номер, (вопрос), плашка, ДиВи и DuoWave.ai. */
 export const EpisodeCard: React.FC<CardProps> = ({ frame, title, n, q, lang }) => {
-  const head = lang === 'en' ? `“${title}” · episode ${n}` : `«${title}» · серия ${n}`;
+  const head = episodeHead(lang, title, n);
   return (
     <AbsoluteFill style={{ background: '#0b0d0c' }}>
       <Img src={src(frame)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />

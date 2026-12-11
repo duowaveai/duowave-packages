@@ -1,0 +1,10 @@
+{
+  "stories": [
+    {"id":"watchman","title":"Ang Bantay","genre":"katatakutan","look":"glass","pitch":"Inupahan ka nang isang linggo para bantayan ang isang lumang rest house sa bundok ng Sagada. Triple ang bayad. Isa lang ang patakaran: pagsapit ng hatinggabi, huwag na huwag mong bubuksan ang pinto."},
+    {"id":"compass","title":"Ang Kompas","genre":"pakikipagsapalaran","look":"riso","pitch":"Sa gitna ng bagyo, may nakita kang bangkang walang sakay. Ang kompas nito ay hindi nakaturo sa hilaga, kundi sa iyo."},
+    {"id":"thirteen","title":"Labintatlo","genre":"misteryo","look":"ink","pitch":"Huminto ang elevator ng condo mo sa ika-13 palapag. Labindalawa lang ang palapag ng gusali."},
+    {"id":"signal","title":"Ang Signal","genre":"sci-fi","look":"pixel","pitch":"Ikaw ang bantay ng parola sa isang malayong isla. Ngayong gabi, sumagot ang radyo sa unang pagkakataon sa loob ng isang taon. Sa boses mo."},
+    {"id":"archive","title":"Ang Arkibo","genre":"detektib","look":"papercut","pitch":"Ibinigay sa iyo ng arkibo ng munisipyo ang isang kasong isinara apatnapung taon na ang nakararaan. Sa huling pahina, nandoon ang pirma mo."},
+    {"id":"operator","title":"Ang Operator","genre":"thriller","look":"ascii","pitch":"Night shift sa call center, mag-isa ka sa console. May linyang lumabas sa screen: “huwag mong i-off ang ilaw, sa dilim lang sila nakakakita”."}
+  ]
+}
