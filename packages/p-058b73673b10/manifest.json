@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "kind": "plugin",
+  "id": "p-058b73673b10",
+  "version": "0.1.0",
+  "title": "Радио Garden",
+  "description": "Станции Radio Garden голосом и в окне: популярное в стране выбранного города или станции рядом с ним. Источник — неофициальный API Radio Garden; он может измениться или перестать работать. Город, режим и продолжение последней волны — в окне «Радио Garden».",
+  "api": "^2",
+  "runs": ["pc", "station", "stationServer"],
+  "license": "CC BY-NC 4.0, некоммерчески",
+  "languages": ["ru", "en"],
+  "locales": {
+    "en": {
+      "title": "Radio Garden",
+      "description": "Radio Garden stations by voice and in the window: popular in the chosen city's country, or stations around the city. The source is Radio Garden's unofficial API; it may change or stop working. The city, mode and last-wave resume live in the Radio Garden window.",
+      "settings": {
+        "place": {
+          "title": "City",
+          "description": "A city or “latitude, longitude”. Empty — the city from Settings → Connections → Weather."
+        },
+        "gardenMode": {
+          "title": "Radio Garden: what to play",
+          "description": "popular — popular stations in the city's country (the default); local — popular first, then stations around the city."
+        },
+        "resume": {
+          "title": "Resume the last wave",
+          "description": "“Play radio” after the radio was off plays the same station. Off — the popular or local list from the start."
+        }
+      },
+      "intents": {
+        "playGarden": [
+          "play radio",
+          "play radio {station}",
+          "play garden radio",
+          "play world radio"
+        ],
+        "playLocal": [
+          "play local radio",
+          "play stations nearby",
+          "play radio nearby"
+        ]
+      }
+    }
+  },
+  "budget": {
+    "memoryMb": 8,
+    "storageMb": 1
+  },
+  "permissions": [
+    "net:radio.garden",
+    "call:system/home"
+  ],
+  "settings": [
+    {
+      "key": "place",
+      "type": "string",
+      "title": "Город",
+      "description": "Город или «широта, долгота». Если пусто, берётся город из «Настройки» → «Подключения» → «Погода»",
+      "optional": true
+    },
+    {
+      "key": "gardenMode",
+      "type": "string",
+      "title": "Radio Garden: что играть",
+      "description": "popular — популярное в стране выбранного города (по умолчанию); local — сначала популярное, затем станции рядом с городом",
+      "options": ["popular", "local"],
+      "default": "popular"
+    },
+    {
+      "key": "resume",
+      "type": "boolean",
+      "title": "Продолжать последнюю волну",
+      "description": "«Включи радио» после выключения играет ту же станцию. Выключено — список popular или local с начала",
+      "default": true
+    }
+  ],
+  "contributes": {
+    "intents": [
+      {
+        "phrases": [
+          "включи радио {station}",
+          "поставь радио {station}",
+          "запусти радио {station}",
+          "включи радиостанцию {station}",
+          "включи станцию {station}",
+          "включи радио",
+          "поставь радио",
+          "запусти радио",
+          "включи радио Garden",
+          "включи Garden",
+          "поставь радио Garden",
+          "включи радио гарден",
+          "включи гарден",
+          "поставь радио гарден",
+          "включи мировое радио",
+          "включи зарубежное радио"
+        ],
+        "handler": "playGarden",
+        "capability": "radio"
+      },
+      {
+        "phrases": [
+          "включи местное радио",
+          "поставь местное радио",
+          "запусти местное радио",
+          "включи местные станции",
+          "включи станции рядом",
+          "включи радио рядом",
+          "включи радио моего города"
+        ],
+        "handler": "playLocal",
+        "capability": "radio"
+      }
+    ],
+    "events": [
+      { "name": "player.started", "handler": "onPlayer" },
+      { "name": "player.stopped", "handler": "onPlayer" },
+      { "name": "player.silent", "handler": "onPlayer" },
+      { "name": "player.failed", "handler": "onPlayer" }
+    ],
+    "panel": {
+      "slots": ["desk.widgets"],
+      "sections": [
+        {
+          "id": "garden",
+          "title": "Радио Garden"
+        }
+      ],
+      "calls": ["panelState", "gardenCard"],
+      "cards": [
+        {
+          "id": "garden",
+          "title": "Радио Garden",
+          "function": "gardenCard",
+          "size": "small",
+          "initial": true,
+          "icon": "music",
+          "refreshS": 60
+        }
+      ]
+    }
+  }
+}

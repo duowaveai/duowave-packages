@@ -1,0 +1,75 @@
+/* «Радио Garden»: город, режим и список станций. Только токены темы. */
+
+.rg-field {
+  margin: 12px 0;
+}
+
+.rg-label {
+  display: block;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.rg-hint {
+  display: block;
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.rg-gap {
+  margin-top: 16px;
+}
+
+.rg-input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.rg-input:focus {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 1px;
+}
+
+.rg-now {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.rg-list {
+  margin: 8px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rg-row {
+  padding: 8px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.rg-row:last-child {
+  border-bottom: none;
+}
+
+.rg-title {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.rg-sub {
+  color: var(--sub);
+  font-size: 12px;
+  margin-top: 2px;
+}
