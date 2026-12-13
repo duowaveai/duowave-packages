@@ -176,29 +176,35 @@ async function nearestPlace(coords, until) {
 }
 
 // Поиск города у самого Radio Garden: его /api/search знает и города, и станции, без стороннего геокодера.
+// Берём первый город в выдаче (она отсортирована по совпадению), а не самый крупный: иначе «Orsk» превращается
+// в Jerusalem, а «Nizhny Tagil» — в Nizhny Novgorod. Если в строке есть уточнение («Varna, Russia»), сначала
+// ищем его целиком и только потом — первое слово.
 async function findPlace(place, until) {
   const direct = coordsOf(place);
   if (direct) return await nearestPlace(direct, until);
-  const query = cleanPlace(place);
-  if (!query) return null;
-  const key = `rg:place:${normalize(query).slice(0, 80)}`;
-  const known = host.kv.get(key);
-  if (known && Date.now() - Number(known.at) < PLACE_MS) return known;
-  const data = await gardenJson(`/api/search?q=${encodeURIComponent(query)}`, timeoutFor(until, 1400));
-  const hits = Array.isArray(data?.hits?.hits) ? data.hits.hits : [];
-  let best = null;
-  for (const hit of hits) {
-    const source = hit?._source;
-    const page = source?.page;
-    if (source?.type !== "place" || page?.type !== "page") continue;
-    const site = siteOf(page, Date.now());
-    if (!site) continue;
-    if (!best || site.count > best.count) best = site;
+  const full = String(place ?? "").replace(/\s+/g, " ").trim();
+  if (!full) return null;
+  const short = cleanPlace(full);
+  const queries = [full];
+  if (short && normalize(short) !== normalize(full)) queries.push(short);
+  for (const query of queries) {
+    const key = `rg:place:${normalize(query).slice(0, 80)}`;
+    const known = host.kv.get(key);
+    if (known && Date.now() - Number(known.at) < PLACE_MS) return known;
+    const data = await gardenJson(`/api/search?q=${encodeURIComponent(query)}`, timeoutFor(until, 1400));
+    const hits = Array.isArray(data?.hits?.hits) ? data.hits.hits : [];
+    for (const hit of hits) {
+      const source = hit?._source;
+      const page = source?.page;
+      if (source?.type !== "place" || page?.type !== "page") continue;
+      const site = siteOf(page, Date.now());
+      if (!site) continue;
+      host.kv.set(key, site);
+      trimCache("rg:place:", PLACE_CACHE_MAX);
+      return site;
+    }
   }
-  if (!best) return null;
-  host.kv.set(key, best);
-  trimCache("rg:place:", PLACE_CACHE_MAX);
-  return best;
+  return null;
 }
 
 function countryOf(data) {

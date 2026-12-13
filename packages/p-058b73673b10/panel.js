@@ -25,7 +25,7 @@ const T = {
     sourceNote:
       "Источник — неофициальный API Radio Garden. Он может измениться или перестать работать; это не вина пульта.",
     city: "Город",
-    cityHint: "Пусто — город из «Настройки» → «Подключения» → «Погода». Сейчас: {place}",
+    cityHint: "Пусто — город из «Настройки» → «Подключения» → «Погода». Сейчас: {place}. Если город есть в разных странах, уточните: «Varna, Russia».",
     cityPlaceholder: "Оренбург",
     mode: "Что играть",
     modeHint: "Popular — популярное в стране выбранного города; Local — сначала популярное, затем станции рядом с городом.",
@@ -51,7 +51,7 @@ const T = {
     sourceNote:
       "The source is Radio Garden's unofficial API. It may change or stop working; that is not the panel's fault.",
     city: "City",
-    cityHint: "Empty — the city from Settings → Connections → Weather. Now: {place}",
+    cityHint: "Empty — the city from Settings → Connections → Weather. Now: {place}. If the name exists in several countries, add the country: “Varna, Russia”.",
     cityPlaceholder: "Orenburg",
     mode: "What to play",
     modeHint: "Popular — popular stations in the chosen city's country; Local — popular first, then stations around the city.",

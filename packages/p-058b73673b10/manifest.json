@@ -16,7 +16,7 @@
       "settings": {
         "place": {
           "title": "City",
-          "description": "A city or “latitude, longitude”. Empty — the city from Settings → Connections → Weather."
+          "description": "A city or “latitude, longitude”. Empty — the city from Settings → Connections → Weather. If the name exists in several countries, add the country: “Varna, Russia”."
         },
         "gardenMode": {
           "title": "Radio Garden: what to play",
@@ -55,7 +55,7 @@
       "key": "place",
       "type": "string",
       "title": "Город",
-      "description": "Город или «широта, долгота». Если пусто, берётся город из «Настройки» → «Подключения» → «Погода»",
+      "description": "Город или «широта, долгота». Если пусто, берётся город из «Настройки» → «Подключения» → «Погода». Если название есть в разных странах, уточните: «Varna, Russia»",
       "optional": true
     },
     {

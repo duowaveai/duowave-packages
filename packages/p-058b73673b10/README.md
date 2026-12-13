@@ -25,8 +25,8 @@
 
 ## API (неофициальный, проверено 13.12.2026)
 
-- `GET /api/search?q=<город>` — города и станции; для города берётся `_source.type = "place"`,
-  `page.url = /visit/<slug>/<placeId>`.
+- `GET /api/search?q=<город>` — города и станции; для города берётся первый `place` в выдаче (она отсортирована
+  по совпадению), `page.url = /visit/<slug>/<placeId>`. Уточнение через запятую сохраняется: «Varna, Russia».
 - `GET /api/ara/content/page/<placeId>` — страница города; `content[].items[].page.country.id` даёт страну.
 - `GET /api/ara/content/page/<countryId>` — первый список — `Popular Stations`.
 - `GET /api/ara/content/page/<placeId>/channels` — Local, станции рядом.
@@ -46,11 +46,17 @@ JSON отдаётся только браузерному `User-Agent`; с `curl
 ## Проверка
 
 - `node --check backend.js`, `node --check panel.js`.
-- `node tools/check.mjs packages/<id>` в каталоге.
-- Node-стенд с живым API: Оренбург — Popular 20 станций, Local 20 (12 популярных + 8 рядом), поиск `jazz` — 20;
-  панель — 30 строк (Local — 20); молчание — следующая станция. Это проверка кода и API, не запущенного шлюза.
+- `node tools/check.mjs packages/<id>` и `node tools/build.mjs --check` в каталоге.
+- Node-стенд с живым API (13.12.2026), 13 городов: Оренбург, Orsk, Uralsk, Magnitogorsk, Ufa, Chelyabinsk,
+  Krasnogorskiy, Yekaterinburg, Varna (Russia), Pervouralsk, Novouralsk, Nizhny Tagil, Kushva.
+  Popular — 40 в списке и 30 в окне (у Uralsk 23), Local — 41–50 позиций, очередь 20: у Оренбурга 12 популярных
+  + 8 рядом, у Orsk 16 + 4, у Yekaterinburg 10 + 10. У Uralsk станций города нет — только популярное Казахстана.
+- Поиск станции по имени, панель и карточка — на том же стенде; молчание — следующая станция.
+  Это проверка кода и API, не запущенного шлюза.
 
 ## Ограничения
 
 - API неофициальный: может измениться или закрыться; Cloudflare уже требует браузерный UA.
 - Названия городов и стран Radio Garden отдаёт по-английски (`Orenburg`, `Russia`); пакет не переводит их.
+- Неоднозначные названия Garden может отнести к другой стране: `Varna` — Болгария, российская — `Varna, Russia`.
+  Уточнение через запятую сохраняется и ищется первым.
