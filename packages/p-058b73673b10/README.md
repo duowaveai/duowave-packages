@@ -47,10 +47,11 @@ JSON отдаётся только браузерному `User-Agent`; с `curl
 
 - `node --check backend.js`, `node --check panel.js`.
 - `node tools/check.mjs packages/<id>` и `node tools/build.mjs --check` в каталоге.
-- Node-стенд с живым API (13.12.2026), 13 городов: Оренбург, Orsk, Uralsk, Magnitogorsk, Ufa, Chelyabinsk,
-  Krasnogorskiy, Yekaterinburg, Varna (Russia), Pervouralsk, Novouralsk, Nizhny Tagil, Kushva.
-  Popular — 40 в списке и 30 в окне (у Uralsk 23), Local — 41–50 позиций, очередь 20: у Оренбурга 12 популярных
-  + 8 рядом, у Orsk 16 + 4, у Yekaterinburg 10 + 10. У Uralsk станций города нет — только популярное Казахстана.
+- Node-стенд с живым API (13.12.2026), 25 крупных городов: Orenburg, Chelyabinsk, Yekaterinburg, Ufa, Samara,
+  Saratov, Kurgan, Tyumen, Perm, Kazan, Nizhny Novgorod, Moscow, Saint Petersburg, Novosibirsk, Krasnoyarsk,
+  Rostov-on-Don, Voronezh, Volgograd, Krasnodar, Izhevsk, Omsk, Tolyatti, Sochi, Kaliningrad, Vladivostok.
+  Popular — 40 в списке и 30 в окне; Local — 41–80 позиций (популярное страны + станции рядом), очередь 20.
+  У Оренбурга Local 48 (12 популярных + 8 рядом), у Yekaterinburg 50 (10 + 10), у Moscow 80 (в очередь — 10 + 10).
 - Поиск станции по имени, панель и карточка — на том же стенде; молчание — следующая станция.
   Это проверка кода и API, не запущенного шлюза.
 
