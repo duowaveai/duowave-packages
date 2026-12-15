@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "kind": "plugin",
+  "id": "p-0f0576025f9c",
+  "version": "0.1.0",
+  "title": "Собеседник",
+  "description": "Разговор по кодовой фразе: «поговорим» — колонка слушает и отвечает без слова-активации; тишина или «хватит болтать» — разговор заканчивается. Отвечает модель шлюза, мягкий режим делает ответы короче.",
+  "api": "^2",
+  "runs": ["pc", "station", "stationServer"],
+  "license": "CC BY-NC 4.0, некоммерчески",
+  "languages": ["ru", "en"],
+  "locales": {
+    "en": {
+      "title": "Companion",
+      "description": "A conversation started by a code phrase: the speaker listens and answers without the wake word; silence or a stop phrase ends it. The gateway's model answers; soft mode keeps replies shorter.",
+      "settings": {
+        "silence": {
+          "title": "Seconds of silence before “are you there?”",
+          "description": "How long to wait for an answer before asking again. From 10 to 120."
+        },
+        "gentle": {
+          "title": "Soft mode",
+          "description": "Short answers and more questions"
+        }
+      },
+      "intents": {
+        "start": [
+          "let's talk",
+          "let's chat",
+          "start talking"
+        ],
+        "stop": [
+          "stop talking",
+          "that's enough",
+          "goodbye",
+          "end the conversation"
+        ]
+      }
+    }
+  },
+  "budget": {
+    "memoryMb": 4,
+    "storageMb": 1
+  },
+  "permissions": ["call:system/brain"],
+  "settings": [
+    {
+      "key": "silence",
+      "type": "string",
+      "title": "Секунд тишины до «ты здесь?»",
+      "description": "Сколько ждать ответа, прежде чем переспросить. От 10 до 120",
+      "default": "45"
+    },
+    {
+      "key": "gentle",
+      "type": "boolean",
+      "title": "Мягкий режим",
+      "description": "Короткие ответы и больше вопросов",
+      "default": true
+    }
+  ],
+  "contributes": {
+    "intents": [
+      {
+        "phrases": [
+          "поговорим",
+          "давай поговорим",
+          "поболтаем",
+          "давай поболтаем",
+          "хочу поговорить",
+          "начнём разговор",
+          "открой разговор",
+          "включи разговор",
+          "включи собеседника",
+          "запусти разговор",
+          "включи беседу",
+          "открой беседу",
+          "начни разговор",
+          "включи режим разговора",
+          "включи общение"
+        ],
+        "handler": "start",
+        "capability": "chat"
+      },
+      {
+        "phrases": [
+          "хватит болтать",
+          "закончим разговор",
+          "закончи разговор",
+          "давай закончим",
+          "хватит разговора",
+          "до свидания",
+          "пока пока"
+        ],
+        "handler": "stop",
+        "capability": "chat"
+      }
+    ]
+  }
+}
