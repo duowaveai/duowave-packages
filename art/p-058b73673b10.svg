@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Радио Garden — глобус и волны</title>
+  <!-- Own mark, not Radio Garden's logo: a globe with a green station and its waves. Dark glass tile, as the panel's
+       app icons (owner's choice 07.12). Solid fills and strokes with stroke-opacity="1": ImageMagick (MSVG) draws no
+       gradients and skips strokes without it. -->
+  <rect width="512" height="512" fill="#2B2C31"/>
+  <g fill="none" stroke="#FFFFFF" stroke-opacity="1" stroke-width="20" stroke-linecap="round">
+    <circle cx="232" cy="284" r="148"/>
+    <ellipse cx="232" cy="284" rx="62" ry="148"/>
+    <path d="M 84 284 L 380 284"/>
+    <path d="M 106 210 C 170 232 294 232 358 210"/>
+    <path d="M 106 358 C 170 336 294 336 358 358"/>
+  </g>
+  <circle cx="380" cy="132" r="64" fill="#2B2C31"/>
+  <circle cx="380" cy="132" r="26" fill="#58C98A"/>
+  <g fill="none" stroke="#58C98A" stroke-opacity="1" stroke-width="16" stroke-linecap="round">
+    <path d="M 424 88 A 62 62 0 0 1 424 176"/>
+    <path d="M 336 88 A 62 62 0 0 0 336 176"/>
+    <path d="M 452 60 A 102 102 0 0 1 452 204"/>
+  </g>
+</svg>

@@ -1,0 +1,735 @@
+{
+  "schema": 1,
+  "kind": "plugin",
+  "id": "p-058b73673b10",
+  "version": "0.2.0",
+  "title": "Радио Garden",
+  "description": "Станции Radio Garden голосом и в окне приложения: популярное в стране выбранного города или популярное и станции рядом. Источник: неофициальный API Radio Garden, он может измениться или перестать работать. Список собирается в фоне, поэтому радио включается сразу.",
+  "api": "^2",
+  "minGateway": "0.33.0",
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "CC BY-NC 4.0, некоммерчески",
+  "icon": "avatar.webp",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Radio Garden",
+      "description": "Radio Garden stations by voice and in the app's window: popular in the country of the chosen city, or popular and nearby. The source is Radio Garden's unofficial API: it may change or stop working. The list is gathered in the background, so the radio starts at once.",
+      "settings": {
+        "place": {
+          "title": "City",
+          "description": "A city or “latitude, longitude”. When empty, the city from Settings → Connections → Weather is used. If the name exists in several countries, add the country: “Varna, Russia”."
+        },
+        "gardenMode": {
+          "title": "What to play",
+          "description": "popular: stations people listen to in the city's country (the default); local: popular first, then stations around the city."
+        },
+        "resume": {
+          "title": "Resume the last station",
+          "description": "“Play radio” after the radio was off plays the same station. Off: the list from the start."
+        }
+      },
+      "schedules": {
+        "lists": "Radio Garden stations"
+      },
+      "cards": {
+        "garden": "Radio Garden"
+      },
+      "intents": {
+        "playLocal": [
+          "play local radio",
+          "turn on local radio",
+          "play stations nearby",
+          "play radio nearby",
+          "play my city's radio"
+        ],
+        "playGarden": [
+          "play radio",
+          "turn on the radio",
+          "play the radio",
+          "play garden radio",
+          "play radio garden",
+          "turn on radio garden",
+          "play world radio",
+          "play radio {station}",
+          "play {station} radio",
+          "turn on radio {station}",
+          "play the station {station}"
+        ]
+      }
+    },
+    "de": {
+      "title": "Radio Garden",
+      "description": "Sender von Radio Garden per Stimme und im Fenster der App: beliebt im Land der gewählten Stadt oder beliebt und in der Nähe. Die Quelle ist die inoffizielle API von Radio Garden: Sie kann sich ändern oder ausfallen. Die Liste wird im Hintergrund gesammelt, das Radio startet sofort.",
+      "settings": {
+        "place": {
+          "title": "Stadt",
+          "description": "Eine Stadt oder „Breite, Länge“. Leer: Es gilt die Stadt aus Settings → Connections → Weather. Gibt es den Namen in mehreren Ländern, ergänze das Land: „Varna, Russia“."
+        },
+        "gardenMode": {
+          "title": "Was spielen",
+          "description": "popular: Sender, die im Land der Stadt gehört werden (Standard); local: erst beliebte, dann Sender rund um die Stadt."
+        },
+        "resume": {
+          "title": "Letzten Sender fortsetzen",
+          "description": "„Spiel Radio“ nach dem Ausschalten spielt denselben Sender. Aus: die Liste von vorn."
+        }
+      },
+      "schedules": {
+        "lists": "Sender von Radio Garden"
+      },
+      "cards": {
+        "garden": "Radio Garden"
+      },
+      "intents": {
+        "playLocal": [
+          "spiel lokales radio",
+          "mach lokales radio an",
+          "spiel sender in der nähe",
+          "spiel radio aus meiner stadt"
+        ],
+        "playGarden": [
+          "spiel radio",
+          "mach das radio an",
+          "spiel das radio",
+          "spiel garden radio",
+          "spiel radio garden",
+          "mach radio garden an",
+          "spiel weltradio",
+          "spiel radio {station}",
+          "spiel den sender {station}",
+          "mach radio {station} an"
+        ]
+      }
+    },
+    "es": {
+      "title": "Radio Garden",
+      "description": "Emisoras de Radio Garden por voz y en la ventana de la app: populares en el país de la ciudad elegida, o populares y cercanas. La fuente es la API no oficial de Radio Garden: puede cambiar o dejar de funcionar. La lista se reúne en segundo plano, así la radio empieza al instante.",
+      "settings": {
+        "place": {
+          "title": "Ciudad",
+          "description": "Una ciudad o «latitud, longitud». Si está vacío, se usa la ciudad de Settings → Connections → Weather. Si el nombre existe en varios países, añade el país: «Varna, Russia»."
+        },
+        "gardenMode": {
+          "title": "Qué poner",
+          "description": "popular: emisoras que se escuchan en el país de la ciudad (por defecto); local: primero las populares, luego las de alrededor."
+        },
+        "resume": {
+          "title": "Seguir con la última emisora",
+          "description": "«Pon la radio» después de apagarla pone la misma emisora. Apagado: la lista desde el principio."
+        }
+      },
+      "schedules": {
+        "lists": "Emisoras de Radio Garden"
+      },
+      "cards": {
+        "garden": "Radio Garden"
+      },
+      "intents": {
+        "playLocal": [
+          "pon la radio local",
+          "enciende la radio local",
+          "pon emisoras cercanas",
+          "pon la radio de mi ciudad"
+        ],
+        "playGarden": [
+          "pon la radio",
+          "enciende la radio",
+          "pon radio",
+          "pon radio garden",
+          "pon la radio garden",
+          "enciende radio garden",
+          "pon la radio del mundo",
+          "pon la radio {station}",
+          "pon radio {station}",
+          "pon la emisora {station}",
+          "enciende la radio {station}"
+        ]
+      }
+    },
+    "fr": {
+      "title": "Radio Garden",
+      "description": "Stations de Radio Garden à la voix et dans la fenêtre de l’app : populaires dans le pays de la ville choisie, ou populaires et proches. La source est l’API non officielle de Radio Garden : elle peut changer ou cesser de fonctionner. La liste est rassemblée en arrière-plan, la radio démarre tout de suite.",
+      "settings": {
+        "place": {
+          "title": "Ville",
+          "description": "Une ville ou « latitude, longitude ». Si vide, la ville de Settings → Connections → Weather est utilisée. Si le nom existe dans plusieurs pays, ajoutez le pays : « Varna, Russia »."
+        },
+        "gardenMode": {
+          "title": "Quoi écouter",
+          "description": "popular : stations écoutées dans le pays de la ville (par défaut) ; local : d’abord les populaires, puis les stations autour de la ville."
+        },
+        "resume": {
+          "title": "Reprendre la dernière station",
+          "description": "« Mets la radio » après l’arrêt reprend la même station. Désactivé : la liste depuis le début."
+        }
+      },
+      "schedules": {
+        "lists": "Stations de Radio Garden"
+      },
+      "cards": {
+        "garden": "Radio Garden"
+      },
+      "intents": {
+        "playLocal": [
+          "mets la radio locale",
+          "allume la radio locale",
+          "mets les stations proches",
+          "mets la radio de ma ville"
+        ],
+        "playGarden": [
+          "mets la radio",
+          "allume la radio",
+          "lance la radio",
+          "mets radio garden",
+          "lance radio garden",
+          "allume radio garden",
+          "mets la radio du monde",
+          "mets la radio {station}",
+          "mets radio {station}",
+          "mets la station {station}",
+          "allume la radio {station}"
+        ]
+      }
+    },
+    "pt": {
+      "title": "Radio Garden",
+      "description": "Rádios do Radio Garden por voz e na janela do app: populares no país da cidade escolhida, ou populares e próximas. A fonte é a API não oficial do Radio Garden: ela pode mudar ou deixar de funcionar. A lista é reunida em segundo plano, então o rádio começa na hora.",
+      "settings": {
+        "place": {
+          "title": "Cidade",
+          "description": "Uma cidade ou “latitude, longitude”. Se estiver vazio, é usada a cidade de Settings → Connections → Weather. Se o nome existir em vários países, acrescente o país: “Varna, Russia”."
+        },
+        "gardenMode": {
+          "title": "O que tocar",
+          "description": "popular: rádios ouvidas no país da cidade (padrão); local: primeiro as populares, depois as rádios ao redor da cidade."
+        },
+        "resume": {
+          "title": "Continuar a última rádio",
+          "description": "“Liga o rádio” depois de desligar toca a mesma rádio. Desligado: a lista desde o começo."
+        }
+      },
+      "schedules": {
+        "lists": "Rádios do Radio Garden"
+      },
+      "cards": {
+        "garden": "Radio Garden"
+      },
+      "intents": {
+        "playLocal": [
+          "toca a rádio local",
+          "liga a rádio local",
+          "toca estações perto",
+          "toca a rádio da minha cidade"
+        ],
+        "playGarden": [
+          "liga o rádio",
+          "toca rádio",
+          "liga a rádio",
+          "toca rádio garden",
+          "liga a rádio garden",
+          "põe rádio garden",
+          "toca rádio do mundo",
+          "toca a rádio {station}",
+          "liga a rádio {station}",
+          "põe a rádio {station}",
+          "liga a estação {station}"
+        ]
+      }
+    },
+    "uk": {
+      "title": "Радіо Garden",
+      "description": "Станції Radio Garden голосом і у вікні застосунку: популярне в країні вибраного міста або популярне й поруч. Джерело: неофіційний API Radio Garden, він може змінитися або перестати працювати. Список збирається у фоні, тому радіо вмикається одразу.",
+      "settings": {
+        "place": {
+          "title": "Місто",
+          "description": "Місто або «широта, довгота». Якщо порожньо, береться місто з Settings → Connections → Weather. Якщо назва є в різних країнах, уточніть: «Varna, Russia»."
+        },
+        "gardenMode": {
+          "title": "Що грати",
+          "description": "popular: станції, які слухають у країні міста (типово); local: спершу популярне, потім станції біля міста."
+        },
+        "resume": {
+          "title": "Продовжувати останню хвилю",
+          "description": "«Увімкни радіо» після вимкнення грає ту саму станцію. Вимкнено: список спочатку."
+        }
+      },
+      "schedules": {
+        "lists": "Станції Radio Garden"
+      },
+      "cards": {
+        "garden": "Радіо Garden"
+      },
+      "intents": {
+        "playLocal": [
+          "увімкни місцеве радіо",
+          "постав місцеве радіо",
+          "увімкни станції поруч",
+          "увімкни радіо мого міста"
+        ],
+        "playGarden": [
+          "увімкни радіо",
+          "постав радіо",
+          "запусти радіо",
+          "увімкни радіо garden",
+          "увімкни радіо гарден",
+          "увімкни гарден",
+          "увімкни світове радіо",
+          "увімкни радіо {station}",
+          "постав радіо {station}",
+          "запусти радіо {station}",
+          "увімкни станцію {station}"
+        ]
+      }
+    },
+    "tr": {
+      "title": "Radio Garden",
+      "description": "Radio Garden istasyonları sesle ve uygulamanın penceresinde: seçilen şehrin ülkesinde popüler olanlar ya da popüler ve yakındakiler. Kaynak, Radio Garden'ın resmî olmayan API'si: değişebilir ya da çalışmayı bırakabilir. Liste arka planda toplanır, radyo hemen başlar.",
+      "settings": {
+        "place": {
+          "title": "Şehir",
+          "description": "Bir şehir ya da “enlem, boylam”. Boşsa Settings → Connections → Weather bölümündeki şehir kullanılır. İsim birkaç ülkede varsa ülkeyi ekleyin: “Varna, Russia”."
+        },
+        "gardenMode": {
+          "title": "Ne çalsın",
+          "description": "popular: şehrin ülkesinde dinlenen istasyonlar (varsayılan); local: önce popüler, sonra şehrin çevresindeki istasyonlar."
+        },
+        "resume": {
+          "title": "Son istasyondan devam et",
+          "description": "Kapattıktan sonra “radyo aç” aynı istasyonu çalar. Kapalı: liste baştan."
+        }
+      },
+      "schedules": {
+        "lists": "Radio Garden istasyonları"
+      },
+      "cards": {
+        "garden": "Radio Garden"
+      },
+      "intents": {
+        "playLocal": [
+          "yerel radyo aç",
+          "yerel radyoyu aç",
+          "yakındaki istasyonları aç",
+          "şehrimin radyosunu aç"
+        ],
+        "playGarden": [
+          "radyo aç",
+          "radyoyu aç",
+          "radyo çal",
+          "garden radyo aç",
+          "radyo garden aç",
+          "dünya radyosu aç",
+          "radyo {station} aç",
+          "radyo {station} çal",
+          "radyo istasyonu {station} aç"
+        ]
+      }
+    },
+    "bn": {
+      "title": "Radio Garden",
+      "description": "Radio Garden-এর স্টেশন কণ্ঠে আর অ্যাপের উইন্ডোতে: বেছে নেওয়া শহরের দেশে জনপ্রিয়, অথবা জনপ্রিয় ও কাছের। উৎস হলো Radio Garden-এর অনানুষ্ঠানিক API: এটি বদলে যেতে বা বন্ধ হয়ে যেতে পারে। তালিকা পেছনে জোগাড় হয়, তাই রেডিও সঙ্গে সঙ্গে চলে।",
+      "settings": {
+        "place": {
+          "title": "শহর",
+          "description": "একটি শহর বা “অক্ষাংশ, দ্রাঘিমাংশ”। ফাঁকা থাকলে Settings → Connections → Weather-এর শহর নেওয়া হয়। নামটি একাধিক দেশে থাকলে দেশও লিখুন: “Varna, Russia”।"
+        },
+        "gardenMode": {
+          "title": "কী চলবে",
+          "description": "popular: শহরের দেশে যে স্টেশন শোনা হয় (ডিফল্ট); local: আগে জনপ্রিয়, তারপর শহরের আশেপাশের স্টেশন।"
+        },
+        "resume": {
+          "title": "শেষ স্টেশন থেকে চালাও",
+          "description": "বন্ধ করার পর “রেডিও চালাও” বললে একই স্টেশন চলে। বন্ধ থাকলে: তালিকা শুরু থেকে।"
+        }
+      },
+      "schedules": {
+        "lists": "Radio Garden-এর স্টেশন"
+      },
+      "cards": {
+        "garden": "Radio Garden"
+      },
+      "intents": {
+        "playLocal": [
+          "স্থানীয় রেডিও চালাও",
+          "কাছের স্টেশন চালাও",
+          "আমার শহরের রেডিও চালাও"
+        ],
+        "playGarden": [
+          "রেডিও চালাও",
+          "রেডিও চালু করো",
+          "রেডিও বাজাও",
+          "গার্ডেন রেডিও চালাও",
+          "রেডিও গার্ডেন চালাও",
+          "বিশ্বের রেডিও চালাও",
+          "রেডিও {station} চালাও",
+          "রেডিও {station} বাজাও",
+          "রেডিও স্টেশন {station} চালাও"
+        ]
+      }
+    },
+    "hi": {
+      "title": "Radio Garden",
+      "description": "Radio Garden के स्टेशन आवाज़ से और ऐप की विंडो में: चुने गए शहर के देश में लोकप्रिय, या लोकप्रिय और पास के। स्रोत Radio Garden का अनौपचारिक API है: यह बदल सकता है या बंद हो सकता है। सूची पीछे से जुटाई जाती है, इसलिए रेडियो तुरंत चलता है।",
+      "settings": {
+        "place": {
+          "title": "शहर",
+          "description": "कोई शहर या “अक्षांश, देशांतर”। खाली हो तो Settings → Connections → Weather वाला शहर लिया जाता है। अगर नाम कई देशों में है, तो देश भी लिखिए: “Varna, Russia”।"
+        },
+        "gardenMode": {
+          "title": "क्या चलाएँ",
+          "description": "popular: शहर के देश में सुने जाने वाले स्टेशन (डिफ़ॉल्ट); local: पहले लोकप्रिय, फिर शहर के आसपास के स्टेशन।"
+        },
+        "resume": {
+          "title": "आख़िरी स्टेशन से चलाओ",
+          "description": "बंद करने के बाद “रेडियो चलाओ” वही स्टेशन चलाता है। बंद हो तो: सूची शुरू से।"
+        }
+      },
+      "schedules": {
+        "lists": "Radio Garden के स्टेशन"
+      },
+      "cards": {
+        "garden": "Radio Garden"
+      },
+      "intents": {
+        "playLocal": [
+          "लोकल रेडियो चलाओ",
+          "स्थानीय रेडियो चलाओ",
+          "पास के स्टेशन चलाओ",
+          "मेरे शहर का रेडियो चलाओ"
+        ],
+        "playGarden": [
+          "रेडियो चलाओ",
+          "रेडियो चालू करो",
+          "रेडियो लगाओ",
+          "गार्डन रेडियो चलाओ",
+          "रेडियो गार्डन चलाओ",
+          "दुनिया का रेडियो चलाओ",
+          "रेडियो {station} चलाओ",
+          "रेडियो {station} बजाओ",
+          "रेडियो {station} लगाओ"
+        ]
+      }
+    },
+    "id": {
+      "title": "Radio Garden",
+      "description": "Stasiun Radio Garden lewat suara dan di jendela aplikasi: populer di negara kota yang dipilih, atau populer dan terdekat. Sumbernya API tidak resmi Radio Garden: bisa berubah atau berhenti bekerja. Daftar dikumpulkan di latar belakang, jadi radio langsung menyala.",
+      "settings": {
+        "place": {
+          "title": "Kota",
+          "description": "Sebuah kota atau “lintang, bujur”. Jika kosong, dipakai kota dari Settings → Connections → Weather. Jika nama itu ada di beberapa negara, tambahkan negaranya: “Varna, Russia”."
+        },
+        "gardenMode": {
+          "title": "Apa yang diputar",
+          "description": "popular: stasiun yang didengar di negara kota itu (bawaan); local: yang populer dulu, lalu stasiun di sekitar kota."
+        },
+        "resume": {
+          "title": "Lanjutkan stasiun terakhir",
+          "description": "“Putar radio” setelah dimatikan memutar stasiun yang sama. Mati: daftar dari awal."
+        }
+      },
+      "schedules": {
+        "lists": "Stasiun Radio Garden"
+      },
+      "cards": {
+        "garden": "Radio Garden"
+      },
+      "intents": {
+        "playLocal": [
+          "putar radio lokal",
+          "nyalakan radio lokal",
+          "putar stasiun terdekat",
+          "putar radio kota saya"
+        ],
+        "playGarden": [
+          "putar radio",
+          "nyalakan radio",
+          "setel radio",
+          "putar radio garden",
+          "nyalakan radio garden",
+          "putar radio dunia",
+          "putar radio {station}",
+          "nyalakan radio {station}",
+          "setel radio {station}",
+          "putar stasiun radio {station}"
+        ]
+      }
+    },
+    "tl": {
+      "title": "Radio Garden",
+      "description": "Mga istasyon ng Radio Garden sa boses at sa window ng app: sikat sa bansa ng napiling lungsod, o sikat at malapit. Ang pinagmulan ay ang hindi opisyal na API ng Radio Garden: maaari itong magbago o tumigil. Iniipon ang listahan sa background, kaya agad tumutugtog ang radyo.",
+      "settings": {
+        "place": {
+          "title": "Lungsod",
+          "description": "Isang lungsod o “latitude, longitude”. Kapag walang laman, ginagamit ang lungsod sa Settings → Connections → Weather. Kung ang pangalan ay nasa ilang bansa, idagdag ang bansa: “Varna, Russia”."
+        },
+        "gardenMode": {
+          "title": "Ano ang patutugtugin",
+          "description": "popular: mga istasyong pinakikinggan sa bansa ng lungsod (default); local: sikat muna, saka ang mga istasyon sa paligid ng lungsod."
+        },
+        "resume": {
+          "title": "Ituloy ang huling istasyon",
+          "description": "Ang “buksan ang radyo” matapos itong patayin ay tutugtog ng parehong istasyon. Naka-off: ang listahan mula sa simula."
+        }
+      },
+      "schedules": {
+        "lists": "Mga istasyon ng Radio Garden"
+      },
+      "cards": {
+        "garden": "Radio Garden"
+      },
+      "intents": {
+        "playLocal": [
+          "buksan ang lokal na radyo",
+          "i-play ang lokal na radyo",
+          "buksan ang mga malapit na istasyon",
+          "buksan ang radyo ng lungsod ko"
+        ],
+        "playGarden": [
+          "buksan ang radyo",
+          "i-play ang radyo",
+          "buksan ang radio",
+          "buksan ang radyo garden",
+          "i-play ang radio garden",
+          "buksan ang radyo ng mundo",
+          "i-play ang radyo {station}",
+          "buksan ang radyo {station}",
+          "buksan ang istasyon {station}",
+          "patugtugin ang radyo {station}"
+        ]
+      }
+    },
+    "ur": {
+      "title": "Radio Garden",
+      "description": "Radio Garden کے اسٹیشن آواز سے اور ایپ کی ونڈو میں: منتخب شہر کے ملک میں مقبول، یا مقبول اور قریب کے۔ ذریعہ Radio Garden کا غیر سرکاری API ہے: یہ بدل سکتا ہے یا کام کرنا چھوڑ سکتا ہے۔ فہرست پس منظر میں جمع ہوتی ہے، اس لیے ریڈیو فوراً چلتا ہے۔",
+      "settings": {
+        "place": {
+          "title": "شہر",
+          "description": "کوئی شہر یا “عرض بلد، طول بلد”۔ خالی ہو تو Settings → Connections → Weather والا شہر لیا جاتا ہے۔ اگر نام کئی ملکوں میں ہو تو ملک بھی لکھیں: “Varna, Russia”۔"
+        },
+        "gardenMode": {
+          "title": "کیا چلائیں",
+          "description": "popular: شہر کے ملک میں سنے جانے والے اسٹیشن (طے شدہ)؛ local: پہلے مقبول، پھر شہر کے آس پاس کے اسٹیشن۔"
+        },
+        "resume": {
+          "title": "آخری اسٹیشن سے جاری رکھیں",
+          "description": "بند کرنے کے بعد “ریڈیو چلاؤ” وہی اسٹیشن چلاتا ہے۔ بند ہو تو: فہرست شروع سے۔"
+        }
+      },
+      "schedules": {
+        "lists": "Radio Garden کے اسٹیشن"
+      },
+      "cards": {
+        "garden": "Radio Garden"
+      },
+      "intents": {
+        "playLocal": [
+          "مقامی ریڈیو چلاؤ",
+          "لوکل ریڈیو چلاؤ",
+          "قریب کے اسٹیشن چلاؤ",
+          "میرے شہر کا ریڈیو چلاؤ"
+        ],
+        "playGarden": [
+          "ریڈیو چلاؤ",
+          "ریڈیو لگاؤ",
+          "ریڈیو آن کرو",
+          "گارڈن ریڈیو چلاؤ",
+          "ریڈیو گارڈن چلاؤ",
+          "دنیا کا ریڈیو چلاؤ",
+          "ریڈیو {station} چلاؤ",
+          "ریڈیو {station} لگاؤ",
+          "ریڈیو اسٹیشن {station} چلاؤ"
+        ]
+      }
+    },
+    "vi": {
+      "title": "Radio Garden",
+      "description": "Các đài Radio Garden bằng giọng nói và trong cửa sổ ứng dụng: phổ biến ở nước của thành phố đã chọn, hoặc phổ biến và gần. Nguồn là API không chính thức của Radio Garden: nó có thể thay đổi hoặc ngừng hoạt động. Danh sách được thu thập ở chế độ nền, nên đài phát ngay.",
+      "settings": {
+        "place": {
+          "title": "Thành phố",
+          "description": "Một thành phố hoặc “vĩ độ, kinh độ”. Nếu để trống, dùng thành phố trong Settings → Connections → Weather. Nếu tên có ở nhiều nước, hãy thêm nước: “Varna, Russia”."
+        },
+        "gardenMode": {
+          "title": "Phát gì",
+          "description": "popular: các đài được nghe ở nước của thành phố (mặc định); local: đài phổ biến trước, rồi đến các đài quanh thành phố."
+        },
+        "resume": {
+          "title": "Tiếp tục đài cuối cùng",
+          "description": "“Mở đài” sau khi tắt sẽ phát lại đài đó. Tắt: danh sách từ đầu."
+        }
+      },
+      "schedules": {
+        "lists": "Các đài Radio Garden"
+      },
+      "cards": {
+        "garden": "Radio Garden"
+      },
+      "intents": {
+        "playLocal": [
+          "mở đài địa phương",
+          "mở radio địa phương",
+          "mở các đài gần đây",
+          "mở đài thành phố của tôi"
+        ],
+        "playGarden": [
+          "mở đài",
+          "mở radio",
+          "bật radio",
+          "mở radio garden",
+          "mở đài garden",
+          "phát radio garden",
+          "mở đài thế giới",
+          "mở đài {station}",
+          "mở radio {station}",
+          "phát đài {station}",
+          "bật đài {station}"
+        ]
+      }
+    }
+  },
+  "budget": {
+    "memoryMb": 8,
+    "storageMb": 1
+  },
+  "permissions": [
+    "net:radio.garden",
+    "call:system/home",
+    "call:system/schedule"
+  ],
+  "settings": [
+    {
+      "key": "place",
+      "type": "string",
+      "title": "Город",
+      "description": "Город или «широта, долгота». Если пусто, берётся город из «Настройки» → «Подключения» → «Погода». Если название есть в разных странах, уточните: «Varna, Russia».",
+      "optional": true
+    },
+    {
+      "key": "gardenMode",
+      "type": "string",
+      "title": "Radio Garden: что играть",
+      "description": "popular: станции, которые слушают в стране города (по умолчанию); local: сначала популярное, затем станции около города.",
+      "options": [
+        "popular",
+        "local"
+      ],
+      "default": "popular"
+    },
+    {
+      "key": "resume",
+      "type": "boolean",
+      "title": "Продолжать последнюю волну",
+      "description": "«Включи радио» после выключения играет ту же станцию. Выключено: список с начала.",
+      "default": true
+    }
+  ],
+  "contributes": {
+    "intents": [
+      {
+        "phrases": [
+          "включи местное радио",
+          "поставь местное радио",
+          "запусти местное радио",
+          "включи местные станции",
+          "включи станции рядом",
+          "включи радио рядом",
+          "включи радио моего города"
+        ],
+        "handler": "playLocal",
+        "capability": "radio"
+      },
+      {
+        "phrases": [
+          "включи радио",
+          "поставь радио",
+          "запусти радио",
+          "включи радио Garden",
+          "включи Garden",
+          "поставь радио Garden",
+          "включи радио гарден",
+          "включи гарден",
+          "поставь радио гарден",
+          "включи мировое радио",
+          "включи зарубежное радио",
+          "включи радио {station}",
+          "поставь радио {station}",
+          "запусти радио {station}",
+          "включи радиостанцию {station}",
+          "включи станцию {station}"
+        ],
+        "handler": "playGarden",
+        "capability": "radio"
+      }
+    ],
+    "events": [
+      {
+        "name": "player.started",
+        "handler": "onPlayer"
+      },
+      {
+        "name": "player.stopped",
+        "handler": "onPlayer"
+      },
+      {
+        "name": "player.silent",
+        "handler": "onPlayer"
+      },
+      {
+        "name": "player.failed",
+        "handler": "onPlayer"
+      }
+    ],
+    "schedules": [
+      {
+        "id": "lists",
+        "title": "Станции Radio Garden",
+        "every": "1h",
+        "from": "00:00",
+        "to": "24:00",
+        "handler": "refreshLists"
+      }
+    ],
+    "panel": {
+      "sections": [
+        {
+          "id": "p-058b73673b10",
+          "title": "Радио Garden"
+        }
+      ],
+      "calls": [
+        "panelState",
+        "gardenCard"
+      ],
+      "cards": [
+        {
+          "id": "garden",
+          "title": "Радио Garden",
+          "function": "gardenCard",
+          "size": "small",
+          "initial": true,
+          "icon": "music",
+          "refreshS": 60
+        }
+      ]
+    }
+  }
+}
