@@ -1,0 +1,452 @@
+{
+  "schema": 1,
+  "kind": "plugin",
+  "id": "p-0f0576025f9c",
+  "version": "0.2.0",
+  "title": "Собеседник",
+  "description": "Разговор по кодовой фразе: скажите «поговорим», и модель шлюза отвечает как добрый собеседник. После каждого ответа колонка слушает около 5 секунд без слова-активации, дальше отвечайте с ним. Тишина или «хватит болтать» заканчивают разговор. Пока идёт разговор, погода, радио и другие команды ждут его конца.",
+  "api": "^2",
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "minGateway": "0.33.0",
+  "license": "CC BY-NC 4.0, некоммерчески",
+  "author": {
+    "name": "Silikin",
+    "url": "https://github.com/Silikin"
+  },
+  "icon": "avatar.webp",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "hi",
+    "bn",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Companion",
+      "description": "A conversation started by a code phrase: say “let's talk” and the gateway's model answers as a kind companion. After each answer the speaker listens for about 5 seconds without the wake word; later, answer with the wake word. Silence or “stop talking” ends it. While you talk, the weather, the radio and other commands wait until it ends.",
+      "settings": {
+        "silence": {
+          "title": "Seconds of silence before “are you there?”",
+          "description": "How long to wait for an answer before asking again. From 10 to 60."
+        },
+        "gentle": {
+          "title": "Soft mode",
+          "description": "Short answers and more questions"
+        }
+      },
+      "intents": {
+        "start": [
+          "let's talk",
+          "let's chat",
+          "i want to talk",
+          "start talking",
+          "start a conversation"
+        ],
+        "stop": [
+          "stop talking",
+          "end the conversation",
+          "that's enough talking"
+        ]
+      }
+    },
+    "de": {
+      "title": "Gesprächspartner",
+      "description": "Ein Gespräch auf ein Stichwort: Sag „lass uns reden“, und das Modell des Gateways antwortet als freundlicher Gesprächspartner. Nach jeder Antwort hört der Lautsprecher etwa 5 Sekunden ohne Aktivierungswort zu, danach antworte mit dem Aktivierungswort. Stille oder „hör auf zu reden“ beendet es. Während des Gesprächs warten Wetter, Radio und andere Befehle, bis es endet.",
+      "settings": {
+        "silence": {
+          "title": "Sekunden Stille bis „Bist du noch da?“",
+          "description": "Wie lange auf eine Antwort gewartet wird, bevor nachgefragt wird. Von 10 bis 60."
+        },
+        "gentle": {
+          "title": "Sanfter Modus",
+          "description": "Kurze Antworten und mehr Fragen"
+        }
+      },
+      "intents": {
+        "start": [
+          "lass uns reden",
+          "lass uns plaudern",
+          "ich möchte reden",
+          "starte ein gespräch"
+        ],
+        "stop": [
+          "hör auf zu reden",
+          "beende das gespräch",
+          "genug geredet"
+        ]
+      }
+    },
+    "es": {
+      "title": "Conversador",
+      "description": "Una conversación con una frase clave: di «hablemos» y el modelo del gateway responde como un compañero amable. Tras cada respuesta, el altavoz escucha unos 5 segundos sin la palabra de activación; después, responde con ella. El silencio o «deja de hablar» la terminan. Mientras habláis, el tiempo, la radio y otros comandos esperan a que termine.",
+      "settings": {
+        "silence": {
+          "title": "Segundos de silencio antes de «¿sigues ahí?»",
+          "description": "Cuánto esperar una respuesta antes de volver a preguntar. De 10 a 60."
+        },
+        "gentle": {
+          "title": "Modo suave",
+          "description": "Respuestas cortas y más preguntas"
+        }
+      },
+      "intents": {
+        "start": [
+          "hablemos",
+          "vamos a hablar",
+          "quiero hablar",
+          "charlemos",
+          "empieza una conversación"
+        ],
+        "stop": [
+          "deja de hablar",
+          "termina la conversación",
+          "basta de charla"
+        ]
+      }
+    },
+    "fr": {
+      "title": "Compagnon de discussion",
+      "description": "Une conversation lancée par une phrase clé : dis « parlons » et le modèle de la passerelle répond comme un compagnon bienveillant. Après chaque réponse, l'enceinte écoute environ 5 secondes sans le mot d'activation ; ensuite, réponds avec lui. Le silence ou « arrête de parler » y met fin. Pendant la discussion, la météo, la radio et les autres commandes attendent qu'elle se termine.",
+      "settings": {
+        "silence": {
+          "title": "Secondes de silence avant « tu es là ? »",
+          "description": "Combien de temps attendre une réponse avant de redemander. De 10 à 60."
+        },
+        "gentle": {
+          "title": "Mode doux",
+          "description": "Réponses courtes et plus de questions"
+        }
+      },
+      "intents": {
+        "start": [
+          "parlons",
+          "on discute",
+          "discutons",
+          "je veux parler",
+          "commence une conversation"
+        ],
+        "stop": [
+          "arrête de parler",
+          "termine la conversation",
+          "assez parlé"
+        ]
+      }
+    },
+    "pt": {
+      "title": "Companheiro de conversa",
+      "description": "Uma conversa iniciada por uma frase-chave: diga «vamos conversar» e o modelo do gateway responde como um companheiro gentil. Depois de cada resposta, o alto-falante escuta por cerca de 5 segundos sem a palavra de ativação; depois disso, responda com ela. O silêncio ou «pare de conversar» encerram a conversa. Enquanto vocês conversam, o tempo, o rádio e outros comandos esperam até ela terminar.",
+      "settings": {
+        "silence": {
+          "title": "Segundos de silêncio antes de «você está aí?»",
+          "description": "Quanto esperar por uma resposta antes de perguntar de novo. De 10 a 60."
+        },
+        "gentle": {
+          "title": "Modo suave",
+          "description": "Respostas curtas e mais perguntas"
+        }
+      },
+      "intents": {
+        "start": [
+          "vamos conversar",
+          "quero conversar",
+          "vamos bater papo",
+          "comece uma conversa"
+        ],
+        "stop": [
+          "pare de conversar",
+          "termine a conversa",
+          "chega de conversa"
+        ]
+      }
+    },
+    "uk": {
+      "title": "Співрозмовник",
+      "description": "Розмова за кодовою фразою: скажіть «поговоримо», і модель шлюзу відповідає як добрий співрозмовник. Після кожної відповіді колонка слухає близько 5 секунд без слова-активації, далі відповідайте з ним. Тиша або «досить балакати» закінчують розмову. Поки триває розмова, погода, радіо та інші команди чекають її кінця.",
+      "settings": {
+        "silence": {
+          "title": "Секунд тиші до «ти тут?»",
+          "description": "Скільки чекати відповіді, перш ніж перепитати. Від 10 до 60."
+        },
+        "gentle": {
+          "title": "М'який режим",
+          "description": "Короткі відповіді й більше запитань"
+        }
+      },
+      "intents": {
+        "start": [
+          "поговоримо",
+          "давай поговоримо",
+          "хочу поговорити",
+          "почни розмову"
+        ],
+        "stop": [
+          "досить балакати",
+          "закінчимо розмову",
+          "закінчи розмову"
+        ]
+      }
+    },
+    "tr": {
+      "title": "Sohbet Arkadaşı",
+      "description": "Bir anahtar sözle başlayan sohbet: «konuşalım» deyin, ağ geçidinin modeli nazik bir sohbet arkadaşı gibi yanıtlasın. Her yanıttan sonra hoparlör uyandırma sözcüğü olmadan yaklaşık 5 saniye dinler, sonrasında uyandırma sözcüğüyle yanıtlayın. Sessizlik ya da «konuşmayı bitir» sohbeti bitirir. Sohbet sürerken hava durumu, radyo ve diğer komutlar sohbet bitene kadar bekler.",
+      "settings": {
+        "silence": {
+          "title": "«Orada mısın?» demeden önceki sessizlik (saniye)",
+          "description": "Tekrar sormadan önce yanıt için ne kadar beklenecek. 10 ile 60 arası."
+        },
+        "gentle": {
+          "title": "Yumuşak mod",
+          "description": "Kısa yanıtlar ve daha çok soru"
+        }
+      },
+      "intents": {
+        "start": [
+          "konuşalım",
+          "hadi konuşalım",
+          "sohbet edelim",
+          "konuşmak istiyorum"
+        ],
+        "stop": [
+          "konuşmayı bitir",
+          "sohbeti bitir",
+          "yeter bu kadar"
+        ]
+      }
+    },
+    "hi": {
+      "title": "बातचीत का साथी",
+      "description": "एक कोड वाक्य से शुरू होने वाली बातचीत: «चलो बात करते हैं» कहें, और गेटवे का मॉडल एक दयालु साथी की तरह जवाब देगा। हर जवाब के बाद स्पीकर लगभग 5 सेकंड तक बिना वेक वर्ड के सुनता है, उसके बाद वेक वर्ड के साथ जवाब दें। चुप्पी या «बात खत्म करो» बातचीत खत्म कर देते हैं। बातचीत के दौरान मौसम, रेडियो और दूसरे आदेश उसके खत्म होने तक रुकते हैं।",
+      "settings": {
+        "silence": {
+          "title": "«क्या तुम वहाँ हो?» से पहले चुप्पी के सेकंड",
+          "description": "दोबारा पूछने से पहले जवाब का कितना इंतज़ार करें। 10 से 60 तक।"
+        },
+        "gentle": {
+          "title": "नरम मोड",
+          "description": "छोटे जवाब और ज़्यादा सवाल"
+        }
+      },
+      "intents": {
+        "start": [
+          "चलो बात करते हैं",
+          "बात करते हैं",
+          "मुझे बात करनी है",
+          "बातचीत शुरू करो"
+        ],
+        "stop": [
+          "बात खत्म करो",
+          "बातचीत बंद करो",
+          "बस बहुत हुआ"
+        ]
+      }
+    },
+    "bn": {
+      "title": "কথার সঙ্গী",
+      "description": "একটি কোড বাক্যে শুরু হওয়া কথোপকথন: «চলো কথা বলি» বলুন, গেটওয়ের মডেল একজন সহৃদয় সঙ্গীর মতো উত্তর দেবে। প্রতিটি উত্তরের পরে স্পিকার জাগানোর শব্দ ছাড়া প্রায় ৫ সেকেন্ড শোনে, তারপরে জাগানোর শব্দ দিয়ে উত্তর দিন। নীরবতা বা «কথা বন্ধ করো» কথোপকথন শেষ করে। কথা চলার সময় আবহাওয়া, রেডিও আর অন্য আদেশ কথা শেষ হওয়া পর্যন্ত অপেক্ষা করে।",
+      "settings": {
+        "silence": {
+          "title": "«তুমি কি আছ?» বলার আগে নীরবতার সেকেন্ড",
+          "description": "আবার জিজ্ঞেস করার আগে উত্তরের জন্য কতক্ষণ অপেক্ষা করবে। ১০ থেকে ৬০।"
+        },
+        "gentle": {
+          "title": "নরম মোড",
+          "description": "ছোট উত্তর আর বেশি প্রশ্ন"
+        }
+      },
+      "intents": {
+        "start": [
+          "চলো কথা বলি",
+          "কথা বলি",
+          "আমি কথা বলতে চাই",
+          "কথা শুরু করো"
+        ],
+        "stop": [
+          "কথা বন্ধ করো",
+          "কথা শেষ করো",
+          "যথেষ্ট কথা হয়েছে"
+        ]
+      }
+    },
+    "id": {
+      "title": "Teman Ngobrol",
+      "description": "Obrolan yang dimulai dengan frasa kunci: ucapkan «ayo ngobrol», dan model gateway menjawab sebagai teman yang ramah. Setelah setiap jawaban, speaker mendengarkan sekitar 5 detik tanpa kata pemicu; setelah itu, jawab dengan kata pemicu. Diam atau «berhenti ngobrol» mengakhirinya. Selama mengobrol, cuaca, radio, dan perintah lain menunggu sampai obrolan selesai.",
+      "settings": {
+        "silence": {
+          "title": "Detik hening sebelum «kamu masih di sana?»",
+          "description": "Berapa lama menunggu jawaban sebelum bertanya lagi. Dari 10 sampai 60."
+        },
+        "gentle": {
+          "title": "Mode lembut",
+          "description": "Jawaban pendek dan lebih banyak pertanyaan"
+        }
+      },
+      "intents": {
+        "start": [
+          "ayo ngobrol",
+          "mari mengobrol",
+          "aku mau ngobrol",
+          "mulai percakapan"
+        ],
+        "stop": [
+          "berhenti ngobrol",
+          "akhiri percakapan",
+          "cukup ngobrolnya"
+        ]
+      }
+    },
+    "tl": {
+      "title": "Kausap",
+      "description": "Usapang sinisimulan ng isang code phrase: sabihin ang «mag-usap tayo» at sasagot ang model ng gateway bilang mabait na kausap. Pagkatapos ng bawat sagot, nakikinig ang speaker nang mga 5 segundo nang walang wake word; pagkatapos noon, sumagot gamit ang wake word. Tinatapos ito ng katahimikan o ng «tama na ang usapan». Habang nag-uusap, naghihintay ang lagay ng panahon, radyo at iba pang utos hanggang matapos ito.",
+      "settings": {
+        "silence": {
+          "title": "Segundo ng katahimikan bago ang «nandiyan ka pa ba?»",
+          "description": "Gaano katagal maghihintay ng sagot bago magtanong ulit. Mula 10 hanggang 60."
+        },
+        "gentle": {
+          "title": "Malumanay na mode",
+          "description": "Maiikling sagot at mas maraming tanong"
+        }
+      },
+      "intents": {
+        "start": [
+          "mag-usap tayo",
+          "kuwentuhan tayo",
+          "gusto kong makipag-usap",
+          "simulan ang usapan"
+        ],
+        "stop": [
+          "tama na ang usapan",
+          "tapusin ang usapan",
+          "itigil ang usapan"
+        ]
+      }
+    },
+    "ur": {
+      "title": "ہم کلام",
+      "description": "ایک کوڈ جملے سے شروع ہونے والی گفتگو: «آؤ بات کرتے ہیں» کہیں، اور گیٹ وے کا ماڈل ایک مہربان ساتھی کی طرح جواب دے گا۔ ہر جواب کے بعد اسپیکر جگانے والے لفظ کے بغیر تقریباً 5 سیکنڈ سنتا ہے، اس کے بعد جگانے والے لفظ کے ساتھ جواب دیں۔ خاموشی یا «بات ختم کرو» گفتگو ختم کر دیتے ہیں۔ گفتگو کے دوران موسم، ریڈیو اور دوسرے احکامات اس کے ختم ہونے تک رکے رہتے ہیں۔",
+      "settings": {
+        "silence": {
+          "title": "«کیا تم وہاں ہو؟» سے پہلے خاموشی کے سیکنڈ",
+          "description": "دوبارہ پوچھنے سے پہلے جواب کا کتنا انتظار کریں۔ 10 سے 60 تک۔"
+        },
+        "gentle": {
+          "title": "نرم موڈ",
+          "description": "مختصر جواب اور زیادہ سوال"
+        }
+      },
+      "intents": {
+        "start": [
+          "آؤ بات کرتے ہیں",
+          "بات کرتے ہیں",
+          "مجھے بات کرنی ہے",
+          "گفتگو شروع کرو"
+        ],
+        "stop": [
+          "بات ختم کرو",
+          "گفتگو بند کرو",
+          "بس بہت ہو گیا"
+        ]
+      }
+    },
+    "vi": {
+      "title": "Bạn trò chuyện",
+      "description": "Cuộc trò chuyện bắt đầu bằng một câu mã: nói «nói chuyện nhé» và mô hình của gateway trả lời như một người bạn tốt bụng. Sau mỗi câu trả lời, loa nghe khoảng 5 giây mà không cần từ đánh thức; sau đó, hãy trả lời kèm từ đánh thức. Im lặng hoặc «dừng nói chuyện» sẽ kết thúc cuộc trò chuyện. Trong lúc trò chuyện, thời tiết, radio và các lệnh khác chờ đến khi nó kết thúc.",
+      "settings": {
+        "silence": {
+          "title": "Số giây im lặng trước «bạn còn đó không?»",
+          "description": "Chờ câu trả lời bao lâu trước khi hỏi lại. Từ 10 đến 60."
+        },
+        "gentle": {
+          "title": "Chế độ nhẹ nhàng",
+          "description": "Câu trả lời ngắn và nhiều câu hỏi hơn"
+        }
+      },
+      "intents": {
+        "start": [
+          "nói chuyện nhé",
+          "mình nói chuyện đi",
+          "tôi muốn nói chuyện",
+          "bắt đầu trò chuyện"
+        ],
+        "stop": [
+          "dừng nói chuyện",
+          "kết thúc cuộc trò chuyện",
+          "nói chuyện đủ rồi"
+        ]
+      }
+    }
+  },
+  "budget": {
+    "memoryMb": 4,
+    "storageMb": 1
+  },
+  "permissions": [
+    "call:system/brain"
+  ],
+  "settings": [
+    {
+      "key": "silence",
+      "type": "number",
+      "title": "Секунд тишины до «ты здесь?»",
+      "description": "Сколько ждать ответа, прежде чем переспросить. От 10 до 60.",
+      "default": 30
+    },
+    {
+      "key": "gentle",
+      "type": "boolean",
+      "title": "Мягкий режим",
+      "description": "Короткие ответы и больше вопросов",
+      "default": true
+    }
+  ],
+  "contributes": {
+    "intents": [
+      {
+        "phrases": [
+          "поговорим",
+          "давай поговорим",
+          "поболтаем",
+          "давай поболтаем",
+          "хочу поговорить",
+          "начнём разговор",
+          "открой разговор",
+          "включи разговор",
+          "включи собеседника",
+          "запусти разговор",
+          "включи беседу",
+          "открой беседу",
+          "начни разговор",
+          "включи режим разговора",
+          "включи общение"
+        ],
+        "handler": "start",
+        "capability": "chat"
+      },
+      {
+        "phrases": [
+          "хватит болтать",
+          "закончим разговор",
+          "закончи разговор",
+          "давай закончим",
+          "хватит разговора"
+        ],
+        "handler": "stop",
+        "capability": "chat"
+      }
+    ]
+  }
+}
