@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Продуктивность: список дел</title>
+  <!-- Drawn for DuoWave (CC0): a to-do list, two rows done. Dark tile as the panel's icons (owner's choice 07.12). -->
+  <rect width="512" height="512" fill="#2B2C31"/>
+  <rect x="120" y="132" width="64" height="64" rx="18" fill="#6EE7B7"/>
+  <path d="M 136 164 L 148 177 L 169 151" fill="none" stroke="#2B2C31" stroke-opacity="1" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="212" y="150" width="180" height="28" rx="14" fill="#6EE7B7"/>
+  <rect x="120" y="224" width="64" height="64" rx="18" fill="#6EE7B7"/>
+  <path d="M 136 256 L 148 269 L 169 243" fill="none" stroke="#2B2C31" stroke-opacity="1" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="212" y="242" width="140" height="28" rx="14" fill="#6EE7B7"/>
+  <rect x="126" y="322" width="52" height="52" rx="14" fill="none" stroke="#6EE7B7" stroke-opacity="1" stroke-width="12"/>
+  <rect x="212" y="334" width="160" height="28" rx="14" fill="#3F6B5C"/>
+</svg>

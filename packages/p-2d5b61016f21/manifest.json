@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-2d5b61016f21",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Linear",
+  "description": "Задачи, проекты и комментарии в Linear. Вход вашим аккаунтом Linear. Сначала агенту доступно только чтение, изменения вы включаете сами.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Linear",
+      "description": "Issues, projects and comments in Linear. You sign in with your Linear account. At first the agent can only read. You turn on changes yourself."
+    },
+    "de": {
+      "title": "Linear",
+      "description": "Aufgaben, Projekte und Kommentare in Linear. Sie melden sich mit Ihrem Linear-Konto an. Anfangs kann der Agent nur lesen. Änderungen schalten Sie selbst frei."
+    },
+    "es": {
+      "title": "Linear",
+      "description": "Tareas, proyectos y comentarios en Linear. Inicias sesión con tu cuenta de Linear. Al principio el agente solo puede leer. Los cambios los activas tú."
+    },
+    "fr": {
+      "title": "Linear",
+      "description": "Tickets, projets et commentaires dans Linear. Vous vous connectez avec votre compte Linear. Au début, l’agent peut seulement lire. C’est vous qui activez les modifications."
+    },
+    "pt": {
+      "title": "Linear",
+      "description": "Tarefas, projetos e comentários no Linear. Você entra com sua conta do Linear. No início, o agente só pode ler. Você ativa as alterações por conta própria."
+    },
+    "uk": {
+      "title": "Linear",
+      "description": "Задачі, проєкти й коментарі в Linear. Ви входите через свій акаунт Linear. Спершу агент може лише читати. Дозвіл на зміни ви вмикаєте самі."
+    },
+    "tr": {
+      "title": "Linear",
+      "description": "Linear'daki iş kayıtları, projeler ve yorumlar. Linear hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir. Değişiklik yapma iznini kendiniz açarsınız."
+    },
+    "bn": {
+      "title": "Linear",
+      "description": "Linear-এর ইস্যু, প্রজেক্ট ও মন্তব্য। আপনি নিজের Linear অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে। পরিবর্তনের অনুমতি আপনি নিজে চালু করেন।"
+    },
+    "hi": {
+      "title": "Linear",
+      "description": "Linear में इश्यू, प्रोजेक्ट और कमेंट। आप अपने Linear अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है। बदलाव करने की अनुमति आप ख़ुद चालू करते हैं।"
+    },
+    "id": {
+      "title": "Linear",
+      "description": "Isu, proyek, dan komentar di Linear. Anda masuk dengan akun Linear Anda. Awalnya agen hanya bisa membaca. Anda sendiri yang mengaktifkan izin untuk membuat perubahan."
+    },
+    "tl": {
+      "title": "Linear",
+      "description": "Mga issue, proyekto at komento sa Linear. Magsa-sign in ka gamit ang iyong Linear account. Sa simula, pagbasa lang ang magagawa ng agent. Ikaw mismo ang mag-o-on ng pahintulot na gumawa ng mga pagbabago."
+    },
+    "ur": {
+      "title": "Linear",
+      "description": "Linear میں ایشوز، پروجیکٹس اور تبصرے۔ آپ اپنے Linear اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔ تبدیلیوں کی اجازت آپ خود آن کرتے ہیں۔"
+    },
+    "vi": {
+      "title": "Linear",
+      "description": "Các issue, dự án và bình luận trong Linear. Bạn đăng nhập bằng tài khoản Linear của mình. Lúc đầu agent chỉ có quyền đọc. Quyền thay đổi do bạn tự bật."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "linear",
+    "category": "tasks",
+    "transport": "http",
+    "url": "https://mcp.linear.app/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "icon": {
+      "path": "M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z",
+      "light": "#5E6AD2",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

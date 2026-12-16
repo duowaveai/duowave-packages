@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-b82ed41cc757",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Gmail",
+  "description": "Письма и черновики в Gmail. Для входа нужно своё приложение в Google Cloud. Проще всего с почтой компании на Google Workspace, шаги покажет страница подключения. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Gmail",
+      "description": "Mail and drafts in Gmail. To sign in you need your own app in Google Cloud. It is easiest with company mail on Google Workspace, and the connection page shows the steps. At first the agent can only read."
+    },
+    "de": {
+      "title": "Gmail",
+      "description": "E-Mails und Entwürfe in Gmail. Zum Anmelden brauchen Sie eine eigene App in Google Cloud. Am einfachsten geht es mit dem E-Mail-Konto Ihrer Firma in Google Workspace, und die Verbindungsseite zeigt die Schritte. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Gmail",
+      "description": "Correo y borradores en Gmail. Para iniciar sesión necesitas tu propia app en Google Cloud. Es más fácil con el correo de empresa en Google Workspace, y la página de conexión muestra los pasos. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Gmail",
+      "description": "E-mails et brouillons dans Gmail. Pour vous connecter, il vous faut votre propre application dans Google Cloud. Le plus simple, c’est avec une messagerie d’entreprise sur Google Workspace, et la page de connexion montre les étapes. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Gmail",
+      "description": "E-mails e rascunhos no Gmail. Para entrar, você precisa de um app próprio no Google Cloud. É mais fácil com um e-mail de empresa no Google Workspace, e a página de conexão mostra os passos. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Gmail",
+      "description": "Листи й чернетки в Gmail. Щоб увійти, потрібен власний застосунок у Google Cloud. Найпростіше це зробити з робочою поштою компанії в Google Workspace, а кроки покаже сторінка підключення. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Gmail",
+      "description": "Gmail'deki e-postalar ve taslaklar. Giriş yapmak için Google Cloud'da kendi uygulamanız gerekir. En kolay yol Google Workspace'teki bir şirket e-postasıdır. Adımlar bağlantı sayfasında gösterilir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Gmail",
+      "description": "Gmail-এর মেল ও ড্রাফট। সাইন ইন করতে Google Cloud-এ আপনার নিজের একটি অ্যাপ লাগবে। Google Workspace-এ কোম্পানির মেল থাকলে সবচেয়ে সহজ, আর সংযোগের পাতায় ধাপগুলো দেখানো আছে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Gmail",
+      "description": "Gmail में मेल और ड्राफ़्ट। साइन इन के लिए Google Cloud में आपका अपना ऐप चाहिए। Google Workspace पर कंपनी के मेल के साथ यह सबसे आसान है, और कनेक्शन पेज पर सारे कदम दिए गए हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Gmail",
+      "description": "Email dan draf di Gmail. Untuk masuk, Anda perlu aplikasi sendiri di Google Cloud. Paling mudah dengan email perusahaan di Google Workspace, dan langkah-langkahnya ada di halaman koneksi. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Gmail",
+      "description": "Mga email at draft sa Gmail. Para makapag-sign in, kailangan mo ng sarili mong app sa Google Cloud. Pinakamadali ito gamit ang company email sa Google Workspace, at nasa pahina ng koneksyon ang mga hakbang. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Gmail",
+      "description": "Gmail میں ای میلز اور ڈرافٹس۔ سائن ان کے لیے Google Cloud میں آپ کی اپنی ایپ چاہیے۔ Google Workspace پر کمپنی کی ای میل کے ساتھ یہ سب سے آسان ہے، اور کنکشن کے صفحے پر سارے مراحل دکھائے گئے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Gmail",
+      "description": "Thư và thư nháp trong Gmail. Để đăng nhập, bạn cần một ứng dụng của riêng mình trong Google Cloud. Dễ nhất là dùng email công ty trên Google Workspace, và trang kết nối có hướng dẫn từng bước. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "gmail",
+    "category": "mail",
+    "transport": "http",
+    "url": "https://gmailmcp.googleapis.com/mcp/v1",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "register": false,
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.readonly",
+      "https://www.googleapis.com/auth/gmail.compose",
+      "https://www.googleapis.com/auth/gmail.modify"
+    ],
+    "ownKey": {
+      "url": "https://console.cloud.google.com/auth/clients",
+      "steps": [
+        "Откройте Google Cloud Console и выберите проект или создайте новый.",
+        "В «APIs & Services», «Library» включите Gmail API (gmail.googleapis.com) и его сервер MCP (gmailmcp.googleapis.com).",
+        "Откройте «Google Auth Platform» и нажмите «Get Started». Впишите название приложения, например DuoWave, и свою почту. В «Audience» выберите Internal и дойдите до «Create».",
+        "Internal есть только у аккаунта компании на Google Workspace. С личным аккаунтом выберите External и добавьте себя в «Audience», «Test users». Тогда вход придётся повторять раз в неделю.",
+        "В «Data Access» нажмите «Add or Remove Scopes», отметьте gmail.readonly, gmail.compose и gmail.modify и сохраните.",
+        "В «Clients» нажмите «Create Client», выберите тип «Web application» и отметьте «Use this client for an AI-powered agent».",
+        "В «Authorized redirect URIs» добавьте адрес возврата этого хаба, он показан рядом с полями. Нажмите «Create».",
+        "Скопируйте Client ID и Client Secret и вставьте их в поля рядом."
+      ],
+      "secret": true
+    },
+    "locales": {
+      "en": {
+        "steps": [
+          "Open the Google Cloud Console and pick a project or create a new one.",
+          "Under APIs & Services, Library, enable the Gmail API (gmail.googleapis.com) and its MCP server (gmailmcp.googleapis.com).",
+          "Open Google Auth Platform and click “Get Started”. Enter an app name, for example DuoWave, and your email. Under Audience choose Internal, then go on to Create.",
+          "Internal is there only for a company account on Google Workspace. With a personal account choose External and add yourself under Audience, Test users. Then you will sign in again every week.",
+          "Under Data Access, click “Add or Remove Scopes”, tick gmail.readonly, gmail.compose and gmail.modify and save.",
+          "Under Clients, click “Create Client”, choose the type Web application and tick “Use this client for an AI-powered agent”.",
+          "Under Authorized redirect URIs, add this hub's return address, shown beside the fields. Click Create.",
+          "Copy the Client ID and Client Secret and paste them into the fields beside."
+        ]
+      },
+      "de": {
+        "steps": [
+          "Öffnen Sie die Google Cloud Console und wählen Sie ein Projekt aus oder legen Sie ein neues an.",
+          "Aktivieren Sie unter APIs & Services, Library die Gmail API (gmail.googleapis.com) und ihren MCP-Server (gmailmcp.googleapis.com).",
+          "Öffnen Sie Google Auth Platform und klicken Sie auf „Get Started“. Geben Sie einen App-Namen ein, zum Beispiel DuoWave, und Ihre E-Mail-Adresse. Wählen Sie unter Audience die Option Internal und gehen Sie weiter bis Create.",
+          "Internal gibt es nur für ein Firmenkonto in Google Workspace. Mit einem privaten Konto wählen Sie External und tragen sich unter Audience, Test users selbst ein. Dann müssen Sie sich jede Woche neu anmelden.",
+          "Klicken Sie unter Data Access auf „Add or Remove Scopes“, haken Sie gmail.readonly, gmail.compose und gmail.modify an und speichern Sie.",
+          "Klicken Sie unter Clients auf „Create Client“, wählen Sie den Typ Web application und haken Sie „Use this client for an AI-powered agent“ an.",
+          "Fügen Sie unter Authorized redirect URIs die Rückgabeadresse dieses Hubs hinzu. Sie steht neben den Feldern. Klicken Sie auf Create.",
+          "Kopieren Sie Client ID und Client Secret und fügen Sie beide in die Felder daneben ein."
+        ]
+      },
+      "es": {
+        "steps": [
+          "Abre la Google Cloud Console y elige un proyecto o crea uno nuevo.",
+          "En APIs & Services, Library, activa la Gmail API (gmail.googleapis.com) y su servidor MCP (gmailmcp.googleapis.com).",
+          "Abre Google Auth Platform y haz clic en «Get Started». Escribe un nombre para la app, por ejemplo DuoWave, y tu correo. En Audience elige Internal y sigue hasta Create.",
+          "Internal solo existe para una cuenta de empresa en Google Workspace. Con una cuenta personal elige External y añádete en Audience, Test users. En ese caso tendrás que volver a iniciar sesión cada semana.",
+          "En Data Access, haz clic en «Add or Remove Scopes», marca gmail.readonly, gmail.compose y gmail.modify y guarda.",
+          "En Clients, haz clic en «Create Client», elige el tipo Web application y marca «Use this client for an AI-powered agent».",
+          "En Authorized redirect URIs, añade la dirección de retorno de este hub, que aparece junto a los campos. Haz clic en Create.",
+          "Copia el Client ID y el Client Secret y pégalos en los campos de al lado."
+        ]
+      },
+      "fr": {
+        "steps": [
+          "Ouvrez la Google Cloud Console et choisissez un projet ou créez-en un nouveau.",
+          "Dans APIs & Services, Library, activez la Gmail API (gmail.googleapis.com) et son serveur MCP (gmailmcp.googleapis.com).",
+          "Ouvrez Google Auth Platform et cliquez sur « Get Started ». Saisissez un nom d’application, par exemple DuoWave, et votre adresse e-mail. Dans Audience, choisissez Internal, puis allez jusqu’à Create.",
+          "Internal n’existe que pour un compte d’entreprise sur Google Workspace. Avec un compte personnel, choisissez External et ajoutez-vous dans Audience, Test users. Vous devrez alors vous reconnecter chaque semaine.",
+          "Dans Data Access, cliquez sur « Add or Remove Scopes », cochez gmail.readonly, gmail.compose et gmail.modify, puis enregistrez.",
+          "Dans Clients, cliquez sur « Create Client », choisissez le type Web application et cochez « Use this client for an AI-powered agent ».",
+          "Dans Authorized redirect URIs, ajoutez l’adresse de retour de ce hub, affichée à côté des champs. Cliquez sur Create.",
+          "Copiez le Client ID et le Client Secret, puis collez-les dans les champs à côté."
+        ]
+      },
+      "pt": {
+        "steps": [
+          "Abra o Google Cloud Console e escolha um projeto ou crie um novo.",
+          "Em APIs & Services, Library, ative a Gmail API (gmail.googleapis.com) e o servidor MCP dela (gmailmcp.googleapis.com).",
+          "Abra o Google Auth Platform e clique em “Get Started”. Digite um nome para o app, por exemplo DuoWave, e seu e-mail. Em Audience, escolha Internal e siga até Create.",
+          "Internal só existe para uma conta de empresa no Google Workspace. Com uma conta pessoal, escolha External e adicione seu próprio e-mail em Audience, Test users. Nesse caso, você vai precisar entrar de novo toda semana.",
+          "Em Data Access, clique em “Add or Remove Scopes”, marque gmail.readonly, gmail.compose e gmail.modify e salve.",
+          "Em Clients, clique em “Create Client”, escolha o tipo Web application e marque “Use this client for an AI-powered agent”.",
+          "Em Authorized redirect URIs, adicione o endereço de retorno deste hub, que aparece ao lado dos campos. Clique em Create.",
+          "Copie o Client ID e o Client Secret e cole nos campos ao lado."
+        ]
+      },
+      "uk": {
+        "steps": [
+          "Відкрийте Google Cloud Console і виберіть проєкт або створіть новий.",
+          "У розділі APIs & Services, Library увімкніть Gmail API (gmail.googleapis.com) і його MCP-сервер (gmailmcp.googleapis.com).",
+          "Відкрийте Google Auth Platform і натисніть «Get Started». Введіть назву застосунку, наприклад DuoWave, і свою електронну пошту. У розділі Audience виберіть Internal, а далі пройдіть до Create.",
+          "Internal доступний лише для акаунта компанії в Google Workspace. З особистим акаунтом виберіть External і додайте себе в розділі Audience, Test users. Тоді входити знову доведеться щотижня.",
+          "У розділі Data Access натисніть «Add or Remove Scopes», позначте gmail.readonly, gmail.compose та gmail.modify і збережіть.",
+          "У розділі Clients натисніть «Create Client», виберіть тип Web application і позначте «Use this client for an AI-powered agent».",
+          "У розділі Authorized redirect URIs додайте адресу повернення цього хаба, вона показана біля полів. Натисніть Create.",
+          "Скопіюйте Client ID та Client Secret і вставте їх у поля поруч."
+        ]
+      },
+      "tr": {
+        "steps": [
+          "Google Cloud Console'u açın ve bir proje seçin ya da yeni bir proje oluşturun.",
+          "APIs & Services, Library bölümünde Gmail API'yi (gmail.googleapis.com) ve MCP sunucusunu (gmailmcp.googleapis.com) etkinleştirin.",
+          "Google Auth Platform'u açın ve “Get Started” düğmesine tıklayın. Uygulama adı olarak örneğin DuoWave yazın ve e-posta adresinizi girin. Audience bölümünde Internal seçeneğini seçin, ardından Create adımına kadar ilerleyin.",
+          "Internal yalnızca Google Workspace'teki şirket hesaplarında bulunur. Kişisel hesapta External seçeneğini seçin ve kendinizi Audience, Test users bölümüne ekleyin. Bu durumda her hafta yeniden giriş yapmanız gerekir.",
+          "Data Access bölümünde “Add or Remove Scopes” düğmesine tıklayın, gmail.readonly, gmail.compose ve gmail.modify kapsamlarını işaretleyin ve kaydedin.",
+          "Clients bölümünde “Create Client” düğmesine tıklayın, Web application türünü seçin ve “Use this client for an AI-powered agent” kutusunu işaretleyin.",
+          "Authorized redirect URIs bölümüne bu hub'ın dönüş adresini ekleyin. Adres, alanların yanında gösterilir. Create düğmesine tıklayın.",
+          "Client ID ve Client Secret değerlerini kopyalayıp yandaki alanlara yapıştırın."
+        ]
+      },
+      "bn": {
+        "steps": [
+          "Google Cloud Console খুলুন এবং একটি প্রজেক্ট বেছে নিন বা নতুন একটি তৈরি করুন।",
+          "APIs & Services, Library-তে গিয়ে Gmail API (gmail.googleapis.com) এবং এর MCP সার্ভার (gmailmcp.googleapis.com) চালু করুন।",
+          "Google Auth Platform খুলে “Get Started”-এ ক্লিক করুন। অ্যাপের একটি নাম দিন, যেমন DuoWave, আর আপনার ইমেল দিন। Audience অংশে Internal বেছে নিন, তারপর এগিয়ে Create পর্যন্ত যান।",
+          "Internal শুধু Google Workspace-এ কোম্পানির অ্যাকাউন্টে থাকে। ব্যক্তিগত অ্যাকাউন্ট হলে External বেছে নিন এবং Audience, Test users অংশে নিজেকে যোগ করুন। তখন প্রতি সপ্তাহে আবার সাইন ইন করতে হবে।",
+          "Data Access অংশে “Add or Remove Scopes”-এ ক্লিক করুন, gmail.readonly, gmail.compose ও gmail.modify টিক দিয়ে সেভ করুন।",
+          "Clients অংশে “Create Client”-এ ক্লিক করুন, ধরন হিসেবে Web application বেছে নিন এবং “Use this client for an AI-powered agent” টিক দিন।",
+          "Authorized redirect URIs অংশে এই হাবের ফেরার ঠিকানা যোগ করুন, যেটা ফিল্ডগুলোর পাশে দেখানো আছে। Create-এ ক্লিক করুন।",
+          "Client ID এবং Client Secret কপি করে পাশের ফিল্ডগুলোতে পেস্ট করুন।"
+        ]
+      },
+      "hi": {
+        "steps": [
+          "Google Cloud Console खोलें और कोई प्रोजेक्ट चुनें या नया बनाएँ।",
+          "APIs & Services, Library में Gmail API (gmail.googleapis.com) और उसका MCP सर्वर (gmailmcp.googleapis.com) चालू करें।",
+          "Google Auth Platform खोलें और “Get Started” पर क्लिक करें। ऐप का नाम डालें, जैसे DuoWave, और अपना ईमेल। Audience में Internal चुनें, फिर आगे बढ़कर Create तक पहुँचें।",
+          "Internal सिर्फ़ Google Workspace पर कंपनी के अकाउंट में मिलता है। निजी अकाउंट हो तो External चुनें और Audience, Test users में ख़ुद को जोड़ें। तब आपको हर हफ़्ते फिर से साइन इन करना होगा।",
+          "Data Access में “Add or Remove Scopes” पर क्लिक करें, gmail.readonly, gmail.compose और gmail.modify पर टिक लगाएँ, फिर सेव करें।",
+          "Clients में “Create Client” पर क्लिक करें, टाइप Web application चुनें और “Use this client for an AI-powered agent” पर टिक लगाएँ।",
+          "Authorized redirect URIs में इस हब का वापसी पता जोड़ें, जो फ़ील्ड के पास दिखाया गया है। Create पर क्लिक करें।",
+          "Client ID और Client Secret कॉपी करें और पास वाले फ़ील्ड में पेस्ट करें।"
+        ]
+      },
+      "id": {
+        "steps": [
+          "Buka Google Cloud Console, lalu pilih proyek atau buat proyek baru.",
+          "Di APIs & Services, Library, aktifkan Gmail API (gmail.googleapis.com) beserta server MCP-nya (gmailmcp.googleapis.com).",
+          "Buka Google Auth Platform dan klik “Get Started”. Isi nama aplikasi, misalnya DuoWave, dan email Anda. Di Audience pilih Internal, lalu lanjutkan sampai Create.",
+          "Internal hanya ada untuk akun perusahaan di Google Workspace. Dengan akun pribadi, pilih External dan tambahkan diri Anda di Audience, Test users. Dengan begitu, Anda perlu masuk lagi setiap minggu.",
+          "Di Data Access, klik “Add or Remove Scopes”, centang gmail.readonly, gmail.compose dan gmail.modify, lalu simpan.",
+          "Di Clients, klik “Create Client”, pilih jenis Web application, dan centang “Use this client for an AI-powered agent”.",
+          "Di Authorized redirect URIs, tambahkan alamat kembali hub ini, yang ditampilkan di samping kolom isian. Klik Create.",
+          "Salin Client ID dan Client Secret, lalu tempelkan ke kolom di sampingnya."
+        ]
+      },
+      "tl": {
+        "steps": [
+          "Buksan ang Google Cloud Console at pumili ng project o gumawa ng bago.",
+          "Sa APIs & Services, Library, i-enable ang Gmail API (gmail.googleapis.com) at ang MCP server nito (gmailmcp.googleapis.com).",
+          "Buksan ang Google Auth Platform at i-click ang “Get Started”. Ilagay ang pangalan ng app, halimbawa DuoWave, at ang iyong email. Sa Audience, piliin ang Internal, saka magpatuloy hanggang Create.",
+          "Para lang sa company account sa Google Workspace ang Internal. Kung personal account ang gamit mo, piliin ang External at idagdag ang sarili mo sa Audience, Test users. Kung ganito, kailangan mong mag-sign in ulit linggo-linggo.",
+          "Sa Data Access, i-click ang “Add or Remove Scopes”, lagyan ng tsek ang gmail.readonly, gmail.compose at gmail.modify, at i-save.",
+          "Sa Clients, i-click ang “Create Client”, piliin ang type na Web application at lagyan ng tsek ang “Use this client for an AI-powered agent”.",
+          "Sa Authorized redirect URIs, idagdag ang return address ng hub na ito, na nakikita sa tabi ng mga field. I-click ang Create.",
+          "Kopyahin ang Client ID at Client Secret at i-paste sa mga field sa tabi."
+        ]
+      },
+      "ur": {
+        "steps": [
+          "Google Cloud Console کھولیں اور کوئی پروجیکٹ چنیں یا نیا بنائیں۔",
+          "APIs & Services، Library میں Gmail API (gmail.googleapis.com) اور اس کا MCP سرور (gmailmcp.googleapis.com) فعال کریں۔",
+          "Google Auth Platform کھولیں اور “Get Started” پر کلک کریں۔ ایپ کا نام لکھیں، مثلاً DuoWave، اور اپنا ای میل۔ Audience میں Internal چنیں، پھر آگے بڑھ کر Create تک جائیں۔",
+          "Internal صرف Google Workspace پر کمپنی کے اکاؤنٹ میں ہوتا ہے۔ ذاتی اکاؤنٹ ہو تو External چنیں اور Audience، Test users میں خود کو شامل کریں۔ پھر آپ کو ہر ہفتے دوبارہ سائن ان کرنا ہوگا۔",
+          "Data Access میں “Add or Remove Scopes” پر کلک کریں، gmail.readonly، gmail.compose اور gmail.modify پر ٹک لگائیں، پھر محفوظ کریں۔",
+          "Clients میں “Create Client” پر کلک کریں، قسم Web application چنیں اور “Use this client for an AI-powered agent” پر ٹک لگائیں۔",
+          "Authorized redirect URIs میں اس ہب کا واپسی کا پتہ شامل کریں، جو خانوں کے ساتھ دکھایا گیا ہے۔ Create پر کلک کریں۔",
+          "Client ID اور Client Secret کاپی کریں اور ساتھ والے خانوں میں پیسٹ کریں۔"
+        ]
+      },
+      "vi": {
+        "steps": [
+          "Mở Google Cloud Console và chọn một dự án hoặc tạo dự án mới.",
+          "Trong APIs & Services, Library, bật Gmail API (gmail.googleapis.com) và máy chủ MCP của nó (gmailmcp.googleapis.com).",
+          "Mở Google Auth Platform và bấm “Get Started”. Nhập tên ứng dụng, ví dụ DuoWave, và email của bạn. Trong Audience chọn Internal, rồi làm tiếp cho đến Create.",
+          "Internal chỉ có với tài khoản công ty trên Google Workspace. Với tài khoản cá nhân, hãy chọn External và thêm chính bạn vào Audience, Test users. Khi đó bạn sẽ phải đăng nhập lại mỗi tuần.",
+          "Trong Data Access, bấm “Add or Remove Scopes”, đánh dấu gmail.readonly, gmail.compose và gmail.modify rồi lưu.",
+          "Trong Clients, bấm “Create Client”, chọn loại Web application và đánh dấu “Use this client for an AI-powered agent”.",
+          "Trong Authorized redirect URIs, thêm địa chỉ quay về của hub này, được hiện bên cạnh các ô nhập. Bấm Create.",
+          "Sao chép Client ID và Client Secret rồi dán vào các ô bên cạnh."
+        ]
+      }
+    },
+    "icon": {
+      "path": "M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z",
+      "dark": "#EA4335",
+      "light": "#EA4335",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

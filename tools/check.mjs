@@ -13,6 +13,10 @@
 // шлюз ставит сам по package-lock.json (`npm ci --ignore-scripts --omit=dev`) — и каждая из них должна прийти из
 // registry.npmjs.org с integrity. Проверка принимает такие пакеты всегда; в ленту они идут только подписанными
 // (tools/build.mjs --signed).
+//
+// Карточка подключения и набор тоже данные (docs/plans/connections.md шлюза, §1 и §4). Карточка это один manifest.json
+// с полем connection, правила у неё те же, что у шлюза (`Card::check` в mcp_cards.rs). Набор несёт только текст:
+// скиллы в skills/<имя>/ по правилам шлюза (sets/mod.rs и agent_skills.rs), приложения и карточки он называет по id.
 
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, lstatSync, existsSync } from 'node:fs';
@@ -59,13 +63,18 @@ export const CODE_LIMITS = {
 /** Бюджет, когда манифест его не называет (manifest.rs, bus/providers/files.rs APP_FOLDER_MB, tasks DEFAULT_AT_ONCE). */
 export const BUDGET_DEFAULTS = { memoryMb: 4, storageMb: 1, filesMb: 64, tasks: 1 };
 
-/** Виды пакетов шлюза (`gateway/src/plugins/manifest.rs`). */
-export const KINDS = ['plugin', 'app', 'character', 'theme', 'agent'];
+/**
+ * Виды пакетов шлюза (`gateway/src/plugins/manifest.rs`). Карточка подключения (`connection`) и набор (`set`) тоже
+ * данные (docs/plans/connections.md шлюза, §1 и §4): шлюз читает их из ленты с версии 0.37.0.
+ */
+export const KINDS = ['plugin', 'app', 'character', 'theme', 'agent', 'connection', 'set'];
 /** Виды с кодом: шлюз ставит их из каталога только из подписанной ленты (`entry_state` в catalog.rs). */
 export const CODE_KINDS = ['plugin', 'app'];
 /**
  * Что шлюз ставит только из подписанной основной ленты: код — и карточку агента (docs/plans/router-and-works.md шлюза,
- * 7б): кода в ней нет, но она называет программу, которую шлюз запустит на компьютере.
+ * 7б): кода в ней нет, но она называет программу, которую шлюз запустит на компьютере. Карточки подключений и наборов
+ * здесь нет: шлюз судит каждую карточку по тому, откуда она пришла (`Card::check` в mcp_cards.rs), а набор несёт
+ * только текст.
  */
 export const SIGNED_KINDS = ['plugin', 'app', 'agent'];
 /**
@@ -117,6 +126,53 @@ export const FALLBACK_VOICES = {
 };
 export const GENDERS = ['male', 'female', 'any'];
 export const VOICE_ORIGINS = ['synthetic', 'consent'];
+
+/**
+ * Разделы карточек подключений в порядке MagicPlace (`CATEGORIES` в mcp_cards.rs шлюза). Набор называет те же в
+ * `worksWith`.
+ */
+export const CONNECTION_CATEGORIES = [
+  'tasks', 'notes', 'mail', 'calendar', 'files', 'chat', 'design', 'code', 'sales', 'meetings', 'search', 'home', 'music',
+  'other',
+];
+/** Пределы карточки подключения: те же, что у шлюза (mcp_cards.rs). Байты там, где шлюз считает `len()`. */
+export const CONNECTION_LIMITS = {
+  fields: 8, // MAX_FIELDS
+  names: 64, // MAX_NAMES: имён в long, paid, enable.names
+  nameBytes: 128, // MAX_NAME
+  noteChars: 1000, // MAX_NOTE
+  steps: 8, // MAX_STEPS: шагов «Своего ключа»
+  stepChars: 300, // MAX_STEP
+  iconPathBytes: 16 * 1024, // MAX_ICON_PATH
+  fieldTitleChars: 120,
+  clientIdBytes: 256,
+  args: 32, // правило каталога: аргументов программы
+};
+/** Программы, которые карточка может запустить (`RUNNERS`): первый запуск скачивает закреплённый пакет. */
+const CONNECTION_RUNNERS = ['npx', 'uvx'];
+/** Поля карточки (`Connection` в mcp_cards.rs, camelCase). Других шлюз не читает, а каталог не пропускает. */
+const CONNECTION_KEYS = [
+  'brand', 'category', 'transport', 'url', 'command', 'args', 'auth', 'fields', 'install', 'enable', 'long', 'paid',
+  'outside', 'capability', 'note', 'webSearch', 'register', 'scopes', 'client', 'ownKey', 'replaces', 'checked', 'order', 'icon',
+  'locales',
+];
+/** С какой версии шлюз читает карточки подключений и наборы из ленты: старые пропускают такие пакеты. */
+export const CONNECTIONS_GATEWAY = '0.37.0';
+/** Пределы набора (sets/mod.rs): приложений, разделов «Работает с» (раздел один раз), карточек в разделе, скиллов, слов `~~`, своих серверов. */
+export const SET_LIMITS = { apps: 16, worksWith: 14, cards: 16, skills: 64, connectors: 32, servers: 24 };
+/**
+ * Поля набора (`SetList`): `connectors` связывает слова вроде «~~project tracker» в скиллах с разделом карточек,
+ * `servers` — серверы плагина Claude, которых нет ни в одной карточке, шлюз предлагает их «Своим сервером».
+ */
+const SET_KEYS = ['skills', 'apps', 'worksWith', 'connectors', 'servers'];
+/** Скилл набора: те же правила, что у шлюза (`check_package` в agent_skills.rs). */
+export const SKILL_LIMITS = { nameChars: 64, descriptionChars: 60, aboutChars: 1000, files: 40, bytes: 512 * 1024, pathChars: 200 };
+/** Что лежит в скилле набора: только текст. */
+const SET_TEXT_EXTENSIONS = ['.md', '.txt', '.csv', '.json', '.yaml', '.yml', '.tsv'];
+/** Файлы набора рядом с папкой skills/: те же, что принимает шлюз (`TOP` в sets/mod.rs). */
+const SET_FILES = ['manifest.json', 'CONNECTORS.md', 'LICENSE', 'LICENSE.md', 'LICENSE.txt', 'NOTICE', 'NOTICE.md', 'NOTICE.txt', 'README.md'];
+/** Папки плагинов Claude, которых в наборе нет: хуки, агенты и сценарии. Команды (commands/) переносят скиллами. */
+const SET_REFUSED_FOLDERS = ['hooks', 'agents', 'scripts'];
 
 /**
  * Настройки ленты — feed.config.json в корне (нет файла — всё по умолчанию):
@@ -310,6 +366,12 @@ const FOREIGN_NAMES = [
   { re: /\b(alice|alisa)\b/i, name: '«Alice»' },
   { re: /\byandex\b/i, name: '«Yandex»' },
 ];
+
+/** Нет ли в тексте чужого названия (FOREIGN_NAMES): ошибка в errors с местом `at`. */
+function foreignIn(text, at, errors) {
+  if (typeof text !== 'string') return;
+  for (const { re, name } of FOREIGN_NAMES) if (re.test(text)) errors.push(`${at}: ${name} — чужих названий в пакете нет, имя слова-активации шлюз добавит сам`);
+}
 
 const SEMVER =
   /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/;
@@ -515,6 +577,19 @@ export function checkPackage(dir) {
       else if (IMAGE_EXTENSIONS.has(ext) && looksLikeSvg(readFileSync(file.abs))) errors.push(`${file.path}: внутри SVG`);
       continue;
     }
+    // Карточка подключения: один manifest.json, её знак записан в нём самом (connection.icon).
+    if (kind === 'connection') {
+      if (file.path !== 'manifest.json') {
+        errors.push(`${file.path}: в карточке подключения только manifest.json, её знак записан в нём (connection.icon)`);
+      }
+      continue;
+    }
+    // Набор: только текст (manifest.json, skills/<имя>/…, CONNECTORS.md, LICENSE, NOTICE).
+    if (kind === 'set') {
+      const problem = setFileProblem(file.path);
+      if (problem) errors.push(`${file.path}: ${problem}`);
+      continue;
+    }
     if (file.path !== 'manifest.json' && !file.path.startsWith('assets/')) {
       errors.push(
         CODE_EXTENSIONS.has(ext)
@@ -558,10 +633,7 @@ export function checkPackage(dir) {
     used.add(path);
     return path;
   };
-  const foreign = (text, at) => {
-    if (typeof text !== 'string') return;
-    for (const { re, name } of FOREIGN_NAMES) if (re.test(text)) errors.push(`${at}: ${name} — чужих названий в пакете нет, имя слова-активации шлюз добавит сам`);
-  };
+  const foreign = (text, at) => foreignIn(text, at, errors);
   const text = (value, at, max, required = true) => {
     if (typeof value !== 'string' || !value.trim()) {
       if (required) errors.push(`${at}: нужна непустая строка`);
@@ -631,7 +703,8 @@ export function checkPackage(dir) {
 
   // ---- значок приложения, плагина или карточки агента: картинка в assets/; сборка кладёт её превью — MagicPlace, ярлык стола, окно «Приложения» ----
   if (manifest.icon !== undefined) {
-    if (kind !== 'app' && kind !== 'plugin' && kind !== 'agent') errors.push('icon: значок — у приложения, плагина и карточки агента; у персонажа картинка — его avatar');
+    if (kind === 'connection') errors.push('icon: знак карточки подключения записан в connection.icon, его пишет tools/connection-icons.mjs');
+    else if (kind !== 'app' && kind !== 'plugin' && kind !== 'agent' && kind !== 'set') errors.push('icon: значок — у приложения, плагина, набора и карточки агента; у персонажа картинка — его avatar');
     else {
       const icon = asset(manifest.icon, 'icon');
       if (icon) {
@@ -665,6 +738,19 @@ export function checkPackage(dir) {
   for (const key of ['intents', 'tools', 'media', 'events', 'schedules']) {
     if (contributes?.[key] !== undefined) errors.push(`contributes.${key}: у пакета вида ${kind} нет кода, это дело плагина`);
   }
+
+  // ---- карточка подключения и набор (docs/plans/connections.md шлюза, §1 и §4): всё своё в поле своего вида ----
+  if (kind === 'connection' || kind === 'set') {
+    if (contributes !== undefined) {
+      errors.push(kind === 'set' ? 'contributes: у набора его нет, состав набора в поле set' : 'contributes: у карточки подключения его нет, она вся в поле connection');
+    }
+    if (isSemver(manifest.minGateway) && compareSemver(manifest.minGateway, CONNECTIONS_GATEWAY) < 0) {
+      warnings.push(`minGateway ${manifest.minGateway}: шлюзы раньше ${CONNECTIONS_GATEWAY} таких пакетов не знают, в ленте будет ${CONNECTIONS_GATEWAY}`);
+    }
+    checkLanguages(manifest, errors, warnings);
+  }
+  if (kind === 'connection') checkConnection(manifest, errors, warnings, { own: feedConfig().own });
+  if (kind === 'set') result.skillTexts = checkSet(manifest, files, errors);
 
   // ---- персонаж ----
   if (kind === 'character') {
@@ -840,6 +926,590 @@ export function checkAgent(manifest, errors) {
     errors.push('resume: команда с {session} на месте номера сессии');
   }
   if (manifest.asks !== undefined && typeof manifest.asks !== 'boolean') errors.push('asks: true или false');
+}
+
+// ---- карточка подключения и набор (docs/plans/connections.md шлюза, §1 и §4) ----
+
+/** Поле с полями, которых шлюз не знает: ошибка с их списком. */
+function unknownKeys(value, keys, at, errors) {
+  const extra = Object.keys(value).filter((key) => !keys.includes(key));
+  if (extra.length) errors.push(`${at}: шлюз не знает ${extra.length === 1 ? 'поля' : 'полей'} ${extra.join(', ')}`);
+}
+
+/**
+ * Языки карточки подключения и набора: `languages` называет языки, первый из них у title и description. У каждого
+ * другого языка в `locales.<код>` есть название и описание: каталог отдаёт шлюзу только их (`catalogLocales` в
+ * build.mjs). Остальные тексты карточки на других языках лежат в `connection.locales`.
+ */
+function checkLanguages(manifest, errors, warnings) {
+  const codes = manifest.languages;
+  if (!Array.isArray(codes) || codes.length === 0 || !codes.every((code) => typeof code === 'string' && /^[a-z]{2,3}$/.test(code))) {
+    errors.push('languages: список кодов языков, например ["ru", "en"]. Первый из них у title и description');
+    return;
+  }
+  if (new Set(codes).size !== codes.length) errors.push('languages: повторы');
+  if (!codes.includes('en')) warnings.push('languages: нет английского, человек с другим языком увидит тексты на языке манифеста');
+  const locales = manifest.locales ?? {};
+  if (!isObject(locales)) {
+    errors.push('locales: объект, его ключи это коды языков');
+    return;
+  }
+  const elsewhere = manifest.kind === 'connection' ? ', остальные тексты карточки лежат в connection.locales' : '';
+  for (const [code, texts] of Object.entries(locales)) {
+    const at = `locales.${code}`;
+    if (!codes.includes(code)) errors.push(`${at}: такого языка нет в languages`);
+    else if (code === codes[0]) errors.push(`${at}: это язык самого манифеста, его тексты в title и description`);
+    else if (!isObject(texts)) errors.push(`${at}: объект {title, description}`);
+    else if (Object.keys(texts).some((key) => key !== 'title' && key !== 'description')) {
+      errors.push(`${at}: здесь только title и description${elsewhere}`);
+    }
+  }
+  for (const code of codes.slice(1)) {
+    const texts = isObject(locales[code]) ? locales[code] : {};
+    for (const [key, max] of [['title', LIMITS.titleChars], ['description', LIMITS.descriptionChars]]) {
+      const at = `locales.${code}.${key}`;
+      const value = texts[key];
+      if (typeof value !== 'string' || !value.trim()) errors.push(`${at}: нужен текст на этом языке, он назван в languages`);
+      else if (chars(value) > max) errors.push(`${at}: длиннее ${max} знаков (${chars(value)})`);
+      else foreignIn(value, at, errors);
+    }
+  }
+}
+
+/** Что не так с адресом сервера или страницы, или null. Нужен https, обычный http только на этом же компьютере. */
+function addressProblem(text, homeAssistant = false) {
+  if (typeof text !== 'string' || !text) return 'нужен адрес';
+  if (/\s/.test(text)) return 'в адресе нет пробелов';
+  let url;
+  try {
+    url = new URL(text);
+  } catch {
+    return `«${text}» не адрес`;
+  }
+  if (url.username || url.password) return 'в адресе нет имени и пароля, ключ человек вводит сам';
+  if (url.protocol === 'https:') return null;
+  if (url.protocol !== 'http:') return 'нужен адрес https://';
+  if (homeAssistant || ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) return null;
+  return 'нужен адрес https://, обычный http бывает только на этом же компьютере';
+}
+
+/** Пакет программы с точной версией: npm `имя@1.2.3` или `@scope/имя@1.2.3`, PyPI `имя==1.2.3`. */
+function pinnedPackage(runner, text) {
+  if (typeof text !== 'string') return false;
+  if (runner === 'npx') return /^(@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*@\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(text);
+  if (runner === 'uvx') return /^[A-Za-z0-9][A-Za-z0-9._-]*==\d+(\.\d+)*([A-Za-z0-9.+-]*)$/.test(text);
+  return false;
+}
+
+/** Число SVG, как его читает шлюз (`f64` и `is_finite`). */
+const isSvgNumber = (text) => /^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(text) && Number.isFinite(Number(text));
+
+/**
+ * Знак карточки (`check_icon` в mcp_cards.rs): один контур SVG из команд пути, чисел и пробелов, цвета `#rrggbb`,
+ * viewBox из четырёх чисел. Пульт рисует его как данные, поэтому ничего другого в нём нет. Пишет его
+ * tools/connection-icons.mjs из закреплённых библиотек знаков.
+ */
+function checkConnectionIcon(icon, errors) {
+  if (!isObject(icon)) {
+    errors.push('connection.icon: объект {path, viewBox, fillRule, dark, light, source}');
+    return;
+  }
+  unknownKeys(icon, ['path', 'viewBox', 'fillRule', 'dark', 'light', 'source'], 'connection.icon', errors);
+  const path = icon.path;
+  if (typeof path !== 'string' || !path || Buffer.byteLength(path) > CONNECTION_LIMITS.iconPathBytes || !/^[0-9 ,.+\-eEMmLlHhVvCcSsQqTtAaZz]+$/.test(path)) {
+    errors.push(`connection.icon.path: контур SVG до ${CONNECTION_LIMITS.iconPathBytes / 1024} КБ, в нём только команды пути, числа и пробелы`);
+  }
+  if (icon.viewBox !== undefined) {
+    const parts = typeof icon.viewBox === 'string' ? icon.viewBox.split(/[ ,]/).filter(Boolean) : [];
+    if (parts.length !== 4 || !parts.every(isSvgNumber)) errors.push('connection.icon.viewBox: четыре числа, например «0 0 24 24»');
+  }
+  if (icon.fillRule !== undefined && !['evenodd', 'nonzero'].includes(icon.fillRule)) errors.push('connection.icon.fillRule: evenodd или nonzero');
+  for (const key of ['dark', 'light']) {
+    if (icon[key] !== undefined && !(typeof icon[key] === 'string' && /^#[0-9A-Fa-f]{6}$/.test(icon[key]))) {
+      errors.push(`connection.icon.${key}: цвет вида #5E6AD2`);
+    }
+  }
+  // Откуда знак: библиотека и её версия (simple-icons@16.36.0) или пресс-кит сервиса, его кладут руками.
+  if (icon.source !== undefined && !(typeof icon.source === 'string' && icon.source.trim() && chars(icon.source) <= 200 && !/\p{Cc}/u.test(icon.source))) {
+    errors.push('connection.icon.source: одна строка до 200 знаков, например simple-icons@16.36.0');
+  }
+}
+
+/**
+ * Карточка подключения (docs/plans/connections.md шлюза, §1): готовое подключение к серверу MCP, записанное данными.
+ * Те же правила, что у шлюза (`Card::check` в mcp_cards.rs), и строже там, где каталог видит ошибку раньше: полей
+ * только те, что шлюз читает, раздел обязателен, программа закреплена по версии, адрес https. Своя лента
+ * (feed.config.json own) несёт то, что шлюз примет из чужого источника: без client, replaces, capability, {HA_URL}
+ * и программ.
+ */
+export function checkConnection(manifest, errors, warnings, { own = false } = {}) {
+  const c = manifest.connection;
+  if (!isObject(c)) {
+    errors.push('connection: объект, в нём адрес сервера, вход и что включено сразу');
+    return;
+  }
+  unknownKeys(c, CONNECTION_KEYS, 'connection', errors);
+  const onlyOurs = (key, what) => {
+    if (own && c[key] !== undefined) errors.push(`connection.${key}: ${what} бывает только в карточках DuoWave, своя лента его не несёт`);
+  };
+  onlyOurs('client', 'наше приложение у сервиса');
+  onlyOurs('replaces', 'имя старой заготовки');
+  onlyOurs('capability', 'возможность шлюза');
+  const flag = (value, at) => {
+    if (value !== undefined && typeof value !== 'boolean') errors.push(`${at}: true или false`);
+  };
+  const names = (value, at) => {
+    if (value === undefined) return;
+    const { names: max, nameBytes } = CONNECTION_LIMITS;
+    if (!Array.isArray(value) || value.length > max || value.some((name) => typeof name !== 'string' || !name || Buffer.byteLength(name) > nameBytes || /\s/.test(name))) {
+      errors.push(`${at}: список до ${max} имён инструментов, каждое до ${nameBytes} байт и без пробелов`);
+    }
+  };
+  /** Шаги «Своего ключа»: до 8 строк по 300 знаков. */
+  const steps = (value, at) => {
+    const { steps: max, stepChars } = CONNECTION_LIMITS;
+    if (!Array.isArray(value) || value.length > max || value.some((step) => typeof step !== 'string' || !step.trim() || chars(step) > stepChars)) {
+      errors.push(`${at}: до ${max} шагов, каждый строкой до ${stepChars} знаков`);
+      return;
+    }
+    value.forEach((step, index) => foreignIn(step, `${at}[${index}]`, errors));
+  };
+
+  if (c.brand !== undefined && !(typeof c.brand === 'string' && /^[a-z0-9][a-z0-9-]{0,39}$/.test(c.brand))) {
+    errors.push('connection.brand: имя знака из строчных латинских букв, цифр и «-», например linear');
+  }
+  if (!CONNECTION_CATEGORIES.includes(c.category)) errors.push(`connection.category: один из разделов ${CONNECTION_CATEGORIES.join(', ')}`);
+  const auth = c.auth ?? 'none';
+  if (!['none', 'token', 'oauth'].includes(auth)) errors.push('connection.auth: none, token или oauth');
+
+  // ---- как дойти до сервера: по адресу или программой ----
+  if (c.transport === 'http') {
+    const url = c.url;
+    if (typeof url !== 'string' || !url.trim() || chars(url) > 500) errors.push('connection.url: адрес сервера, до 500 знаков');
+    else {
+      const homeAssistant = url.includes('{HA_URL}');
+      if (homeAssistant && own) errors.push('connection.url: {HA_URL} бывает только в карточках DuoWave');
+      else if (homeAssistant && !url.startsWith('{HA_URL}')) errors.push('connection.url: {HA_URL} стоит в начале адреса');
+      const problem = addressProblem(url.replaceAll('{HA_URL}', 'http://homeassistant.local:8123'), homeAssistant);
+      if (problem) errors.push(`connection.url: ${problem}`);
+    }
+    for (const key of ['command', 'args', 'install']) {
+      if (c[key] !== undefined) errors.push(`connection.${key}: сервер по адресу не запускает программу`);
+    }
+  } else if (c.transport === 'stdio') {
+    if (own) errors.push('connection.transport: программу запускают только карточки DuoWave, в своей ленте только серверы по адресу');
+    if (!CONNECTION_RUNNERS.includes(c.command)) errors.push(`connection.command: ${CONNECTION_RUNNERS.join(' или ')}`);
+    if (c.url !== undefined) errors.push('connection.url: у программы нет адреса');
+    if (auth !== 'none') errors.push('connection.auth: программа берёт ключи из fields, здесь none');
+    const args = c.args ?? [];
+    const argsOk = Array.isArray(args) && args.length <= CONNECTION_LIMITS.args && args.every((arg) => typeof arg === 'string' && arg && chars(arg) <= 300 && !/[\r\n]/.test(arg));
+    if (!argsOk) errors.push(`connection.args: список до ${CONNECTION_LIMITS.args} строк`);
+    const install = c.install;
+    if (!isObject(install)) errors.push('connection.install: {runner, package}, это скачает первый запуск. Пульт говорит это до добавления');
+    else {
+      unknownKeys(install, ['runner', 'package'], 'connection.install', errors);
+      if (install.runner !== c.command) errors.push('connection.install.runner: та же программа, что в command');
+      else if (!pinnedPackage(install.runner, install.package)) {
+        errors.push('connection.install.package: пакет с точной версией (npm: имя@1.2.3, PyPI: имя==1.2.3)');
+      } else if (argsOk && !args.includes(install.package)) {
+        errors.push('connection.args: в них нет пакета из install.package, запуск взял бы другую версию');
+      }
+    }
+    if (Array.isArray(manifest.runs) && manifest.runs.some((run) => run !== 'pc')) {
+      errors.push('runs: программу шлюз запускает только на компьютере, здесь ["pc"]');
+    }
+  } else {
+    errors.push('connection.transport: http (сервер по адресу) или stdio (программа)');
+  }
+
+  // ---- что человек заполняет ----
+  const fields = c.fields ?? [];
+  const fieldNames = new Set();
+  if (!Array.isArray(fields) || fields.length > CONNECTION_LIMITS.fields) errors.push(`connection.fields: список до ${CONNECTION_LIMITS.fields} полей`);
+  else {
+    fields.forEach((field, index) => {
+      const at = `connection.fields[${index}]`;
+      if (!isObject(field)) return errors.push(`${at}: объект {name, title}`);
+      unknownKeys(field, ['name', 'title', 'secret', 'placeholder', 'url'], at, errors);
+      if (c.transport === 'stdio' && !(typeof field.name === 'string' && /^[A-Z_][A-Z0-9_]{0,63}$/.test(field.name))) {
+        errors.push(`${at}.name: имя переменной программы, например TAVILY_API_KEY`);
+      } else if (c.transport === 'http' && !(field.name === 'token' && auth === 'token')) {
+        errors.push(`${at}.name: у сервера по адресу одно поле token, и только при auth token`);
+      } else if (fieldNames.has(field.name)) errors.push(`${at}.name: «${field.name}» повторяется`);
+      else fieldNames.add(field.name);
+      if (typeof field.title !== 'string' || !field.title.trim() || chars(field.title) > CONNECTION_LIMITS.fieldTitleChars) {
+        errors.push(`${at}.title: название поля до ${CONNECTION_LIMITS.fieldTitleChars} знаков`);
+      } else foreignIn(field.title, `${at}.title`, errors);
+      flag(field.secret, `${at}.secret`);
+      if (field.placeholder !== undefined && (typeof field.placeholder !== 'string' || chars(field.placeholder) > 120 || /[\r\n]/.test(field.placeholder))) {
+        errors.push(`${at}.placeholder: одна строка до 120 знаков`);
+      }
+      if (field.url !== undefined) {
+        const homeAssistant = typeof field.url === 'string' && field.url.includes('{HA_URL}');
+        if (homeAssistant && own) errors.push(`${at}.url: {HA_URL} бывает только в карточках DuoWave`);
+        const problem = addressProblem(typeof field.url === 'string' ? field.url.replaceAll('{HA_URL}', 'http://homeassistant.local:8123') : null, homeAssistant);
+        if (problem) errors.push(`${at}.url: ${problem}`);
+      }
+    });
+  }
+  if (auth === 'token' && !fieldNames.has('token')) errors.push('connection.fields: при auth token нужно поле token, в него человек вставит ключ');
+
+  // ---- вход по OAuth: наше приложение у сервиса или «Свой ключ» ----
+  if (c.scopes !== undefined) {
+    const ok = Array.isArray(c.scopes) && c.scopes.length > 0 && c.scopes.length <= 20
+      && c.scopes.every((scope) => typeof scope === 'string' && /^[\x21-\x7e]{1,200}$/.test(scope))
+      && new Set(c.scopes).size === c.scopes.length;
+    if (!ok) errors.push('connection.scopes: от 1 до 20 разных доступов, о которых просит вход, без пробелов, до 200 знаков');
+    if (auth !== 'oauth') errors.push('connection.scopes: только при auth oauth');
+  }
+  if (c.client !== undefined) {
+    if (!isObject(c.client)) errors.push('connection.client: объект {id, exchange, provider}');
+    else {
+      unknownKeys(c.client, ['id', 'exchange', 'provider'], 'connection.client', errors);
+      if (auth !== 'oauth') errors.push('connection.client: только при auth oauth');
+      if (typeof c.client.id !== 'string' || !c.client.id.trim() || Buffer.byteLength(c.client.id) > CONNECTION_LIMITS.clientIdBytes) {
+        errors.push(`connection.client.id: ID нашего приложения у сервиса, до ${CONNECTION_LIMITS.clientIdBytes} байт`);
+      }
+      flag(c.client.exchange, 'connection.client.exchange');
+      const provider = c.client.provider;
+      if ((c.client.exchange === true || provider !== undefined) && !(typeof provider === 'string' && /^[a-z0-9-]{1,32}$/.test(provider))) {
+        errors.push('connection.client.provider: имя сервиса в адресах обмена, строчные латинские буквы, цифры и «-», до 32 знаков');
+      }
+    }
+  }
+  const ownKey = c.ownKey;
+  if (ownKey !== undefined) {
+    if (!isObject(ownKey)) errors.push('connection.ownKey: объект {url, steps, secret}');
+    else {
+      unknownKeys(ownKey, ['url', 'steps', 'secret'], 'connection.ownKey', errors);
+      if (auth !== 'oauth') errors.push('connection.ownKey: «Свой ключ» бывает только при auth oauth');
+      if (typeof ownKey.url !== 'string' || !ownKey.url.startsWith('https://') || addressProblem(ownKey.url)) {
+        errors.push('connection.ownKey.url: адрес https, где человек заводит своё приложение у сервиса');
+      }
+      steps(ownKey.steps ?? [], 'connection.ownKey.steps');
+      if (Array.isArray(ownKey.steps) && ownKey.steps.length === 0) warnings.push('connection.ownKey.steps: шагов нет, человек не узнает, что делать у сервиса');
+      flag(ownKey.secret, 'connection.ownKey.secret');
+    }
+  }
+  flag(c.register, 'connection.register');
+  if (auth === 'oauth' && c.register === false && c.client === undefined && ownKey === undefined) {
+    errors.push('connection: войти нечем. register false, а нет ни client, ни ownKey');
+  }
+
+  // ---- что включено сразу, что долгое, что платное ----
+  if (c.enable !== undefined) {
+    if (!isObject(c.enable)) errors.push('connection.enable: объект {all, readOnly, names}');
+    else {
+      unknownKeys(c.enable, ['all', 'readOnly', 'names'], 'connection.enable', errors);
+      flag(c.enable.all, 'connection.enable.all');
+      flag(c.enable.readOnly, 'connection.enable.readOnly');
+      names(c.enable.names, 'connection.enable.names');
+    }
+  }
+  names(c.long, 'connection.long');
+  names(c.paid, 'connection.paid');
+  flag(c.outside, 'connection.outside');
+  flag(c.webSearch, 'connection.webSearch');
+  if (c.capability !== undefined && !CAPABILITIES.includes(c.capability)) errors.push(`connection.capability: одна из возможностей шлюза (${CAPABILITIES.join(', ')})`);
+  if (c.replaces !== undefined && !(typeof c.replaces === 'string' && /^[a-z0-9][a-z0-9_-]{0,63}$/.test(c.replaces))) {
+    errors.push('connection.replaces: имя старой заготовки, например notion');
+  }
+  if (c.note !== undefined) {
+    if (typeof c.note !== 'string' || !c.note.trim() || chars(c.note) > CONNECTION_LIMITS.noteChars) errors.push(`connection.note: подсказка модели до ${CONNECTION_LIMITS.noteChars} знаков`);
+    else foreignIn(c.note, 'connection.note', errors);
+  }
+  if (c.order !== undefined && !(Number.isInteger(c.order) && c.order >= 0 && c.order <= 0xffffffff)) errors.push('connection.order: целое число от 0');
+  if (c.checked !== undefined) {
+    const date = c.checked?.date;
+    const day = typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(`${date}T00:00:00Z`) : null;
+    const real = day !== null && !Number.isNaN(day.getTime()) && day.toISOString().startsWith(date);
+    if (!isObject(c.checked) || !real || !isSemver(c.checked.gateway)) {
+      errors.push('connection.checked: {date: "2026-12-16", gateway: "0.35.3"}, день и версия шлюза последней проверки руками');
+    } else unknownKeys(c.checked, ['date', 'gateway'], 'connection.checked', errors);
+  }
+  if (c.icon !== undefined) checkConnectionIcon(c.icon, errors);
+
+  // ---- свои тексты карточки на других языках ----
+  const codes = Array.isArray(manifest.languages) ? manifest.languages : [];
+  const locales = c.locales ?? {};
+  if (!isObject(locales)) errors.push('connection.locales: объект, его ключи это коды языков');
+  else {
+    for (const [code, texts] of Object.entries(locales)) {
+      const at = `connection.locales.${code}`;
+      if (!codes.includes(code) || code === codes[0]) {
+        errors.push(`${at}: такого языка нет в languages (первый язык манифеста пишет тексты в самой карточке)`);
+        continue;
+      }
+      if (!isObject(texts)) {
+        errors.push(`${at}: объект {note, fields, steps}`);
+        continue;
+      }
+      unknownKeys(texts, ['note', 'fields', 'steps'], at, errors);
+      if (texts.note !== undefined) {
+        if (c.note === undefined) errors.push(`${at}.note: у карточки нет note`);
+        else if (typeof texts.note !== 'string' || !texts.note.trim() || chars(texts.note) > CONNECTION_LIMITS.noteChars) {
+          errors.push(`${at}.note: до ${CONNECTION_LIMITS.noteChars} знаков`);
+        } else foreignIn(texts.note, `${at}.note`, errors);
+      }
+      if (texts.fields !== undefined) {
+        if (!isObject(texts.fields)) errors.push(`${at}.fields: объект {имя поля: название}`);
+        else {
+          for (const [name, title] of Object.entries(texts.fields)) {
+            if (!fieldNames.has(name)) errors.push(`${at}.fields.${name}: такого поля нет в connection.fields`);
+            else if (typeof title !== 'string' || !title.trim() || chars(title) > CONNECTION_LIMITS.fieldTitleChars) {
+              errors.push(`${at}.fields.${name}: название до ${CONNECTION_LIMITS.fieldTitleChars} знаков`);
+            } else foreignIn(title, `${at}.fields.${name}`, errors);
+          }
+        }
+      }
+      if (texts.steps !== undefined) {
+        if (!isObject(ownKey)) errors.push(`${at}.steps: у карточки нет ownKey`);
+        else {
+          steps(texts.steps, `${at}.steps`);
+          if (Array.isArray(texts.steps) && Array.isArray(ownKey.steps) && texts.steps.length !== ownKey.steps.length) {
+            warnings.push(`${at}.steps: шагов ${texts.steps.length}, а в ownKey.steps ${ownKey.steps.length}`);
+          }
+        }
+      }
+    }
+    for (const code of codes.slice(1)) {
+      const texts = isObject(locales[code]) ? locales[code] : {};
+      const missing = [];
+      if (c.note !== undefined && texts.note === undefined) missing.push('note');
+      if (Array.isArray(fields) && fields.some((field) => isObject(field) && texts.fields?.[field.name] === undefined)) missing.push('fields');
+      if (Array.isArray(ownKey?.steps) && ownKey.steps.length && texts.steps === undefined) missing.push('steps');
+      if (missing.length) {
+        warnings.push(`connection.locales.${code}: нет перевода ${missing.join(', ')}. На этом языке человек увидит их по-английски или на языке манифеста`);
+      }
+    }
+  }
+}
+
+/** Имя скилла по Agent Skills (`plain_name` в agent_skills.rs): строчные латинские буквы, цифры и «-», до 64 знаков. */
+const isSkillName = (name) =>
+  typeof name === 'string' && name.length <= SKILL_LIMITS.nameChars && /^[a-z0-9-]+$/.test(name) && !name.startsWith('-') && !name.endsWith('-');
+
+/** Путь файла в скилле (`plain_path`): простые части без выхода наружу, без скрытых. */
+const isSkillPath = (path) =>
+  path.length <= SKILL_LIMITS.pathChars &&
+  path.split('/').every((part) => part && part !== '.' && part !== '..' && !part.startsWith('.') && /^[A-Za-z0-9._-]+$/.test(part));
+
+/** Текст файла в UTF-8 или null. BOM остаётся в тексте, как у шлюза: с ним front matter не прочтётся и там. */
+function utf8(buf) {
+  try {
+    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(buf);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Поля front matter у SKILL.md, как их читает шлюз (`front_matter` в agent_skills.rs): `ключ: значение` до второй
+ * строки «---», вложенные под ключом без значения идут как `ключ.вложенный`. Пустой Map, если front matter нет.
+ */
+export function frontMatter(text) {
+  const fields = new Map();
+  const rest = text.startsWith('---\n') ? text.slice(4) : text.startsWith('---\r\n') ? text.slice(5) : null;
+  if (rest === null) return fields;
+  let block = null;
+  for (const line of rest.split('\n').map((part) => part.replace(/\r$/, ''))) {
+    if (line.trimEnd() === '---') break;
+    const nested = line.startsWith(' ') || line.startsWith('\t');
+    const plain = line.trim();
+    const colon = plain.indexOf(':');
+    if (colon === -1) continue;
+    const key = plain.slice(0, colon).trim();
+    const value = plain.slice(colon + 1).trim().replace(/^"+|"+$/g, '');
+    if (nested) {
+      if (block !== null) fields.set(`${block}.${key}`, value);
+    } else if (!value) block = key;
+    else {
+      block = null;
+      fields.set(key, value);
+    }
+  }
+  return fields;
+}
+
+/** Текст SKILL.md после front matter (`body_of` в agent_skills.rs). */
+function skillBody(text) {
+  if (!text.startsWith('---\n')) return text;
+  const rest = text.slice(4);
+  const end = rest.indexOf('\n---');
+  return end === -1 ? text : rest.slice(end + 4).replace(/^[\r\n]+/, '');
+}
+
+/** Что не так с файлом набора (путь в пакете), или null. В наборе только текст: скиллы и файлы SET_FILES рядом. */
+function setFileProblem(path) {
+  const parts = path.split('/');
+  if (parts.length === 1) return SET_FILES.includes(path) ? null : `рядом с папкой skills/ в наборе только ${SET_FILES.join(', ')}`;
+  if (parts[0] === 'commands') return 'команды кладут скиллами в skills/<имя>/SKILL.md';
+  if (SET_REFUSED_FOLDERS.includes(parts[0])) return `${parts[0]}/ в набор не идёт, в наборе только скиллы, и они только текст`;
+  // Its icon (`icon`, WebP or PNG, checked as any icon) beside the skills, as the hub allows (sets/mod.rs).
+  if (parts[0] === 'assets') return parts.length === 2 && /\.(webp|png)$/.test(parts[1]) ? null : 'в assets/ набора только его значок, WebP или PNG';
+  if (parts[0] !== 'skills') return `в наборе только папки skills/ и assets/ и файлы ${SET_FILES.join(', ')}`;
+  if (parts.length === 2) return 'у скилла своя папка skills/<имя>/';
+  if (!SET_TEXT_EXTENSIONS.includes(extname(path).toLowerCase())) return `в скилле только текст (${SET_TEXT_EXTENSIONS.join(' ')})`;
+  return null;
+}
+
+/**
+ * Набор (docs/plans/connections.md шлюза, §4): скиллы для агентов дома, приложения, которые он поставит, и разделы
+ * «Работает с» с карточками, которые к ним подходят. Те же правила, что у шлюза (`SetList::check` и `check` в
+ * sets/mod.rs, `check_package` в agent_skills.rs): каждый скилл в своей папке skills/<имя>/, в его SKILL.md то же
+ * имя, что у папки, и короткое описание. Вернёт имена и описания скиллов, сборка кладёт их в ленту (`set.skillTexts`).
+ */
+export function checkSet(manifest, files, errors) {
+  const folders = new Map();
+  for (const file of files) {
+    const parts = file.path.split('/');
+    if (parts[0] !== 'skills' || parts.length < 3) continue;
+    if (!folders.has(parts[1])) folders.set(parts[1], []);
+    folders.get(parts[1]).push({ ...file, inside: parts.slice(2).join('/') });
+  }
+  const texts = new Map();
+  for (const [name, inside] of folders) {
+    const at = `skills/${name}`;
+    if (!isSkillName(name)) {
+      errors.push(`${at}: имя папки скилла из строчных латинских букв, цифр и «-», до ${SKILL_LIMITS.nameChars} знаков`);
+      continue;
+    }
+    if (inside.length > SKILL_LIMITS.files) errors.push(`${at}: файлов ${inside.length}, в скилле не больше ${SKILL_LIMITS.files}`);
+    const bytes = inside.reduce((sum, file) => sum + file.size, 0);
+    if (bytes > SKILL_LIMITS.bytes) errors.push(`${at}: ${(bytes / 1024).toFixed(0)} КБ, в скилле не больше ${SKILL_LIMITS.bytes / 1024} КБ`);
+    for (const file of inside) {
+      if (!isSkillPath(file.inside)) errors.push(`${at}/${file.inside}: в пути скилла только латинские буквы, цифры, «.», «_» и «-», до ${SKILL_LIMITS.pathChars} знаков`);
+      else if (utf8(readFileSync(file.abs)) === null) errors.push(`${at}/${file.inside}: не текст в UTF-8`);
+    }
+    const skill = inside.find((file) => file.inside === 'SKILL.md');
+    if (!skill) {
+      errors.push(`${at}: нет SKILL.md`);
+      continue;
+    }
+    const text = utf8(readFileSync(skill.abs));
+    if (text === null) continue;
+    if (!text.startsWith('---\n') && !text.startsWith('---\r\n')) {
+      errors.push(`${at}/SKILL.md: в начале front matter: строка «---», name, description и снова «---»`);
+      continue;
+    }
+    const fields = frontMatter(text);
+    const named = fields.get('name') ?? '';
+    const description = (fields.get('description') ?? '').trim();
+    if (named !== name) errors.push(`${at}/SKILL.md: name «${named}», а папка называется ${name}. У скилла и папки одно имя`);
+    if (!description || chars(description) > SKILL_LIMITS.descriptionChars) {
+      errors.push(`${at}/SKILL.md: description от 1 до ${SKILL_LIMITS.descriptionChars} знаков (сейчас ${chars(description)})`);
+    }
+    if (!skillBody(text).trim()) errors.push(`${at}/SKILL.md: после front matter нет текста`);
+    // The whole of what the skill is for, when its SKILL.md opens with «**When to use:**» (the 60 signs of description
+    // cut it): MagicPlace shows it when a person opens the skill's row.
+    const about = skillBody(text).match(/^\*\*When to use:\*\*\s*(.+)$/m)?.[1]?.trim();
+    texts.set(name, about && chars(about) <= SKILL_LIMITS.aboutChars ? { name, description, about } : { name, description });
+  }
+
+  const s = manifest.set;
+  if (!isObject(s)) {
+    errors.push('set: объект {skills, apps, worksWith}');
+    return [...texts.values()];
+  }
+  const extra = Object.keys(s).filter((key) => !SET_KEYS.includes(key));
+  if (extra.length) {
+    const why = extra.includes('skillTexts') ? '. skillTexts сборка пишет сама из SKILL.md' : '';
+    errors.push(`set: шлюз не знает ${extra.length === 1 ? 'поля' : 'полей'} ${extra.join(', ')}${why}`);
+  }
+  const listed = s.skills;
+  if (!Array.isArray(listed) || listed.length === 0 || listed.length > SET_LIMITS.skills || !listed.every(isSkillName)) {
+    errors.push(`set.skills: имена скиллов набора, от 1 до ${SET_LIMITS.skills}, они же имена папок в skills/`);
+  } else {
+    if (new Set(listed).size !== listed.length) errors.push('set.skills: повторы');
+    const missing = listed.filter((name) => !folders.has(name));
+    const unnamed = [...folders.keys()].filter((name) => !listed.includes(name));
+    if (missing.length) errors.push(`set.skills: нет ${missing.length === 1 ? 'папки' : 'папок'} ${missing.map((name) => `skills/${name}`).join(', ')}`);
+    if (unnamed.length) errors.push(`set.skills: не ${unnamed.length === 1 ? 'названа папка' : 'названы папки'} ${unnamed.map((name) => `skills/${name}`).join(', ')}`);
+  }
+  const ids = (value, max, at, what) => {
+    if (value === undefined) return;
+    if (!Array.isArray(value) || value.length > max || !value.every(isRandomPackageId)) errors.push(`${at}: до ${max} id ${what} вида p-1a2b3c4d5e6f`);
+    else if (new Set(value).size !== value.length) errors.push(`${at}: повторы`);
+  };
+  ids(s.apps, SET_LIMITS.apps, 'set.apps', 'приложений из каталога');
+  if (s.worksWith !== undefined) {
+    if (!Array.isArray(s.worksWith) || s.worksWith.length > SET_LIMITS.worksWith) errors.push(`set.worksWith: до ${SET_LIMITS.worksWith} разделов`);
+    else {
+      const seen = new Set();
+      s.worksWith.forEach((works, index) => {
+        const at = `set.worksWith[${index}]`;
+        if (!isObject(works)) return errors.push(`${at}: объект {category, cards}`);
+        unknownKeys(works, ['category', 'cards'], at, errors);
+        if (!CONNECTION_CATEGORIES.includes(works.category)) errors.push(`${at}.category: один из разделов ${CONNECTION_CATEGORIES.join(', ')}`);
+        else if (seen.has(works.category)) errors.push(`${at}.category: раздел ${works.category} уже есть выше`);
+        else seen.add(works.category);
+        ids(works.cards, SET_LIMITS.cards, `${at}.cards`, 'карточек подключений');
+      });
+    }
+  }
+  // Слова вроде «~~project tracker» в тексте скиллов и раздел, который они значат (`connectors` в sets/mod.rs).
+  if (s.connectors !== undefined) {
+    if (!Array.isArray(s.connectors) || s.connectors.length > SET_LIMITS.connectors) errors.push(`set.connectors: до ${SET_LIMITS.connectors} слов`);
+    else {
+      s.connectors.forEach((connector, index) => {
+        const at = `set.connectors[${index}]`;
+        if (!isObject(connector)) return errors.push(`${at}: объект {placeholder, category}`);
+        unknownKeys(connector, ['placeholder', 'category'], at, errors);
+        const words = typeof connector.placeholder === 'string' && connector.placeholder.startsWith('~~') ? connector.placeholder.slice(2) : '';
+        if (!words.trim() || Buffer.byteLength(words) > 40 || !/^[\p{L}\p{N} &/-]+$/u.test(words)) {
+          errors.push(`${at}.placeholder: «~~» и слова до 40 байт, например «~~project tracker»`);
+        }
+        if (!CONNECTION_CATEGORIES.includes(connector.category)) errors.push(`${at}.category: один из разделов ${CONNECTION_CATEGORIES.join(', ')}`);
+      });
+    }
+  }
+  // Свои серверы плагина: в каталоге только адрес https. Программу (`command`) ставят лишь карточки DuoWave.
+  if (s.servers !== undefined) {
+    if (!Array.isArray(s.servers) || s.servers.length > SET_LIMITS.servers) errors.push(`set.servers: до ${SET_LIMITS.servers} серверов`);
+    else {
+      const names = new Set();
+      s.servers.forEach((server, index) => {
+        const at = `set.servers[${index}]`;
+        if (!isObject(server)) return errors.push(`${at}: объект {name, url}`);
+        unknownKeys(server, ['name', 'url'], at, errors);
+        const name = typeof server.name === 'string' ? server.name.trim() : '';
+        if (!name || chars(name) > 64 || /\p{Cc}/u.test(name)) errors.push(`${at}.name: имя сервера, одна строка до 64 знаков`);
+        else if (names.has(name)) errors.push(`${at}.name: «${name}» уже есть выше`);
+        else names.add(name);
+        let url = null;
+        try {
+          url = typeof server.url === 'string' && server.url.length <= 500 ? new URL(server.url) : null;
+        } catch {
+          url = null;
+        }
+        if (!url || url.protocol !== 'https:' || url.username || url.password) errors.push(`${at}.url: адрес https до 500 знаков, без логина и пароля`);
+      });
+    }
+  }
+  return Array.isArray(listed) ? listed.filter((name) => texts.has(name)).map((name) => texts.get(name)) : [...texts.values()];
+}
+
+/**
+ * Связи наборов внутри ленты: приложение набора из этой ленты должно быть приложением или плагином, карточка из
+ * «Работает с» карточкой подключения. Id других лент и встроенных карточек шлюза каталог не видит и не судит.
+ */
+export function checkLinks(results) {
+  const kinds = new Map(results.filter((r) => r.manifest).map((r) => [r.manifest.id, r.kind]));
+  for (const r of results) {
+    const s = r.kind === 'set' && isObject(r.manifest?.set) ? r.manifest.set : null;
+    if (!s) continue;
+    for (const id of Array.isArray(s.apps) ? s.apps : []) {
+      const kind = kinds.get(id);
+      if (kind !== undefined && kind !== 'app' && kind !== 'plugin') r.errors.push(`set.apps: ${id} в этой ленте не приложение, его вид ${kind}`);
+    }
+    for (const works of Array.isArray(s.worksWith) ? s.worksWith : []) {
+      for (const id of Array.isArray(works?.cards) ? works.cards : []) {
+        const kind = kinds.get(id);
+        if (kind !== undefined && kind !== 'connection') r.errors.push(`set.worksWith: ${id} в этой ленте не карточка подключения, его вид ${kind}`);
+      }
+    }
+  }
+  return results;
 }
 
 // ---- код: правила манифеста шлюза (gateway/src/plugins/manifest.rs) ----
@@ -1202,6 +1872,12 @@ function checkCode(m, kind, files, result, foreign) {
   const runs = Array.isArray(m.runs) ? m.runs : [];
   if (runtime === 'node' && runs.some((run) => PLACEMENTS.includes(run) && run !== 'pc')) {
     errors.push('runs: Node есть только у шлюза на компьютере — у приложения на Node только pc');
+  }
+  if (m.covers !== undefined) {
+    const kinds = CONNECTION_CATEGORIES.filter((kind) => kind !== 'other');
+    if (!Array.isArray(m.covers) || m.covers.length > 4 || !m.covers.every((kind) => kinds.includes(kind))) {
+      errors.push(`covers: до 4 разделов подключений (${kinds.join(', ')}): что делает приложение`);
+    }
   }
   if (m.dataVersion !== undefined && m.dataVersion !== null && !(Number.isInteger(m.dataVersion) && m.dataVersion >= 0 && m.dataVersion <= 0xffffffff)) {
     errors.push('dataVersion: целое число — вид данных, который хранит плагин');
@@ -1708,7 +2384,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.error(`нет папки: ${missing.join(', ')}`);
     process.exit(2);
   }
-  const ok = report(dirs.map(checkPackage));
+  const ok = report(checkLinks(dirs.map(checkPackage)));
   console.log(ok ? 'Пакеты в порядке.' : 'Есть ошибки — в каталог такие пакеты не попадут.');
   process.exit(ok ? 0 : 1);
 }

@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-9fc5ed6e2d2a",
+  "version": "1.2.0",
+  "api": "^1",
+  "title": "Маркетинг",
+  "description": "Тексты, кампании и отчёты по каналам. Помогает держать единый голос бренда и следить за конкурентами. Скиллы Anthropic для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Marketing",
+      "description": "Create content, plan campaigns, and analyze performance across marketing channels. Maintain brand voice consistency, track competitors, and report on what's working."
+    },
+    "de": {
+      "title": "Marketing",
+      "description": "Inhalte erstellen, Kampagnen planen und Ergebnisse in allen Marketingkanälen auswerten. Den Ton der Marke einheitlich halten, Wettbewerber beobachten und berichten, was funktioniert."
+    },
+    "es": {
+      "title": "Marketing",
+      "description": "Crea contenido, planifica campañas y analiza los resultados en todos los canales de marketing. Mantén una voz de marca coherente, sigue a la competencia e informa de lo que funciona."
+    },
+    "fr": {
+      "title": "Marketing",
+      "description": "Créez du contenu, planifiez des campagnes et analysez les résultats sur tous les canaux marketing. Gardez une voix de marque cohérente, suivez la concurrence et faites le point sur ce qui marche."
+    },
+    "pt": {
+      "title": "Marketing",
+      "description": "Crie conteúdo, planeje campanhas e analise os resultados em todos os canais de marketing. Mantenha a voz da marca consistente, acompanhe a concorrência e mostre o que está funcionando."
+    },
+    "uk": {
+      "title": "Маркетинг",
+      "description": "Створюйте контент, плануйте кампанії та аналізуйте результати в маркетингових каналах. Зберігайте єдиний голос бренду, стежте за конкурентами й звітуйте про те, що працює."
+    },
+    "tr": {
+      "title": "Pazarlama",
+      "description": "İçerik üretin, kampanyalar planlayın ve pazarlama kanallarındaki performansı analiz edin. Marka dilinizi tutarlı tutun, rakipleri takip edin ve neyin işe yaradığını raporlayın."
+    },
+    "bn": {
+      "title": "মার্কেটিং",
+      "description": "কনটেন্ট তৈরি করুন, ক্যাম্পেইনের পরিকল্পনা করুন আর মার্কেটিংয়ের সব চ্যানেলে ফলাফল বিশ্লেষণ করুন। ব্র্যান্ডের সুর একই রাখুন, প্রতিযোগীদের ওপর নজর রাখুন এবং কী কাজ করছে তার রিপোর্ট দিন।"
+    },
+    "hi": {
+      "title": "मार्केटिंग",
+      "description": "कंटेंट बनाएँ, कैंपेन की योजना बनाएँ और मार्केटिंग के सभी चैनलों पर नतीजों का विश्लेषण करें। ब्रांड की आवाज़ एक जैसी रखें, प्रतिस्पर्धियों पर नज़र रखें और बताएँ कि क्या काम कर रहा है।"
+    },
+    "id": {
+      "title": "Pemasaran",
+      "description": "Buat konten, rencanakan kampanye, dan analisis kinerja di berbagai kanal pemasaran. Jaga konsistensi suara merek, pantau pesaing, dan laporkan apa yang berhasil."
+    },
+    "tl": {
+      "title": "Marketing",
+      "description": "Gumawa ng content, magplano ng mga campaign, at suriin ang resulta sa iba't ibang marketing channel. Panatilihing pare-pareho ang boses ng brand, bantayan ang mga kakumpitensya, at mag-ulat kung ano ang gumagana."
+    },
+    "ur": {
+      "title": "مارکیٹنگ",
+      "description": "کنٹینٹ بنائیں، کیمپینز کی منصوبہ بندی کریں اور مارکیٹنگ کے تمام چینلز پر نتائج کا تجزیہ کریں۔ برانڈ کا لہجہ ایک جیسا رکھیں، حریفوں پر نظر رکھیں اور بتائیں کہ کیا کام کر رہا ہے۔"
+    },
+    "vi": {
+      "title": "Tiếp thị",
+      "description": "Tạo nội dung, lên kế hoạch chiến dịch và phân tích hiệu quả trên các kênh tiếp thị. Giữ giọng điệu thương hiệu nhất quán, theo dõi đối thủ và báo cáo những gì đang hiệu quả."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Anthropic"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "connectors": [
+      {
+        "category": "chat",
+        "placeholder": "~~chat"
+      },
+      {
+        "category": "design",
+        "placeholder": "~~design"
+      },
+      {
+        "category": "other",
+        "placeholder": "~~marketing automation"
+      },
+      {
+        "category": "other",
+        "placeholder": "~~product analytics"
+      },
+      {
+        "category": "notes",
+        "placeholder": "~~knowledge base"
+      },
+      {
+        "category": "search",
+        "placeholder": "~~SEO"
+      },
+      {
+        "category": "mail",
+        "placeholder": "~~email marketing"
+      },
+      {
+        "category": "other",
+        "placeholder": "~~marketing analytics"
+      }
+    ],
+    "servers": [
+      {
+        "name": "ahrefs",
+        "url": "https://api.ahrefs.com/mcp/mcp"
+      },
+      {
+        "name": "amplitude",
+        "url": "https://mcp.amplitude.com/mcp"
+      },
+      {
+        "name": "amplitude-eu",
+        "url": "https://mcp.eu.amplitude.com/mcp"
+      },
+      {
+        "name": "figma",
+        "url": "https://mcp.figma.com/mcp"
+      },
+      {
+        "name": "klaviyo",
+        "url": "https://mcp.klaviyo.com/mcp"
+      },
+      {
+        "name": "similarweb",
+        "url": "https://mcp.similarweb.com"
+      },
+      {
+        "name": "supermetrics",
+        "url": "https://mcp.supermetrics.com/mcp"
+      }
+    ],
+    "skills": [
+      "brand-review",
+      "campaign-plan",
+      "competitive-brief",
+      "content-creation",
+      "draft-content",
+      "email-sequence",
+      "performance-report",
+      "seo-audit"
+    ],
+    "worksWith": [
+      {
+        "cards": [
+          "p-425becf4b6aa"
+        ],
+        "category": "chat"
+      },
+      {
+        "cards": [
+          "p-e71823dd6709"
+        ],
+        "category": "design"
+      },
+      {
+        "cards": [
+          "p-1619444c0c30"
+        ],
+        "category": "notes"
+      },
+      {
+        "cards": [],
+        "category": "search"
+      },
+      {
+        "cards": [
+          "p-b82ed41cc757"
+        ],
+        "category": "mail"
+      },
+      {
+        "cards": [
+          "p-192ff2419059"
+        ],
+        "category": "calendar"
+      },
+      {
+        "cards": [
+          "p-d6e87415c902"
+        ],
+        "category": "sales"
+      }
+    ]
+  },
+  "imported": {
+    "commit": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+    "from": "github",
+    "path": "marketing",
+    "repo": "anthropics/knowledge-work-plugins"
+  }
+}

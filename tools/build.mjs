@@ -25,6 +25,8 @@
 // пакеты чужих лент, которые мы посмотрели и рекомендуем: адрес ленты (или без него), id и sha256 архива (поле `recommends` ленты).
 // Для MagicPlace (docs/plans/magicplace.md шлюза) у пакета ещё `faces` (лица приложения — из манифеста), `addedAt`
 // (первый коммит его manifest.json — нужна вся история git) и `downloads` (что он скачает сам — из манифеста).
+// Карточка подключения несёт в ленте всё своё поле `connection`, набор несёт `set` и имена с описаниями своих скиллов
+// (`skillTexts`, из их SKILL.md): MagicPlace показывает их до установки (docs/plans/connections.md шлюза, §1 и §4).
 
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -35,6 +37,8 @@ import {
   ENGINES,
   SIGNED_KINDS,
   CODE_LIMITS,
+  CONNECTIONS_GATEWAY,
+  checkLinks,
   checkPackage,
   codeMinGateway,
   compareSemver,
@@ -55,7 +59,14 @@ const FORMAT = 1;
  * которого старый шлюз не поймёт, — поднять здесь или в манифесте до версии, где они появились. У кода — нижняя граница
  * `codeMinGateway` в check.mjs: ниже её лента не опустит, что бы ни сказал манифест.
  */
-const DEFAULT_MIN_GATEWAY = { character: '0.1.0', theme: '0.1.0', agent: '0.15.0' };
+const DEFAULT_MIN_GATEWAY = {
+  character: '0.1.0',
+  theme: '0.1.0',
+  agent: '0.15.0',
+  // Карточки подключений и наборы шлюз читает с 0.37.0 (CONNECTIONS_GATEWAY в check.mjs), ниже лента не опустит.
+  connection: CONNECTIONS_GATEWAY,
+  set: CONNECTIONS_GATEWAY,
+};
 /** Архив больше — установщик шлюза откажет. */
 const MAX_ARCHIVE_BYTES = 16 * 1024 * 1024;
 
@@ -360,9 +371,11 @@ function main() {
     fail(error.message);
   }
   // Скрытые не проверяются и не собираются: в ленте от них остаётся только id.
-  const results = packageDirs(args.src)
-    .filter((dir) => !config.hidden.includes(dir.split(sep).pop()))
-    .map(checkPackage);
+  const results = checkLinks(
+    packageDirs(args.src)
+      .filter((dir) => !config.hidden.includes(dir.split(sep).pop()))
+      .map(checkPackage),
+  );
   if (results.length === 0 && config.hidden.length === 0 && !args.allowEmpty) {
     fail(`в ${args.src} нет ни одного пакета (пустая лента — --allow-empty)`);
   }
@@ -493,6 +506,7 @@ function main() {
 
     let minGateway = m.minGateway ?? DEFAULT_MIN_GATEWAY[m.kind];
     if (r.code && (!minGateway || compareSemver(minGateway, codeMinGateway(m)) < 0)) minGateway = codeMinGateway(m);
+    if ((m.kind === 'connection' || m.kind === 'set') && compareSemver(minGateway, CONNECTIONS_GATEWAY) < 0) minGateway = CONNECTIONS_GATEWAY;
     const faces = facesOf(r);
     const addedAt = addedAtOf(args.src, m.id);
     const downloads = downloadsOf(m);
@@ -557,6 +571,10 @@ function main() {
       // Карточка агента (шлюз 0.15.0): что поставить, как запустить по ACP, как войти, условия — MagicPlace показывает
       // их до установки.
       ...(m.kind === 'agent' ? { agent: agentOf(m) } : {}),
+      // Карточка подключения (шлюз 0.37.0): адрес сервера, вход, что включено сразу, знак. Шлюз читает её из ленты, не
+      // скачивая архив. Набор: его список и имена с описаниями скиллов из их SKILL.md.
+      ...(m.kind === 'connection' ? { connection: m.connection } : {}),
+      ...(m.kind === 'set' ? { set: { ...m.set, skillTexts: r.skillTexts ?? [] } } : {}),
       // Откуда до приложения достучаться (reach.json apps; шлюз с «Выходом в интернет», старые поле пропускают).
       ...(appReach(reach, m.id) ? { reach: appReach(reach, m.id) } : {}),
     });
@@ -599,6 +617,16 @@ function main() {
       const rights = p.permissions.length ? `права: ${p.permissions.join(', ')}` : 'без прав';
       console.log(`  ${archive(p)}  ${whatOf({ manifest: p, runtime: p.runtime })}, память до ${p.budget.memoryMb} МБ, ${rights}`);
       for (const [platform, a] of Object.entries(p.platforms ?? {})) console.log(`    ${platform}: ${archive(a)}`);
+      continue;
+    }
+    if (p.kind === 'connection') {
+      const where = p.connection.url ?? `${p.connection.command} ${p.connection.install?.package ?? ''}`.trim();
+      console.log(`  ${archive(p)}  карточка подключения, ${p.connection.category}: ${where}`);
+      continue;
+    }
+    if (p.kind === 'set') {
+      const apps = p.set.apps?.length ? `, ${plural(p.set.apps.length, ['приложение', 'приложения', 'приложений'])}` : '';
+      console.log(`  ${archive(p)}  набор: ${plural(p.set.skills.length, ['скилл', 'скилла', 'скиллов'])}${apps}`);
       continue;
     }
     const needs = p.needs.length ? `нужна модель: ${p.needs.map((n) => n.title ?? n.id).join(' или ')}` : 'без моделей';

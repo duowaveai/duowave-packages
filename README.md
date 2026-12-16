@@ -2,7 +2,8 @@
 
 > Как сделать своего персонажа — коротко, с примерами: [docs/character.md](docs/character.md).
 
-Общий каталог пакетов для голосового шлюза DuoWave: персонажи, приложения и плагины, со временем — темы пульта. Вид
+Общий каталог пакетов для голосового шлюза DuoWave: персонажи, приложения и плагины, карточки подключений и наборы,
+а со временем и темы пульта. Вид
 пакета — поле `kind`; в каталоге только то, что проверено нами (`verified`). Пакеты с кодом — приложения и плагины —
 идут только в подписанную ленту (ниже, «Приложения» и «Подпись»).
 
@@ -27,6 +28,7 @@ tools/
   avatars.mjs             art/<id>.svg → packages/<id>/assets/avatar.webp
   design.py               голоса по описанию (OmniVoice) → снимки и фразы в пакет
   pin.mjs                 рекомендовать пакет чужой ленты: хеш его архива → feed.config.json
+  connection-icons.mjs    знаки карточек подключений из закреплённых библиотек → connection.icon в манифестах
 site/                     страница каталога (HTML, CSS, JS без фреймворков); сборка кладёт её в dist/
 dist/                     результат сборки, в git не хранится
 work/                     черновики голосов (варианты, отпечатки), архивы из tools/pin.mjs; в git не хранится
@@ -167,8 +169,8 @@ forma, который пакет везёт собранным в WASM (`engine/
 пересобрать — `SOURCE.md`; новая версия forma — `tools/update.sh <тег>` в пакете (сборка, сверка с npm, тесты и набор
 из 15 моделей); тесты — `node tests/run.mjs`. План — `docs/plans/models-3d.md` в репозитории шлюза.
 
-Значок приложения, плагина или карточки агента (`art/<id>.svg`: у Junie, Codex CLI, OpenCode, AirPlay и YouTube — знаки их владельцев из LobeHub Icons, MIT, и
-Simple Icons, CC0, на тёмной стеклянной плитке; у Factory Droid — свой знак; пути в SVG — с пробелами между числами,
+Значок приложения, плагина, набора или карточки агента (`art/<id>.svg`: у Junie, Codex CLI, OpenCode, AirPlay и YouTube — знаки их владельцев из LobeHub Icons, MIT, и
+Simple Icons, CC0, на тёмной стеклянной плитке; у Factory Droid и четырёх наборов Anthropic — свои знаки; пути в SVG — с пробелами между числами,
 иначе ImageMagick (MSVG) их не читает) — `"icon": "avatar.webp"` в манифесте: квадратная WebP или PNG в `assets/` (128–1024
 точек, до 256 КБ). Сборка кладёт её превью пакета (`preview.image`) — MagicPlace показывает её на карточке, а стол
 пульта — на ярлыке. Без значка — цветная плитка с первой буквой.
@@ -183,6 +185,100 @@ Simple Icons, CC0, на тёмной стеклянной плитке; у Facto
 «собирает компьютер» у приложения, которое работает только на компьютере (`runs: ["pc"]`, все приложения на Node):
 работу делает компьютер, а не колонка. Данные для неё — в записи ленты: `runtime`, `runs`, `budget`, `permissions`;
 саму страницу рисуют пульт шлюза и сайт каталога (этап 9 плана «Ленты» в шлюзе — `docs/plans/feed.md`).
+
+## Подключения и наборы
+
+Замысел и формат описаны в `docs/plans/connections.md` шлюза, §1, §2, §4 и §9. Шлюз читает оба вида с 0.35.3,
+сборка ставит им такой `minGateway`. Это данные без кода, они идут и в неподписанную ленту.
+
+**Карточка подключения** (`kind: "connection"`) это готовое подключение к серверу MCP, записанное данными. В пакете
+только `manifest.json`, всё о сервере лежит в его поле `connection`. Сборка кладёт это поле в ленту целиком, и шлюз
+читает карточку прямо из ленты, архив ему не нужен.
+
+```
+packages/<id>/
+  manifest.json   kind: connection, api: "^1", languages, locales.<код> {title, description}, connection
+```
+
+- `connection`: `brand`, `category` (один из 14 разделов: tasks, notes, mail, calendar, files, chat, design, code,
+  sales, meetings, search, home, music, other), `transport` (`http` или `stdio`), `url`, `auth` (`none`, `token`,
+  `oauth`), `enable` (что включено сразу), `outside`. Для «Своего ключа» ещё `register: false` и `ownKey`: где
+  человек заводит своё приложение у сервиса, до 8 шагов по 300 знаков и нужен ли секрет. Шаги и другие тексты на
+  других языках лежат в `connection.locales`.
+- Правила те же, что у шлюза (`Card::check` в `mcp_cards.rs`), их повторяет `tools/check.mjs` и проверяет строже:
+  полей только те, что шлюз читает, раздел обязателен, адрес https, программа закреплена по версии.
+- Своя лента (`feed.config.json` с `own`) не несёт `client`, `replaces`, `capability`, `{HA_URL}` и программ
+  (`stdio`): из своих источников шлюз их не берёт.
+- Знак (`connection.icon`) пишет `tools/connection-icons.mjs`: по `connection.brand` он берёт контур и цвет бренда из
+  Simple Icons 16.36.0 или LobeHub Icons 1.102.0 (таблица `MARKS` в скрипте); Slack, Canva и monday.com Simple Icons
+  убрал, их знаки из наборов Iconify CoreUI Brands 1.2.3 и Logos 1.2.21 (CC0). Цвет бренда остаётся для темы, где он
+  даёт на значке строки пульта не меньше 3:1, иначе пульт рисует знак цветом текста. Бренда нет в библиотеках: знака
+  нет, и пульт показывает первую букву названия.
+
+```bash
+node tools/connection-icons.mjs --cache work/icons   # записать знаки, скачанное держать в work/icons
+node tools/connection-icons.mjs --check              # сверить знаки с библиотеками и ничего не писать (CI)
+```
+
+Первые карточки. Перед выпуском каждую проверяют руками на пробном хабе, тогда у неё появляется `checked`.
+
+| id пакета | Сервис | Раздел | Вход |
+|---|---|---|---|
+| `p-2d5b61016f21` | Linear | tasks | аккаунтом сервиса |
+| `p-aad291fb278a` | Jira и Confluence (Atlassian) | tasks | аккаунтом сервиса |
+| `p-34b10ff87781` | Supabase | code | аккаунтом сервиса |
+| `p-2ee41c2836f6` | monday.com | tasks | аккаунтом сервиса |
+| `p-02ef1e1af8ea` | ClickUp | tasks | аккаунтом сервиса |
+| `p-425becf4b6aa` | Slack | chat | свой ключ |
+| `p-d6e87415c902` | HubSpot | sales | свой ключ |
+| `p-5fce898df8a8` | Asana | tasks | свой ключ |
+| `p-e71823dd6709` | Canva | design | свой ключ |
+| `p-b82ed41cc757` | Gmail | mail | свой ключ |
+| `p-192ff2419059` | Google Календарь | calendar | свой ключ |
+| `p-41de51cc31d8` | Google Диск | files | свой ключ |
+
+**Набор** (`kind: "set"`) несёт скиллы для агентов дома, называет приложения, которые он поставит, и разделы
+«Работает с» с подходящими карточками.
+
+```
+packages/<id>/
+  manifest.json               kind: set, set: {skills, apps, worksWith, connectors, servers}
+  skills/<имя>/SKILL.md       скилл: front matter с name, как у папки, и description до 60 знаков
+  skills/<имя>/…              его файлы, только текст: .md .txt .csv .json .yaml .yml .tsv
+  CONNECTORS.md, README.md, LICENSE, NOTICE   если они есть у источника (LICENSE и NOTICE бывают и .md, .txt)
+```
+
+- `skills` называет все папки в `skills/`, от 1 до 64. `apps` до 16 id приложений, `worksWith` до 14 разделов, в
+  каждом до 16 id карточек. `connectors` связывает слова вроде `~~project tracker` в тексте скиллов с разделом.
+- `servers` до 24 серверов `{name, url}`, которых нет ни в одной карточке (из `.mcp.json` плагина Claude). Шлюз
+  предлагает их «Своим сервером», человек видит каждый и добавляет или нет. В каталоге только адреса https, программ
+  в наборе нет.
+- Кода в наборе нет: `hooks/`, `agents/`, `scripts/` и любые другие файлы проверка не пропускает. Скилл проходит те же
+  правила, что у шлюза (`check_package` в `agent_skills.rs`): до 40 файлов и 512 КБ, пути из латинских букв и цифр.
+- Если приложение или карточка набора есть в этой же ленте, проверка смотрит, что это приложение и карточка.
+- В ленту сборка кладёт `set` и `skillTexts`: имена и описания скиллов из их SKILL.md, чтобы MagicPlace показал их
+  до установки.
+
+Набор из плагина Claude делает команда шлюза `duowave set-from-plugin`: она читает плагин так же, как его читает
+импорт в хабе, сервер плагина становится подходящей карточкой (из `--cards` и встроенных), остальные идут в `servers`.
+Плагин без лицензии с текстом она не берёт. В NOTICE набора она пишет, откуда он и что DuoWave в нём изменил.
+Название и описание по-русски ставят руками, английские остаются в `locales.en`. Чужие работы в каталоге перечислены в
+`THIRD_PARTY.md`.
+
+```bash
+duowave set-from-plugin <папка плагина> <папка набора> --id p-<12 hex> --cards cards.json \
+  --repo anthropics/knowledge-work-plugins --path sales --commit <sha>
+```
+
+Первые наборы: скиллы плагинов Anthropic из
+[knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins), Apache-2.0, коммит `f25a35d97b8f`.
+
+| id пакета | Набор | Скиллов | Работает с | Своих серверов |
+|---|---|---|---|---|
+| `p-47ddd6c34de5` | Продуктивность | 4 | chat, mail, calendar, notes, tasks, files | 0 |
+| `p-50a170732939` | Управление продуктом | 9 | calendar, chat, search, design, mail, notes, meetings, tasks | 7 |
+| `p-9fc5ed6e2d2a` | Маркетинг | 8 | chat, design, notes, search, mail, calendar, sales | 7 |
+| `p-95b21e0b618c` | Продажи | 36 | sales, mail, calendar, chat, notes, meetings, search, tasks, files | 14 |
 
 ## Голоса персонажей: `tools/design.py`
 
@@ -231,6 +327,7 @@ node tools/build.mjs            # проверить пакеты и собра�
 node tools/build.mjs --signed   # то же с приложениями и плагинами: только когда ленту подпишут (CI)
 node tools/build.mjs --check    # только проверить
 node tools/check.mjs            # то же, с выбором пакетов: node tools/check.mjs packages/p-6dbdfc39330b
+node tools/connection-icons.mjs --check   # знаки карточек подключений совпадают с библиотеками (нужна сеть)
 ```
 
 Нужен только Node 18+ — зависимостей нет. Пакет с ошибкой не собирается, и каталог целиком тоже. Пакеты с кодом

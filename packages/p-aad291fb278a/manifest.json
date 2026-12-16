@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-aad291fb278a",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Jira и Confluence",
+  "description": "Задачи Jira и страницы Confluence. Вход вашим аккаунтом Atlassian, его может запретить администратор вашей компании. Сначала агенту доступно только чтение, изменения вы включаете сами.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Jira and Confluence",
+      "description": "Jira issues and Confluence pages. You sign in with your Atlassian account, and your company's admin can turn this off. At first the agent can only read. You turn on changes yourself."
+    },
+    "de": {
+      "title": "Jira und Confluence",
+      "description": "Aufgaben in Jira und Seiten in Confluence. Sie melden sich mit Ihrem Atlassian-Konto an, und der Administrator Ihrer Firma kann das abschalten. Anfangs kann der Agent nur lesen. Änderungen schalten Sie selbst frei."
+    },
+    "es": {
+      "title": "Jira y Confluence",
+      "description": "Tareas de Jira y páginas de Confluence. Inicias sesión con tu cuenta de Atlassian, y el administrador de tu empresa puede desactivarlo. Al principio el agente solo puede leer. Los cambios los activas tú."
+    },
+    "fr": {
+      "title": "Jira et Confluence",
+      "description": "Tickets Jira et pages Confluence. Vous vous connectez avec votre compte Atlassian, et l’administrateur de votre entreprise peut couper cet accès. Au début, l’agent peut seulement lire. C’est vous qui activez les modifications."
+    },
+    "pt": {
+      "title": "Jira e Confluence",
+      "description": "Tarefas do Jira e páginas do Confluence. Você entra com sua conta da Atlassian, e o administrador da sua empresa pode desativar isso. No início, o agente só pode ler. Você ativa as alterações por conta própria."
+    },
+    "uk": {
+      "title": "Jira та Confluence",
+      "description": "Задачі Jira та сторінки Confluence. Ви входите через свій акаунт Atlassian. Адміністратор вашої компанії може це вимкнути. Спершу агент може лише читати. Дозвіл на зміни ви вмикаєте самі."
+    },
+    "tr": {
+      "title": "Jira ve Confluence",
+      "description": "Jira iş kayıtları ve Confluence sayfaları. Atlassian hesabınızla giriş yaparsınız ve şirketinizin yöneticisi bunu kapatabilir. Başlangıçta ajan yalnızca okuyabilir. Değişiklik yapma iznini kendiniz açarsınız."
+    },
+    "bn": {
+      "title": "Jira ও Confluence",
+      "description": "Jira-র ইস্যু ও Confluence-এর পাতা। আপনি নিজের Atlassian অ্যাকাউন্ট দিয়ে সাইন ইন করেন, আর আপনার কোম্পানির অ্যাডমিন এটা বন্ধ করে দিতে পারেন। শুরুতে এজেন্ট শুধু পড়তে পারে। পরিবর্তনের অনুমতি আপনি নিজে চালু করেন।"
+    },
+    "hi": {
+      "title": "Jira और Confluence",
+      "description": "Jira के इश्यू और Confluence के पेज। आप अपने Atlassian अकाउंट से साइन इन करते हैं, और आपकी कंपनी का एडमिन इसे बंद कर सकता है। शुरू में एजेंट सिर्फ़ पढ़ सकता है। बदलाव करने की अनुमति आप ख़ुद चालू करते हैं।"
+    },
+    "id": {
+      "title": "Jira dan Confluence",
+      "description": "Isu Jira dan halaman Confluence. Anda masuk dengan akun Atlassian Anda, dan admin perusahaan Anda bisa mematikan ini. Awalnya agen hanya bisa membaca. Anda sendiri yang mengaktifkan izin untuk membuat perubahan."
+    },
+    "tl": {
+      "title": "Jira at Confluence",
+      "description": "Mga issue sa Jira at mga page sa Confluence. Magsa-sign in ka gamit ang iyong Atlassian account, at puwede itong i-off ng admin ng inyong kumpanya. Sa simula, pagbasa lang ang magagawa ng agent. Ikaw mismo ang mag-o-on ng pahintulot na gumawa ng mga pagbabago."
+    },
+    "ur": {
+      "title": "Jira اور Confluence",
+      "description": "Jira کے ایشوز اور Confluence کے صفحات۔ آپ اپنے Atlassian اکاؤنٹ سے سائن ان کرتے ہیں، اور آپ کی کمپنی کا ایڈمن اسے بند کر سکتا ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔ تبدیلیوں کی اجازت آپ خود آن کرتے ہیں۔"
+    },
+    "vi": {
+      "title": "Jira và Confluence",
+      "description": "Issue trong Jira và trang trong Confluence. Bạn đăng nhập bằng tài khoản Atlassian của mình, và quản trị viên công ty bạn có thể tắt tính năng này. Lúc đầu agent chỉ có quyền đọc. Quyền thay đổi do bạn tự bật."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "atlassian",
+    "category": "tasks",
+    "transport": "http",
+    "url": "https://mcp.atlassian.com/v2/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "icon": {
+      "path": "M7.12 11.084a.683.683 0 00-1.16.126L.075 22.974a.703.703 0 00.63 1.018h8.19a.678.678 0 00.63-.39c1.767-3.65.696-9.203-2.406-12.52zM11.434.386a15.515 15.515 0 00-.906 15.317l3.95 7.9a.703.703 0 00.628.388h8.19a.703.703 0 00.63-1.017L12.63.38a.664.664 0 00-1.196.006z",
+      "light": "#0052CC",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

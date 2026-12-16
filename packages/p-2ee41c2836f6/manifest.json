@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-2ee41c2836f6",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "monday.com",
+  "description": "Доски, элементы и обновления в monday.com. Вход вашим аккаунтом monday.com, новое подключение одобряет администратор аккаунта. Сначала агенту доступно только чтение, изменения вы включаете сами.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "monday.com",
+      "description": "Boards, items and updates in monday.com. You sign in with your monday.com account, and the account admin approves a new connection. At first the agent can only read. You turn on changes yourself."
+    },
+    "de": {
+      "title": "monday.com",
+      "description": "Boards, Elemente und Updates in monday.com. Sie melden sich mit Ihrem monday.com-Konto an, und der Administrator des Kontos gibt jede neue Verbindung frei. Anfangs kann der Agent nur lesen. Änderungen schalten Sie selbst frei."
+    },
+    "es": {
+      "title": "monday.com",
+      "description": "Tableros, elementos y actualizaciones en monday.com. Inicias sesión con tu cuenta de monday.com, y el administrador de la cuenta aprueba cada conexión nueva. Al principio el agente solo puede leer. Los cambios los activas tú."
+    },
+    "fr": {
+      "title": "monday.com",
+      "description": "Tableaux, éléments et mises à jour dans monday.com. Vous vous connectez avec votre compte monday.com, et l’administrateur du compte approuve toute nouvelle connexion. Au début, l’agent peut seulement lire. C’est vous qui activez les modifications."
+    },
+    "pt": {
+      "title": "monday.com",
+      "description": "Quadros, itens e atualizações no monday.com. Você entra com sua conta do monday.com, e o administrador da conta aprova cada nova conexão. No início, o agente só pode ler. Você ativa as alterações por conta própria."
+    },
+    "uk": {
+      "title": "monday.com",
+      "description": "Дошки, елементи й оновлення в monday.com. Ви входите через свій акаунт monday.com, а нове підключення схвалює адміністратор акаунта. Спершу агент може лише читати. Дозвіл на зміни ви вмикаєте самі."
+    },
+    "tr": {
+      "title": "monday.com",
+      "description": "monday.com'daki panolar, öğeler ve güncellemeler. monday.com hesabınızla giriş yaparsınız ve yeni bir bağlantıyı hesap yöneticisi onaylar. Başlangıçta ajan yalnızca okuyabilir. Değişiklik yapma iznini kendiniz açarsınız."
+    },
+    "bn": {
+      "title": "monday.com",
+      "description": "monday.com-এর বোর্ড, আইটেম ও আপডেট। আপনি নিজের monday.com অ্যাকাউন্ট দিয়ে সাইন ইন করেন, আর নতুন সংযোগ অনুমোদন করেন অ্যাকাউন্টের অ্যাডমিন। শুরুতে এজেন্ট শুধু পড়তে পারে। পরিবর্তনের অনুমতি আপনি নিজে চালু করেন।"
+    },
+    "hi": {
+      "title": "monday.com",
+      "description": "monday.com में बोर्ड, आइटम और अपडेट। आप अपने monday.com अकाउंट से साइन इन करते हैं, और नए कनेक्शन को अकाउंट का एडमिन मंज़ूरी देता है। शुरू में एजेंट सिर्फ़ पढ़ सकता है। बदलाव करने की अनुमति आप ख़ुद चालू करते हैं।"
+    },
+    "id": {
+      "title": "monday.com",
+      "description": "Papan, item, dan pembaruan di monday.com. Anda masuk dengan akun monday.com Anda, dan admin akun menyetujui koneksi baru. Awalnya agen hanya bisa membaca. Anda sendiri yang mengaktifkan izin untuk membuat perubahan."
+    },
+    "tl": {
+      "title": "monday.com",
+      "description": "Mga board, item at update sa monday.com. Magsa-sign in ka gamit ang iyong monday.com account, at ang admin ng account ang mag-a-approve ng bagong koneksyon. Sa simula, pagbasa lang ang magagawa ng agent. Ikaw mismo ang mag-o-on ng pahintulot na gumawa ng mga pagbabago."
+    },
+    "ur": {
+      "title": "monday.com",
+      "description": "monday.com میں بورڈز، آئٹمز اور اپڈیٹس۔ آپ اپنے monday.com اکاؤنٹ سے سائن ان کرتے ہیں، اور نئے کنکشن کی منظوری اکاؤنٹ کا ایڈمن دیتا ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔ تبدیلیوں کی اجازت آپ خود آن کرتے ہیں۔"
+    },
+    "vi": {
+      "title": "monday.com",
+      "description": "Bảng, mục và cập nhật trong monday.com. Bạn đăng nhập bằng tài khoản monday.com của mình, và kết nối mới cần quản trị viên của tài khoản duyệt. Lúc đầu agent chỉ có quyền đọc. Quyền thay đổi do bạn tự bật."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "monday",
+    "category": "tasks",
+    "transport": "http",
+    "url": "https://mcp.monday.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "icon": {
+      "path": "M31.846 153.489a31.97 31.97 0 0 1-27.86-16.167a30.91 30.91 0 0 1 .875-31.823l57.373-90.096A31.99 31.99 0 0 1 90.556.015a31.93 31.93 0 0 1 27.41 16.896c5.349 10.113 4.68 22.28-1.725 31.774L58.904 138.78a31.98 31.98 0 0 1-27.058 14.709 M130.256 153.488c-11.572 0-22.22-6.187-27.812-16.13a30.81 30.81 0 0 1 .875-31.737l57.264-89.89A31.94 31.94 0 0 1 188.93.016c11.669.255 22.244 6.782 27.592 16.993a30.81 30.81 0 0 1-2.066 31.92l-57.252 89.889a31.93 31.93 0 0 1-26.948 14.671 M196.928 125.324a29.538 28.918 0 1 0 59.076 0a29.538 28.918 0 1 0 -59.076 0z",
+      "viewBox": "0 0 256 156",
+      "dark": "#F62B54",
+      "light": "#F62B54",
+      "source": "@iconify-json/logos@1.2.21"
+    }
+  }
+}

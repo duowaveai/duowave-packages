@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-95b21e0b618c",
+  "version": "2.1.0",
+  "api": "^1",
+  "title": "Продажи",
+  "description": "Подготовка к звонкам, письма клиентам, сделки и разбор конкурентов. Работает с инструментами, которые уже есть у команды. Скиллы Anthropic для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Sales",
+      "description": "Sales skills that work with the tools your team already uses"
+    },
+    "de": {
+      "title": "Vertrieb",
+      "description": "Fähigkeiten für den Vertrieb, die mit den Werkzeugen arbeiten, die Ihr Team schon nutzt."
+    },
+    "es": {
+      "title": "Ventas",
+      "description": "Habilidades de ventas que funcionan con las herramientas que tu equipo ya usa."
+    },
+    "fr": {
+      "title": "Ventes",
+      "description": "Des compétences de vente qui fonctionnent avec les outils que votre équipe utilise déjà."
+    },
+    "pt": {
+      "title": "Vendas",
+      "description": "Habilidades de vendas que funcionam com as ferramentas que sua equipe já usa."
+    },
+    "uk": {
+      "title": "Продажі",
+      "description": "Навички для продажів, що працюють з інструментами, якими ваша команда вже користується"
+    },
+    "tr": {
+      "title": "Satış",
+      "description": "Ekibinizin zaten kullandığı araçlarla çalışan satış becerileri"
+    },
+    "bn": {
+      "title": "সেলস",
+      "description": "সেলসের স্কিল, যা আপনার টিমের আগে থেকে ব্যবহার করা টুলগুলোর সাথে কাজ করে"
+    },
+    "hi": {
+      "title": "सेल्स",
+      "description": "सेल्स की स्किल्स, जो उन टूल्स के साथ काम करती हैं जिन्हें आपकी टीम पहले से इस्तेमाल करती है"
+    },
+    "id": {
+      "title": "Penjualan",
+      "description": "Keterampilan penjualan yang bekerja dengan alat yang sudah dipakai tim Anda"
+    },
+    "tl": {
+      "title": "Pagbebenta",
+      "description": "Mga sales skill na gumagana sa mga tool na ginagamit na ng iyong team"
+    },
+    "ur": {
+      "title": "سیلز",
+      "description": "سیلز کی مہارتیں جو ان ٹولز کے ساتھ کام کرتی ہیں جو آپ کی ٹیم پہلے سے استعمال کرتی ہے"
+    },
+    "vi": {
+      "title": "Bán hàng",
+      "description": "Kỹ năng bán hàng dùng được với các công cụ nhóm bạn đang dùng sẵn"
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Anthropic"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "connectors": [
+      {
+        "category": "sales",
+        "placeholder": "~~CRM"
+      },
+      {
+        "category": "mail",
+        "placeholder": "~~email"
+      },
+      {
+        "category": "calendar",
+        "placeholder": "~~calendar"
+      },
+      {
+        "category": "chat",
+        "placeholder": "~~chat"
+      },
+      {
+        "category": "notes",
+        "placeholder": "~~knowledge base"
+      },
+      {
+        "category": "meetings",
+        "placeholder": "~~conversation intelligence"
+      },
+      {
+        "category": "sales",
+        "placeholder": "~~data enrichment"
+      },
+      {
+        "category": "sales",
+        "placeholder": "~~sales engagement"
+      },
+      {
+        "category": "search",
+        "placeholder": "~~competitive intelligence"
+      },
+      {
+        "category": "tasks",
+        "placeholder": "~~project tracker"
+      }
+    ],
+    "servers": [
+      {
+        "name": "apollo",
+        "url": "https://mcp.apollo.io/mcp"
+      },
+      {
+        "name": "calendly",
+        "url": "https://mcp.calendly.com/"
+      },
+      {
+        "name": "clay",
+        "url": "https://api.clay.com/v3/mcp"
+      },
+      {
+        "name": "close",
+        "url": "https://mcp.close.com/mcp"
+      },
+      {
+        "name": "crunchbase",
+        "url": "https://mcp.crunchbase.com/"
+      },
+      {
+        "name": "fireflies",
+        "url": "https://api.fireflies.ai/mcp"
+      },
+      {
+        "name": "gong",
+        "url": "https://mcp.gong.io/mcp"
+      },
+      {
+        "name": "lusha",
+        "url": "https://mcp.lusha.com/mcp/claude"
+      },
+      {
+        "name": "otter-ai",
+        "url": "https://mcp.otter.ai/mcp"
+      },
+      {
+        "name": "outreach",
+        "url": "https://api.outreach.io/mcp/"
+      },
+      {
+        "name": "salesforce",
+        "url": "https://api.salesforce.com/platform/mcp/v1/platform/headless-360"
+      },
+      {
+        "name": "similarweb",
+        "url": "https://mcp.similarweb.com/mcp"
+      },
+      {
+        "name": "zoom",
+        "url": "https://mcp.zoom.us/mcp/zoom/streamable"
+      },
+      {
+        "name": "zoominfo",
+        "url": "https://mcp.zoominfo.com/mcp"
+      }
+    ],
+    "skills": [
+      "account-context",
+      "account-plan",
+      "account-research",
+      "account-tiering",
+      "call-prep",
+      "call-summary",
+      "close-plan",
+      "competitive-intelligence",
+      "create-an-asset",
+      "crm-hygiene-check",
+      "customer-health",
+      "customer-voice",
+      "daily-briefing",
+      "deal-advance-gap",
+      "deal-review",
+      "deal-signals",
+      "deal-slip-scenario",
+      "draft-outreach",
+      "end-of-day",
+      "expansion-whitespace",
+      "forecast",
+      "handle-objection",
+      "inbox-sweep",
+      "lead-triage",
+      "log-activity",
+      "pipeline-review",
+      "renewal-radar",
+      "rep-context",
+      "route-lead",
+      "schedule-meeting",
+      "setup",
+      "stakeholder-map",
+      "team-pipeline",
+      "update-opportunity",
+      "weekly-wrap",
+      "win-loss-review"
+    ],
+    "worksWith": [
+      {
+        "cards": [
+          "p-d6e87415c902"
+        ],
+        "category": "sales"
+      },
+      {
+        "cards": [
+          "p-b82ed41cc757",
+          "p-c81017585685"
+        ],
+        "category": "mail"
+      },
+      {
+        "cards": [
+          "p-192ff2419059"
+        ],
+        "category": "calendar"
+      },
+      {
+        "cards": [
+          "p-425becf4b6aa"
+        ],
+        "category": "chat"
+      },
+      {
+        "cards": [
+          "p-1619444c0c30"
+        ],
+        "category": "notes"
+      },
+      {
+        "cards": [],
+        "category": "meetings"
+      },
+      {
+        "cards": [],
+        "category": "search"
+      },
+      {
+        "cards": [
+          "p-aad291fb278a",
+          "p-2ee41c2836f6"
+        ],
+        "category": "tasks"
+      },
+      {
+        "cards": [
+          "p-41de51cc31d8"
+        ],
+        "category": "files"
+      }
+    ]
+  },
+  "imported": {
+    "commit": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+    "from": "github",
+    "path": "sales",
+    "repo": "anthropics/knowledge-work-plugins"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-02ef1e1af8ea",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "ClickUp",
+  "description": "Задачи, списки и документы в ClickUp. Вход вашим аккаунтом ClickUp. Сначала агенту доступно только чтение, изменения вы включаете сами.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "ClickUp",
+      "description": "Tasks, lists and docs in ClickUp. You sign in with your ClickUp account. At first the agent can only read. You turn on changes yourself."
+    },
+    "de": {
+      "title": "ClickUp",
+      "description": "Aufgaben, Listen und Dokumente in ClickUp. Sie melden sich mit Ihrem ClickUp-Konto an. Anfangs kann der Agent nur lesen. Änderungen schalten Sie selbst frei."
+    },
+    "es": {
+      "title": "ClickUp",
+      "description": "Tareas, listas y documentos en ClickUp. Inicias sesión con tu cuenta de ClickUp. Al principio el agente solo puede leer. Los cambios los activas tú."
+    },
+    "fr": {
+      "title": "ClickUp",
+      "description": "Tâches, listes et documents dans ClickUp. Vous vous connectez avec votre compte ClickUp. Au début, l’agent peut seulement lire. C’est vous qui activez les modifications."
+    },
+    "pt": {
+      "title": "ClickUp",
+      "description": "Tarefas, listas e documentos no ClickUp. Você entra com sua conta do ClickUp. No início, o agente só pode ler. Você ativa as alterações por conta própria."
+    },
+    "uk": {
+      "title": "ClickUp",
+      "description": "Завдання, списки й документи в ClickUp. Ви входите через свій акаунт ClickUp. Спершу агент може лише читати. Дозвіл на зміни ви вмикаєте самі."
+    },
+    "tr": {
+      "title": "ClickUp",
+      "description": "ClickUp'taki görevler, listeler ve belgeler. ClickUp hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir. Değişiklik yapma iznini kendiniz açarsınız."
+    },
+    "bn": {
+      "title": "ClickUp",
+      "description": "ClickUp-এর টাস্ক, লিস্ট ও ডকস। আপনি নিজের ClickUp অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে। পরিবর্তনের অনুমতি আপনি নিজে চালু করেন।"
+    },
+    "hi": {
+      "title": "ClickUp",
+      "description": "ClickUp में टास्क, लिस्ट और डॉक्स। आप अपने ClickUp अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है। बदलाव करने की अनुमति आप ख़ुद चालू करते हैं।"
+    },
+    "id": {
+      "title": "ClickUp",
+      "description": "Tugas, daftar, dan dokumen di ClickUp. Anda masuk dengan akun ClickUp Anda. Awalnya agen hanya bisa membaca. Anda sendiri yang mengaktifkan izin untuk membuat perubahan."
+    },
+    "tl": {
+      "title": "ClickUp",
+      "description": "Mga gawain, listahan at dokumento sa ClickUp. Magsa-sign in ka gamit ang iyong ClickUp account. Sa simula, pagbasa lang ang magagawa ng agent. Ikaw mismo ang mag-o-on ng pahintulot na gumawa ng mga pagbabago."
+    },
+    "ur": {
+      "title": "ClickUp",
+      "description": "ClickUp میں ٹاسکس، فہرستیں اور ڈاکس۔ آپ اپنے ClickUp اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔ تبدیلیوں کی اجازت آپ خود آن کرتے ہیں۔"
+    },
+    "vi": {
+      "title": "ClickUp",
+      "description": "Công việc, danh sách và tài liệu trong ClickUp. Bạn đăng nhập bằng tài khoản ClickUp của mình. Lúc đầu agent chỉ có quyền đọc. Quyền thay đổi do bạn tự bật."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "clickup",
+    "category": "tasks",
+    "transport": "http",
+    "url": "https://mcp.clickup.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "icon": {
+      "path": "M2 18.439l3.69-2.828c1.961 2.56 4.044 3.739 6.363 3.739 2.307 0 4.33-1.166 6.203-3.704L22 18.405C19.298 22.065 15.941 24 12.053 24 8.178 24 4.788 22.078 2 18.439zM12.04 6.15l-6.568 5.66-3.036-3.52L12.055 0l9.543 8.296-3.05 3.509z",
+      "dark": "#7B68EE",
+      "light": "#7B68EE",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

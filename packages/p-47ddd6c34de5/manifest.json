@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-47ddd6c34de5",
+  "version": "1.3.1",
+  "api": "^1",
+  "title": "Продуктивность",
+  "description": "Задачи, план дня и память о важном в работе. Сверяется с календарём, почтой и чатом, чтобы ничего не терялось. Скиллы Anthropic для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Productivity",
+      "description": "Manage tasks, plan your day, and build up memory of important context about your work. Syncs with your calendar, email, and chat to keep everything organized and on track."
+    },
+    "de": {
+      "title": "Produktivität",
+      "description": "Aufgaben verwalten, den Tag planen und ein Gedächtnis für wichtige Zusammenhänge Ihrer Arbeit aufbauen. Arbeitet mit Ihrem Kalender, Ihren E-Mails und Ihrem Chat zusammen, damit alles geordnet ist und nichts untergeht."
+    },
+    "es": {
+      "title": "Productividad",
+      "description": "Gestiona tareas, planifica tu día y guarda en la memoria el contexto importante de tu trabajo. Se sincroniza con tu calendario, tu correo y tu chat para que todo esté en orden y nada se pierda."
+    },
+    "fr": {
+      "title": "Productivité",
+      "description": "Gérez vos tâches, planifiez votre journée et gardez en mémoire le contexte important de votre travail. Se synchronise avec votre agenda, vos e-mails et votre messagerie pour que tout reste en ordre et que rien ne se perde."
+    },
+    "pt": {
+      "title": "Produtividade",
+      "description": "Gerencie tarefas, planeje seu dia e guarde na memória o contexto importante do seu trabalho. Sincroniza com sua agenda, seu e-mail e seu chat para manter tudo organizado e em dia."
+    },
+    "uk": {
+      "title": "Продуктивність",
+      "description": "Керуйте завданнями, плануйте день і збирайте пам’ять про важливі подробиці вашої роботи. Синхронізується з календарем, поштою та чатом, щоб усе було впорядковано й ішло за планом."
+    },
+    "tr": {
+      "title": "Verimlilik",
+      "description": "Görevleri yönetin, gününüzü planlayın ve işinizle ilgili önemli bilgileri hafızada biriktirin. Her şeyi düzenli ve yolunda tutmak için takviminiz, e-postanız ve sohbetinizle senkronize olur."
+    },
+    "bn": {
+      "title": "প্রোডাক্টিভিটি",
+      "description": "টাস্ক সামলান, দিনের পরিকল্পনা করুন, আর কাজের জরুরি বিষয়গুলো ধীরে ধীরে স্মৃতিতে জমিয়ে রাখুন। আপনার ক্যালেন্ডার, ইমেল ও চ্যাটের সাথে সিঙ্ক করে, যাতে সবকিছু গোছানো থাকে আর ঠিকঠাক এগোয়।"
+    },
+    "hi": {
+      "title": "प्रोडक्टिविटी",
+      "description": "टास्क संभालें, दिन की योजना बनाएँ और अपने काम की ज़रूरी बातें धीरे-धीरे मेमोरी में जमा करें। आपके कैलेंडर, ईमेल और चैट के साथ सिंक होता है, ताकि सब कुछ व्यवस्थित रहे और पटरी पर चलता रहे।"
+    },
+    "id": {
+      "title": "Produktivitas",
+      "description": "Kelola tugas, rencanakan hari Anda, dan kumpulkan ingatan tentang hal penting dalam pekerjaan Anda. Sinkron dengan kalender, email, dan chat Anda agar semuanya tetap rapi dan sesuai rencana."
+    },
+    "tl": {
+      "title": "Produktibidad",
+      "description": "Ayusin ang mga gawain, planuhin ang iyong araw, at buuin ang memorya ng mahahalagang detalye tungkol sa iyong trabaho. Nagsi-sync sa iyong calendar, email at chat para manatiling maayos at nasa tamang landas ang lahat."
+    },
+    "ur": {
+      "title": "پروڈکٹیوٹی",
+      "description": "ٹاسکس سنبھالیں، اپنے دن کی منصوبہ بندی کریں اور اپنے کام کی اہم باتیں آہستہ آہستہ حافظے میں جمع کرتے جائیں۔ آپ کے کیلنڈر، ای میل اور چیٹ کے ساتھ سنک ہوتا ہے تاکہ سب کچھ منظم رہے اور ٹھیک چلتا رہے۔"
+    },
+    "vi": {
+      "title": "Năng suất",
+      "description": "Quản lý công việc, lên kế hoạch cho ngày của bạn và dần ghi nhớ những điều quan trọng về công việc của bạn. Đồng bộ với lịch, email và chat để mọi thứ luôn gọn gàng và đúng hướng."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Anthropic"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "connectors": [
+      {
+        "category": "chat",
+        "placeholder": "~~chat"
+      },
+      {
+        "category": "mail",
+        "placeholder": "~~email"
+      },
+      {
+        "category": "calendar",
+        "placeholder": "~~calendar"
+      },
+      {
+        "category": "notes",
+        "placeholder": "~~knowledge base"
+      },
+      {
+        "category": "tasks",
+        "placeholder": "~~project tracker"
+      },
+      {
+        "category": "files",
+        "placeholder": "~~office suite"
+      }
+    ],
+    "skills": [
+      "memory-management",
+      "start",
+      "task-management",
+      "update"
+    ],
+    "worksWith": [
+      {
+        "cards": [
+          "p-425becf4b6aa"
+        ],
+        "category": "chat"
+      },
+      {
+        "cards": [
+          "p-b82ed41cc757"
+        ],
+        "category": "mail"
+      },
+      {
+        "cards": [
+          "p-192ff2419059"
+        ],
+        "category": "calendar"
+      },
+      {
+        "cards": [
+          "p-1619444c0c30"
+        ],
+        "category": "notes"
+      },
+      {
+        "cards": [
+          "p-5fce898df8a8",
+          "p-aad291fb278a",
+          "p-02ef1e1af8ea",
+          "p-2d5b61016f21",
+          "p-2ee41c2836f6"
+        ],
+        "category": "tasks"
+      },
+      {
+        "cards": [],
+        "category": "files"
+      }
+    ]
+  },
+  "imported": {
+    "commit": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+    "from": "github",
+    "path": "productivity",
+    "repo": "anthropics/knowledge-work-plugins"
+  }
+}

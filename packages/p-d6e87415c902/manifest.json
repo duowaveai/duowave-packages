@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-d6e87415c902",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "HubSpot",
+  "description": "Контакты, компании и сделки в HubSpot. Для входа нужно своё приложение в вашем аккаунте HubSpot, шаги покажет страница подключения. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "HubSpot",
+      "description": "Contacts, companies and deals in HubSpot. To sign in you need your own app in your HubSpot account, and the connection page shows the steps. At first the agent can only read."
+    },
+    "de": {
+      "title": "HubSpot",
+      "description": "Kontakte, Unternehmen und Deals in HubSpot. Zum Anmelden brauchen Sie eine eigene App in Ihrem HubSpot-Konto, und die Verbindungsseite zeigt die Schritte. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "HubSpot",
+      "description": "Contactos, empresas y negocios en HubSpot. Para iniciar sesión necesitas tu propia app en tu cuenta de HubSpot, y la página de conexión muestra los pasos. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "HubSpot",
+      "description": "Contacts, entreprises et transactions dans HubSpot. Pour vous connecter, il vous faut votre propre application dans votre compte HubSpot, et la page de connexion montre les étapes. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "HubSpot",
+      "description": "Contatos, empresas e negócios no HubSpot. Para entrar, você precisa de um app próprio na sua conta do HubSpot, e a página de conexão mostra os passos. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "HubSpot",
+      "description": "Контакти, компанії й угоди в HubSpot. Щоб увійти, потрібен власний застосунок у вашому акаунті HubSpot, а кроки покаже сторінка підключення. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "HubSpot",
+      "description": "HubSpot'taki kişiler, şirketler ve anlaşmalar. Giriş yapmak için HubSpot hesabınızda kendi uygulamanız gerekir. Adımlar bağlantı sayfasında gösterilir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "HubSpot",
+      "description": "HubSpot-এর কন্টাক্ট, কোম্পানি ও ডিল। সাইন ইন করতে আপনার HubSpot অ্যাকাউন্টে আপনার নিজের একটি অ্যাপ লাগবে, আর সংযোগের পাতায় ধাপগুলো দেখানো আছে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "HubSpot",
+      "description": "HubSpot में कॉन्टैक्ट, कंपनियाँ और डील। साइन इन के लिए आपके HubSpot अकाउंट में आपका अपना ऐप चाहिए, और कनेक्शन पेज पर सारे कदम दिए गए हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "HubSpot",
+      "description": "Kontak, perusahaan, dan kesepakatan di HubSpot. Untuk masuk, Anda perlu aplikasi sendiri di akun HubSpot Anda, dan langkah-langkahnya ada di halaman koneksi. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "HubSpot",
+      "description": "Mga contact, kumpanya at deal sa HubSpot. Para makapag-sign in, kailangan mo ng sarili mong app sa iyong HubSpot account, at nasa pahina ng koneksyon ang mga hakbang. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "HubSpot",
+      "description": "HubSpot میں کانٹیکٹس، کمپنیاں اور ڈیلز۔ سائن ان کے لیے آپ کے HubSpot اکاؤنٹ میں آپ کی اپنی ایپ چاہیے، اور کنکشن کے صفحے پر سارے مراحل دکھائے گئے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "HubSpot",
+      "description": "Liên hệ, công ty và giao dịch trong HubSpot. Để đăng nhập, bạn cần một ứng dụng của riêng mình trong tài khoản HubSpot của bạn, và trang kết nối có hướng dẫn từng bước. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "hubspot",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://mcp.hubspot.com",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "register": false,
+    "ownKey": {
+      "url": "https://app.hubspot.com/l/mcp-auth-apps/",
+      "steps": [
+        "Откройте в своём аккаунте HubSpot раздел «Development», затем «MCP Connectors».",
+        "Нажмите «Create MCP connector» и дайте ему имя, например DuoWave. Права выбирать не нужно.",
+        "В «Redirect URL» вставьте адрес возврата этого хаба, он показан рядом с полями. Сохраните коннектор.",
+        "Откройте созданный коннектор, скопируйте Client ID и Client Secret и вставьте их в поля рядом."
+      ],
+      "secret": true
+    },
+    "locales": {
+      "en": {
+        "steps": [
+          "In your HubSpot account, open Development, then MCP Connectors.",
+          "Click “Create MCP connector” and name it, for example DuoWave. You don't need to pick scopes.",
+          "Under Redirect URL, paste this hub's return address, shown beside the fields. Save the connector.",
+          "Open the connector, copy its Client ID and Client Secret and paste them into the fields beside."
+        ]
+      },
+      "de": {
+        "steps": [
+          "Öffnen Sie in Ihrem HubSpot-Konto Development, dann MCP Connectors.",
+          "Klicken Sie auf „Create MCP connector“ und geben Sie ihm einen Namen, zum Beispiel DuoWave. Berechtigungen müssen Sie nicht auswählen.",
+          "Fügen Sie unter Redirect URL die Rückgabeadresse dieses Hubs ein. Sie steht neben den Feldern. Speichern Sie den Connector.",
+          "Öffnen Sie den Connector, kopieren Sie seine Client ID und sein Client Secret und fügen Sie beide in die Felder daneben ein."
+        ]
+      },
+      "es": {
+        "steps": [
+          "En tu cuenta de HubSpot, abre Development y luego MCP Connectors.",
+          "Haz clic en «Create MCP connector» y ponle un nombre, por ejemplo DuoWave. No hace falta elegir permisos.",
+          "En Redirect URL, pega la dirección de retorno de este hub, que aparece junto a los campos. Guarda el conector.",
+          "Abre el conector, copia su Client ID y su Client Secret y pégalos en los campos de al lado."
+        ]
+      },
+      "fr": {
+        "steps": [
+          "Dans votre compte HubSpot, ouvrez Development, puis MCP Connectors.",
+          "Cliquez sur « Create MCP connector » et donnez-lui un nom, par exemple DuoWave. Vous n’avez pas besoin de choisir des autorisations.",
+          "Dans Redirect URL, collez l’adresse de retour de ce hub, affichée à côté des champs. Enregistrez le connecteur.",
+          "Ouvrez le connecteur, copiez son Client ID et son Client Secret, puis collez-les dans les champs à côté."
+        ]
+      },
+      "pt": {
+        "steps": [
+          "Na sua conta do HubSpot, abra Development e depois MCP Connectors.",
+          "Clique em “Create MCP connector” e dê um nome a ele, por exemplo DuoWave. Não é preciso escolher permissões.",
+          "Em Redirect URL, cole o endereço de retorno deste hub, que aparece ao lado dos campos. Salve o conector.",
+          "Abra o conector, copie o Client ID e o Client Secret dele e cole nos campos ao lado."
+        ]
+      },
+      "uk": {
+        "steps": [
+          "У своєму акаунті HubSpot відкрийте Development, потім MCP Connectors.",
+          "Натисніть «Create MCP connector» і дайте йому назву, наприклад DuoWave. Вибирати дозволи не потрібно.",
+          "У полі Redirect URL вставте адресу повернення цього хаба, вона показана біля полів. Збережіть конектор.",
+          "Відкрийте конектор, скопіюйте його Client ID та Client Secret і вставте їх у поля поруч."
+        ]
+      },
+      "tr": {
+        "steps": [
+          "HubSpot hesabınızda Development bölümünü, ardından MCP Connectors bölümünü açın.",
+          "“Create MCP connector” düğmesine tıklayın ve bağlayıcıya bir ad verin, örneğin DuoWave. Kapsam seçmenize gerek yok.",
+          "Redirect URL alanına bu hub'ın dönüş adresini yapıştırın. Adres, alanların yanında gösterilir. Bağlayıcıyı kaydedin.",
+          "Bağlayıcıyı açın, Client ID ve Client Secret değerlerini kopyalayıp yandaki alanlara yapıştırın."
+        ]
+      },
+      "bn": {
+        "steps": [
+          "আপনার HubSpot অ্যাকাউন্টে Development খুলুন, তারপর MCP Connectors।",
+          "“Create MCP connector”-এ ক্লিক করে এর একটি নাম দিন, যেমন DuoWave। স্কোপ বেছে নেওয়ার দরকার নেই।",
+          "Redirect URL অংশে এই হাবের ফেরার ঠিকানা পেস্ট করুন, যেটা ফিল্ডগুলোর পাশে দেখানো আছে। কানেক্টরটি সেভ করুন।",
+          "কানেক্টরটি খুলে এর Client ID এবং Client Secret কপি করুন, তারপর পাশের ফিল্ডগুলোতে পেস্ট করুন।"
+        ]
+      },
+      "hi": {
+        "steps": [
+          "अपने HubSpot अकाउंट में Development खोलें, फिर MCP Connectors।",
+          "“Create MCP connector” पर क्लिक करें और उसका नाम रखें, जैसे DuoWave। स्कोप चुनने की ज़रूरत नहीं है।",
+          "Redirect URL में इस हब का वापसी पता पेस्ट करें, जो फ़ील्ड के पास दिखाया गया है। कनेक्टर सेव करें।",
+          "कनेक्टर खोलें, उसका Client ID और Client Secret कॉपी करें और पास वाले फ़ील्ड में पेस्ट करें।"
+        ]
+      },
+      "id": {
+        "steps": [
+          "Di akun HubSpot Anda, buka Development, lalu MCP Connectors.",
+          "Klik “Create MCP connector” dan beri nama, misalnya DuoWave. Tidak perlu memilih izin apa pun.",
+          "Di Redirect URL, tempelkan alamat kembali hub ini, yang ditampilkan di samping kolom isian. Simpan konektornya.",
+          "Buka konektornya, salin Client ID dan Client Secret-nya, lalu tempelkan ke kolom di sampingnya."
+        ]
+      },
+      "tl": {
+        "steps": [
+          "Sa iyong HubSpot account, buksan ang Development, pagkatapos ang MCP Connectors.",
+          "I-click ang “Create MCP connector” at pangalanan ito, halimbawa DuoWave. Hindi mo kailangang pumili ng mga scope.",
+          "Sa Redirect URL, i-paste ang return address ng hub na ito, na nakikita sa tabi ng mga field. I-save ang connector.",
+          "Buksan ang connector, kopyahin ang Client ID at Client Secret nito at i-paste sa mga field sa tabi."
+        ]
+      },
+      "ur": {
+        "steps": [
+          "اپنے HubSpot اکاؤنٹ میں Development کھولیں، پھر MCP Connectors۔",
+          "“Create MCP connector” پر کلک کریں اور اس کا نام رکھیں، مثلاً DuoWave۔ اسکوپس چننے کی ضرورت نہیں۔",
+          "Redirect URL میں اس ہب کا واپسی کا پتہ پیسٹ کریں، جو خانوں کے ساتھ دکھایا گیا ہے۔ کنیکٹر محفوظ کریں۔",
+          "کنیکٹر کھولیں، اس کا Client ID اور Client Secret کاپی کریں اور ساتھ والے خانوں میں پیسٹ کریں۔"
+        ]
+      },
+      "vi": {
+        "steps": [
+          "Trong tài khoản HubSpot của bạn, mở Development, rồi MCP Connectors.",
+          "Bấm “Create MCP connector” và đặt tên cho nó, ví dụ DuoWave. Không cần chọn quyền truy cập.",
+          "Trong Redirect URL, dán địa chỉ quay về của hub này, được hiện bên cạnh các ô nhập. Lưu trình kết nối.",
+          "Mở trình kết nối, sao chép Client ID và Client Secret của nó rồi dán vào các ô bên cạnh."
+        ]
+      }
+    },
+    "icon": {
+      "path": "M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z",
+      "dark": "#FF7A59",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

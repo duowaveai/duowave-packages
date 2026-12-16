@@ -26,7 +26,37 @@
       lede: 'Агенты для кода в рабочих папках. Программу агента ставите вы сами; карточка говорит DuoWave, как её запустить.',
       install: () => '/panel/#/magicplace/store?kind=agent',
     },
+    {
+      kind: 'connection',
+      title: 'Подключения',
+      soon: 'Подключения',
+      lede: 'Готовые подключения к сервисам по MCP: задачи, документы, почта, файлы. Вы входите своим аккаунтом сервиса.',
+    },
+    {
+      kind: 'set',
+      title: 'Наборы',
+      soon: 'Наборы',
+      lede: 'Скиллы для агентов дома и приложения к ним. Скиллы набора только текст. Приложения из набора ставятся как обычные, у каждого видны его разрешения.',
+    },
   ];
+
+  /** Разделы карточек подключений словами (CATEGORIES в mcp_cards.rs шлюза). */
+  const CATEGORY_WORDS = {
+    tasks: 'задачи',
+    notes: 'заметки и документы',
+    mail: 'почта',
+    calendar: 'календарь',
+    files: 'файлы',
+    chat: 'чат',
+    design: 'дизайн',
+    code: 'код',
+    sales: 'продажи и CRM',
+    meetings: 'встречи',
+    search: 'поиск и интернет',
+    home: 'умный дом',
+    music: 'музыка',
+    other: 'другое',
+  };
 
   const PLACES = { pc: 'на компьютере', station: 'на колонке', stationServer: 'на колонке' };
 
@@ -258,6 +288,55 @@
     return [version, where].filter(Boolean).join(', ');
   }
 
+  const SVG = 'http://www.w3.org/2000/svg';
+  const COLOUR = /^#[0-9A-Fa-f]{6}$/;
+
+  /**
+   * Знак карточки подключения из ленты: один контур SVG, его проверили сборка и шлюз. Здесь он снова сверяется с тем же
+   * шаблоном и рисуется как данные, через DOM. Цвет бренда стоит там, где он читается на теме, иначе цвет текста.
+   * Нет знака: первая буква названия.
+   */
+  function mark(pkg) {
+    const icon = pkg.connection && pkg.connection.icon;
+    const art = el('div', { class: 'card-art mark' });
+    const path = icon && typeof icon.path === 'string' && icon.path.length <= 16384 && /^[0-9 ,.+\-eEMmLlHhVvCcSsQqTtAaZz]+$/.test(icon.path) ? icon.path : null;
+    const box = icon && icon.viewBox === undefined ? '0 0 24 24' : icon && typeof icon.viewBox === 'string' && /^-?[\d.]+[ ,]-?[\d.]+[ ,][\d.]+[ ,][\d.]+$/.test(icon.viewBox) ? icon.viewBox : null;
+    if (!path || !box) {
+      art.append(el('span', { class: 'letter', 'aria-hidden': 'true', text: [...pkg.title.trim()][0] || '?' }));
+      return art;
+    }
+    if (COLOUR.test(icon.dark || '')) art.style.setProperty('--mark-dark', icon.dark);
+    if (COLOUR.test(icon.light || '')) art.style.setProperty('--mark-light', icon.light);
+    const svg = document.createElementNS(SVG, 'svg');
+    svg.setAttribute('viewBox', box);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', `Знак: ${pkg.title}`);
+    const shape = document.createElementNS(SVG, 'path');
+    shape.setAttribute('d', path);
+    shape.setAttribute('fill', 'currentColor');
+    if (icon.fillRule === 'evenodd') shape.setAttribute('fill-rule', 'evenodd');
+    svg.append(shape);
+    art.append(svg);
+    return art;
+  }
+
+  /** Как войти в сервис карточки, словами. */
+  function signInWords(c) {
+    if (c.auth === 'oauth') return c.register === false ? 'свой ключ: приложение в вашем аккаунте у сервиса' : 'аккаунтом сервиса';
+    if (c.auth === 'token' || (Array.isArray(c.fields) && c.fields.length)) return 'ключ сервиса';
+    return 'без входа';
+  }
+
+  /** Какие инструменты включены сразу, словами. */
+  function enabledWords(enable) {
+    if (!enable || typeof enable !== 'object') return '';
+    if (enable.all === true) return 'все инструменты';
+    const names = Array.isArray(enable.names) ? enable.names.length : 0;
+    const more = names ? `${names} ${plural(names, 'инструмент', 'инструмента', 'инструментов')}` : '';
+    if (enable.readOnly === true) return more ? `только чтение и ещё ${more}` : 'только чтение';
+    return more;
+  }
+
   function card(pkg, kind, base) {
     const image = sameOrigin(pkg.preview && pkg.preview.image, base);
     const samples = ((pkg.preview && pkg.preview.samples) || []).map((path) => sameOrigin(path, base)).filter(Boolean);
@@ -284,6 +363,25 @@
       if (pkg.agent.signin && pkg.agent.signin.hint) facts.push(['Вход', [pkg.agent.signin.hint]]);
       if (pkg.agent.asks === false) facts.push(['Вопросы', ['делает всё без вопросов перед командами']]);
       if (pkg.agent.terms) facts.push(['Условия', [pkg.agent.terms]]);
+    }
+    // Карточка подключения: раздел, адрес сервера, как войти и что включено сразу.
+    if (pkg.kind === 'connection' && pkg.connection && typeof pkg.connection === 'object') {
+      const c = pkg.connection;
+      if (CATEGORY_WORDS[c.category]) facts.push(['Раздел', [CATEGORY_WORDS[c.category]]]);
+      if (typeof c.url === 'string') facts.push(['Адрес', [el('code', { text: c.url })]]);
+      facts.push(['Вход', [signInWords(c)]]);
+      const on = enabledWords(c.enable);
+      if (on) facts.push(['Включено', [on]]);
+    }
+    // Набор: его скиллы, приложения и с чем он работает.
+    if (pkg.kind === 'set' && pkg.set && typeof pkg.set === 'object') {
+      const s = pkg.set;
+      const skills = (Array.isArray(s.skillTexts) && s.skillTexts.length ? s.skillTexts.map((skill) => skill && skill.name) : s.skills || []).filter((name) => typeof name === 'string');
+      if (skills.length) facts.push(['Скиллы', [skills.join(', ')]]);
+      const apps = Array.isArray(s.apps) ? s.apps.length : 0;
+      if (apps) facts.push(['Приложения', [`${apps} ${plural(apps, 'приложение', 'приложения', 'приложений')}`]]);
+      const works = (Array.isArray(s.worksWith) ? s.worksWith : []).map((works) => works && CATEGORY_WORDS[works.category]).filter(Boolean);
+      if (works.length) facts.push(['Работает с', [works.join(', ')]]);
     }
 
     const listen = samples.length
@@ -327,7 +425,9 @@
     return el(
       'li',
       { class: 'card' },
-      el('div', { class: 'card-art' }, image ? el('img', { src: image, alt: `${pkg.title} — аватар`, width: 512, height: 512, loading: 'lazy', decoding: 'async' }) : null),
+      pkg.kind === 'connection' && !image
+        ? mark(pkg)
+        : el('div', { class: 'card-art' }, image ? el('img', { src: image, alt: `${pkg.title} — аватар`, width: 512, height: 512, loading: 'lazy', decoding: 'async' }) : null),
       el(
         'div',
         { class: 'card-body' },

@@ -344,6 +344,154 @@
         "status": "draft",
         "sha256": "23734f8a3066911e665fbe230d5b3bf24a93c8bb7aba6e9c229b8d905b548fc4"
       }
+    },
+    "texts": {
+      "bn": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "c782a955e148fb99e9138d66753bc18fb37f62b02cbc87760822e01223d01394"
+      },
+      "de": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "24b6cd67f5827dc75fc28f229951d7e397b21c5b858e5ed4a579e33e69b86aaf"
+      },
+      "es": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "1593bc685ceb78d446f72607851dd789054e5ec7fb3091a18fd7f1500214ef15"
+      },
+      "fr": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "22998bd75c50467be9d4548b5f074e200e61a4947781374cd7e5dd51610d3f2e"
+      },
+      "hi": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "e7007806c04b941a6c97b11a86cf5bb779482bf724f18ec72c52f94598af3403"
+      },
+      "id": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "02dfebf3fe6214c965e4b6c8cd4189a848d8158bfbf260851146f656c651e46a"
+      },
+      "pt": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "cd64221f3661cae5c67516ea4499835109d2862817d20a34a356c3f18410678e"
+      },
+      "tl": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "397c1e1e78c0fd1436fd4d1285202d813bfafb293a9c47bee65363b01ae5f30a"
+      },
+      "tr": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "38f85dbd114009e3a57f0abda7c664193a7d558c100639c9016dadb3d69f6cc7"
+      },
+      "uk": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "bbca48888587a1ac904b4cf744a1a089054d1819af142c4b9912818a8710f9dd"
+      },
+      "ur": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "31a3bd70dc8e207e91da7943586eec41772eabbfb12f6e2c8ae6390fa6cea52c"
+      },
+      "vi": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "5942ec26375039b4c82a80adcba25219b7cb46e8e9e7b656f9c2fb59d7df2948"
+      }
+    },
+    "panel": {
+      "bn": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "770756e54df7a8c6899bf1e8f6630e5ef90906491944e909573ff406fb1b7a6b"
+      },
+      "de": {
+        "version": 1797450608,
+        "format": 1,
+        "status": "draft",
+        "sha256": "bf7b399724a887c2dfabf05ee51a50429dcf116abc146eb695cf7909df3bfec5"
+      },
+      "es": {
+        "version": 1797450608,
+        "format": 1,
+        "status": "draft",
+        "sha256": "c33b6aa14d558954a7785e1011c8e16885623308b96ce8b0f5e85564a2308820"
+      },
+      "fr": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "4972388c62ef104a41a9c3544c274c9de1f45d1adbb2d8b8f14cc474e3be84a9"
+      },
+      "hi": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "d11795fa299092c9a696850a31bd90246ffb1a315eccc6c284cb1ea8daad9a05"
+      },
+      "id": {
+        "version": 1797450608,
+        "format": 1,
+        "status": "draft",
+        "sha256": "8e13c0eeae6defd5df175d5d10b761d54fe78c72943171b05555443d0e379141"
+      },
+      "pt": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "3fbe590895c2ea711946bd8954bbab318531b3fd226e80a0f7bf9a6348d7eda9"
+      },
+      "tl": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "e1864ee99f4f087e655778cdecb82aa17e7ca05c183f117f42fa62dd371c27a5"
+      },
+      "tr": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "2c22d231e2c6440963f6ca7cb077e723f66c3bf86de3643f5b52dd2404add777"
+      },
+      "uk": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "a2dd9d226f0983d8459d323d89e1d8daa53b45a3f51c4c18806c34860a2ed95f"
+      },
+      "ur": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "5e1c1df77efe6d41e99d2db7a49499bc45bb1999846087f19941018e8c2ee443"
+      },
+      "vi": {
+        "version": 1797450333,
+        "format": 1,
+        "status": "draft",
+        "sha256": "ebcff162f6694c07bc9ce8de2dbbec7ee396e38d2e95151f68697be8bef20f20"
+      }
     }
   }
 }

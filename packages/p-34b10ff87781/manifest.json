@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-34b10ff87781",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Supabase",
+  "description": "Проекты Supabase: таблицы, запросы к базе, журналы. Вход вашим аккаунтом Supabase. Подключайте проект для разработки, а не базу с настоящими данными. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Supabase",
+      "description": "Supabase projects: tables, database queries, logs. You sign in with your Supabase account. Connect a development project, not a database with real data. At first the agent can only read."
+    },
+    "de": {
+      "title": "Supabase",
+      "description": "Supabase-Projekte: Tabellen, Datenbankabfragen, Logs. Sie melden sich mit Ihrem Supabase-Konto an. Verbinden Sie ein Entwicklungsprojekt, keine Datenbank mit echten Daten. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Supabase",
+      "description": "Proyectos de Supabase: tablas, consultas a la base de datos, registros. Inicias sesión con tu cuenta de Supabase. Conecta un proyecto de desarrollo, no una base de datos con datos reales. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Supabase",
+      "description": "Projets Supabase : tables, requêtes à la base de données, journaux. Vous vous connectez avec votre compte Supabase. Connectez un projet de développement, pas une base qui contient de vraies données. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Supabase",
+      "description": "Projetos do Supabase: tabelas, consultas ao banco de dados, logs. Você entra com sua conta do Supabase. Conecte um projeto de desenvolvimento, não um banco com dados reais. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Supabase",
+      "description": "Проєкти Supabase: таблиці, запити до бази даних, журнали. Ви входите через свій акаунт Supabase. Підключайте проєкт для розробки, а не базу зі справжніми даними. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Supabase",
+      "description": "Supabase projeleri: tablolar, veritabanı sorguları, günlükler. Supabase hesabınızla giriş yaparsınız. Gerçek veri içeren bir veritabanını değil, bir geliştirme projesini bağlayın. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Supabase",
+      "description": "Supabase প্রজেক্ট: টেবিল, ডেটাবেস কোয়েরি, লগ। আপনি নিজের Supabase অ্যাকাউন্ট দিয়ে সাইন ইন করেন। ডেভেলপমেন্টের প্রজেক্ট যুক্ত করুন, আসল ডেটা থাকা ডেটাবেস নয়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Supabase",
+      "description": "Supabase प्रोजेक्ट: टेबल, डेटाबेस क्वेरी, लॉग। आप अपने Supabase अकाउंट से साइन इन करते हैं। डेवलपमेंट वाला प्रोजेक्ट जोड़ें, असली डेटा वाला डेटाबेस नहीं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Supabase",
+      "description": "Proyek Supabase: tabel, kueri database, log. Anda masuk dengan akun Supabase Anda. Hubungkan proyek pengembangan, bukan database berisi data asli. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Supabase",
+      "description": "Mga project sa Supabase: mga table, query sa database, log. Magsa-sign in ka gamit ang iyong Supabase account. Ikonekta ang isang development project, hindi ang database na may totoong data. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Supabase",
+      "description": "Supabase پروجیکٹس: ٹیبلز، ڈیٹابیس کوئریز، لاگز۔ آپ اپنے Supabase اکاؤنٹ سے سائن ان کرتے ہیں۔ ڈیولپمنٹ والا پروجیکٹ جوڑیں، اصل ڈیٹا والا ڈیٹابیس نہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Supabase",
+      "description": "Dự án Supabase: bảng, truy vấn cơ sở dữ liệu, nhật ký. Bạn đăng nhập bằng tài khoản Supabase của mình. Hãy kết nối một dự án dùng để phát triển, không phải cơ sở dữ liệu có dữ liệu thật. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "supabase",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.supabase.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "icon": {
+      "path": "M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z",
+      "dark": "#3FCF8E",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

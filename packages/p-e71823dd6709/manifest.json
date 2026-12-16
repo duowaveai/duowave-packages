@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-e71823dd6709",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Canva",
+  "description": "Ваши дизайны в Canva. Для входа нужно своё приложение в вашем аккаунте Canva, шаги покажет страница подключения. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Canva",
+      "description": "Your designs in Canva. To sign in you need your own app in your Canva account, and the connection page shows the steps. At first the agent can only read."
+    },
+    "de": {
+      "title": "Canva",
+      "description": "Ihre Designs in Canva. Zum Anmelden brauchen Sie eine eigene App in Ihrem Canva-Konto, und die Verbindungsseite zeigt die Schritte. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Canva",
+      "description": "Tus diseños en Canva. Para iniciar sesión necesitas tu propia app en tu cuenta de Canva, y la página de conexión muestra los pasos. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Canva",
+      "description": "Vos designs dans Canva. Pour vous connecter, il vous faut votre propre application dans votre compte Canva, et la page de connexion montre les étapes. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Canva",
+      "description": "Seus designs no Canva. Para entrar, você precisa de um app próprio na sua conta do Canva, e a página de conexão mostra os passos. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Canva",
+      "description": "Ваші дизайни в Canva. Щоб увійти, потрібен власний застосунок у вашому акаунті Canva, а кроки покаже сторінка підключення. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Canva",
+      "description": "Canva'daki tasarımlarınız. Giriş yapmak için Canva hesabınızda kendi uygulamanız gerekir. Adımlar bağlantı sayfasında gösterilir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Canva",
+      "description": "Canva-তে আপনার ডিজাইন। সাইন ইন করতে আপনার Canva অ্যাকাউন্টে আপনার নিজের একটি অ্যাপ লাগবে, আর সংযোগের পাতায় ধাপগুলো দেখানো আছে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Canva",
+      "description": "Canva में आपके डिज़ाइन। साइन इन के लिए आपके Canva अकाउंट में आपका अपना ऐप चाहिए, और कनेक्शन पेज पर सारे कदम दिए गए हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Canva",
+      "description": "Desain Anda di Canva. Untuk masuk, Anda perlu aplikasi sendiri di akun Canva Anda, dan langkah-langkahnya ada di halaman koneksi. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Canva",
+      "description": "Ang iyong mga design sa Canva. Para makapag-sign in, kailangan mo ng sarili mong app sa iyong Canva account, at nasa pahina ng koneksyon ang mga hakbang. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Canva",
+      "description": "Canva میں آپ کے ڈیزائن۔ سائن ان کے لیے آپ کے Canva اکاؤنٹ میں آپ کی اپنی ایپ چاہیے، اور کنکشن کے صفحے پر سارے مراحل دکھائے گئے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Canva",
+      "description": "Các thiết kế của bạn trong Canva. Để đăng nhập, bạn cần một ứng dụng của riêng mình trong tài khoản Canva của bạn, và trang kết nối có hướng dẫn từng bước. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "canva",
+    "category": "design",
+    "transport": "http",
+    "url": "https://api.canva.com/connect/v1/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "register": false,
+    "ownKey": {
+      "url": "https://www.canva.com/developers/apps",
+      "steps": [
+        "Откройте портал разработчика Canva и создайте приложение. Выберите «Outside Canva» и нажмите «Start integrating».",
+        "В «Integration methods» включите Canva MCP.",
+        "В «Redirect URLs» добавьте адрес возврата этого хаба, он показан рядом с полями.",
+        "В «Credentials» скопируйте Client ID, нажмите «Generate secret» и скопируйте секрет. Вставьте оба в поля рядом."
+      ],
+      "secret": true
+    },
+    "locales": {
+      "en": {
+        "steps": [
+          "Open the Canva developer portal and create an app. Choose “Outside Canva” and click “Start integrating”.",
+          "Under Integration methods, turn on Canva MCP.",
+          "Under Redirect URLs, add this hub's return address, shown beside the fields.",
+          "Under Credentials, copy the Client ID, click “Generate secret” and copy the secret. Paste both into the fields beside."
+        ]
+      },
+      "de": {
+        "steps": [
+          "Öffnen Sie das Canva-Entwicklerportal und legen Sie eine App an. Wählen Sie „Outside Canva“ und klicken Sie auf „Start integrating“.",
+          "Schalten Sie unter Integration methods Canva MCP ein.",
+          "Fügen Sie unter Redirect URLs die Rückgabeadresse dieses Hubs hinzu. Sie steht neben den Feldern.",
+          "Kopieren Sie unter Credentials die Client ID, klicken Sie auf „Generate secret“ und kopieren Sie das Secret. Fügen Sie beides in die Felder daneben ein."
+        ]
+      },
+      "es": {
+        "steps": [
+          "Abre el portal para desarrolladores de Canva y crea una app. Elige «Outside Canva» y haz clic en «Start integrating».",
+          "En Integration methods, activa Canva MCP.",
+          "En Redirect URLs, añade la dirección de retorno de este hub, que aparece junto a los campos.",
+          "En Credentials, copia el Client ID, haz clic en «Generate secret» y copia el secreto. Pega los dos en los campos de al lado."
+        ]
+      },
+      "fr": {
+        "steps": [
+          "Ouvrez le portail développeur de Canva et créez une application. Choisissez « Outside Canva » et cliquez sur « Start integrating ».",
+          "Dans Integration methods, activez Canva MCP.",
+          "Dans Redirect URLs, ajoutez l’adresse de retour de ce hub, affichée à côté des champs.",
+          "Dans Credentials, copiez le Client ID, cliquez sur « Generate secret » et copiez le secret. Collez les deux dans les champs à côté."
+        ]
+      },
+      "pt": {
+        "steps": [
+          "Abra o portal de desenvolvedores do Canva e crie um app. Escolha “Outside Canva” e clique em “Start integrating”.",
+          "Em Integration methods, ative o Canva MCP.",
+          "Em Redirect URLs, adicione o endereço de retorno deste hub, que aparece ao lado dos campos.",
+          "Em Credentials, copie o Client ID, clique em “Generate secret” e copie o segredo. Cole os dois nos campos ao lado."
+        ]
+      },
+      "uk": {
+        "steps": [
+          "Відкрийте портал розробника Canva й створіть застосунок. Виберіть «Outside Canva» і натисніть «Start integrating».",
+          "У розділі Integration methods увімкніть Canva MCP.",
+          "У розділі Redirect URLs додайте адресу повернення цього хаба, вона показана біля полів.",
+          "У розділі Credentials скопіюйте Client ID, натисніть «Generate secret» і скопіюйте секрет. Вставте обидва значення в поля поруч."
+        ]
+      },
+      "tr": {
+        "steps": [
+          "Canva geliştirici portalını açın ve bir uygulama oluşturun. “Outside Canva” seçeneğini seçin ve “Start integrating” düğmesine tıklayın.",
+          "Integration methods bölümünde Canva MCP'yi açın.",
+          "Redirect URLs bölümüne bu hub'ın dönüş adresini ekleyin. Adres, alanların yanında gösterilir.",
+          "Credentials bölümünde Client ID'yi kopyalayın, “Generate secret” düğmesine tıklayın ve gizli anahtarı kopyalayın. İkisini de yandaki alanlara yapıştırın."
+        ]
+      },
+      "bn": {
+        "steps": [
+          "Canva-র ডেভেলপার পোর্টাল খুলে একটি অ্যাপ তৈরি করুন। “Outside Canva” বেছে নিয়ে “Start integrating”-এ ক্লিক করুন।",
+          "Integration methods অংশে Canva MCP চালু করুন।",
+          "Redirect URLs অংশে এই হাবের ফেরার ঠিকানা যোগ করুন, যেটা ফিল্ডগুলোর পাশে দেখানো আছে।",
+          "Credentials অংশে Client ID কপি করুন, “Generate secret”-এ ক্লিক করে সিক্রেটটি কপি করুন। দুটোই পাশের ফিল্ডগুলোতে পেস্ট করুন।"
+        ]
+      },
+      "hi": {
+        "steps": [
+          "Canva का डेवलपर पोर्टल खोलें और एक ऐप बनाएँ। “Outside Canva” चुनें और “Start integrating” पर क्लिक करें।",
+          "Integration methods में Canva MCP चालू करें।",
+          "Redirect URLs में इस हब का वापसी पता जोड़ें, जो फ़ील्ड के पास दिखाया गया है।",
+          "Credentials में Client ID कॉपी करें, “Generate secret” पर क्लिक करें और सीक्रेट कॉपी करें। दोनों को पास वाले फ़ील्ड में पेस्ट करें।"
+        ]
+      },
+      "id": {
+        "steps": [
+          "Buka portal developer Canva dan buat aplikasi. Pilih “Outside Canva”, lalu klik “Start integrating”.",
+          "Di Integration methods, aktifkan Canva MCP.",
+          "Di Redirect URLs, tambahkan alamat kembali hub ini, yang ditampilkan di samping kolom isian.",
+          "Di Credentials, salin Client ID, klik “Generate secret”, lalu salin kunci rahasianya. Tempelkan keduanya ke kolom di sampingnya."
+        ]
+      },
+      "tl": {
+        "steps": [
+          "Buksan ang developer portal ng Canva at gumawa ng app. Piliin ang “Outside Canva” at i-click ang “Start integrating”.",
+          "Sa Integration methods, i-on ang Canva MCP.",
+          "Sa Redirect URLs, idagdag ang return address ng hub na ito, na nakikita sa tabi ng mga field.",
+          "Sa Credentials, kopyahin ang Client ID, i-click ang “Generate secret” at kopyahin ang secret. I-paste ang dalawa sa mga field sa tabi."
+        ]
+      },
+      "ur": {
+        "steps": [
+          "Canva کا ڈیولپر پورٹل کھولیں اور ایک ایپ بنائیں۔ “Outside Canva” چنیں اور “Start integrating” پر کلک کریں۔",
+          "Integration methods میں Canva MCP آن کریں۔",
+          "Redirect URLs میں اس ہب کا واپسی کا پتہ شامل کریں، جو خانوں کے ساتھ دکھایا گیا ہے۔",
+          "Credentials میں Client ID کاپی کریں، “Generate secret” پر کلک کریں اور سیکرٹ کاپی کریں۔ دونوں کو ساتھ والے خانوں میں پیسٹ کریں۔"
+        ]
+      },
+      "vi": {
+        "steps": [
+          "Mở trang dành cho nhà phát triển của Canva và tạo một ứng dụng. Chọn “Outside Canva” và bấm “Start integrating”.",
+          "Trong Integration methods, bật Canva MCP.",
+          "Trong Redirect URLs, thêm địa chỉ quay về của hub này, được hiện bên cạnh các ô nhập.",
+          "Trong Credentials, sao chép Client ID, bấm “Generate secret” rồi sao chép mã bí mật. Dán cả hai vào các ô bên cạnh."
+        ]
+      }
+    },
+    "icon": {
+      "path": "M16 0C7.161 0 0 7.161 0 16s7.161 16 16 16s16-7.161 16-16S24.839 0 16 0M9.281 10.24c1.005 0 1.787.733 1.875 1.599c.095.781-.229 1.464-1.093 1.875c-.459.229-.641.229-.735.093c-.047-.093 0-.181.093-.276c.824-.681.824-1.233.729-2.009c-.047-.505-.411-.824-.776-.824c-1.604 0-3.885 3.563-3.568 6.172c.141 1.005.735 2.193 2.011 2.193c.412 0 .871-.136 1.281-.317c.667-.355 1.068-.625 1.464-1.068c-.099-1.183.937-2.729 2.468-2.729c.688 0 1.235.276 1.281.781c.089.683-.505.776-.687.776s-.505-.047-.505-.229c-.041-.183.411-.093.369-.505c-.047-.276-.323-.364-.593-.364c-.964 0-1.511 1.328-1.375 2.145c.047.369.228.735.599.735c.271 0 .683-.412.817-1.005c.093-.412.459-.688.781-.688c.136 0 .224.047.271.229v.183c-.041.183-.183.735-.135.869c0 .095.047.229.228.229c.12 0 .579-.24 1.037-.615c.151-.787.333-1.729.333-1.807c.047-.323.183-.641.823-.641c.14 0 .229.047.276.229v.183l-.183.823c.595-.776 1.464-1.323 2.011-1.323c.229 0 .412.135.412.364c0 .136 0 .365-.095.595c-.181.5-.411 1.281-.547 1.963c0 .183.047.365.276.365s.912-.271 1.459-1.005l.011-.005c0-.089-.011-.177-.011-.265c0-.552.047-1.005.141-1.328c.093-.365.547-.683.823-.683c.135 0 .276.088.276.224c0 .047 0 .14-.047.183c-.183.599-.324 1.145-.324 1.692c0 .323.048.776.141 1.052c0 .047.041.093.088.093c.095 0 .735-.593 1.188-1.375c-.412-.271-.641-.729-.641-1.276c0-.963.6-1.464 1.147-1.464c.459 0 .823.319.823.959c0 .412-.136.871-.364 1.281h.135c.292.011.579-.109.776-.317a.4.4 0 0 1 .183-.156c.448-.568 1.104-.989 1.88-.989c.64 0 1.229.276 1.276.776c.093.687-.505.823-.688.823c-.181 0-.504-.047-.504-.229s.411-.093.369-.5c-.047-.276-.323-.369-.599-.369c-.912 0-1.505 1.187-1.371 2.151c.047.364.229.776.595.776c.276 0 .687-.412.869-1.005c.088-.364.459-.688.776-.688c.14 0 .229.047.276.229c0 .095 0 .276-.183.871c-.229.411-.229.64-.181.823c.041.364.224.64.411.776a1 1 0 0 1 .089.135c0 .095-.048.188-.183.188c-.047 0-.089 0-.136-.047c-.687-.276-.963-.735-1.052-1.193c-.276.323-.593.505-.963.505c-.595 0-1.183-.547-1.276-1.235a2.1 2.1 0 0 1 .099-.864c-.271.172-.563.271-.833.271h-.224c-.599.869-1.24 1.464-1.693 1.735a1.2 1.2 0 0 1-.505.14c-.088 0-.228-.047-.271-.14c-.129-.203-.208-.521-.26-.885c-.641.697-1.527 1.072-1.937 1.072c-.459 0-.729-.276-.776-.733v-.5c.135-1.005.505-1.604.505-1.787a.105.105 0 0 0-.095-.093c-.317 0-1.369 1.099-1.552 1.833l-.14.593c-.089.411-.5.687-.776.687c-.136 0-.229-.047-.271-.228v-.183l.057-.312c-.579.411-1.157.676-1.433.676c-.411 0-.64-.229-.681-.552c-.276.371-.595.552-1.005.552c-.475 0-.932-.323-1.151-.791c-.329.369-.699.739-1.136 1.02c-.64.412-1.369.729-2.24.729c-.776 0-1.463-.412-1.828-.776c-.552-.505-.869-1.281-.916-2.011c-.271-2.239 1.099-5.12 3.197-6.401c.505-.276 1.011-.457 1.511-.457zm13.026 4.391c-.135 0-.228.229-.228.452c0 .371.181.781.411 1.011a2.3 2.3 0 0 0 .141-.781c0-.452-.183-.681-.324-.681z",
+      "viewBox": "0 0 32 32",
+      "dark": "#00C4CC",
+      "source": "@iconify-json/cib@1.2.3"
+    }
+  }
+}

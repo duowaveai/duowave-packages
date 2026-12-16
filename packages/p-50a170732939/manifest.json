@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-50a170732939",
+  "version": "1.2.0",
+  "api": "^1",
+  "title": "Управление продуктом",
+  "description": "Описания функций, дорожные карты и выводы из исследований пользователей. Помогает держать команду в курсе и следить за конкурентами. Скиллы Anthropic для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Product Management",
+      "description": "Write feature specs, plan roadmaps, and synthesize user research faster. Keep stakeholders updated and stay ahead of the competitive landscape."
+    },
+    "de": {
+      "title": "Produktmanagement",
+      "description": "Feature-Beschreibungen schreiben, Roadmaps planen und Ergebnisse aus Nutzerforschung schneller zusammenfassen. Alle Beteiligten auf dem Laufenden halten und die Konkurrenz im Blick behalten."
+    },
+    "es": {
+      "title": "Gestión de producto",
+      "description": "Escribe especificaciones de funciones, planifica hojas de ruta y resume más rápido la investigación con usuarios. Mantén informadas a las personas implicadas y sigue de cerca a la competencia."
+    },
+    "fr": {
+      "title": "Gestion de produit",
+      "description": "Rédigez des spécifications de fonctionnalités, planifiez des feuilles de route et faites plus vite la synthèse des études utilisateurs. Tenez les parties prenantes informées et gardez un œil sur la concurrence."
+    },
+    "pt": {
+      "title": "Gestão de produto",
+      "description": "Escreva especificações de funcionalidades, planeje roadmaps e resuma pesquisas com usuários mais rápido. Mantenha as partes interessadas atualizadas e fique de olho na concorrência."
+    },
+    "uk": {
+      "title": "Управління продуктом",
+      "description": "Пишіть специфікації функцій, плануйте дорожні карти й швидше узагальнюйте дослідження користувачів. Тримайте зацікавлених осіб у курсі та випереджайте конкурентів."
+    },
+    "tr": {
+      "title": "Ürün Yönetimi",
+      "description": "Özellik tanımları yazın, yol haritaları planlayın ve kullanıcı araştırmalarını daha hızlı özetleyin. Paydaşları bilgilendirin ve rekabette bir adım önde olun."
+    },
+    "bn": {
+      "title": "প্রোডাক্ট ম্যানেজমেন্ট",
+      "description": "ফিচারের স্পেক লিখুন, রোডম্যাপ সাজান আর ইউজার রিসার্চের সারকথা দ্রুত বের করুন। সংশ্লিষ্ট সবাইকে খবর জানিয়ে রাখুন এবং প্রতিযোগীদের চেয়ে এগিয়ে থাকুন।"
+    },
+    "hi": {
+      "title": "प्रोडक्ट मैनेजमेंट",
+      "description": "फ़ीचर के स्पेक लिखें, रोडमैप बनाएँ और यूज़र रिसर्च का निचोड़ जल्दी निकालें। सभी जुड़े हुए लोगों को अपडेट रखें और प्रतिस्पर्धियों से आगे रहें।"
+    },
+    "id": {
+      "title": "Manajemen Produk",
+      "description": "Tulis spesifikasi fitur, rencanakan roadmap, dan rangkum riset pengguna lebih cepat. Beri kabar terbaru kepada para pemangku kepentingan dan tetap selangkah di depan pesaing."
+    },
+    "tl": {
+      "title": "Pamamahala ng Produkto",
+      "description": "Sumulat ng mga spec ng feature, magplano ng mga roadmap, at pagsama-samahin ang user research nang mas mabilis. Panatilihing updated ang mga stakeholder at manatiling nangunguna sa mga kakumpitensya."
+    },
+    "ur": {
+      "title": "پروڈکٹ مینجمنٹ",
+      "description": "فیچرز کی تفصیل لکھیں، روڈ میپ بنائیں اور صارفین کی تحقیق کا خلاصہ جلدی نکالیں۔ متعلقہ لوگوں کو باخبر رکھیں اور مقابلے میں آگے رہیں۔"
+    },
+    "vi": {
+      "title": "Quản lý sản phẩm",
+      "description": "Viết mô tả tính năng, lập lộ trình sản phẩm và tổng hợp nghiên cứu người dùng nhanh hơn. Giúp những người liên quan luôn nắm tình hình và đi trước đối thủ cạnh tranh."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Anthropic"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "connectors": [
+      {
+        "category": "calendar",
+        "placeholder": "~~calendar"
+      },
+      {
+        "category": "chat",
+        "placeholder": "~~chat"
+      },
+      {
+        "category": "search",
+        "placeholder": "~~competitive intelligence"
+      },
+      {
+        "category": "design",
+        "placeholder": "~~design"
+      },
+      {
+        "category": "mail",
+        "placeholder": "~~email"
+      },
+      {
+        "category": "notes",
+        "placeholder": "~~knowledge base"
+      },
+      {
+        "category": "meetings",
+        "placeholder": "~~meeting transcription"
+      },
+      {
+        "category": "other",
+        "placeholder": "~~product analytics"
+      },
+      {
+        "category": "tasks",
+        "placeholder": "~~project tracker"
+      },
+      {
+        "category": "other",
+        "placeholder": "~~user feedback"
+      }
+    ],
+    "servers": [
+      {
+        "name": "amplitude",
+        "url": "https://mcp.amplitude.com/mcp"
+      },
+      {
+        "name": "amplitude-eu",
+        "url": "https://mcp.eu.amplitude.com/mcp"
+      },
+      {
+        "name": "figma",
+        "url": "https://mcp.figma.com/mcp"
+      },
+      {
+        "name": "fireflies",
+        "url": "https://api.fireflies.ai/mcp"
+      },
+      {
+        "name": "intercom",
+        "url": "https://mcp.intercom.com/mcp"
+      },
+      {
+        "name": "pendo",
+        "url": "https://app.pendo.io/mcp/v0/shttp"
+      },
+      {
+        "name": "similarweb",
+        "url": "https://mcp.similarweb.com/mcp"
+      }
+    ],
+    "skills": [
+      "competitive-brief",
+      "metrics-review",
+      "product-brainstorming",
+      "roadmap-update",
+      "sprint-planning",
+      "stakeholder-update",
+      "synthesize-research",
+      "write-spec",
+      "brainstorm"
+    ],
+    "worksWith": [
+      {
+        "cards": [
+          "p-192ff2419059"
+        ],
+        "category": "calendar"
+      },
+      {
+        "cards": [
+          "p-425becf4b6aa"
+        ],
+        "category": "chat"
+      },
+      {
+        "cards": [],
+        "category": "search"
+      },
+      {
+        "cards": [],
+        "category": "design"
+      },
+      {
+        "cards": [
+          "p-b82ed41cc757"
+        ],
+        "category": "mail"
+      },
+      {
+        "cards": [
+          "p-1619444c0c30"
+        ],
+        "category": "notes"
+      },
+      {
+        "cards": [],
+        "category": "meetings"
+      },
+      {
+        "cards": [
+          "p-5fce898df8a8",
+          "p-aad291fb278a",
+          "p-02ef1e1af8ea",
+          "p-2d5b61016f21",
+          "p-2ee41c2836f6"
+        ],
+        "category": "tasks"
+      }
+    ]
+  },
+  "imported": {
+    "commit": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+    "from": "github",
+    "path": "product-management",
+    "repo": "anthropics/knowledge-work-plugins"
+  }
+}

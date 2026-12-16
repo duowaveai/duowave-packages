@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://duowave.app/packages/schemas/catalog.schema.json",
   "title": "Каталог пакетов DuoWave (catalog.json)",
-  "description": "Одна лента пакетов любого вида: персонажи, темы, плагины и приложения. Адреса — относительно самой ленты, с того же источника. Шлюз сверяет sha256 и size архива до распаковки. Плагины и приложения шлюз ставит, только если лента подписана ключом каталога (catalog.json.minisig рядом); сборка кладёт их в ленту только с --signed.",
+  "description": "Одна лента пакетов любого вида: персонажи, темы, плагины, приложения, карточки агентов, карточки подключений и наборы. Адреса — относительно самой ленты, с того же источника. Шлюз сверяет sha256 и size архива до распаковки. Плагины и приложения шлюз ставит, только если лента подписана ключом каталога (catalog.json.minisig рядом); сборка кладёт их в ленту только с --signed.",
   "type": "object",
   "required": ["format", "updatedAt", "packages"],
   "properties": {
@@ -145,9 +145,13 @@
         "id", "kind", "version", "title", "description", "api", "runs", "minGateway",
         "url", "sha256", "size", "preview", "needs", "license", "verified"
       ],
+      "allOf": [
+        { "if": { "properties": { "kind": { "const": "connection" } }, "required": ["kind"] }, "then": { "required": ["connection"] } },
+        { "if": { "properties": { "kind": { "const": "set" } }, "required": ["kind"] }, "then": { "required": ["set"] } }
+      ],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z](?:[a-z0-9-]{0,30}[a-z0-9])?$" },
-        "kind": { "enum": ["plugin", "app", "character", "theme", "agent"] },
+        "kind": { "enum": ["plugin", "app", "character", "theme", "agent", "connection", "set"] },
         "version": { "$ref": "#/$defs/semver" },
         "title": { "type": "string", "minLength": 1, "maxLength": 80 },
         "description": { "type": "string", "maxLength": 500 },
@@ -296,6 +300,8 @@
             "asks": { "type": "boolean" }
           }
         },
+        "connection": { "$ref": "#/$defs/connection" },
+        "set": { "$ref": "#/$defs/set" },
         "reach": {
           "type": "object",
           "additionalProperties": false,
@@ -303,6 +309,187 @@
           "properties": {
             "blocked": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z]{2}$" } },
             "only": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z]{2}$" } }
+          }
+        }
+      }
+    },
+    "packageId": { "type": "string", "pattern": "^p-[0-9a-f]{12}$", "description": "Случайный id пакета: «p-» и 12 знаков 0–9 a–f." },
+    "category": {
+      "enum": ["tasks", "notes", "mail", "calendar", "files", "chat", "design", "code", "sales", "meetings", "search", "home", "music", "other"],
+      "description": "Раздел карточек подключений в порядке MagicPlace (CATEGORIES в mcp_cards.rs шлюза)."
+    },
+    "toolNames": {
+      "type": "array",
+      "maxItems": 64,
+      "items": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^\\S+$" },
+      "description": "Имена инструментов сервера MCP: имя, prefix* (все с этого начала) и !имя (кроме него)."
+    },
+    "connectionField": {
+      "type": "object",
+      "required": ["name", "title"],
+      "additionalProperties": false,
+      "description": "Поле, которое человек заполняет: переменная программы (TAVILY_API_KEY) или token сервера по адресу при auth token.",
+      "properties": {
+        "name": { "type": "string", "pattern": "^(token|[A-Z_][A-Z0-9_]{0,63})$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "secret": { "type": "boolean", "default": true },
+        "placeholder": { "type": "string", "maxLength": 120 },
+        "url": { "type": "string", "description": "Где человек его берёт." }
+      }
+    },
+    "connectionIcon": {
+      "type": "object",
+      "required": ["path"],
+      "additionalProperties": false,
+      "description": "Знак карточки (решение 8 плана): один контур SVG из закреплённой библиотеки знаков, его пишет tools/connection-icons.mjs. Цвет бренда на тёмной (dark) и светлой (light) теме, если он даёт на значке строки не меньше 3:1, иначе цвета нет и знак берёт цвет текста.",
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "maxLength": 16384, "pattern": "^[0-9 ,.+eEMmLlHhVvCcSsQqTtAaZz-]+$" },
+        "viewBox": { "type": "string", "description": "Четыре числа, если не 0 0 24 24." },
+        "fillRule": { "enum": ["evenodd", "nonzero"] },
+        "dark": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "light": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "source": { "type": "string", "minLength": 1, "maxLength": 200, "description": "Откуда знак: библиотека и её версия (simple-icons@16.36.0) или пресс-кит сервиса, его кладут руками." }
+      }
+    },
+    "connection": {
+      "type": "object",
+      "required": ["category", "transport"],
+      "additionalProperties": false,
+      "description": "Карточка подключения (kind connection, шлюз 0.35.3; docs/plans/connections.md шлюза, §1): готовое подключение к серверу MCP. Как дойти до сервера (адрес или программа), как войти, какие инструменты включены сразу, какие идут фоном и какие платные. Карточку не из подписанной главной ленты шлюз берёт без client, replaces, capability, {HA_URL} и программ.",
+      "properties": {
+        "brand": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$", "description": "Чей знак: пульт рисует свой знак этого бренда, если он у него есть, иначе icon." },
+        "category": { "$ref": "#/$defs/category" },
+        "transport": { "enum": ["http", "stdio"], "description": "http: сервер по адресу, stdio: программа (только на компьютере)." },
+        "url": { "type": "string", "minLength": 1, "maxLength": 500, "description": "Адрес сервера. {HA_URL} в начале значит адрес Home Assistant, который знает шлюз." },
+        "command": { "enum": ["npx", "uvx"] },
+        "args": { "type": "array", "maxItems": 32, "items": { "type": "string", "minLength": 1, "maxLength": 300 } },
+        "auth": { "enum": ["none", "token", "oauth"], "default": "none" },
+        "fields": { "type": "array", "maxItems": 8, "items": { "$ref": "#/$defs/connectionField" } },
+        "install": {
+          "type": "object",
+          "required": ["runner", "package"],
+          "additionalProperties": false,
+          "description": "Что скачает первый запуск программы: пакет с точной версией (npm имя@1.2.3, PyPI имя==1.2.3).",
+          "properties": { "runner": { "enum": ["npx", "uvx"] }, "package": { "type": "string", "minLength": 1 } }
+        },
+        "enable": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Какие инструменты включены сразу: все, те, что сервер помечает как только читающие, и эти имена.",
+          "properties": { "all": { "type": "boolean" }, "readOnly": { "type": "boolean" }, "names": { "$ref": "#/$defs/toolNames" } }
+        },
+        "long": { "$ref": "#/$defs/toolNames", "description": "Инструменты, которые идут фоном как работа." },
+        "paid": { "$ref": "#/$defs/toolNames", "description": "Инструменты, запуск которых стоит денег: шлюз спрашивает перед каждым." },
+        "outside": { "type": "boolean", "default": true, "description": "Ответы сервера приносят текст из интернета." },
+        "capability": { "type": "string", "description": "Возможность шлюза, которой служит карточка (smart_home)." },
+        "note": { "type": "string", "minLength": 1, "maxLength": 1000, "description": "Подсказка модели, как заметка человека." },
+        "webSearch": { "type": "boolean", "description": "Ищет или читает интернет: без такого подключения «Подключения» предложат одно." },
+        "register": { "type": "boolean", "default": true, "description": "Регистрируется ли шлюз у сервиса сам. false: войти можно только нашим приложением (client) или своим ключом (ownKey)." },
+        "client": {
+          "type": "object",
+          "required": ["id"],
+          "additionalProperties": false,
+          "description": "Наше приложение у сервиса (решение 17): шлюз входит с ним сам или через обмен, если сервис хочет секрет приложения.",
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 256 },
+            "exchange": { "type": "boolean" },
+            "provider": { "type": "string", "pattern": "^[a-z0-9-]{1,32}$" }
+          }
+        },
+        "ownKey": {
+          "type": "object",
+          "required": ["url"],
+          "additionalProperties": false,
+          "description": "«Свой ключ»: где человек заводит приложение в своём аккаунте у сервиса, шаги там и нужен ли секрет приложения.",
+          "properties": {
+            "url": { "type": "string", "pattern": "^https://" },
+            "steps": { "type": "array", "maxItems": 8, "items": { "type": "string", "minLength": 1, "maxLength": 300 } },
+            "secret": { "type": "boolean", "default": false }
+          }
+        },
+        "replaces": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$", "description": "Имя старой заготовки, строки которой берут эту карточку." },
+        "checked": {
+          "type": "object",
+          "required": ["date", "gateway"],
+          "additionalProperties": false,
+          "description": "Последняя проверка руками: день и версия шлюза.",
+          "properties": { "date": { "type": "string", "format": "date" }, "gateway": { "$ref": "#/$defs/semver" } }
+        },
+        "order": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "icon": { "$ref": "#/$defs/connectionIcon" },
+        "locales": {
+          "type": "object",
+          "description": "Свои тексты карточки на других языках: подсказка, названия полей и шаги «Своего ключа».",
+          "propertyNames": { "pattern": "^[a-z]{2,3}$" },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "note": { "type": "string", "minLength": 1, "maxLength": 1000 },
+              "fields": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 120 } },
+              "steps": { "type": "array", "maxItems": 8, "items": { "type": "string", "minLength": 1, "maxLength": 300 } }
+            }
+          }
+        }
+      }
+    },
+    "skillName": { "type": "string", "pattern": "^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$" },
+    "set": {
+      "type": "object",
+      "required": ["skills"],
+      "additionalProperties": false,
+      "description": "Набор (kind set, шлюз 0.35.3; docs/plans/connections.md шлюза, §4): скиллы для агентов дома, только текст, приложения, которые он поставит (каждое один раз и со своими разрешениями), и разделы «Работает с» с подходящими карточками подключений.",
+      "properties": {
+        "skills": { "type": "array", "minItems": 1, "maxItems": 64, "uniqueItems": true, "items": { "$ref": "#/$defs/skillName" }, "description": "Имена скиллов, они же папки skills/<имя>/ в архиве." },
+        "skillTexts": {
+          "type": "array",
+          "maxItems": 64,
+          "description": "Имя и описание каждого скилла из его SKILL.md, чтобы MagicPlace показал их до установки. Пишет сборка.",
+          "items": {
+            "type": "object",
+            "required": ["name", "description"],
+            "additionalProperties": false,
+            "properties": { "name": { "$ref": "#/$defs/skillName" }, "description": { "type": "string", "minLength": 1, "maxLength": 60 } }
+          }
+        },
+        "apps": { "type": "array", "maxItems": 16, "uniqueItems": true, "items": { "$ref": "#/$defs/packageId" }, "description": "Приложения из каталога, которые набор поставит." },
+        "worksWith": {
+          "type": "array",
+          "maxItems": 14,
+          "description": "Разделы «Работает с»: в каждом карточки подключений, которые подходят, первыми карточки DuoWave.",
+          "items": {
+            "type": "object",
+            "required": ["category"],
+            "additionalProperties": false,
+            "properties": {
+              "category": { "$ref": "#/$defs/category" },
+              "cards": { "type": "array", "maxItems": 16, "uniqueItems": true, "items": { "$ref": "#/$defs/packageId" } }
+            }
+          }
+        },
+        "connectors": {
+          "type": "array",
+          "maxItems": 32,
+          "description": "Слова вроде «~~project tracker» в тексте скиллов и раздел, который они значат: шлюз подставляет подключённое в этом доме.",
+          "items": {
+            "type": "object",
+            "required": ["placeholder", "category"],
+            "additionalProperties": false,
+            "properties": { "placeholder": { "type": "string", "pattern": "^~~", "maxLength": 42 }, "category": { "$ref": "#/$defs/category" } }
+          }
+        },
+        "servers": {
+          "type": "array",
+          "maxItems": 24,
+          "description": "Серверы, которых нет ни в одной карточке (из .mcp.json плагина Claude): шлюз предлагает их «Своим сервером», человек видит каждый и добавляет или нет. В каталоге только адреса https, без программ.",
+          "items": {
+            "type": "object",
+            "required": ["name", "url"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+              "url": { "type": "string", "pattern": "^https://", "maxLength": 500 }
+            }
           }
         }
       }

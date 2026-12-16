@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-5fce898df8a8",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Asana",
+  "description": "Задачи, проекты и цели в Asana. Для входа нужно своё приложение в вашем аккаунте Asana, шаги покажет страница подключения. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Asana",
+      "description": "Tasks, projects and goals in Asana. To sign in you need your own app in your Asana account, and the connection page shows the steps. At first the agent can only read."
+    },
+    "de": {
+      "title": "Asana",
+      "description": "Aufgaben, Projekte und Ziele in Asana. Zum Anmelden brauchen Sie eine eigene App in Ihrem Asana-Konto, und die Verbindungsseite zeigt die Schritte. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Asana",
+      "description": "Tareas, proyectos y objetivos en Asana. Para iniciar sesión necesitas tu propia app en tu cuenta de Asana, y la página de conexión muestra los pasos. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Asana",
+      "description": "Tâches, projets et objectifs dans Asana. Pour vous connecter, il vous faut votre propre application dans votre compte Asana, et la page de connexion montre les étapes. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Asana",
+      "description": "Tarefas, projetos e metas no Asana. Para entrar, você precisa de um app próprio na sua conta do Asana, e a página de conexão mostra os passos. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Asana",
+      "description": "Завдання, проєкти й цілі в Asana. Щоб увійти, потрібен власний застосунок у вашому акаунті Asana, а кроки покаже сторінка підключення. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Asana",
+      "description": "Asana'daki görevler, projeler ve hedefler. Giriş yapmak için Asana hesabınızda kendi uygulamanız gerekir. Adımlar bağlantı sayfasında gösterilir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Asana",
+      "description": "Asana-র টাস্ক, প্রজেক্ট ও লক্ষ্য। সাইন ইন করতে আপনার Asana অ্যাকাউন্টে আপনার নিজের একটি অ্যাপ লাগবে, আর সংযোগের পাতায় ধাপগুলো দেখানো আছে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Asana",
+      "description": "Asana में टास्क, प्रोजेक्ट और लक्ष्य। साइन इन के लिए आपके Asana अकाउंट में आपका अपना ऐप चाहिए, और कनेक्शन पेज पर सारे कदम दिए गए हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Asana",
+      "description": "Tugas, proyek, dan tujuan di Asana. Untuk masuk, Anda perlu aplikasi sendiri di akun Asana Anda, dan langkah-langkahnya ada di halaman koneksi. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Asana",
+      "description": "Mga gawain, proyekto at layunin sa Asana. Para makapag-sign in, kailangan mo ng sarili mong app sa iyong Asana account, at nasa pahina ng koneksyon ang mga hakbang. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Asana",
+      "description": "Asana میں ٹاسکس، پروجیکٹس اور اہداف۔ سائن ان کے لیے آپ کے Asana اکاؤنٹ میں آپ کی اپنی ایپ چاہیے، اور کنکشن کے صفحے پر سارے مراحل دکھائے گئے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Asana",
+      "description": "Công việc, dự án và mục tiêu trong Asana. Để đăng nhập, bạn cần một ứng dụng của riêng mình trong tài khoản Asana của bạn, và trang kết nối có hướng dẫn từng bước. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "asana",
+    "category": "tasks",
+    "transport": "http",
+    "url": "https://mcp.asana.com/v2/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "register": false,
+    "ownKey": {
+      "url": "https://app.asana.com/0/my-apps",
+      "steps": [
+        "Откройте консоль разработчика Asana и нажмите «Create new app».",
+        "Дайте приложению имя, например DuoWave, выберите тип «MCP app» и нажмите «Create app».",
+        "В разделе «OAuth» добавьте в Redirect URLs адрес возврата этого хаба, он показан рядом с полями. Адрес должен совпасть до знака.",
+        "В «Manage distribution» выберите «Specific workspaces», добавьте своё рабочее пространство и сохраните.",
+        "Скопируйте Client ID и Client secret и вставьте их в поля рядом."
+      ],
+      "secret": true
+    },
+    "locales": {
+      "en": {
+        "steps": [
+          "Open the Asana developer console and click “Create new app”.",
+          "Name the app, for example DuoWave, choose the type “MCP app” and click “Create app”.",
+          "In the OAuth section, add this hub's return address, shown beside the fields, to Redirect URLs. It must match exactly.",
+          "Under Manage distribution, choose “Specific workspaces”, add your workspace and save.",
+          "Copy the Client ID and Client secret and paste them into the fields beside."
+        ]
+      },
+      "de": {
+        "steps": [
+          "Öffnen Sie die Asana-Entwicklerkonsole und klicken Sie auf „Create new app“.",
+          "Geben Sie der App einen Namen, zum Beispiel DuoWave, wählen Sie den Typ „MCP app“ und klicken Sie auf „Create app“.",
+          "Fügen Sie im Bereich OAuth unter Redirect URLs die Rückgabeadresse dieses Hubs hinzu. Sie steht neben den Feldern. Die Adresse muss Zeichen für Zeichen übereinstimmen.",
+          "Wählen Sie unter Manage distribution „Specific workspaces“, fügen Sie Ihren Workspace hinzu und speichern Sie.",
+          "Kopieren Sie Client ID und Client secret und fügen Sie beide in die Felder daneben ein."
+        ]
+      },
+      "es": {
+        "steps": [
+          "Abre la consola para desarrolladores de Asana y haz clic en «Create new app».",
+          "Ponle un nombre a la app, por ejemplo DuoWave, elige el tipo «MCP app» y haz clic en «Create app».",
+          "En la sección OAuth, añade a Redirect URLs la dirección de retorno de este hub, que aparece junto a los campos. Tiene que coincidir exactamente.",
+          "En Manage distribution, elige «Specific workspaces», añade tu espacio de trabajo y guarda.",
+          "Copia el Client ID y el Client secret y pégalos en los campos de al lado."
+        ]
+      },
+      "fr": {
+        "steps": [
+          "Ouvrez la console développeur d’Asana et cliquez sur « Create new app ».",
+          "Donnez un nom à l’application, par exemple DuoWave, choisissez le type « MCP app » et cliquez sur « Create app ».",
+          "Dans la section OAuth, ajoutez à Redirect URLs l’adresse de retour de ce hub, affichée à côté des champs. Elle doit correspondre exactement.",
+          "Dans Manage distribution, choisissez « Specific workspaces », ajoutez votre espace de travail et enregistrez.",
+          "Copiez le Client ID et le Client secret, puis collez-les dans les champs à côté."
+        ]
+      },
+      "pt": {
+        "steps": [
+          "Abra o console de desenvolvedor do Asana e clique em “Create new app”.",
+          "Dê um nome ao app, por exemplo DuoWave, escolha o tipo “MCP app” e clique em “Create app”.",
+          "Na seção OAuth, adicione em Redirect URLs o endereço de retorno deste hub, que aparece ao lado dos campos. Ele precisa ser exatamente igual.",
+          "Em Manage distribution, escolha “Specific workspaces”, adicione seu workspace e salve.",
+          "Copie o Client ID e o Client secret e cole nos campos ao lado."
+        ]
+      },
+      "uk": {
+        "steps": [
+          "Відкрийте консоль розробника Asana й натисніть «Create new app».",
+          "Назвіть застосунок, наприклад DuoWave, виберіть тип «MCP app» і натисніть «Create app».",
+          "У розділі OAuth додайте в Redirect URLs адресу повернення цього хаба, вона показана біля полів. Адреса має збігатися точно, до символу.",
+          "У розділі Manage distribution виберіть «Specific workspaces», додайте свій робочий простір і збережіть.",
+          "Скопіюйте Client ID та Client secret і вставте їх у поля поруч."
+        ]
+      },
+      "tr": {
+        "steps": [
+          "Asana geliştirici konsolunu açın ve “Create new app” düğmesine tıklayın.",
+          "Uygulamaya bir ad verin, örneğin DuoWave. “MCP app” türünü seçin ve “Create app” düğmesine tıklayın.",
+          "OAuth bölümünde bu hub'ın dönüş adresini Redirect URLs alanına ekleyin. Adres, alanların yanında gösterilir. Birebir aynı olmalıdır.",
+          "Manage distribution bölümünde “Specific workspaces” seçeneğini seçin, çalışma alanınızı ekleyin ve kaydedin.",
+          "Client ID ve Client secret değerlerini kopyalayıp yandaki alanlara yapıştırın."
+        ]
+      },
+      "bn": {
+        "steps": [
+          "Asana-র ডেভেলপার কনসোল খুলে “Create new app”-এ ক্লিক করুন।",
+          "অ্যাপের একটি নাম দিন, যেমন DuoWave, ধরন হিসেবে “MCP app” বেছে নিন এবং “Create app”-এ ক্লিক করুন।",
+          "OAuth অংশে এই হাবের ফেরার ঠিকানা, যেটা ফিল্ডগুলোর পাশে দেখানো আছে, Redirect URLs-এ যোগ করুন। ঠিকানাটা হুবহু মিলতে হবে।",
+          "Manage distribution অংশে “Specific workspaces” বেছে নিন, আপনার ওয়ার্কস্পেস যোগ করে সেভ করুন।",
+          "Client ID এবং Client secret কপি করে পাশের ফিল্ডগুলোতে পেস্ট করুন।"
+        ]
+      },
+      "hi": {
+        "steps": [
+          "Asana का डेवलपर कंसोल खोलें और “Create new app” पर क्लिक करें।",
+          "ऐप का नाम रखें, जैसे DuoWave, टाइप “MCP app” चुनें और “Create app” पर क्लिक करें।",
+          "OAuth सेक्शन में इस हब का वापसी पता, जो फ़ील्ड के पास दिखाया गया है, Redirect URLs में जोड़ें। यह बिल्कुल हूबहू मेल खाना चाहिए।",
+          "Manage distribution में “Specific workspaces” चुनें, अपना वर्कस्पेस जोड़ें और सेव करें।",
+          "Client ID और Client secret कॉपी करें और पास वाले फ़ील्ड में पेस्ट करें।"
+        ]
+      },
+      "id": {
+        "steps": [
+          "Buka konsol developer Asana dan klik “Create new app”.",
+          "Beri nama aplikasi, misalnya DuoWave, pilih jenis “MCP app”, lalu klik “Create app”.",
+          "Di bagian OAuth, tambahkan alamat kembali hub ini, yang ditampilkan di samping kolom isian, ke Redirect URLs. Alamatnya harus sama persis.",
+          "Di Manage distribution, pilih “Specific workspaces”, tambahkan workspace Anda, lalu simpan.",
+          "Salin Client ID dan Client secret, lalu tempelkan ke kolom di sampingnya."
+        ]
+      },
+      "tl": {
+        "steps": [
+          "Buksan ang developer console ng Asana at i-click ang “Create new app”.",
+          "Pangalanan ang app, halimbawa DuoWave, piliin ang type na “MCP app” at i-click ang “Create app”.",
+          "Sa seksyong OAuth, idagdag sa Redirect URLs ang return address ng hub na ito, na nakikita sa tabi ng mga field. Dapat eksaktong magkatugma ito.",
+          "Sa Manage distribution, piliin ang “Specific workspaces”, idagdag ang iyong workspace at i-save.",
+          "Kopyahin ang Client ID at Client secret at i-paste sa mga field sa tabi."
+        ]
+      },
+      "ur": {
+        "steps": [
+          "Asana کا ڈیولپر کنسول کھولیں اور “Create new app” پر کلک کریں۔",
+          "ایپ کا نام رکھیں، مثلاً DuoWave، قسم “MCP app” چنیں اور “Create app” پر کلک کریں۔",
+          "OAuth والے حصے میں اس ہب کا واپسی کا پتہ، جو خانوں کے ساتھ دکھایا گیا ہے، Redirect URLs میں شامل کریں۔ یہ بالکل ہوبہو ملنا چاہیے۔",
+          "Manage distribution میں “Specific workspaces” چنیں، اپنا ورک اسپیس شامل کریں اور محفوظ کریں۔",
+          "Client ID اور Client secret کاپی کریں اور ساتھ والے خانوں میں پیسٹ کریں۔"
+        ]
+      },
+      "vi": {
+        "steps": [
+          "Mở trang dành cho nhà phát triển của Asana và bấm “Create new app”.",
+          "Đặt tên cho ứng dụng, ví dụ DuoWave, chọn loại “MCP app” và bấm “Create app”.",
+          "Trong mục OAuth, thêm địa chỉ quay về của hub này, được hiện bên cạnh các ô nhập, vào Redirect URLs. Địa chỉ phải khớp hoàn toàn.",
+          "Trong Manage distribution, chọn “Specific workspaces”, thêm không gian làm việc của bạn rồi lưu.",
+          "Sao chép Client ID và Client secret rồi dán vào các ô bên cạnh."
+        ]
+      }
+    },
+    "icon": {
+      "path": "M18.78 12.653c-2.882 0-5.22 2.336-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.34 5.22-5.22-2.336-5.22-5.22-5.22zm-13.56 0c-2.88 0-5.22 2.337-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.338 5.22-5.22-2.336-5.22-5.22-5.22zm12-6.525c0 2.883-2.337 5.22-5.22 5.22-2.882 0-5.22-2.337-5.22-5.22 0-2.88 2.338-5.22 5.22-5.22 2.883 0 5.22 2.34 5.22 5.22z",
+      "dark": "#F06A6A",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}
