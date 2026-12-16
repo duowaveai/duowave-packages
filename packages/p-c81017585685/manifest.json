@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-c81017585685",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Microsoft 365",
+  "description": "Почта Outlook, календарь, контакты, To Do, OneDrive, OneNote и чаты Teams. Вход через своё приложение в Microsoft Entra.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Microsoft 365",
+      "description": "Outlook mail, calendar and contacts, To Do, OneDrive, OneNote and Teams chats. Sign in through your own app in Microsoft Entra."
+    },
+    "de": {
+      "title": "Microsoft 365",
+      "description": "E-Mails aus Outlook, Kalender und Kontakte, To Do, OneDrive, OneNote und Teams-Chats. Anmeldung über Ihre eigene App in Microsoft Entra."
+    },
+    "es": {
+      "title": "Microsoft 365",
+      "description": "Correo de Outlook, calendario y contactos, To Do, OneDrive, OneNote y chats de Teams. Inicia sesión con tu propia app en Microsoft Entra."
+    },
+    "fr": {
+      "title": "Microsoft 365",
+      "description": "E-mails Outlook, calendrier et contacts, To Do, OneDrive, OneNote et conversations Teams. Connexion via votre propre application dans Microsoft Entra."
+    },
+    "pt": {
+      "title": "Microsoft 365",
+      "description": "E-mail do Outlook, calendário e contatos, To Do, OneDrive, OneNote e chats do Teams. Entre pelo seu próprio app no Microsoft Entra."
+    },
+    "uk": {
+      "title": "Microsoft 365",
+      "description": "Пошта Outlook, календар і контакти, To Do, OneDrive, OneNote і чати Teams. Вхід через ваш власний додаток у Microsoft Entra."
+    },
+    "tr": {
+      "title": "Microsoft 365",
+      "description": "Outlook e-postası, takvim ve kişiler, To Do, OneDrive, OneNote ve Teams sohbetleri. Microsoft Entra'daki kendi uygulamanızla giriş yapın."
+    },
+    "id": {
+      "title": "Microsoft 365",
+      "description": "Email Outlook, kalender dan kontak, To Do, OneDrive, OneNote, dan chat Teams. Masuk lewat aplikasi Anda sendiri di Microsoft Entra."
+    },
+    "tl": {
+      "title": "Microsoft 365",
+      "description": "Outlook mail, calendar at contacts, To Do, OneDrive, OneNote at mga chat sa Teams. Mag-sign in gamit ang sarili mong app sa Microsoft Entra."
+    },
+    "vi": {
+      "title": "Microsoft 365",
+      "description": "Thư Outlook, lịch và danh bạ, To Do, OneDrive, OneNote và trò chuyện Teams. Đăng nhập qua ứng dụng riêng của bạn trong Microsoft Entra."
+    },
+    "hi": {
+      "title": "Microsoft 365",
+      "description": "Outlook मेल, कैलेंडर और संपर्क, To Do, OneDrive, OneNote और Teams चैट। Microsoft Entra में अपने ख़ुद के ऐप से साइन इन करें।"
+    },
+    "bn": {
+      "title": "Microsoft 365",
+      "description": "Outlook মেল, ক্যালেন্ডার ও কন্টাক্ট, To Do, OneDrive, OneNote আর Teams চ্যাট। Microsoft Entra-তে আপনার নিজের অ্যাপ দিয়ে সাইন ইন করুন।"
+    },
+    "ur": {
+      "title": "Microsoft 365",
+      "description": "Outlook میل، کیلنڈر اور رابطے، To Do، OneDrive، OneNote اور Teams چیٹس۔ Microsoft Entra میں اپنی ایپ کے ذریعے سائن ان کریں۔"
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "builtIn": "microsoft365",
+    "order": 9,
+    "brand": "microsoft365",
+    "category": "mail",
+    "transport": "http",
+    "url": "https://graph.microsoft.com/v1.0",
+    "auth": "oauth",
+    "register": false,
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "note": "Это моя почта, календарь, задачи и файлы в Microsoft 365.",
+    "ownKey": {
+      "url": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+      "steps": [
+        "Откройте центр Microsoft Entra по ссылке, войдите учётной записью организации и нажмите «Новая регистрация» (New registration).",
+        "Имя любое, например DuoWave. Тип учётных записей оставьте «Только этот каталог организации». Для личной почты outlook.com выберите «Только личные учётные записи Майкрософт».",
+        "В «URI перенаправления» выберите «Общедоступный клиент» (Public client/native) и вставьте адрес возврата, который показан рядом с полями. Нажмите «Зарегистрировать».",
+        "Откройте «Разрешения API», нажмите «Добавить разрешение», выберите Microsoft Graph и «Делегированные разрешения». Отметьте User.Read, Mail.Read, Mail.Send, Calendars.Read, Contacts.Read, Tasks.Read, Files.Read, Notes.Read и Chat.Read.",
+        "Если в организации люди не могут сами разрешать доступ приложениям, администратор нажимает там же «Предоставить согласие администратора».",
+        "На странице «Обзор» скопируйте «Идентификатор приложения (клиента)» в поле Client ID и «Идентификатор каталога (клиента)» в поле каталога. Для личной почты в поле каталога напишите consumers. Секрет не нужен.",
+        "Сохраните ключ и нажмите «Войти». Microsoft спросит, можно ли DuoWave читать почту, календарь и файлы."
+      ],
+      "secret": false,
+      "tenant": true
+    },
+    "locales": {
+      "en": {
+        "note": "This is my mail, calendar, tasks and files in Microsoft 365.",
+        "steps": [
+          "Open the Microsoft Entra admin center from the link, sign in with your organization account and click New registration.",
+          "Any name, for example DuoWave. Leave the account type as Accounts in this organizational directory only. For a personal outlook.com mailbox choose Personal Microsoft accounts only.",
+          "Under Redirect URI choose Public client/native (mobile & desktop) and paste the return address shown beside the fields. Click Register.",
+          "Open API permissions, click Add a permission, choose Microsoft Graph and Delegated permissions. Tick User.Read, Mail.Read, Mail.Send, Calendars.Read, Contacts.Read, Tasks.Read, Files.Read, Notes.Read and Chat.Read.",
+          "If people in the organization may not allow apps themselves, an administrator clicks Grant admin consent on the same page.",
+          "On the Overview page copy the Application (client) ID into Client ID and the Directory (tenant) ID into the directory field. For a personal mailbox write consumers in the directory field. No secret is needed.",
+          "Save the key and click Sign in. Microsoft asks whether DuoWave may read your mail, calendar and files."
+        ]
+      },
+      "de": {
+        "note": "Das sind meine E-Mails, mein Kalender, meine Aufgaben und Dateien in Microsoft 365.",
+        "steps": [
+          "Öffnen Sie das Microsoft Entra Admin Center über den Link, melden Sie sich mit dem Konto Ihrer Organisation an und klicken Sie auf New registration.",
+          "Ein beliebiger Name, zum Beispiel DuoWave. Lassen Sie den Kontotyp auf Accounts in this organizational directory only. Für ein privates outlook.com-Postfach wählen Sie Personal Microsoft accounts only.",
+          "Wählen Sie unter Redirect URI die Option Public client/native (mobile & desktop) und fügen Sie die Rückgabeadresse ein, die neben den Feldern steht. Klicken Sie auf Register.",
+          "Öffnen Sie API permissions, klicken Sie auf Add a permission, wählen Sie Microsoft Graph und Delegated permissions. Setzen Sie Häkchen bei User.Read, Mail.Read, Mail.Send, Calendars.Read, Contacts.Read, Tasks.Read, Files.Read, Notes.Read und Chat.Read.",
+          "Wenn Personen in der Organisation Apps nicht selbst erlauben dürfen, klickt ein Administrator auf derselben Seite auf Grant admin consent.",
+          "Kopieren Sie auf der Seite Overview die Application (client) ID in das Feld Client ID und die Directory (tenant) ID in das Verzeichnisfeld. Für ein privates Postfach tragen Sie consumers in das Verzeichnisfeld ein. Ein geheimer Schlüssel ist nicht nötig.",
+          "Speichern Sie den Schlüssel und klicken Sie auf Anmelden. Microsoft fragt, ob DuoWave Ihre E-Mails, Ihren Kalender und Ihre Dateien lesen darf."
+        ]
+      },
+      "es": {
+        "note": "Estos son mi correo, mi calendario, mis tareas y mis archivos en Microsoft 365.",
+        "steps": [
+          "Abre el centro de administración de Microsoft Entra desde el enlace, inicia sesión con la cuenta de tu organización y haz clic en New registration.",
+          "Cualquier nombre, por ejemplo DuoWave. Deja el tipo de cuenta en Accounts in this organizational directory only. Para un buzón personal de outlook.com elige Personal Microsoft accounts only.",
+          "En Redirect URI elige Public client/native (mobile & desktop) y pega la dirección de retorno que aparece junto a los campos. Haz clic en Register.",
+          "Abre API permissions, haz clic en Add a permission, elige Microsoft Graph y Delegated permissions. Marca User.Read, Mail.Read, Mail.Send, Calendars.Read, Contacts.Read, Tasks.Read, Files.Read, Notes.Read y Chat.Read.",
+          "Si las personas de la organización no pueden autorizar apps por sí mismas, un administrador hace clic en Grant admin consent en esa misma página.",
+          "En la página Overview copia el Application (client) ID en Client ID y el Directory (tenant) ID en el campo del directorio. Para un buzón personal escribe consumers en el campo del directorio. No hace falta ningún secreto.",
+          "Guarda la clave y haz clic en Iniciar sesión. Microsoft pregunta si DuoWave puede leer tu correo, tu calendario y tus archivos."
+        ]
+      },
+      "fr": {
+        "note": "Voici mes e-mails, mon calendrier, mes tâches et mes fichiers dans Microsoft 365.",
+        "steps": [
+          "Ouvrez le centre d'administration Microsoft Entra depuis le lien, connectez-vous avec le compte de votre organisation et cliquez sur New registration.",
+          "Un nom au choix, par exemple DuoWave. Laissez le type de compte sur Accounts in this organizational directory only. Pour une boîte personnelle outlook.com, choisissez Personal Microsoft accounts only.",
+          "Sous Redirect URI, choisissez Public client/native (mobile & desktop) et collez l'adresse de retour affichée à côté des champs. Cliquez sur Register.",
+          "Ouvrez API permissions, cliquez sur Add a permission, choisissez Microsoft Graph puis Delegated permissions. Cochez User.Read, Mail.Read, Mail.Send, Calendars.Read, Contacts.Read, Tasks.Read, Files.Read, Notes.Read et Chat.Read.",
+          "Si les membres de l'organisation ne peuvent pas autoriser eux-mêmes les applications, un administrateur clique sur Grant admin consent sur la même page.",
+          "Sur la page Overview, copiez l'Application (client) ID dans Client ID et le Directory (tenant) ID dans le champ de l'annuaire. Pour une boîte personnelle, écrivez consumers dans le champ de l'annuaire. Aucun secret n'est nécessaire.",
+          "Enregistrez la clé et cliquez sur Se connecter. Microsoft demande si DuoWave peut lire vos e-mails, votre calendrier et vos fichiers."
+        ]
+      },
+      "pt": {
+        "note": "Estes são meu e-mail, calendário, tarefas e arquivos no Microsoft 365.",
+        "steps": [
+          "Abra o centro de administração do Microsoft Entra pelo link, entre com a conta da sua organização e clique em New registration.",
+          "Qualquer nome, por exemplo DuoWave. Deixe o tipo de conta como Accounts in this organizational directory only. Para uma caixa de e-mail pessoal do outlook.com, escolha Personal Microsoft accounts only.",
+          "Em Redirect URI, escolha Public client/native (mobile & desktop) e cole o endereço de retorno mostrado ao lado dos campos. Clique em Register.",
+          "Abra API permissions, clique em Add a permission, escolha Microsoft Graph e Delegated permissions. Marque User.Read, Mail.Read, Mail.Send, Calendars.Read, Contacts.Read, Tasks.Read, Files.Read, Notes.Read e Chat.Read.",
+          "Se as pessoas da organização não puderem autorizar apps por conta própria, um administrador clica em Grant admin consent na mesma página.",
+          "Na página Overview, copie o Application (client) ID para Client ID e o Directory (tenant) ID para o campo do diretório. Para uma caixa de e-mail pessoal, escreva consumers no campo do diretório. Não é preciso nenhum segredo.",
+          "Salve a chave e clique em Entrar. A Microsoft pergunta se o DuoWave pode ler seu e-mail, seu calendário e seus arquivos."
+        ]
+      },
+      "uk": {
+        "note": "Це моя пошта, календар, завдання й файли в Microsoft 365.",
+        "steps": [
+          "Відкрийте центр адміністрування Microsoft Entra за посиланням, увійдіть обліковим записом організації та натисніть New registration.",
+          "Назва будь-яка, наприклад DuoWave. Тип облікових записів залиште Accounts in this organizational directory only. Для особистої пошти outlook.com виберіть Personal Microsoft accounts only.",
+          "У Redirect URI виберіть Public client/native (mobile & desktop) і вставте адресу повернення, показану поруч із полями. Натисніть Register.",
+          "Відкрийте API permissions, натисніть Add a permission, виберіть Microsoft Graph і Delegated permissions. Позначте User.Read, Mail.Read, Mail.Send, Calendars.Read, Contacts.Read, Tasks.Read, Files.Read, Notes.Read і Chat.Read.",
+          "Якщо люди в організації не можуть самі дозволяти доступ додаткам, адміністратор натискає Grant admin consent на тій самій сторінці.",
+          "На сторінці Overview скопіюйте Application (client) ID у поле Client ID, а Directory (tenant) ID у поле каталогу. Для особистої пошти напишіть у полі каталогу consumers. Секрет не потрібен.",
+          "Збережіть ключ і натисніть Увійти. Microsoft запитує, чи може DuoWave читати вашу пошту, календар і файли."
+        ]
+      },
+      "tr": {
+        "note": "Bunlar Microsoft 365'teki e-postam, takvimim, görevlerim ve dosyalarım.",
+        "steps": [
+          "Bağlantıdan Microsoft Entra yönetim merkezini açın, kuruluşunuzun hesabıyla giriş yapın ve New registration düğmesine tıklayın.",
+          "Ad herhangi bir şey olabilir, örneğin DuoWave. Hesap türünü Accounts in this organizational directory only olarak bırakın. Kişisel bir outlook.com posta kutusu için Personal Microsoft accounts only seçeneğini seçin.",
+          "Redirect URI altında Public client/native (mobile & desktop) seçeneğini seçin ve alanların yanında gösterilen dönüş adresini yapıştırın. Register düğmesine tıklayın.",
+          "API permissions bölümünü açın, Add a permission düğmesine tıklayın, Microsoft Graph ve Delegated permissions seçin. User.Read, Mail.Read, Mail.Send, Calendars.Read, Contacts.Read, Tasks.Read, Files.Read, Notes.Read ve Chat.Read izinlerini işaretleyin.",
+          "Kuruluştaki kişiler uygulamalara kendileri izin veremiyorsa, bir yönetici aynı sayfada Grant admin consent düğmesine tıklar.",
+          "Overview sayfasında Application (client) ID değerini Client ID alanına, Directory (tenant) ID değerini dizin alanına kopyalayın. Kişisel posta kutusu için dizin alanına consumers yazın. Gizli anahtar gerekmez.",
+          "Anahtarı kaydedin ve Giriş yap düğmesine tıklayın. Microsoft, DuoWave'in e-postanızı, takviminizi ve dosyalarınızı okuyup okuyamayacağını sorar."
+        ]
+      },
+      "id": {
+        "note": "Ini email, kalender, tugas, dan file saya di Microsoft 365.",
+        "steps": [
+          "Buka pusat admin Microsoft Entra dari tautan, masuk dengan akun organisasi Anda, lalu klik New registration.",
+          "Nama bebas, misalnya DuoWave. Biarkan jenis akun tetap Accounts in this organizational directory only. Untuk kotak surat pribadi outlook.com, pilih Personal Microsoft accounts only.",
+          "Di Redirect URI pilih Public client/native (mobile & desktop), lalu tempel alamat kembali yang ditampilkan di samping kolom. Klik Register.",
+          "Buka API permissions, klik Add a permission, pilih Microsoft Graph dan Delegated permissions. Centang User.Read, Mail.Read, Mail.Send, Calendars.Read, Contacts.Read, Tasks.Read, Files.Read, Notes.Read, dan Chat.Read.",
+          "Jika orang di organisasi tidak boleh mengizinkan aplikasi sendiri, administrator mengklik Grant admin consent di halaman yang sama.",
+          "Di halaman Overview salin Application (client) ID ke Client ID dan Directory (tenant) ID ke kolom direktori. Untuk kotak surat pribadi tulis consumers di kolom direktori. Rahasia klien tidak diperlukan.",
+          "Simpan kunci lalu klik Masuk. Microsoft menanyakan apakah DuoWave boleh membaca email, kalender, dan file Anda."
+        ]
+      },
+      "tl": {
+        "note": "Ito ang aking mail, calendar, mga gawain at mga file sa Microsoft 365.",
+        "steps": [
+          "Buksan ang Microsoft Entra admin center mula sa link, mag-sign in gamit ang account ng iyong organisasyon at i-click ang New registration.",
+          "Kahit anong pangalan, halimbawa DuoWave. Iwan ang account type sa Accounts in this organizational directory only. Para sa personal na outlook.com mailbox, piliin ang Personal Microsoft accounts only.",
+          "Sa ilalim ng Redirect URI, piliin ang Public client/native (mobile & desktop) at i-paste ang return address na nakikita sa tabi ng mga field. I-click ang Register.",
+          "Buksan ang API permissions, i-click ang Add a permission, piliin ang Microsoft Graph at Delegated permissions. I-tsek ang User.Read, Mail.Read, Mail.Send, Calendars.Read, Contacts.Read, Tasks.Read, Files.Read, Notes.Read at Chat.Read.",
+          "Kung hindi puwedeng payagan ng mga tao sa organisasyon ang mga app nang sila mismo, isang administrator ang magki-click ng Grant admin consent sa parehong page.",
+          "Sa Overview page, kopyahin ang Application (client) ID papunta sa Client ID at ang Directory (tenant) ID papunta sa directory field. Para sa personal na mailbox, isulat ang consumers sa directory field. Hindi kailangan ng secret.",
+          "I-save ang key at i-click ang Mag-sign in. Magtatanong ang Microsoft kung puwedeng basahin ng DuoWave ang iyong mail, calendar at mga file."
+        ]
+      },
+      "vi": {
+        "note": "Đây là thư, lịch, công việc và tệp của tôi trong Microsoft 365.",
+        "steps": [
+          "Mở trung tâm quản trị Microsoft Entra từ liên kết, đăng nhập bằng tài khoản tổ chức của bạn và nhấn New registration.",
+          "Tên tùy ý, ví dụ DuoWave. Giữ loại tài khoản là Accounts in this organizational directory only. Với hộp thư cá nhân outlook.com, chọn Personal Microsoft accounts only.",
+          "Trong Redirect URI, chọn Public client/native (mobile & desktop) và dán địa chỉ trả về hiển thị bên cạnh các ô. Nhấn Register.",
+          "Mở API permissions, nhấn Add a permission, chọn Microsoft Graph và Delegated permissions. Đánh dấu User.Read, Mail.Read, Mail.Send, Calendars.Read, Contacts.Read, Tasks.Read, Files.Read, Notes.Read và Chat.Read.",
+          "Nếu mọi người trong tổ chức không được tự cho phép ứng dụng, quản trị viên sẽ nhấn Grant admin consent ngay trên trang đó.",
+          "Trên trang Overview, sao chép Application (client) ID vào Client ID và Directory (tenant) ID vào ô thư mục. Với hộp thư cá nhân, hãy ghi consumers vào ô thư mục. Không cần mã bí mật.",
+          "Lưu khóa và nhấn Đăng nhập. Microsoft sẽ hỏi DuoWave có được đọc thư, lịch và tệp của bạn không."
+        ]
+      },
+      "hi": {
+        "note": "ये Microsoft 365 में मेरे मेल, कैलेंडर, काम और फ़ाइलें हैं।",
+        "steps": [
+          "लिंक से Microsoft Entra एडमिन सेंटर खोलें, अपने संगठन के खाते से साइन इन करें और New registration पर क्लिक करें।",
+          "कोई भी नाम, जैसे DuoWave। खाते का प्रकार Accounts in this organizational directory only ही रहने दें। निजी outlook.com मेलबॉक्स के लिए Personal Microsoft accounts only चुनें।",
+          "Redirect URI में Public client/native (mobile & desktop) चुनें और फ़ील्ड के पास दिखाया गया वापसी पता पेस्ट करें। Register पर क्लिक करें।",
+          "API permissions खोलें, Add a permission पर क्लिक करें, Microsoft Graph और Delegated permissions चुनें। User.Read, Mail.Read, Mail.Send, Calendars.Read, Contacts.Read, Tasks.Read, Files.Read, Notes.Read और Chat.Read पर टिक करें।",
+          "अगर संगठन के लोग ख़ुद ऐप को अनुमति नहीं दे सकते, तो कोई एडमिन उसी पेज पर Grant admin consent पर क्लिक करता है।",
+          "Overview पेज पर Application (client) ID को Client ID में और Directory (tenant) ID को डायरेक्टरी वाले फ़ील्ड में कॉपी करें। निजी मेलबॉक्स के लिए डायरेक्टरी वाले फ़ील्ड में consumers लिखें। कोई सीक्रेट नहीं चाहिए।",
+          "कुंजी सेव करें और साइन इन करें पर क्लिक करें। Microsoft पूछता है कि क्या DuoWave आपका मेल, कैलेंडर और फ़ाइलें पढ़ सकता है।"
+        ]
+      },
+      "bn": {
+        "note": "এগুলো Microsoft 365-এ আমার মেল, ক্যালেন্ডার, কাজ আর ফাইল।",
+        "steps": [
+          "লিংক থেকে Microsoft Entra অ্যাডমিন সেন্টার খুলুন, আপনার প্রতিষ্ঠানের অ্যাকাউন্ট দিয়ে সাইন ইন করুন এবং New registration বোতামে ক্লিক করুন।",
+          "যেকোনো নাম, যেমন DuoWave। অ্যাকাউন্টের ধরন Accounts in this organizational directory only রেখে দিন। ব্যক্তিগত outlook.com মেলবক্সের জন্য Personal Microsoft accounts only বেছে নিন।",
+          "Redirect URI অংশে Public client/native (mobile & desktop) বেছে নিন এবং ফিল্ডগুলোর পাশে দেখানো ফেরার ঠিকানা পেস্ট করুন। Register বোতামে ক্লিক করুন।",
+          "API permissions খুলুন, Add a permission বোতামে ক্লিক করুন, Microsoft Graph এবং Delegated permissions বেছে নিন। User.Read, Mail.Read, Mail.Send, Calendars.Read, Contacts.Read, Tasks.Read, Files.Read, Notes.Read এবং Chat.Read টিক দিন।",
+          "প্রতিষ্ঠানের লোকেরা নিজে থেকে অ্যাপকে অনুমতি দিতে না পারলে একজন অ্যাডমিন একই পেজে Grant admin consent বোতামে ক্লিক করেন।",
+          "Overview পেজে Application (client) ID কপি করে Client ID ফিল্ডে দিন, আর Directory (tenant) ID দিন ডিরেক্টরির ফিল্ডে। ব্যক্তিগত মেলবক্সের জন্য ডিরেক্টরির ফিল্ডে consumers লিখুন। কোনো সিক্রেট লাগবে না।",
+          "কী সেভ করুন এবং সাইন ইন করুন বোতামে ক্লিক করুন। Microsoft জিজ্ঞেস করে, DuoWave আপনার মেল, ক্যালেন্ডার আর ফাইল পড়তে পারবে কি না।"
+        ]
+      },
+      "ur": {
+        "note": "یہ Microsoft 365 میں میری میل، کیلنڈر، کام اور فائلیں ہیں۔",
+        "steps": [
+          "لنک سے Microsoft Entra ایڈمن سینٹر کھولیں، اپنے ادارے کے اکاؤنٹ سے سائن ان کریں اور New registration پر کلک کریں۔",
+          "کوئی بھی نام، مثلاً DuoWave۔ اکاؤنٹ کی قسم Accounts in this organizational directory only ہی رہنے دیں۔ ذاتی outlook.com میل باکس کے لیے Personal Microsoft accounts only چنیں۔",
+          "Redirect URI میں Public client/native (mobile & desktop) چنیں اور فیلڈز کے ساتھ دکھایا گیا واپسی کا پتہ پیسٹ کریں۔ Register پر کلک کریں۔",
+          "API permissions کھولیں، Add a permission پر کلک کریں، Microsoft Graph اور Delegated permissions چنیں۔ User.Read، Mail.Read، Mail.Send، Calendars.Read، Contacts.Read، Tasks.Read، Files.Read، Notes.Read اور Chat.Read پر ٹک لگائیں۔",
+          "اگر ادارے کے لوگ خود ایپس کو اجازت نہیں دے سکتے تو کوئی ایڈمن اسی صفحے پر Grant admin consent پر کلک کرتا ہے۔",
+          "Overview صفحے پر Application (client) ID کو Client ID میں اور Directory (tenant) ID کو ڈائریکٹری والی فیلڈ میں کاپی کریں۔ ذاتی میل باکس کے لیے ڈائریکٹری والی فیلڈ میں consumers لکھیں۔ کسی سیکرٹ کی ضرورت نہیں۔",
+          "کلید محفوظ کریں اور سائن ان کریں پر کلک کریں۔ Microsoft پوچھتا ہے کہ کیا DuoWave آپ کی میل، کیلنڈر اور فائلیں پڑھ سکتا ہے۔"
+        ]
+      }
+    }
+  }
+}

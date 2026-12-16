@@ -154,8 +154,10 @@ const CONNECTION_RUNNERS = ['npx', 'uvx'];
 const CONNECTION_KEYS = [
   'brand', 'category', 'transport', 'url', 'command', 'args', 'auth', 'fields', 'install', 'enable', 'long', 'paid',
   'outside', 'capability', 'note', 'webSearch', 'register', 'scopes', 'client', 'ownKey', 'replaces', 'checked', 'order', 'icon',
-  'locales',
+  'locales', 'builtIn',
 ];
+/** Серверы внутри шлюза (`BUILT_IN_SERVERS` в mcp_cards.rs): карточка такого сервера не открывает ни программы, ни чужого адреса. */
+const CONNECTION_BUILT_IN = ['microsoft365'];
 /** С какой версии шлюз читает карточки подключений и наборы из ленты: старые пропускают такие пакеты. */
 export const CONNECTIONS_GATEWAY = '0.37.0';
 /** Пределы набора (sets/mod.rs): приложений, разделов «Работает с» (раздел один раз), карточек в разделе, скиллов, слов `~~`, своих серверов. */
@@ -1055,6 +1057,7 @@ export function checkConnection(manifest, errors, warnings, { own = false } = {}
   onlyOurs('client', 'наше приложение у сервиса');
   onlyOurs('replaces', 'имя старой заготовки');
   onlyOurs('capability', 'возможность шлюза');
+  onlyOurs('builtIn', 'сервер внутри шлюза');
   const flag = (value, at) => {
     if (value !== undefined && typeof value !== 'boolean') errors.push(`${at}: true или false`);
   };
@@ -1181,7 +1184,7 @@ export function checkConnection(manifest, errors, warnings, { own = false } = {}
   if (ownKey !== undefined) {
     if (!isObject(ownKey)) errors.push('connection.ownKey: объект {url, steps, secret}');
     else {
-      unknownKeys(ownKey, ['url', 'steps', 'secret'], 'connection.ownKey', errors);
+      unknownKeys(ownKey, ['url', 'steps', 'secret', 'tenant'], 'connection.ownKey', errors);
       if (auth !== 'oauth') errors.push('connection.ownKey: «Свой ключ» бывает только при auth oauth');
       if (typeof ownKey.url !== 'string' || !ownKey.url.startsWith('https://') || addressProblem(ownKey.url)) {
         errors.push('connection.ownKey.url: адрес https, где человек заводит своё приложение у сервиса');
@@ -1189,6 +1192,9 @@ export function checkConnection(manifest, errors, warnings, { own = false } = {}
       steps(ownKey.steps ?? [], 'connection.ownKey.steps');
       if (Array.isArray(ownKey.steps) && ownKey.steps.length === 0) warnings.push('connection.ownKey.steps: шагов нет, человек не узнает, что делать у сервиса');
       flag(ownKey.secret, 'connection.ownKey.secret');
+      // Ещё и каталог (tenant) приложения: так спрашивает Microsoft. Только у сервера внутри шлюза.
+      flag(ownKey.tenant, 'connection.ownKey.tenant');
+      if (ownKey.tenant !== undefined && c.builtIn === undefined) errors.push('connection.ownKey.tenant: только у сервера внутри шлюза (builtIn)');
     }
   }
   flag(c.register, 'connection.register');
@@ -1217,6 +1223,9 @@ export function checkConnection(manifest, errors, warnings, { own = false } = {}
   if (c.note !== undefined) {
     if (typeof c.note !== 'string' || !c.note.trim() || chars(c.note) > CONNECTION_LIMITS.noteChars) errors.push(`connection.note: подсказка модели до ${CONNECTION_LIMITS.noteChars} знаков`);
     else foreignIn(c.note, 'connection.note', errors);
+  }
+  if (c.builtIn !== undefined && (!CONNECTION_BUILT_IN.includes(c.builtIn) || c.transport !== 'http' || c.auth !== 'oauth')) {
+    errors.push(`connection.builtIn: сервер внутри шлюза (${CONNECTION_BUILT_IN.join(', ')}), при transport http и auth oauth`);
   }
   if (c.order !== undefined && !(Number.isInteger(c.order) && c.order >= 0 && c.order <= 0xffffffff)) errors.push('connection.order: целое число от 0');
   if (c.checked !== undefined) {

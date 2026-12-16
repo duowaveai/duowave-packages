@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-addd4d062f58",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Чтение страниц",
+  "description": "Открывает страницу по адресу и отдаёт её текст: к поиску, чтобы прочитать найденное.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Page reading",
+      "description": "Opens a page by its address and returns its text: pairs with search to read what was found."
+    },
+    "de": {
+      "title": "Seiten lesen",
+      "description": "Öffnet eine Seite über ihre Adresse und gibt ihren Text zurück: passt zur Suche, um das Gefundene zu lesen."
+    },
+    "es": {
+      "title": "Lectura de páginas",
+      "description": "Abre una página por su dirección y devuelve su texto: va junto con la búsqueda para leer lo encontrado."
+    },
+    "fr": {
+      "title": "Lecture de pages",
+      "description": "Ouvre une page à partir de son adresse et renvoie son texte : va avec la recherche pour lire ce qui a été trouvé."
+    },
+    "pt": {
+      "title": "Leitura de páginas",
+      "description": "Abre uma página pelo endereço e devolve o texto dela: combina com a busca para ler o que foi encontrado."
+    },
+    "uk": {
+      "title": "Читання сторінок",
+      "description": "Відкриває сторінку за адресою і повертає її текст: у парі з пошуком, щоб прочитати знайдене."
+    },
+    "tr": {
+      "title": "Sayfa okuma",
+      "description": "Bir sayfayı adresinden açar ve metnini verir: bulunanı okumak için aramayla birlikte çalışır."
+    },
+    "id": {
+      "title": "Membaca halaman",
+      "description": "Membuka halaman dari alamatnya dan memberikan teksnya: dipakai bersama pencarian untuk membaca yang ditemukan."
+    },
+    "tl": {
+      "title": "Pagbasa ng page",
+      "description": "Binubuksan ang isang page mula sa address nito at ibinabalik ang text nito: kasama ng search para basahin ang nahanap."
+    },
+    "vi": {
+      "title": "Đọc trang web",
+      "description": "Mở một trang theo địa chỉ và trả về nội dung chữ: dùng cùng tìm kiếm để đọc những gì tìm được."
+    },
+    "hi": {
+      "title": "पेज पढ़ना",
+      "description": "पते से पेज खोलता है और उसका टेक्स्ट देता है: सर्च के साथ, ताकि जो मिला उसे पढ़ा जा सके।"
+    },
+    "bn": {
+      "title": "পেজ পড়া",
+      "description": "ঠিকানা দিয়ে পেজ খোলে আর তার লেখা ফেরত দেয়: সার্চের সঙ্গে মিলে, যা পাওয়া গেল তা পড়তে।"
+    },
+    "ur": {
+      "title": "صفحات پڑھنا",
+      "description": "پتے سے صفحہ کھولتا ہے اور اس کا متن دیتا ہے: سرچ کے ساتھ، تاکہ جو ملا اسے پڑھا جا سکے۔"
+    }
+  },
+  "runs": [
+    "pc"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "replaces": "fetch",
+    "order": 6,
+    "category": "search",
+    "transport": "stdio",
+    "command": "uvx",
+    "args": [
+      "--from",
+      "mcp-server-fetch==2026.11.4",
+      "mcp-server-fetch"
+    ],
+    "install": {
+      "runner": "uvx",
+      "package": "mcp-server-fetch==2026.11.4"
+    },
+    "auth": "none",
+    "enable": {
+      "names": [
+        "fetch"
+      ]
+    },
+    "outside": true
+  }
+}

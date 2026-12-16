@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-979a0882c6ce",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Todoist",
+  "description": "Задачи и списки: что на сегодня, добавить покупку, отметить сделанное. Вход через ваш аккаунт Todoist.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Todoist",
+      "description": "Tasks and lists: what's on today, add a purchase, tick off what's done. Sign in with your Todoist account."
+    },
+    "de": {
+      "title": "Todoist",
+      "description": "Aufgaben und Listen: was heute ansteht, einen Einkauf hinzufügen, Erledigtes abhaken. Anmeldung mit Ihrem Todoist-Konto."
+    },
+    "es": {
+      "title": "Todoist",
+      "description": "Tareas y listas: qué hay para hoy, añadir una compra, marcar lo hecho. Inicia sesión con tu cuenta de Todoist."
+    },
+    "fr": {
+      "title": "Todoist",
+      "description": "Tâches et listes : ce qui est prévu aujourd'hui, ajouter un achat, cocher ce qui est fait. Connexion avec votre compte Todoist."
+    },
+    "pt": {
+      "title": "Todoist",
+      "description": "Tarefas e listas: o que tem para hoje, adicionar uma compra, marcar o que já foi feito. Entre com sua conta do Todoist."
+    },
+    "uk": {
+      "title": "Todoist",
+      "description": "Завдання і списки: що на сьогодні, додати покупку, позначити зроблене. Вхід через ваш обліковий запис Todoist."
+    },
+    "tr": {
+      "title": "Todoist",
+      "description": "Görevler ve listeler: bugün neler var, alışverişe bir şey ekleme, yapılanları işaretleme. Todoist hesabınızla giriş yapın."
+    },
+    "id": {
+      "title": "Todoist",
+      "description": "Tugas dan daftar: apa saja hari ini, menambah barang belanjaan, mencentang yang sudah selesai. Masuk dengan akun Todoist Anda."
+    },
+    "tl": {
+      "title": "Todoist",
+      "description": "Mga gawain at listahan: ano ang meron ngayon, magdagdag ng bibilhin, i-tsek ang tapos na. Mag-sign in gamit ang iyong Todoist account."
+    },
+    "vi": {
+      "title": "Todoist",
+      "description": "Việc cần làm và danh sách: hôm nay có gì, thêm món cần mua, đánh dấu việc đã xong. Đăng nhập bằng tài khoản Todoist của bạn."
+    },
+    "hi": {
+      "title": "Todoist",
+      "description": "काम और सूचियाँ: आज क्या करना है, ख़रीदारी की चीज़ जोड़ना, जो हो गया उस पर निशान लगाना। अपने Todoist खाते से साइन इन करें।"
+    },
+    "bn": {
+      "title": "Todoist",
+      "description": "কাজ ও তালিকা: আজ কী আছে, কেনাকাটার জিনিস যোগ করা, শেষ হওয়া কাজে টিক দেওয়া। আপনার Todoist অ্যাকাউন্ট দিয়ে সাইন ইন করুন।"
+    },
+    "ur": {
+      "title": "Todoist",
+      "description": "کام اور فہرستیں: آج کیا کرنا ہے، خریداری کی چیز شامل کرنا، جو ہو گیا اس پر نشان لگانا۔ اپنے Todoist اکاؤنٹ سے سائن ان کریں۔"
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "replaces": "todoist",
+    "order": 7,
+    "brand": "todoist",
+    "category": "tasks",
+    "transport": "http",
+    "url": "https://ai.todoist.net/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": false,
+    "note": "Это наш общий список дел.",
+    "locales": {
+      "en": {
+        "note": "This is our shared to-do list."
+      },
+      "de": {
+        "note": "Das ist unsere gemeinsame Aufgabenliste."
+      },
+      "es": {
+        "note": "Esta es nuestra lista de tareas compartida."
+      },
+      "fr": {
+        "note": "C'est notre liste de tâches commune."
+      },
+      "pt": {
+        "note": "Esta é a nossa lista de tarefas compartilhada."
+      },
+      "uk": {
+        "note": "Це наш спільний список справ."
+      },
+      "tr": {
+        "note": "Bu bizim ortak yapılacaklar listemiz."
+      },
+      "id": {
+        "note": "Ini daftar tugas bersama kami."
+      },
+      "tl": {
+        "note": "Ito ang shared to-do list namin."
+      },
+      "vi": {
+        "note": "Đây là danh sách việc cần làm chung của chúng tôi."
+      },
+      "hi": {
+        "note": "यह हमारी साझा टू-डू सूची है।"
+      },
+      "bn": {
+        "note": "এটা আমাদের যৌথ কাজের তালিকা।"
+      },
+      "ur": {
+        "note": "یہ ہماری مشترکہ کاموں کی فہرست ہے۔"
+      }
+    }
+  }
+}

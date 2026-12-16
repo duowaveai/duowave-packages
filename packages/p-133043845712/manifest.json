@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-133043845712",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Поиск Tavily",
+  "description": "Поиск в интернете для свежих ответов: новости, цены, факты. Нужен ключ Tavily.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Tavily search",
+      "description": "Web search for fresh answers: news, prices, facts. Needs a Tavily key."
+    },
+    "de": {
+      "title": "Tavily-Suche",
+      "description": "Websuche für aktuelle Antworten: Nachrichten, Preise, Fakten. Benötigt einen Tavily-Schlüssel."
+    },
+    "es": {
+      "title": "Búsqueda Tavily",
+      "description": "Búsqueda web para respuestas recientes: noticias, precios, datos. Necesita una clave de Tavily."
+    },
+    "fr": {
+      "title": "Recherche Tavily",
+      "description": "Recherche sur le web pour des réponses à jour : actualités, prix, faits. Nécessite une clé Tavily."
+    },
+    "pt": {
+      "title": "Busca Tavily",
+      "description": "Busca na web para respostas atualizadas: notícias, preços, fatos. Precisa de uma chave da Tavily."
+    },
+    "uk": {
+      "title": "Пошук Tavily",
+      "description": "Пошук в інтернеті для свіжих відповідей: новини, ціни, факти. Потрібен ключ Tavily."
+    },
+    "tr": {
+      "title": "Tavily araması",
+      "description": "Güncel yanıtlar için web araması: haberler, fiyatlar, bilgiler. Tavily anahtarı gerekir."
+    },
+    "id": {
+      "title": "Pencarian Tavily",
+      "description": "Pencarian web untuk jawaban terbaru: berita, harga, fakta. Perlu kunci Tavily."
+    },
+    "tl": {
+      "title": "Paghahanap sa Tavily",
+      "description": "Paghahanap sa web para sa mga bagong sagot: balita, presyo, impormasyon. Kailangan ng Tavily key."
+    },
+    "vi": {
+      "title": "Tìm kiếm Tavily",
+      "description": "Tìm kiếm trên web để có câu trả lời mới: tin tức, giá cả, thông tin. Cần khóa API của Tavily."
+    },
+    "hi": {
+      "title": "Tavily सर्च",
+      "description": "ताज़ा जवाबों के लिए वेब सर्च: ख़बरें, क़ीमतें, तथ्य। Tavily कुंजी चाहिए।"
+    },
+    "bn": {
+      "title": "Tavily সার্চ",
+      "description": "সাম্প্রতিক উত্তরের জন্য ওয়েব সার্চ: খবর, দাম, তথ্য। Tavily কী লাগবে।"
+    },
+    "ur": {
+      "title": "Tavily سرچ",
+      "description": "تازہ جوابات کے لیے ویب سرچ: خبریں، قیمتیں، حقائق۔ Tavily کلید چاہیے۔"
+    }
+  },
+  "runs": [
+    "pc"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "replaces": "tavily",
+    "order": 2,
+    "brand": "tavily",
+    "category": "search",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "tavily-mcp@0.2.22"
+    ],
+    "install": {
+      "runner": "npx",
+      "package": "tavily-mcp@0.2.22"
+    },
+    "auth": "none",
+    "fields": [
+      {
+        "name": "TAVILY_API_KEY",
+        "title": "Ключ Tavily",
+        "secret": true,
+        "placeholder": "tvly-…",
+        "url": "https://app.tavily.com"
+      }
+    ],
+    "enable": {
+      "names": [
+        "tavily-search",
+        "tavily-extract"
+      ]
+    },
+    "outside": true,
+    "webSearch": true,
+    "note": "Ищи, когда нужен свежий факт или новость. Называй источник словами, без ссылок.",
+    "locales": {
+      "en": {
+        "note": "Search when you need a fresh fact or news. Name the source in words, without links.",
+        "fields": {
+          "TAVILY_API_KEY": "Tavily key"
+        }
+      },
+      "de": {
+        "note": "Suche, wenn du einen aktuellen Fakt oder Neuigkeiten brauchst. Nenne die Quelle in Worten, ohne Links.",
+        "fields": {
+          "TAVILY_API_KEY": "Tavily-Schlüssel"
+        }
+      },
+      "es": {
+        "note": "Busca cuando necesites un dato reciente o una noticia. Nombra la fuente con palabras, sin enlaces.",
+        "fields": {
+          "TAVILY_API_KEY": "Clave de Tavily"
+        }
+      },
+      "fr": {
+        "note": "Cherche quand tu as besoin d'un fait récent ou d'une actualité. Nomme la source avec des mots, sans liens.",
+        "fields": {
+          "TAVILY_API_KEY": "Clé Tavily"
+        }
+      },
+      "pt": {
+        "note": "Pesquise quando precisar de um fato recente ou de uma notícia. Diga a fonte com palavras, sem links.",
+        "fields": {
+          "TAVILY_API_KEY": "Chave da Tavily"
+        }
+      },
+      "uk": {
+        "note": "Шукай, коли потрібен свіжий факт або новина. Називай джерело словами, без посилань.",
+        "fields": {
+          "TAVILY_API_KEY": "API-ключ Tavily"
+        }
+      },
+      "tr": {
+        "note": "Güncel bir bilgiye ya da habere ihtiyacın olduğunda ara. Kaynağı bağlantı vermeden, kelimelerle söyle.",
+        "fields": {
+          "TAVILY_API_KEY": "Tavily anahtarı"
+        }
+      },
+      "id": {
+        "note": "Cari saat kamu butuh fakta atau berita terbaru. Sebut sumbernya dengan kata-kata, tanpa tautan.",
+        "fields": {
+          "TAVILY_API_KEY": "Kunci Tavily"
+        }
+      },
+      "tl": {
+        "note": "Maghanap kapag kailangan mo ng bagong impormasyon o balita. Banggitin ang pinagmulan sa salita, walang link.",
+        "fields": {
+          "TAVILY_API_KEY": "Tavily key"
+        }
+      },
+      "vi": {
+        "note": "Hãy tìm khi bạn cần một thông tin hay tin tức mới. Nêu nguồn bằng lời, không kèm liên kết.",
+        "fields": {
+          "TAVILY_API_KEY": "Khóa API Tavily"
+        }
+      },
+      "hi": {
+        "note": "जब कोई ताज़ा तथ्य या ख़बर चाहिए हो, तब सर्च करो। स्रोत का नाम शब्दों में बताओ, लिंक के बिना।",
+        "fields": {
+          "TAVILY_API_KEY": "Tavily कुंजी"
+        }
+      },
+      "bn": {
+        "note": "সাম্প্রতিক কোনো তথ্য বা খবর দরকার হলে সার্চ করো। উৎসের নাম কথায় বলো, লিংক ছাড়া।",
+        "fields": {
+          "TAVILY_API_KEY": "Tavily কী"
+        }
+      },
+      "ur": {
+        "note": "جب کوئی تازہ حقیقت یا خبر چاہیے ہو تو سرچ کرو۔ ذریعے کا نام الفاظ میں بتاؤ، لنک کے بغیر۔",
+        "fields": {
+          "TAVILY_API_KEY": "Tavily کلید"
+        }
+      }
+    }
+  }
+}

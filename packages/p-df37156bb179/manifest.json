@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-df37156bb179",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Поиск Exa",
+  "description": "Поиск в интернете по смыслу: сразу отдаёт текст найденных страниц и читает страницу по адресу. Нужен ключ Exa.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Exa search",
+      "description": "Web search by meaning: returns the text of the pages it finds and reads a page by its address. Needs an Exa key."
+    },
+    "de": {
+      "title": "Exa-Suche",
+      "description": "Websuche nach Bedeutung: liefert den Text der gefundenen Seiten und liest eine Seite über ihre Adresse. Benötigt einen Exa-Schlüssel."
+    },
+    "es": {
+      "title": "Búsqueda Exa",
+      "description": "Búsqueda web por significado: devuelve el texto de las páginas que encuentra y lee una página por su dirección. Necesita una clave de Exa."
+    },
+    "fr": {
+      "title": "Recherche Exa",
+      "description": "Recherche sur le web par le sens : renvoie le texte des pages trouvées et lit une page à partir de son adresse. Nécessite une clé Exa."
+    },
+    "pt": {
+      "title": "Busca Exa",
+      "description": "Busca na web pelo sentido: devolve o texto das páginas que encontra e lê uma página pelo endereço. Precisa de uma chave da Exa."
+    },
+    "uk": {
+      "title": "Пошук Exa",
+      "description": "Пошук в інтернеті за змістом: повертає текст знайдених сторінок і читає сторінку за адресою. Потрібен ключ Exa."
+    },
+    "tr": {
+      "title": "Exa araması",
+      "description": "Anlama göre web araması: bulduğu sayfaların metnini verir ve bir sayfayı adresinden okur. Exa anahtarı gerekir."
+    },
+    "id": {
+      "title": "Pencarian Exa",
+      "description": "Pencarian web berdasarkan makna: memberikan teks halaman yang ditemukan dan membaca halaman dari alamatnya. Perlu kunci Exa."
+    },
+    "tl": {
+      "title": "Paghahanap sa Exa",
+      "description": "Paghahanap sa web ayon sa kahulugan: ibinabalik ang text ng mga page na nahanap nito at binabasa ang isang page mula sa address nito. Kailangan ng Exa key."
+    },
+    "vi": {
+      "title": "Tìm kiếm Exa",
+      "description": "Tìm kiếm trên web theo ý nghĩa: trả về nội dung các trang tìm được và đọc một trang theo địa chỉ. Cần khóa API của Exa."
+    },
+    "hi": {
+      "title": "Exa सर्च",
+      "description": "मतलब के हिसाब से वेब सर्च: मिले हुए पेजों का टेक्स्ट देता है और पते से कोई पेज पढ़ता है। Exa कुंजी चाहिए।"
+    },
+    "bn": {
+      "title": "Exa সার্চ",
+      "description": "অর্থ ধরে ওয়েব সার্চ: খুঁজে পাওয়া পেজগুলোর লেখা ফেরত দেয় এবং ঠিকানা দিয়ে কোনো পেজ পড়ে। Exa কী লাগবে।"
+    },
+    "ur": {
+      "title": "Exa سرچ",
+      "description": "معنی کے لحاظ سے ویب سرچ: ملنے والے صفحات کا متن دیتا ہے اور پتے سے کوئی صفحہ پڑھتا ہے۔ Exa کلید چاہیے۔"
+    }
+  },
+  "runs": [
+    "pc"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "replaces": "exa",
+    "order": 4,
+    "brand": "exa",
+    "category": "search",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "exa-mcp-server@3.4.2"
+    ],
+    "install": {
+      "runner": "npx",
+      "package": "exa-mcp-server@3.4.2"
+    },
+    "auth": "none",
+    "fields": [
+      {
+        "name": "EXA_API_KEY",
+        "title": "Ключ Exa",
+        "secret": true,
+        "url": "https://dashboard.exa.ai/api-keys"
+      }
+    ],
+    "enable": {
+      "names": [
+        "web_search_exa",
+        "web_fetch_exa"
+      ]
+    },
+    "outside": true,
+    "webSearch": true,
+    "note": "Ищи, когда нужен свежий факт или новость. Называй источник словами, без ссылок.",
+    "locales": {
+      "en": {
+        "note": "Search when you need a fresh fact or news. Name the source in words, without links.",
+        "fields": {
+          "EXA_API_KEY": "Exa key"
+        }
+      },
+      "de": {
+        "note": "Suche, wenn du einen aktuellen Fakt oder Neuigkeiten brauchst. Nenne die Quelle in Worten, ohne Links.",
+        "fields": {
+          "EXA_API_KEY": "Exa-Schlüssel"
+        }
+      },
+      "es": {
+        "note": "Busca cuando necesites un dato reciente o una noticia. Nombra la fuente con palabras, sin enlaces.",
+        "fields": {
+          "EXA_API_KEY": "Clave de Exa"
+        }
+      },
+      "fr": {
+        "note": "Cherche quand tu as besoin d'un fait récent ou d'une actualité. Nomme la source avec des mots, sans liens.",
+        "fields": {
+          "EXA_API_KEY": "Clé Exa"
+        }
+      },
+      "pt": {
+        "note": "Pesquise quando precisar de um fato recente ou de uma notícia. Diga a fonte com palavras, sem links.",
+        "fields": {
+          "EXA_API_KEY": "Chave da Exa"
+        }
+      },
+      "uk": {
+        "note": "Шукай, коли потрібен свіжий факт або новина. Називай джерело словами, без посилань.",
+        "fields": {
+          "EXA_API_KEY": "API-ключ Exa"
+        }
+      },
+      "tr": {
+        "note": "Güncel bir bilgiye ya da habere ihtiyacın olduğunda ara. Kaynağı bağlantı vermeden, kelimelerle söyle.",
+        "fields": {
+          "EXA_API_KEY": "Exa anahtarı"
+        }
+      },
+      "id": {
+        "note": "Cari saat kamu butuh fakta atau berita terbaru. Sebut sumbernya dengan kata-kata, tanpa tautan.",
+        "fields": {
+          "EXA_API_KEY": "Kunci Exa"
+        }
+      },
+      "tl": {
+        "note": "Maghanap kapag kailangan mo ng bagong impormasyon o balita. Banggitin ang pinagmulan sa salita, walang link.",
+        "fields": {
+          "EXA_API_KEY": "Exa key"
+        }
+      },
+      "vi": {
+        "note": "Hãy tìm khi bạn cần một thông tin hay tin tức mới. Nêu nguồn bằng lời, không kèm liên kết.",
+        "fields": {
+          "EXA_API_KEY": "Khóa API Exa"
+        }
+      },
+      "hi": {
+        "note": "जब कोई ताज़ा तथ्य या ख़बर चाहिए हो, तब सर्च करो। स्रोत का नाम शब्दों में बताओ, लिंक के बिना।",
+        "fields": {
+          "EXA_API_KEY": "Exa कुंजी"
+        }
+      },
+      "bn": {
+        "note": "সাম্প্রতিক কোনো তথ্য বা খবর দরকার হলে সার্চ করো। উৎসের নাম কথায় বলো, লিংক ছাড়া।",
+        "fields": {
+          "EXA_API_KEY": "Exa কী"
+        }
+      },
+      "ur": {
+        "note": "جب کوئی تازہ حقیقت یا خبر چاہیے ہو تو سرچ کرو۔ ذریعے کا نام الفاظ میں بتاؤ، لنک کے بغیر۔",
+        "fields": {
+          "EXA_API_KEY": "Exa کلید"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-94524e9dd018",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Поиск Brave",
+  "description": "Поиск в интернете Brave Search: страницы, новости, места рядом. Нужен ключ Brave Search API.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Brave search",
+      "description": "Brave Search web search: pages, news, places nearby. Needs a Brave Search API key."
+    },
+    "de": {
+      "title": "Brave-Suche",
+      "description": "Websuche mit Brave Search: Seiten, Nachrichten, Orte in der Nähe. Benötigt einen Brave Search API-Schlüssel."
+    },
+    "es": {
+      "title": "Búsqueda Brave",
+      "description": "Búsqueda web con Brave Search: páginas, noticias, lugares cercanos. Necesita una clave de Brave Search API."
+    },
+    "fr": {
+      "title": "Recherche Brave",
+      "description": "Recherche sur le web avec Brave Search : pages, actualités, lieux à proximité. Nécessite une clé Brave Search API."
+    },
+    "pt": {
+      "title": "Busca Brave",
+      "description": "Busca na web com o Brave Search: páginas, notícias, lugares por perto. Precisa de uma chave da Brave Search API."
+    },
+    "uk": {
+      "title": "Пошук Brave",
+      "description": "Пошук в інтернеті через Brave Search: сторінки, новини, місця поблизу. Потрібен ключ Brave Search API."
+    },
+    "tr": {
+      "title": "Brave araması",
+      "description": "Brave Search ile web araması: sayfalar, haberler, yakındaki yerler. Brave Search API anahtarı gerekir."
+    },
+    "id": {
+      "title": "Pencarian Brave",
+      "description": "Pencarian web dengan Brave Search: halaman, berita, tempat terdekat. Perlu kunci Brave Search API."
+    },
+    "tl": {
+      "title": "Paghahanap sa Brave",
+      "description": "Paghahanap sa web gamit ang Brave Search: mga page, balita, mga lugar sa malapit. Kailangan ng Brave Search API key."
+    },
+    "vi": {
+      "title": "Tìm kiếm Brave",
+      "description": "Tìm kiếm trên web bằng Brave Search: trang web, tin tức, địa điểm gần đây. Cần khóa Brave Search API."
+    },
+    "hi": {
+      "title": "Brave सर्च",
+      "description": "Brave Search से वेब सर्च: पेज, ख़बरें, आस-पास की जगहें। Brave Search API कुंजी चाहिए।"
+    },
+    "bn": {
+      "title": "Brave সার্চ",
+      "description": "Brave Search দিয়ে ওয়েব সার্চ: পেজ, খবর, কাছাকাছি জায়গা। Brave Search API কী লাগবে।"
+    },
+    "ur": {
+      "title": "Brave سرچ",
+      "description": "Brave Search سے ویب سرچ: صفحات، خبریں، قریبی جگہیں۔ Brave Search API کلید چاہیے۔"
+    }
+  },
+  "runs": [
+    "pc"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "replaces": "brave",
+    "order": 3,
+    "brand": "brave",
+    "category": "search",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@brave/brave-search-mcp-server@2.1.4",
+      "--transport",
+      "stdio"
+    ],
+    "install": {
+      "runner": "npx",
+      "package": "@brave/brave-search-mcp-server@2.1.4"
+    },
+    "auth": "none",
+    "fields": [
+      {
+        "name": "BRAVE_API_KEY",
+        "title": "Ключ Brave Search API",
+        "secret": true,
+        "placeholder": "BSA…",
+        "url": "https://brave.com/search/api/"
+      }
+    ],
+    "enable": {
+      "names": [
+        "brave_web_search",
+        "brave_news_search",
+        "brave_local_search"
+      ]
+    },
+    "outside": true,
+    "webSearch": true,
+    "note": "Ищи, когда нужен свежий факт или новость. Называй источник словами, без ссылок.",
+    "locales": {
+      "en": {
+        "note": "Search when you need a fresh fact or news. Name the source in words, without links.",
+        "fields": {
+          "BRAVE_API_KEY": "Brave Search API key"
+        }
+      },
+      "de": {
+        "note": "Suche, wenn du einen aktuellen Fakt oder Neuigkeiten brauchst. Nenne die Quelle in Worten, ohne Links.",
+        "fields": {
+          "BRAVE_API_KEY": "Brave Search API-Schlüssel"
+        }
+      },
+      "es": {
+        "note": "Busca cuando necesites un dato reciente o una noticia. Nombra la fuente con palabras, sin enlaces.",
+        "fields": {
+          "BRAVE_API_KEY": "Clave de Brave Search API"
+        }
+      },
+      "fr": {
+        "note": "Cherche quand tu as besoin d'un fait récent ou d'une actualité. Nomme la source avec des mots, sans liens.",
+        "fields": {
+          "BRAVE_API_KEY": "Clé Brave Search API"
+        }
+      },
+      "pt": {
+        "note": "Pesquise quando precisar de um fato recente ou de uma notícia. Diga a fonte com palavras, sem links.",
+        "fields": {
+          "BRAVE_API_KEY": "Chave da Brave Search API"
+        }
+      },
+      "uk": {
+        "note": "Шукай, коли потрібен свіжий факт або новина. Називай джерело словами, без посилань.",
+        "fields": {
+          "BRAVE_API_KEY": "API-ключ Brave Search"
+        }
+      },
+      "tr": {
+        "note": "Güncel bir bilgiye ya da habere ihtiyacın olduğunda ara. Kaynağı bağlantı vermeden, kelimelerle söyle.",
+        "fields": {
+          "BRAVE_API_KEY": "Brave Search API anahtarı"
+        }
+      },
+      "id": {
+        "note": "Cari saat kamu butuh fakta atau berita terbaru. Sebut sumbernya dengan kata-kata, tanpa tautan.",
+        "fields": {
+          "BRAVE_API_KEY": "Kunci Brave Search API"
+        }
+      },
+      "tl": {
+        "note": "Maghanap kapag kailangan mo ng bagong impormasyon o balita. Banggitin ang pinagmulan sa salita, walang link.",
+        "fields": {
+          "BRAVE_API_KEY": "Brave Search API key"
+        }
+      },
+      "vi": {
+        "note": "Hãy tìm khi bạn cần một thông tin hay tin tức mới. Nêu nguồn bằng lời, không kèm liên kết.",
+        "fields": {
+          "BRAVE_API_KEY": "Khóa Brave Search API"
+        }
+      },
+      "hi": {
+        "note": "जब कोई ताज़ा तथ्य या ख़बर चाहिए हो, तब सर्च करो। स्रोत का नाम शब्दों में बताओ, लिंक के बिना।",
+        "fields": {
+          "BRAVE_API_KEY": "Brave Search API कुंजी"
+        }
+      },
+      "bn": {
+        "note": "সাম্প্রতিক কোনো তথ্য বা খবর দরকার হলে সার্চ করো। উৎসের নাম কথায় বলো, লিংক ছাড়া।",
+        "fields": {
+          "BRAVE_API_KEY": "Brave Search API কী"
+        }
+      },
+      "ur": {
+        "note": "جب کوئی تازہ حقیقت یا خبر چاہیے ہو تو سرچ کرو۔ ذریعے کا نام الفاظ میں بتاؤ، لنک کے بغیر۔",
+        "fields": {
+          "BRAVE_API_KEY": "Brave Search API کلید"
+        }
+      }
+    }
+  }
+}

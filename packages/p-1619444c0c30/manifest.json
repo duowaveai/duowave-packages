@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-1619444c0c30",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Notion",
+  "description": "Заметки и страницы Notion: найти, прочитать, дописать. Вход через ваш аккаунт Notion.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Notion",
+      "description": "Notion notes and pages: find, read, add to them. Sign in with your Notion account."
+    },
+    "de": {
+      "title": "Notion",
+      "description": "Notizen und Seiten in Notion: finden, lesen, ergänzen. Anmeldung mit Ihrem Notion-Konto."
+    },
+    "es": {
+      "title": "Notion",
+      "description": "Notas y páginas de Notion: encontrar, leer, añadir contenido. Inicia sesión con tu cuenta de Notion."
+    },
+    "fr": {
+      "title": "Notion",
+      "description": "Notes et pages Notion : trouver, lire, compléter. Connexion avec votre compte Notion."
+    },
+    "pt": {
+      "title": "Notion",
+      "description": "Notas e páginas do Notion: encontrar, ler, complementar. Entre com sua conta do Notion."
+    },
+    "uk": {
+      "title": "Notion",
+      "description": "Нотатки й сторінки Notion: знайти, прочитати, дописати. Вхід через ваш обліковий запис Notion."
+    },
+    "tr": {
+      "title": "Notion",
+      "description": "Notion notları ve sayfaları: bulma, okuma, ekleme yapma. Notion hesabınızla giriş yapın."
+    },
+    "id": {
+      "title": "Notion",
+      "description": "Catatan dan halaman Notion: mencari, membaca, menambahkan isi. Masuk dengan akun Notion Anda."
+    },
+    "tl": {
+      "title": "Notion",
+      "description": "Mga note at page sa Notion: hanapin, basahin, dagdagan. Mag-sign in gamit ang iyong Notion account."
+    },
+    "vi": {
+      "title": "Notion",
+      "description": "Ghi chú và trang Notion: tìm, đọc, viết thêm. Đăng nhập bằng tài khoản Notion của bạn."
+    },
+    "hi": {
+      "title": "Notion",
+      "description": "Notion के नोट्स और पेज: ढूँढना, पढ़ना, उनमें जोड़ना। अपने Notion खाते से साइन इन करें।"
+    },
+    "bn": {
+      "title": "Notion",
+      "description": "Notion-এর নোট আর পেজ: খুঁজে বের করা, পড়া, যোগ করা। আপনার Notion অ্যাকাউন্ট দিয়ে সাইন ইন করুন।"
+    },
+    "ur": {
+      "title": "Notion",
+      "description": "Notion کے نوٹس اور صفحات: ڈھونڈنا، پڑھنا، ان میں اضافہ کرنا۔ اپنے Notion اکاؤنٹ سے سائن ان کریں۔"
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "replaces": "notion",
+    "order": 8,
+    "brand": "notion",
+    "category": "notes",
+    "transport": "http",
+    "url": "https://mcp.notion.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true
+  }
+}
