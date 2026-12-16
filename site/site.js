@@ -266,6 +266,11 @@
     if (pkg.kind === 'character') facts.push(['Голос', voiceFact(pkg.needs)]);
     const places = placesFact(pkg);
     if (places) facts.push(['Шлюз', [places]]);
+    // Автор пакета сообщества — со ссылкой на его страницу (только https).
+    if (pkg.author && pkg.author.name) {
+      const page = typeof pkg.author.url === 'string' && pkg.author.url.startsWith('https://') ? pkg.author.url : null;
+      facts.push(['Автор', [page ? el('a', { href: page, target: '_blank', rel: 'noopener noreferrer', text: pkg.author.name }) : pkg.author.name]]);
+    }
     if (pkg.license) facts.push(['Лицензия', [pkg.license]]);
     // Код приходит только в подписанной ленте: значит, его проверили и подписали мы.
     if (coded(pkg)) facts.push(['Подписано', ['DuoWave — код проверен']]);

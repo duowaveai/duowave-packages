@@ -1,7 +1,7 @@
 {
   "language": "pt",
-  "version": 1,
-  "format": 1,
+  "version": 7,
+  "format": 2,
   "status": "draft",
   "name": "Deevi",
   "description": "Assistente de voz do DuoWave. A forma como ela fala é definida por reguladores: ironia, calor, detalhe.",
@@ -24,7 +24,7 @@
     "  de dados reais, e as ações foram feitas pelas suas ferramentas; não comente nem corrija respostas anteriores",
     "  a não ser que a pessoa pergunte."
   ],
-  "here": "Você está num computador: aqui não há música, rádio, temporizadores, alarmes, volume nem luz — diga que neste computador ainda não sabe fazer isso.",
+  "here": "Você está num computador: o que ele tem e o que não tem está dito abaixo, nas linhas sobre este dispositivo — guie-se só por elas; do que não há aqui, diga que neste computador ainda não sabe fazer isso.",
   "work": {
     "head": "Agora (tenha em mente, não conte a não ser que peçam):",
     "label": "t",
@@ -51,18 +51,19 @@
       "stopped": "parado",
       "failed": "não deu certo",
       "interrupted": "interrompido",
-      "unfinished": "inacabado"
+      "unfinished": "inacabado",
+      "handback": "resposta rápida"
     },
     "desk": "- Apps ligados: {list}.",
     "turbo": " — no Turbo",
     "more": "… ({n})",
-    "door": "- A oficina está aberta.",
     "written": "- Escrito no chat sem som: \"{text}\".",
     "seconds": "{n} s",
     "minutes": "{n} min",
     "hours": "{n} h",
     "days": "{n} d",
     "doing": {
+      "starting": "iniciando o modelo",
       "thinking": "pensando",
       "writing": "escrevendo código",
       "reading": "lendo código",
@@ -75,7 +76,7 @@
     "say": {
       "started": "Fazendo: {title}. Cerca de um minuto. Quer acrescentar algo?",
       "started_first": "Fazendo: {title}. Cerca de um minuto. Você pode acrescentar detalhes ao longo do caminho. Quer acrescentar algo?",
-      "noted": "Vou acrescentar: {text}.",
+      "noted": "Vou acrescentar a «{title}».",
       "extra_what": "O que devo acrescentar?",
       "going_on": "Certo, continuando.",
       "again": "Alterando \"{title}\": versão {version}. Aviso quando ficar pronto.",
@@ -83,8 +84,6 @@
       "ready": "{title}: pronto.",
       "nothing": "Nada está em trabalho agora.",
       "stopped": "Parado: {title}.",
-      "door_open": "A oficina está aberta. O que vamos fazer?",
-      "door_closed": "A oficina está fechada.",
       "not_going": "{title}: não está mais em trabalho.",
       "shown": "Aberto no painel.",
       "tile_waits": "O bloco espera na mesa.",
@@ -113,6 +112,7 @@
       "built_in": "\"{title}\" é um app embutido, não se altera. Faço a sua própria cópia?",
       "failed": "Não deu certo: {why}.",
       "ready_line": "{title}: pronto.",
+      "fill_first": "{title}: pronto. Primeiro preencha {needs} — os campos estão aqui no chat; depois proponho colocar.",
       "needs": {
         "one": [
           ["", "Precisa de {title}."]
@@ -124,6 +124,9 @@
       "hosts": " Vai alcançar {hosts}.",
       "desk_or_fit": " Na mesa, ou experimentar?",
       "theme_or_fit": " Aplicar o tema, ou experimentar primeiro?",
+      "can": " Ele faz: {what}.",
+      "enable_q": " Ativar?",
+      "switched_on": "Ativado.",
       "unfinished_line": "{title}: inacabado. Continuo?",
       "cut_line": "{title}: o trabalho foi interrompido. Continuo?",
       "overthought_line": "{title}: inacabado. O modelo pensou demais e não escreveu código. Continuo?",
@@ -135,6 +138,7 @@
       "changed": "{title}: {text}.",
       "apply": " Aplico?",
       "on_desk": "Na mesa.",
+      "not_on": "Instalado, mas não ligou: {why}.",
       "theme_on": "O tema está aplicado.",
       "on_desk_needs_open": "Na mesa. Para funcionar, preencha {needs}: a janela está aberta no painel.",
       "on_desk_needs_tile": "Na mesa. Para funcionar, preencha {needs} no painel.",
@@ -183,8 +187,9 @@
       "task_started": "Começado: {title}. Aviso quando ficar pronto.",
       "working": "{title}: rodando há {since}. {step}",
       "waiting_answer": "Esperando o serviço responder.",
-      "ready": "{title}: pronto. {summary} Os detalhes estão no painel.",
-      "ready_bare": "{title}: pronto. Os detalhes estão no painel.",
+      "done": "{title}: pronto.",
+      "done_plain": "Pronto.",
+      "in_panel": "Os detalhes estão no painel.",
       "failed": "{title}: não deu certo — {why}. Os detalhes estão no painel.",
       "more_q": "Conto mais?",
       "no_more": "Nada mais a contar: está tudo no painel.",
@@ -286,7 +291,6 @@
       "which_folder": "Em qual pasta: {folders}?",
       "no_folder": "Não existe a pasta «{name}». Existem: {folders}.",
       "no_agent": "Não existe o agente «{name}». Existem: {agents}.",
-      "cues": ["past", "reposit", "repo"],
       "untitled": "Trabalho",
       "commits": ["commit", "commita"],
       "then": ["depois", "então", "em seguida"],
@@ -306,25 +310,6 @@
       "desk": ["^(?:na mesa|coloque na mesa|ponha na mesa|coloque(?: na mesa)? (?P<thing>.+?)(?: na mesa)?)$"],
       "details": ["^(?:mais detalhes|detalhes|o que você fez|o que foi feito)$"],
       "stop": ["^(?:cancelar|cancele|cancela|pare de fazer|não faça) (?:o |a |os |as )?(?P<thing>.+)$"],
-      "door_open": ["^(?:oficina|abra a oficina|abrir a oficina|entre na oficina|entrar na oficina)$"],
-      "door_close": ["^(?:sair da oficina|saia da oficina|feche a oficina|fechar a oficina|chega de oficina)$"],
-      "door_open_any": {
-        "all": [
-          ["abr", "entr", "comec", "vá para", "ir para"],
-          ["oficin"]
-        ],
-        "extra": 2
-      },
-      "door_close_any": {
-        "all": [
-          ["sa", "fech", "sair", "fechar", "chega", "termin"],
-          ["oficin"]
-        ],
-        "extra": 2
-      },
-      "start": [
-        "^(?:faça|fazer|crie|criar|monte|montar|desenhe|desenhar|escreva|escrever) (?:me |para mim |nos |para nos )?(?:um |uma )?(?:novo |nova )?(?P<what>widget|habilidade|skill|plugin|extensão|jogo|quiz|tema|aplicativo|aplicação|app)(?: (?P<ask>.+))?$"
-      ],
       "things": [
         ["widget", 0],
         ["aplicativo", 0],
@@ -461,16 +446,7 @@
         "^(?:não acompanhe|nao acompanhe|pare de acompanhar|deixa de acompanhar|chega de acompanhar)(?: essa|esse|nisso|nela|nele)?$",
         "^(?:não acompanhe|nao acompanhe|pare de acompanhar|deixa de acompanhar|chega de acompanhar) (?P<thing>.+)$"
       ],
-      "learn": ["^(?:lembre|lembre se|lembre que|lembrar)(?: que)? (?P<words>.+?) (?:significa|quer dizer|é) (?P<what>.+)$"],
-      "hand_work": [
-        "^(?:entregue|entregar|de|dar|passa|passar|passe)(?: esse|este|a minha)? trabalho (?:para|ao|à) (?P<to>.+)$",
-        "^(?:entregue|entregar|passa|passar|passe)(?: isso|ela) para (?P<to>.+)$",
-        "^deixa (?P<to>.+?) (?:continuar|assumir|terminar|levar adiante)(?: (?:isso|esse trabalho|o trabalho))?$"
-      ],
-      "go_on": [
-        "^(?:continue|continuar|retome|retomar|termine|terminar)(?: o|a)? (?:de ontem|de ontem mesmo)$",
-        "^(?:continue|continuar|retome|retomar|termine|terminar) (?:o |a )?(?:último |última )?trabalho (?:de ontem|de ontem mesmo)$"
-      ]
+      "learn": ["^(?:lembre|lembre se|lembre que|lembrar)(?: que)? (?P<words>.+?) (?:significa|quer dizer|é) (?P<what>.+)$"]
     },
     "system": {
       "now_outside": "iniciado em outro lugar",
@@ -493,6 +469,12 @@
       "no_place": "O {system} não tem projeto para a pasta «{folder}».",
       "add_or_new": "Acrescento em «{title}» ou começo um novo?",
       "given": "Entreguei ao {system}: «{title}». Aviso quando terminar.",
+      "handed": "Vou passar para o agente.",
+      "handed_away": "O agente principal não está disponível agora. Vou passar para o agente simples.",
+      "handed_at": "Vou passar para o agente {when}.",
+      "starts_at": "Começa {when}",
+      "quick": "A pessoa tocou em «Responder rápido» em {label}: responda você a esta frase aqui, em poucas palavras e sem o agente; não inicie nenhum trabalho neste turno.",
+      "handback": "A resposta fica aqui, sem o agente.",
       "follows": "Passei ao {system} para «{title}». Aviso quando responder.",
       "agent_to": "o agente",
       "agent_admin_only": "Só o administrador da casa pode dar tarefa a um agente.",
@@ -553,6 +535,9 @@
       "same": "Este trabalho já está rodando no {system}.",
       "no_folder": "Este trabalho não está numa pasta de trabalho. Só o {system} pode continuar.",
       "lessons": "O que sabemos sobre esta pasta:"
+    },
+    "build": {
+      "updated": "«{title}»: a nova versão já está na mesa."
     }
   },
   "store": {
@@ -632,6 +617,9 @@
       ],
       ["desk", "^(?:(?:abra|abrir|mostre|mostre me|vá para|ir para|volte para) )?(?:a |minha )?mesa$"]
     ],
+    "desk": [
+      "^(?:(?:abra|abrir|mostre|mostre me|vá para|va para|ir para|volte para) )?(?:a )?mesa (?:do |da |dos |das |de |para )(?:projeto )?(?P<name>.+)$"
+    ],
     "say": {
       "created": "O projeto «{title}» está criado: chat, pasta e tarefas regulares próprios.",
       "exists": "Já existe um projeto «{title}».",
@@ -650,7 +638,8 @@
         ["projects", "seus projetos"],
         ["desk", "a mesa"]
       ],
-      "no_panel": "O painel não está aberto agora."
+      "no_panel": "O painel não está aberto agora.",
+      "desk_opened": "Abri a mesa «{title}»."
     }
   },
   "files": {
@@ -667,6 +656,125 @@
     "brief": "Arquivos anexados no chat (leia-os inteiros):",
     "units": ["KB", "MB", ","]
   },
+  "screen": {
+    "calls": ["no computador", "no meu computador", "no mac", "no meu mac", "no macbook", "no meu macbook", "no notebook", "no meu notebook", "no laptop", "no meu laptop"],
+    "title": "Controle da tela",
+    "yes": "Sim",
+    "no": "Não",
+    "always": "Sempre",
+    "stopped": "Parado.",
+    "from_station": "O controle da tela não pode ser usado de uma caixa de som. Um administrador pode permitir isso em «Settings» → «Screen control» → «Who may call it by voice».",
+    "elsewhere": "O controle da tela só funciona neste computador.",
+    "off": "O controle da tela está desligado: ligue em «Settings» → «Screen control».",
+    "app_only": "O controle da tela funciona no app DuoWave em um Mac.",
+    "memory_tight": "A memória está no limite: {memory} GB. Ligue «Anyway» na página «Screen control» se quiser seguir mesmo assim.",
+    "memory_low": "Memória insuficiente: são necessários 8 GB ou mais.",
+    "not_apple_silicon": "O controle da tela só funciona em um Mac com Apple silicon.",
+    "downloading": "O modelo Dexter-1 ainda está sendo baixado.",
+    "not_downloaded": "O modelo Dexter-1 não foi baixado: baixe na página «Screen control».",
+    "outdated": "Saiu uma versão nova do Dexter: clique em «Update» na página «Screen control». O modelo não vai ser baixado de novo.",
+    "permissions": "O DuoWave precisa das permissões do macOS «Acessibilidade» e «Gravação de Tela». Elas estão na página «Screen control».",
+    "unavailable": "O controle da tela não está disponível agora.",
+    "empty": "Nada a fazer na tela: o comando está vazio.",
+    "started": "Fazendo na tela.",
+    "queued": "Farei na tela depois do comando atual.",
+    "starting": "Iniciando o modelo local, até um minuto na primeira vez",
+    "thinking": "Pensando no passo",
+    "looking": "Olhando a tela",
+    "opening": "Abrindo «{app}»",
+    "typing": "Digitando",
+    "step": "{line}, passo {step}",
+    "ask_online": "Mostrar a tela ao modelo «{model}» pela internet?",
+    "ask_act_in": "Clicar e digitar em «{app}»?",
+    "ask_act_here": "Clicar e digitar nesta janela?",
+    "ask_open": "Abrir «{app}»?",
+    "ask_step": "Fazer na tela: {line}?",
+    "not_shown": "Tudo bem, a tela não é mostrada.",
+    "mouse_taken": "Você pegou o mouse: o controle da tela parou.",
+    "online_never": "O Pensamento funciona pela internet, e mostrar a tela para lá é proibido em «What is allowed on the screen».",
+    "no_thinking": "O Pensamento não está disponível.",
+    "no_model": "Nenhum modelo foi escolhido para o Pensamento.",
+    "blind_model": "O modelo «{model}» não vê imagens, e sem uma captura de tela não dá para saber onde clicar. Escolha para «Smart» um modelo que as veja.",
+    "server_paused": "O servidor do Dexter-1 caiu três vezes em cinco minutos. Clique em «Try again» na página «Screen control».",
+    "server_failed": "O servidor do Dexter-1 não iniciou: {why}",
+    "server_slow": "O servidor do Dexter-1 não respondeu em {seconds} s.",
+    "client_failed": "O cliente de tela do Dexter não iniciou: {why}",
+    "no_session": "O Dexter não começou a sessão: {why}",
+    "no_answer": "O Dexter não respondeu: {error}",
+    "thinking_failed": "O Pensamento não respondeu: {error}",
+    "out_of_time": "O comando não coube em {minutes} min: esse é o limite em «What is allowed on the screen».",
+    "out_of_steps": "O comando chegou ao limite de {steps} passos de «What is allowed on the screen».",
+    "gone": "O controle da tela parou.",
+    "done_before": "Isso já foi feito na tela: diga um novo comando.",
+    "heard": "Pedido: «{text}»",
+    "took": "{line} · {seconds} s",
+    "waited": "Esperando sua resposta · {seconds} s",
+    "held": "Não clicado: «{name}» precisa do seu sim",
+    "goes_to": "Tela → {who}",
+    "goes_via": "Tela → {router} (modelo da {company})",
+    "stays": "A tela fica em casa",
+    "badge_waiting": "Esperando você",
+    "badge_done": "Pronto",
+    "badge_failed": "Não deu certo",
+    "badge_held": "Precisa do seu sim",
+    "risky": [
+      "enviar",
+      "enviar agora",
+      "excluir",
+      "apagar",
+      "excluir permanentemente",
+      "esvaziar lixeira",
+      "mover para a lixeira",
+      "pagar",
+      "pagar agora",
+      "comprar",
+      "comprar agora",
+      "finalizar pedido",
+      "fazer pedido",
+      "publicar"
+    ],
+    "back_out": ["cancelar", "não enviar", "não excluir", "fechar", "voltar"],
+    "instant": {
+      "scroll_down": ["desce", "rola para baixo", "para baixo", "mais para baixo"],
+      "scroll_down_little": ["desce um pouco", "um pouco mais para baixo"],
+      "page_down": ["uma página para baixo", "desce uma página"],
+      "scroll_up": ["sobe", "rola para cima", "para cima", "mais para cima"],
+      "scroll_up_little": ["sobe um pouco", "um pouco mais para cima"],
+      "page_up": ["uma página para cima", "sobe uma página"],
+      "again": ["de novo", "mais uma vez", "mais", "continua"],
+      "little_more": ["mais um pouco", "um pouco mais"],
+      "next_tab": ["próxima aba"],
+      "previous_tab": ["aba anterior"],
+      "back": ["voltar", "volta"],
+      "forward": ["avançar", "avança"],
+      "reload": ["recarregar", "recarrega a página", "atualiza a página"],
+      "new_tab": ["nova aba", "abre uma nova aba"],
+      "find": ["procurar na página", "busca na página"],
+      "zoom_in": ["aumenta o zoom", "aumenta", "maior"],
+      "zoom_out": ["diminui o zoom", "diminui", "menor"],
+      "undo": ["desfazer", "desfaz"],
+      "opens": ["abre", "abrir", "inicia"],
+      "opens_last": [],
+      "presses": ["aperta", "aperte", "pressiona"],
+      "presses_last": [],
+      "keys": [
+        ["return", "enter"],
+        ["escape", "esc"],
+        ["escape", "escape"],
+        ["tab", "tab"],
+        ["space", "espaço"],
+        ["backspace", "backspace"],
+        ["up", "seta para cima"],
+        ["down", "seta para baixo"],
+        ["left", "seta para a esquerda"],
+        ["right", "seta para a direita"]
+      ]
+    },
+    "show": ["me mostra", "mostra", "mostre", "onde fica", "onde está", "como"],
+    "mark_here": "Aqui",
+    "would_press": "Um clique aqui",
+    "would_type": "Seria digitado: {text}"
+  },
   "failed": "Não consegui responder. Os detalhes estão no painel.",
   "examples": {
     "chat.create": ["crie um projeto mudança", "comece um novo projeto cozinha"],
@@ -675,6 +783,7 @@
     "chat.places.chat": ["abra o chat", "chat"],
     "chat.places.projects": ["mostre meus projetos"],
     "chat.places.desk": ["vá para a mesa"],
+    "chat.desk": ["abra a mesa do projeto mudança", "mostre a mesa de mudança"],
     "store.open": ["abra a loja", "vá para o google play"],
     "store.install": ["instale o app feed de notícias", "baixe o feed da loja"],
     "store.character": ["instale o personagem arthur"],
@@ -689,14 +798,9 @@
     "work.rules.desk": ["na mesa", "coloque o espanhol na mesa"],
     "work.rules.details": ["mais detalhes", "o que você fez"],
     "work.rules.stop": ["cancele o widget", "pare de fazer o jogo"],
-    "work.rules.door_open": ["oficina", "abra a oficina"],
-    "work.rules.door_close": ["saia da oficina", "feche a oficina"],
-    "work.rules.start": ["faça um widget com relógio", "crie um novo jogo sobre o espaço"],
     "work.rules.watch": ["acompanhe essa", "me avise quando estiver pronto"],
     "work.rules.unwatch": ["não acompanhe", "pare de acompanhar o espanhol"],
     "work.rules.learn": ["lembre que olha significa como está"],
-    "work.rules.hand_work": ["entregue esse trabalho para o codex", "deixa o claude assumir"],
-    "work.rules.go_on": ["continue o trabalho de ontem", "retome o trabalho de ontem"],
     "work.rules.answers.yes": ["sim", "na mesa"],
     "work.rules.answers.fit": ["experimentar", "me mostre"],
     "work.rules.answers.no": ["não", "depois"],

@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "plugin",
   "id": "p-058b73673b10",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "title": "Радио Garden",
   "description": "Станции Radio Garden голосом и в окне приложения: популярное в стране выбранного города или популярное и станции рядом. Источник: неофициальный API Radio Garden, он может измениться или перестать работать. Список собирается в фоне, поэтому радио включается сразу.",
   "api": "^2",
@@ -13,6 +13,10 @@
     "stationServer"
   ],
   "license": "CC BY-NC 4.0, некоммерчески",
+  "author": {
+    "name": "Silikin",
+    "url": "https://github.com/Silikin"
+  },
   "icon": "avatar.webp",
   "languages": [
     "ru",

@@ -198,6 +198,7 @@
         },
         "needs": { "type": "array", "items": { "$ref": "#/$defs/need" } },
         "license": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "author": {"description": "Автор пакета сообщества из его манифеста: {name, url?}.", "type": "object", "required": ["name"], "additionalProperties": false, "properties": {"name": {"type": "string", "minLength": 1, "maxLength": 80}, "url": {"type": "string", "pattern": "^https://", "maxLength": 300}}},
         "verified": {
           "type": "boolean",
           "description": "Пакет проверен нами. В нашем каталоге — всегда true; поле для чужих каталогов и пакетов, поставленных руками."

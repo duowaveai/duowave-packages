@@ -21,6 +21,7 @@
       "description": "Где пакет работает: на компьютере, на колонке, на колонке с компьютером как домашним сервером."
     },
     "license": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "author": {"description": "Автор пакета сообщества: имя строкой («Silikin») или объект {name, url}; url — только https. Каталог и пульт показывают его на карточке. Наши пакеты автора не называют.", "oneOf": [{"type": "string", "minLength": 1, "maxLength": 80}, {"type": "object", "required": ["name"], "additionalProperties": false, "properties": {"name": {"type": "string", "minLength": 1, "maxLength": 80}, "url": {"type": "string", "pattern": "^https://", "maxLength": 300}}}]},
     "minGateway": {
       "$ref": "#/$defs/semver",
       "description": "Необязательно: с какой версии шлюза пакет ставится. Читает только сборка каталога; без него — значение сборки по виду пакета."

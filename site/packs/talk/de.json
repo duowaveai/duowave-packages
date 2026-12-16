@@ -1,7 +1,7 @@
 {
   "language": "de",
-  "version": 1,
-  "format": 1,
+  "version": 7,
+  "format": 2,
   "status": "draft",
   "name": "Deevi",
   "description": "Der Sprachassistent von DuoWave. Wie sie spricht, stellen Regulatoren ein: Ironie, Wärme, Detail.",
@@ -24,7 +24,7 @@
     "  kamen aus echten Daten, und die Aktionen haben deine Werkzeuge ausgeführt; kommentiere oder korrigiere frühere",
     "  Antworten nicht, außer der Mensch fragt danach."
   ],
-  "here": "Du bist auf einem Computer: Musik, Radio, Timer, Wecker, Lautstärke und Licht gibt es hier nicht — sage, dass du das auf diesem Computer noch nicht kannst.",
+  "here": "Du bist auf einem Computer: Was es hier gibt und was nicht, steht unten in den Zeilen über dieses Gerät — richte dich nur danach; zu dem, was es hier nicht gibt, sage, dass du das auf diesem Computer noch nicht kannst.",
   "work": {
     "head": "Jetzt (behalte es im Kopf, erzähle es nicht nach, außer du wirst gefragt):",
     "label": "a",
@@ -51,18 +51,19 @@
       "stopped": "gestoppt",
       "failed": "hat nicht geklappt",
       "interrupted": "unterbrochen",
-      "unfinished": "nicht fertig"
+      "unfinished": "nicht fertig",
+      "handback": "schnelle Antwort"
     },
     "desk": "- Eingeschaltete Apps: {list}.",
     "turbo": " — auf dem Turbo",
     "more": "… ({n})",
-    "door": "- Die Werkstatt ist offen.",
     "written": "- Ohne Ton in den Chat geschrieben: „{text}“.",
     "seconds": "{n} s",
     "minutes": "{n} Min",
     "hours": "{n} Std",
     "days": "{n} T",
     "doing": {
+      "starting": "ich starte das Modell",
       "thinking": "ich denke nach",
       "writing": "ich schreibe Code",
       "reading": "ich lese Code",
@@ -75,7 +76,7 @@
     "say": {
       "started": "Ich mache es: {title}. Etwa eine Minute. Soll noch etwas dazu?",
       "started_first": "Ich mache es: {title}. Etwa eine Minute. Du kannst unterwegs Details ergänzen. Soll noch etwas dazu?",
-      "noted": "Ich füge hinzu: {text}.",
+      "noted": "Ich füge es zu „{title}“ hinzu.",
       "extra_what": "Was soll ich hinzufügen?",
       "going_on": "Gut, ich mache weiter.",
       "again": "Ich ändere „{title}“: Version {version}. Ich sage Bescheid, wenn es fertig ist.",
@@ -83,8 +84,6 @@
       "ready": "{title}: fertig.",
       "nothing": "Gerade ist nichts in Arbeit.",
       "stopped": "Gestoppt: {title}.",
-      "door_open": "Die Werkstatt ist offen. Was sollen wir machen?",
-      "door_closed": "Die Werkstatt ist zu.",
       "not_going": "{title}: nicht mehr in Arbeit.",
       "shown": "Im Panel geöffnet.",
       "tile_waits": "Die Kachel wartet auf dem Tisch.",
@@ -113,6 +112,7 @@
       "built_in": "„{title}“ ist eine eingebaute App, sie wird nicht geändert. Eine eigene Kopie machen?",
       "failed": "Es hat nicht geklappt: {why}.",
       "ready_line": "{title}: fertig.",
+      "fill_first": "{title}: fertig. Trag zuerst {needs} ein – die Felder sind hier im Chat; dann biete ich an, es aufzustellen.",
       "needs": {
         "one": [
           ["", "Es braucht {title}."]
@@ -124,6 +124,9 @@
       "hosts": " Es wird {hosts} erreichen.",
       "desk_or_fit": " Auf den Tisch oder anprobieren?",
       "theme_or_fit": " Das Theme anwenden oder erst anprobieren?",
+      "can": " Es kann: {what}.",
+      "enable_q": " Einschalten?",
+      "switched_on": "Eingeschaltet.",
       "unfinished_line": "{title}: nicht fertig. Weitermachen?",
       "cut_line": "{title}: die Arbeit wurde abgeschnitten. Weitermachen?",
       "overthought_line": "{title}: nicht fertig. Das Modell hat zu lange nachgedacht und keinen Code geschrieben. Weitermachen?",
@@ -135,6 +138,7 @@
       "changed": "{title}: {text}.",
       "apply": " Anwenden?",
       "on_desk": "Auf dem Tisch.",
+      "not_on": "Installiert, aber es ließ sich nicht einschalten: {why}.",
       "theme_on": "Das Theme ist an.",
       "on_desk_needs_open": "Auf dem Tisch. Damit es funktioniert, trage {needs} ein: das Fenster ist im Panel offen.",
       "on_desk_needs_tile": "Auf dem Tisch. Damit es funktioniert, trage {needs} im Panel ein.",
@@ -181,8 +185,9 @@
       "task_started": "Begonnen: {title}. Ich sage Bescheid, wenn es fertig ist.",
       "working": "{title}: läuft seit {since}. {step}",
       "waiting_answer": "Ich warte auf die Antwort des Dienstes.",
-      "ready": "{title}: fertig. {summary} Die Details stehen im Panel.",
-      "ready_bare": "{title}: fertig. Die Details stehen im Panel.",
+      "done": "{title}: fertig.",
+      "done_plain": "Fertig.",
+      "in_panel": "Die Details stehen im Panel.",
       "failed": "{title}: es hat nicht geklappt — {why}. Die Details stehen im Panel.",
       "more_q": "Soll ich mehr erzählen?",
       "no_more": "Mehr gibt es nicht zu erzählen: alles steht im Panel.",
@@ -284,7 +289,6 @@
       "which_folder": "In welchem Ordner: {folders}?",
       "no_folder": "Einen Ordner „{name}“ gibt es nicht. Es gibt: {folders}.",
       "no_agent": "Einen Agenten „{name}“ gibt es nicht. Es gibt: {agents}.",
-      "cues": ["ordner", "repo"],
       "untitled": "Arbeit",
       "commits": ["commit"],
       "then": ["dann", "danach"],
@@ -306,25 +310,6 @@
       "stop": [
         "^(?:stopp|stoppe|mach nicht|mach keine|lass das) (?:(?:das |die |den )?)(?P<thing>.+)$",
         "^(?:brich|beende) (?:(?:das |die |den )?)(?P<thing>.+?)(?: ab)?$"
-      ],
-      "door_open": ["^(?:werkstatt|öffne die werkstatt|offne die werkstatt|auf zur werkstatt|in die werkstatt)$"],
-      "door_close": ["^(?:aus der werkstatt|verlasse die werkstatt|schließe die werkstatt|schliesse die werkstatt|werkstatt zu)$"],
-      "door_open_any": {
-        "all": [
-          ["öffn", "offn", "auf", "start", "geh", "betritt", "rein"],
-          ["werkstatt"]
-        ],
-        "extra": 2
-      },
-      "door_close_any": {
-        "all": [
-          ["verlass", "raus", "schließ", "schliess", "schließ", "beend", "stop", "fertig", "weg"],
-          ["werkstatt"]
-        ],
-        "extra": 2
-      },
-      "start": [
-        "^(?:mach|erstell|baue|bau|zeichne|schreib|schreibe) (?:mir |uns )?(?:ein |eine |einen )?(?:neues |neue |neuer |neuen )?(?P<what>widget|skill|plugin|spiel|quiz|theme|app)(?: (?P<ask>.+))?$"
       ],
       "things": [
         ["widget", 0],
@@ -447,17 +432,7 @@
         "^(?:hör auf zu beobachten|hoer auf zu beobachten|beobachte nicht) (?P<thing>.+)$",
         "^(?:beobachte|folge) (?P<thing>.+?) nicht$"
       ],
-      "learn": ["^(?:merk dir|merke dir)(?: dass)? (?P<words>.+?) (?:heißt|heisst|bedeutet) (?P<what>.+)$"],
-      "hand_work": [
-        "^(?:übergib|uebergib|gib|reich) (?:diese |die |meine )?(?:arbeit )?(?:(?:an|zu) )?(?P<to>.+)$",
-        "^(?:übergib|uebergib|gib) (?:diese|das|es) an (?P<to>.+)$",
-        "^lass (?P<to>.+?) (?:weitermachen|übernehmen|uebernehmen|fertigmachen|fortfahren|weiterführen|weiterfuehren)(?: (?:es|diese arbeit|die arbeit))?$"
-      ],
-      "go_on": [
-        "^(?:mach weiter|setze fort|mache fertig|fortsetzen)(?: mit)? (?:der gestrigen|der letzten|meiner letzten|der vorherigen|dieser) arbeit$",
-        "^(?:mach weiter|setze fort|mache fertig)(?: mit)? der arbeit von gestern$",
-        "^(?:setze|mache|mach) die arbeit von gestern fort$"
-      ]
+      "learn": ["^(?:merk dir|merke dir)(?: dass)? (?P<words>.+?) (?:heißt|heisst|bedeutet) (?P<what>.+)$"]
     },
     "system": {
       "now_outside": "anderswo gestartet",
@@ -480,6 +455,12 @@
       "no_place": "{system} hat kein Projekt für den Ordner „{folder}“.",
       "add_or_new": "Zu „{title}“ hinzufügen oder ein neues starten?",
       "given": "An {system} gegeben: „{title}“. Ich sage Bescheid, wenn es fertig ist.",
+      "handed": "Ich gebe das an den Agenten weiter.",
+      "handed_away": "Der Hauptagent ist gerade nicht erreichbar. Ich gebe das an den einfachen Agenten weiter.",
+      "handed_at": "Ich gebe das {when} an den Agenten weiter.",
+      "starts_at": "Beginnt {when}",
+      "quick": "Die Person hat bei {label} „Schnell antworten“ gedrückt: Beantworte diesen Satz hier selbst, kurz und ohne den Agenten; starte in diesem Zug keine Arbeit.",
+      "handback": "Die Antwort kommt hier, ohne den Agenten.",
       "follows": "An {system} für „{title}“ weitergegeben. Ich sage Bescheid, wenn es antwortet.",
       "agent_to": "an den Agenten",
       "agent_admin_only": "Nur der Admin des Hauses kann einem Agenten etwas geben.",
@@ -540,6 +521,9 @@
       "same": "Diese Arbeit läuft schon bei {system}.",
       "no_folder": "Diese Arbeit ist in keinem Arbeitsordner. Nur {system} kann sie fortsetzen.",
       "lessons": "Was wir über diesen Ordner wissen:"
+    },
+    "build": {
+      "updated": "„{title}“: die neue Version ist schon auf dem Tisch."
     }
   },
   "store": {
@@ -623,6 +607,9 @@
         "^(?:(?:öffne|offne|zeig(?: mir)?|geh(?: zurück)?(?: auf)?|zurück|zurueck) )?(?:den |meinen )?tisch$"
       ]
     ],
+    "desk": [
+      "^(?:(?:öffne|offne|zeig(?: mir)?|geh(?: zurück)?(?: auf| zu)?|zurück zu|zurueck zu) )?(?:den )?tisch (?:des |der |vom |von |für |fuer )?(?:projekts |projektes |projekt )?(?P<name>.+)$"
+    ],
     "say": {
       "created": "Das Projekt „{title}“ ist angelegt: eigener Chat, Ordner und regelmäßige Aufgaben.",
       "exists": "Ein Projekt „{title}“ gibt es schon.",
@@ -641,7 +628,8 @@
         ["projects", "deine Projekte"],
         ["desk", "den Tisch"]
       ],
-      "no_panel": "Das Panel ist gerade nicht offen."
+      "no_panel": "Das Panel ist gerade nicht offen.",
+      "desk_opened": "Den Tisch „{title}“ geöffnet."
     }
   },
   "files": {
@@ -658,6 +646,127 @@
     "brief": "Im Chat angehängte Dateien (lies sie ganz):",
     "units": ["KB", "MB", ","]
   },
+  "screen": {
+    "calls": ["am computer", "auf dem computer", "an meinem computer", "auf meinem computer", "am rechner", "auf dem rechner", "am mac", "auf dem mac", "an meinem mac", "auf meinem mac", "am macbook", "auf dem macbook", "auf meinem macbook", "am laptop", "auf dem laptop", "auf meinem laptop"],
+    "title": "Bildschirmsteuerung",
+    "yes": "Ja",
+    "no": "Nein",
+    "always": "Immer",
+    "stopped": "Gestoppt.",
+    "from_station": "Die Bildschirmsteuerung lässt sich nicht von einem Lautsprecher aus nutzen. Ein Admin kann das unter „Settings“ → „Screen control“ → „Who may call it by voice“ erlauben.",
+    "elsewhere": "Die Bildschirmsteuerung funktioniert nur an diesem Computer.",
+    "off": "Die Bildschirmsteuerung ist aus: schalte sie unter „Settings“ → „Screen control“ ein.",
+    "app_only": "Die Bildschirmsteuerung funktioniert in der DuoWave-App auf einem Mac.",
+    "memory_tight": "Der Arbeitsspeicher ist knapp: {memory} GB. Schalte „Anyway“ auf der Seite „Screen control“ ein, wenn du trotzdem weitermachen willst.",
+    "memory_low": "Zu wenig Arbeitsspeicher: nötig sind mindestens 8 GB.",
+    "not_apple_silicon": "Die Bildschirmsteuerung funktioniert nur auf einem Mac mit Apple silicon.",
+    "downloading": "Das Modell Dexter-1 wird noch heruntergeladen.",
+    "not_downloaded": "Das Modell Dexter-1 ist nicht heruntergeladen: lade es auf der Seite „Screen control“ herunter.",
+    "outdated": "Eine neue Version von Dexter ist da: drücke „Update“ auf der Seite „Screen control“. Das Modell wird nicht noch einmal heruntergeladen.",
+    "permissions": "DuoWave braucht die macOS-Berechtigungen „Bedienungshilfen“ und „Bildschirmaufnahme“. Sie sind auf der Seite „Screen control“.",
+    "unavailable": "Die Bildschirmsteuerung ist gerade nicht verfügbar.",
+    "empty": "Auf dem Bildschirm gibt es nichts zu tun: der Befehl ist leer.",
+    "started": "Ich mache es auf dem Bildschirm.",
+    "queued": "Ich mache es nach dem aktuellen Befehl auf dem Bildschirm.",
+    "starting": "Ich starte das lokale Modell, beim ersten Mal bis zu einer Minute",
+    "thinking": "Ich überlege den Schritt",
+    "looking": "Ich schaue auf den Bildschirm",
+    "opening": "Ich öffne „{app}“",
+    "typing": "Ich tippe",
+    "step": "{line}, Schritt {step}",
+    "ask_online": "Den Bildschirm dem Modell „{model}“ über das Internet zeigen?",
+    "ask_act_in": "In „{app}“ klicken und tippen?",
+    "ask_act_here": "In diesem Fenster klicken und tippen?",
+    "ask_open": "„{app}“ öffnen?",
+    "ask_step": "Auf dem Bildschirm ausführen: {line}?",
+    "not_shown": "Gut, der Bildschirm wird nicht gezeigt.",
+    "mouse_taken": "Du hast die Maus genommen: die Bildschirmsteuerung ist gestoppt.",
+    "online_never": "Das Denken läuft über das Internet, und den Bildschirm dorthin zu zeigen ist in „What is allowed on the screen“ verboten.",
+    "no_thinking": "Das Denken ist nicht verfügbar.",
+    "no_model": "Für das Denken ist kein Modell gewählt.",
+    "blind_model": "Das Modell „{model}“ sieht keine Bilder, und ohne Bildschirmfoto ist nicht zu erkennen, wohin geklickt werden soll. Wähle für „Smart“ ein Modell, das sie sieht.",
+    "server_paused": "Der Dexter-1-Server ist in fünf Minuten dreimal abgestürzt. Drücke „Try again“ auf der Seite „Screen control“.",
+    "server_failed": "Der Dexter-1-Server ist nicht gestartet: {why}",
+    "server_slow": "Der Dexter-1-Server hat in {seconds} s nicht geantwortet.",
+    "client_failed": "Der Bildschirm-Client von Dexter ist nicht gestartet: {why}",
+    "no_session": "Dexter hat keine Sitzung begonnen: {why}",
+    "no_answer": "Dexter hat nicht geantwortet: {error}",
+    "thinking_failed": "Das Denken hat nicht geantwortet: {error}",
+    "out_of_time": "Der Befehl hat nicht in {minutes} Min. gepasst: das ist die Grenze in „What is allowed on the screen“.",
+    "out_of_steps": "Der Befehl hat die Grenze von {steps} Schritten aus „What is allowed on the screen“ erreicht.",
+    "gone": "Die Bildschirmsteuerung ist gestoppt.",
+    "done_before": "Das wurde auf dem Bildschirm erledigt: sag einen neuen Befehl.",
+    "heard": "Anfrage: „{text}“",
+    "took": "{line} · {seconds} s",
+    "waited": "Warte auf deine Antwort · {seconds} s",
+    "held": "Nicht gedrückt: „{name}“ braucht dein Ja",
+    "goes_to": "Bildschirm → {who}",
+    "goes_via": "Bildschirm → {router} (Modell von {company})",
+    "stays": "Der Bildschirm bleibt zu Hause",
+    "badge_waiting": "Wartet auf dich",
+    "badge_done": "Fertig",
+    "badge_failed": "Hat nicht geklappt",
+    "badge_held": "Braucht dein Ja",
+    "risky": [
+      "senden",
+      "jetzt senden",
+      "absenden",
+      "löschen",
+      "endgültig löschen",
+      "papierkorb leeren",
+      "in den papierkorb legen",
+      "bezahlen",
+      "jetzt bezahlen",
+      "kaufen",
+      "jetzt kaufen",
+      "bestellen",
+      "zahlungspflichtig bestellen",
+      "veröffentlichen",
+      "posten"
+    ],
+    "back_out": ["abbrechen", "nicht senden", "nicht löschen", "schließen", "zurück"],
+    "instant": {
+      "scroll_down": ["scroll nach unten", "nach unten scrollen", "runter", "nach unten", "weiter unten"],
+      "scroll_down_little": ["ein bisschen nach unten", "etwas nach unten", "ein bisschen runter"],
+      "page_down": ["eine seite nach unten", "seite runter", "bild runter"],
+      "scroll_up": ["scroll nach oben", "nach oben scrollen", "hoch", "nach oben", "weiter oben"],
+      "scroll_up_little": ["ein bisschen nach oben", "etwas nach oben", "ein bisschen hoch"],
+      "page_up": ["eine seite nach oben", "seite hoch", "bild hoch"],
+      "again": ["nochmal", "noch mal", "weiter", "mehr"],
+      "little_more": ["noch ein bisschen", "ein bisschen mehr"],
+      "next_tab": ["nächster tab", "nächster reiter"],
+      "previous_tab": ["vorheriger tab", "voriger tab"],
+      "back": ["zurück", "geh zurück"],
+      "forward": ["vorwärts", "geh vorwärts"],
+      "reload": ["neu laden", "seite neu laden", "aktualisieren"],
+      "new_tab": ["neuer tab", "neuen tab öffnen"],
+      "find": ["auf der seite suchen", "auf der seite finden"],
+      "zoom_in": ["vergrößern", "größer"],
+      "zoom_out": ["verkleinern", "kleiner"],
+      "undo": ["rückgängig", "rückgängig machen"],
+      "opens": ["öffne", "starte"],
+      "opens_last": ["öffnen", "starten"],
+      "presses": ["drück", "drücke"],
+      "presses_last": ["drücken"],
+      "keys": [
+        ["return", "enter"],
+        ["return", "eingabe"],
+        ["escape", "escape"],
+        ["escape", "esc"],
+        ["tab", "tab"],
+        ["space", "leertaste"],
+        ["backspace", "rücktaste"],
+        ["up", "pfeil nach oben"],
+        ["down", "pfeil nach unten"],
+        ["left", "pfeil nach links"],
+        ["right", "pfeil nach rechts"]
+      ]
+    },
+    "show": ["zeig mir", "zeig", "wo ist", "wo finde ich", "wie"],
+    "mark_here": "Hier",
+    "would_press": "Ein Klick hier",
+    "would_type": "Würde getippt: {text}"
+  },
   "failed": "Ich konnte nicht antworten. Die Details stehen im Panel.",
   "examples": {
     "chat.create": ["erstell ein projekt umzug", "starte ein neues projekt küchenrenovierung"],
@@ -666,6 +775,7 @@
     "chat.places.chat": ["öffne den chat", "chat"],
     "chat.places.projects": ["zeig mir meine projekte"],
     "chat.places.desk": ["geh auf den tisch", "tisch"],
+    "chat.desk": ["öffne den tisch des projekts umzug", "zeig mir den tisch von umzug"],
     "store.open": ["öffne den laden", "geh zu google play"],
     "store.install": ["installiere die app neuigkeiten", "hol die news aus dem laden"],
     "store.character": ["installiere die figur arthur"],
@@ -680,14 +790,9 @@
     "work.rules.desk": ["auf den tisch", "stell das spanische auf den tisch"],
     "work.rules.details": ["mehr details", "was hast du gemacht"],
     "work.rules.stop": ["brich das widget ab", "stoppe das spiel"],
-    "work.rules.door_open": ["werkstatt", "öffne die werkstatt"],
-    "work.rules.door_close": ["aus der werkstatt", "schließe die werkstatt"],
-    "work.rules.start": ["mach ein widget mit einer uhr", "erstell ein neues spiel über das weltall"],
     "work.rules.watch": ["beobachte dieses", "sag bescheid wenn es fertig ist"],
     "work.rules.unwatch": ["hör auf zu beobachten", "beobachte das spanische nicht"],
     "work.rules.learn": ["merk dir schau nach heißt wie geht es"],
-    "work.rules.hand_work": ["übergib diese arbeit codex", "lass claude weitermachen"],
-    "work.rules.go_on": ["mach weiter mit der gestrigen arbeit", "setze die arbeit von gestern fort"],
     "work.rules.answers.yes": ["ja", "stell es auf den tisch"],
     "work.rules.answers.fit": ["probier es an", "zeig mir"],
     "work.rules.answers.no": ["nein", "später"],

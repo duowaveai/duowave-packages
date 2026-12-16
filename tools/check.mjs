@@ -33,6 +33,7 @@ export const LIMITS = {
   titleChars: 80,
   descriptionChars: 500,
   licenseChars: 200,
+  authorChars: 80,
   lineChars: 300, // строка регулятора тона
   sampleTextChars: 200,
 };
@@ -607,6 +608,21 @@ export function checkPackage(dir) {
     if (new Set(manifest.runs).size !== manifest.runs.length) errors.push('runs: повторы');
   }
   text(manifest.license, 'license', LIMITS.licenseChars);
+  // Автор пакета сообщества: имя или {name, url}; страница — только https (пульт и сайт делают из неё ссылку).
+  if (manifest.author !== undefined) {
+    const author = typeof manifest.author === 'string' ? { name: manifest.author } : manifest.author;
+    if (typeof author !== 'object' || author === null || Array.isArray(author)) errors.push('author: имя строкой или объект с name и url');
+    else {
+      const extra = Object.keys(author).filter((key) => key !== 'name' && key !== 'url');
+      if (extra.length) errors.push(`author: лишние поля ${extra.join(', ')} — только name и url`);
+      if (typeof author.name !== 'string' || !author.name.trim() || author.name.length > LIMITS.authorChars || /[\r\n]/.test(author.name)) {
+        errors.push(`author.name: одна строка до ${LIMITS.authorChars} знаков`);
+      }
+      if (author.url !== undefined && !(typeof author.url === 'string' && /^https:\/\/[^\s/]+/.test(author.url) && author.url.length <= 300)) {
+        errors.push('author.url: адрес https');
+      }
+    }
+  }
   if (manifest.minGateway !== undefined && !isSemver(manifest.minGateway)) errors.push('minGateway: версия шлюза вида 0.2.0');
   const contributes = manifest.contributes;
   if (contributes !== undefined && (typeof contributes !== 'object' || contributes === null || Array.isArray(contributes))) {

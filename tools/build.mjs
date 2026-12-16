@@ -522,6 +522,8 @@ function main() {
       preview,
       needs: r.code ? [] : needsOf(m),
       license: m.license,
+      // Автор пакета сообщества (tools/check.mjs проверил): в ленте всегда {name, url?}.
+      ...(m.author ? { author: typeof m.author === 'string' ? { name: m.author.trim() } : { name: m.author.name.trim(), ...(m.author.url ? { url: m.author.url } : {}) } } : {}),
       // Своя лента (feed.config.json own) ни за кого не ручается.
       verified: !config.own,
       // Код: чем он работает, сколько памяти просит (шлюз читает budget.memoryMb — на колонке не влезающее серое) и

@@ -1,7 +1,7 @@
 {
   "language": "vi",
-  "version": 1,
-  "format": 1,
+  "version": 7,
+  "format": 2,
   "status": "draft",
   "name": "Deevi",
   "description": "Trợ lý giọng nói của DuoWave. Cách cô ấy nói do các bộ điều chỉnh quyết định: hóm hỉnh, ấm áp, chi tiết.",
@@ -24,7 +24,7 @@
     "  liệu thật, hành động do công cụ của bạn thực hiện; đừng bình luận hay sửa các câu trả lời trước trừ khi",
     "  người kia hỏi."
   ],
-  "here": "Bạn đang ở trên máy tính: ở đây không có nhạc, radio, hẹn giờ, báo thức, âm lượng hay đèn — hãy nói rằng trên máy tính này bạn chưa làm được việc đó.",
+  "here": "Bạn đang ở trên máy tính: những gì có và không có ở đây được ghi bên dưới, trong các dòng về thiết bị này — chỉ dựa vào đó; với những gì không có ở đây, hãy nói rằng trên máy tính này bạn chưa làm được việc đó.",
   "work": {
     "head": "Bây giờ (hãy nhớ, đừng kể lại trừ khi được hỏi):",
     "label": "v",
@@ -51,18 +51,19 @@
       "stopped": "đã dừng",
       "failed": "không thành",
       "interrupted": "bị ngắt",
-      "unfinished": "chưa xong"
+      "unfinished": "chưa xong",
+      "handback": "trả lời nhanh"
     },
     "desk": "- Ứng dụng đang bật: {list}.",
     "turbo": " — trên Turbo",
     "more": "… ({n})",
-    "door": "- Xưởng đã mở.",
     "written": "- Đã viết vào khung chat không có tiếng: \"{text}\".",
     "seconds": "{n} giây",
     "minutes": "{n} phút",
     "hours": "{n} giờ",
     "days": "{n} ngày",
     "doing": {
+      "starting": "đang khởi động mô hình",
       "thinking": "đang suy nghĩ",
       "writing": "đang viết mã",
       "reading": "đang đọc mã",
@@ -75,7 +76,7 @@
     "say": {
       "started": "Đang làm: {title}. Khoảng một phút. Có gì cần thêm không?",
       "started_first": "Đang làm: {title}. Khoảng một phút. Bạn có thể thêm chi tiết trong lúc chờ. Có gì cần thêm không?",
-      "noted": "Sẽ thêm: {text}.",
+      "noted": "Sẽ thêm vào «{title}».",
       "extra_what": "Cần thêm gì?",
       "going_on": "Được rồi, tôi làm tiếp.",
       "again": "Đang sửa \"{title}\": phiên bản {version}. Tôi sẽ báo khi xong.",
@@ -83,8 +84,6 @@
       "ready": "{title}: xong rồi.",
       "nothing": "Hiện không có việc gì đang làm.",
       "stopped": "Đã dừng: {title}.",
-      "door_open": "Xưởng đã mở. Ta làm gì đây?",
-      "door_closed": "Xưởng đã đóng.",
       "not_going": "{title}: không còn trong công việc nữa.",
       "shown": "Mở trong bảng điều khiển.",
       "tile_waits": "Ô đang chờ trên bàn.",
@@ -113,6 +112,7 @@
       "built_in": "\"{title}\" là ứng dụng có sẵn, không sửa được. Làm một bản riêng nhé?",
       "failed": "Không thành: {why}.",
       "ready_line": "{title}: xong rồi.",
+      "fill_first": "{title}: xong. Trước hết hãy điền {needs} — các ô ở ngay đây trong trò chuyện; sau đó tôi sẽ đề nghị đặt lên.",
       "needs": {
         "one": [
           ["", "Cần {title}."]
@@ -124,6 +124,9 @@
       "hosts": " Nó sẽ truy cập {hosts}.",
       "desk_or_fit": " Đặt lên bàn, hay thử trước?",
       "theme_or_fit": " Áp dụng giao diện, hay thử trước?",
+      "can": " Có thể: {what}.",
+      "enable_q": " Bật lên nhé?",
+      "switched_on": "Đã bật.",
       "unfinished_line": "{title}: chưa xong. Làm tiếp nhé?",
       "cut_line": "{title}: công việc bị cắt ngang. Làm tiếp nhé?",
       "overthought_line": "{title}: chưa xong. Mô hình suy nghĩ quá lâu và không viết được mã. Làm tiếp nhé?",
@@ -135,6 +138,7 @@
       "changed": "{title}: {text}.",
       "apply": " Áp dụng nhé?",
       "on_desk": "Trên bàn rồi.",
+      "not_on": "Đã cài, nhưng không bật được: {why}.",
       "theme_on": "Giao diện đã áp dụng.",
       "on_desk_needs_open": "Trên bàn rồi. Để chạy được, hãy điền {needs}: cửa sổ đang mở trong bảng điều khiển.",
       "on_desk_needs_tile": "Trên bàn rồi. Để chạy được, hãy điền {needs} trong bảng điều khiển.",
@@ -177,8 +181,9 @@
       "task_started": "Đã bắt đầu: {title}. Tôi sẽ báo khi xong.",
       "working": "{title}: đã chạy {since}. {step}",
       "waiting_answer": "Đang chờ dịch vụ trả lời.",
-      "ready": "{title}: xong rồi. {summary} Chi tiết trong bảng điều khiển.",
-      "ready_bare": "{title}: xong rồi. Chi tiết trong bảng điều khiển.",
+      "done": "{title}: xong rồi.",
+      "done_plain": "Xong rồi.",
+      "in_panel": "Chi tiết trong bảng điều khiển.",
       "failed": "{title}: không thành — {why}. Chi tiết trong bảng điều khiển.",
       "more_q": "Kể thêm nhé?",
       "no_more": "Không còn gì để kể: tất cả trong bảng điều khiển.",
@@ -280,7 +285,6 @@
       "which_folder": "Trong thư mục nào: {folders}?",
       "no_folder": "Không có thư mục «{name}». Có: {folders}.",
       "no_agent": "Không có agent «{name}». Có: {agents}.",
-      "cues": ["thư mục", "kho mã"],
       "untitled": "Công việc",
       "commits": ["commit"],
       "then": ["rồi", "sau đó"],
@@ -296,25 +300,6 @@
       "desk": ["^(?:để lên bàn|đặt lên bàn|đặt (?P<thing>.+) lên bàn)$"],
       "details": ["^(?:chi tiết hơn|nói rõ hơn|bạn đã làm gì)$"],
       "stop": ["^(?:hủy|dừng|thôi|đừng làm) (?P<thing>.+)$"],
-      "door_open": ["^(?:xưởng|mở xưởng|vào xưởng)$"],
-      "door_close": ["^(?:ra khỏi xưởng|đóng xưởng|thôi xưởng)$"],
-      "door_open_any": {
-        "all": [
-          ["mở", "vào", "bắt đầu"],
-          ["xưởng"]
-        ],
-        "extra": 2
-      },
-      "door_close_any": {
-        "all": [
-          ["ra", "đóng", "thôi", "dừng", "xong"],
-          ["xưởng"]
-        ],
-        "extra": 2
-      },
-      "start": [
-        "^(?:làm|tạo|viết|vẽ)(?: cho (?:tôi|mình))?(?: (?:một |cái )?)(?:mới )?(?P<what>widget|kỹ năng|plugin|trò chơi|giao diện|ứng dụng)(?: (?P<ask>.+))?$"
-      ],
       "things": [
         ["widget", 0],
         ["ứng dụng", 0],
@@ -424,12 +409,7 @@
         "^(?:đừng theo dõi|thôi theo dõi|không cần theo dõi nữa)(?: cái này| nó| cái đó)?$",
         "^(?:đừng theo dõi|thôi theo dõi|không cần theo dõi nữa) (?P<thing>.+)$"
       ],
-      "learn": ["^(?:nhớ|ghi nhớ)(?: rằng)? (?P<words>.+?) nghĩa là (?P<what>.+)$"],
-      "hand_work": [
-        "^(?:giao|đưa|chuyển) (?:công việc này|việc này) cho (?P<to>.+)$",
-        "^để (?P<to>.+?) (?:tiếp tục|làm nốt|gánh)(?: (?:việc này|công việc này))?$"
-      ],
-      "go_on": ["^(?:tiếp tục|làm nốt) (?:công việc hôm qua|việc hôm qua|việc lần trước|công việc lần trước)$"]
+      "learn": ["^(?:nhớ|ghi nhớ)(?: rằng)? (?P<words>.+?) nghĩa là (?P<what>.+)$"]
     },
     "system": {
       "now_outside": "bắt đầu ở chỗ khác",
@@ -452,6 +432,12 @@
       "no_place": "{system} không có dự án cho thư mục «{folder}».",
       "add_or_new": "Thêm vào «{title}» hay bắt đầu cái mới?",
       "given": "Đã đưa cho {system}: «{title}». Tôi sẽ báo khi xong.",
+      "handed": "Tôi chuyển việc này cho trợ lý.",
+      "handed_away": "Trợ lý chính hiện không có mặt. Tôi chuyển cho trợ lý đơn giản.",
+      "handed_at": "Tôi sẽ chuyển cho trợ lý {when}.",
+      "starts_at": "Bắt đầu {when}",
+      "quick": "Người dùng đã bấm «Trả lời nhanh» ở {label}: hãy tự trả lời câu này ngay tại đây, ngắn gọn, không qua trợ lý; không bắt đầu việc nào trong lượt này.",
+      "handback": "Câu trả lời ở đây, không qua trợ lý.",
       "follows": "Đã chuyển cho {system} bổ sung cho «{title}». Tôi sẽ báo khi có trả lời.",
       "agent_to": "agent",
       "agent_admin_only": "Chỉ quản trị viên của nhà mới giao việc cho agent.",
@@ -512,6 +498,9 @@
       "same": "Việc này vốn đang chạy trên {system} rồi.",
       "no_folder": "Việc này không trong thư mục làm việc. Chỉ {system} mới làm tiếp được.",
       "lessons": "Những gì ta biết về thư mục này:"
+    },
+    "build": {
+      "updated": "«{title}»: phiên bản mới đã ở trên bàn."
     }
   },
   "store": {
@@ -577,6 +566,9 @@
       ["projects", "^(?:(?:mở|cho xem|đi tới|quay lại) )?(?:các )?dự án(?: của tôi)?$"],
       ["desk", "^(?:(?:mở|cho xem|đi tới|quay lại) )?bàn$"]
     ],
+    "desk": [
+      "^(?:(?:mở|cho xem|đi tới|quay lại) )?bàn (?:của )?(?:dự án )?(?P<name>.+)$"
+    ],
     "say": {
       "created": "Dự án «{title}» đã tạo: khung chat riêng, thư mục và các việc định kỳ.",
       "exists": "Đã có dự án «{title}» rồi.",
@@ -595,7 +587,8 @@
         ["projects", "các dự án của bạn"],
         ["desk", "bàn"]
       ],
-      "no_panel": "Bảng điều khiển hiện không mở."
+      "no_panel": "Bảng điều khiển hiện không mở.",
+      "desk_opened": "Đã mở bàn «{title}»."
     }
   },
   "files": {
@@ -612,6 +605,125 @@
     "brief": "Files attached in the chat (read them whole):",
     "units": ["KB", "MB", "."]
   },
+  "screen": {
+    "calls": ["trên máy tính", "trên máy tính của tôi", "trên máy mac", "trên mac", "trên macbook", "trên laptop"],
+    "title": "Điều khiển màn hình",
+    "yes": "Có",
+    "no": "Không",
+    "always": "Luôn luôn",
+    "stopped": "Đã dừng.",
+    "from_station": "Không thể điều khiển màn hình từ loa. Quản trị viên có thể cho phép trong «Settings» → «Screen control» → «Who may call it by voice».",
+    "elsewhere": "Điều khiển màn hình chỉ hoạt động trên máy tính này.",
+    "off": "Điều khiển màn hình đang tắt: hãy bật trong «Settings» → «Screen control».",
+    "app_only": "Điều khiển màn hình hoạt động trong ứng dụng DuoWave trên Mac.",
+    "memory_tight": "Bộ nhớ vừa sát: {memory} GB. Hãy bật «Anyway» trên trang «Screen control» nếu bạn sẵn sàng.",
+    "memory_low": "Không đủ bộ nhớ: cần từ 8 GB trở lên.",
+    "not_apple_silicon": "Điều khiển màn hình chỉ hoạt động trên Mac dùng Apple silicon.",
+    "downloading": "Mô hình Dexter-1 vẫn đang tải xuống.",
+    "not_downloaded": "Mô hình Dexter-1 chưa được tải xuống: hãy tải trên trang «Screen control».",
+    "outdated": "Đã có phiên bản mới của Dexter: hãy nhấn «Update» trên trang «Screen control». Mô hình sẽ không phải tải lại.",
+    "permissions": "DuoWave cần quyền macOS «Trợ năng» và «Ghi màn hình». Chúng có trên trang «Screen control».",
+    "unavailable": "Điều khiển màn hình hiện không khả dụng.",
+    "empty": "Không có gì để làm trên màn hình: lệnh trống.",
+    "started": "Đang làm trên màn hình.",
+    "queued": "Tôi sẽ làm trên màn hình sau lệnh hiện tại.",
+    "starting": "Đang khởi động mô hình cục bộ, lần đầu mất tới một phút",
+    "thinking": "Đang nghĩ bước tiếp theo",
+    "looking": "Đang xem màn hình",
+    "opening": "Đang mở «{app}»",
+    "typing": "Đang gõ",
+    "step": "{line}, bước {step}",
+    "ask_online": "Cho mô hình «{model}» xem màn hình qua internet?",
+    "ask_act_in": "Nhấp và gõ trong «{app}»?",
+    "ask_act_here": "Nhấp và gõ trong cửa sổ này?",
+    "ask_open": "Mở «{app}»?",
+    "ask_step": "Làm trên màn hình: {line}?",
+    "not_shown": "Được, không cho xem màn hình.",
+    "mouse_taken": "Bạn đã cầm chuột: điều khiển màn hình đã dừng.",
+    "online_never": "Thinking chạy qua internet, và việc cho xem màn hình ở đó bị cấm trong «What is allowed on the screen».",
+    "no_thinking": "Thinking không khả dụng.",
+    "no_model": "Chưa chọn mô hình cho Thinking.",
+    "blind_model": "Mô hình «{model}» không nhìn thấy hình ảnh, và không có ảnh chụp màn hình thì không biết nhấp vào đâu. Hãy chọn cho «Smart» một mô hình nhìn thấy được hình ảnh.",
+    "server_paused": "Máy chủ Dexter-1 bị sập ba lần trong năm phút. Hãy nhấn «Try again» trên trang «Screen control».",
+    "server_failed": "Máy chủ Dexter-1 không khởi động được: {why}",
+    "server_slow": "Máy chủ Dexter-1 không phản hồi trong {seconds} giây.",
+    "client_failed": "Trình khách màn hình Dexter không khởi động được: {why}",
+    "no_session": "Dexter không bắt đầu phiên: {why}",
+    "no_answer": "Dexter không phản hồi: {error}",
+    "thinking_failed": "Thinking không phản hồi: {error}",
+    "out_of_time": "Lệnh không xong trong {minutes} phút: đó là giới hạn trong «What is allowed on the screen».",
+    "out_of_steps": "Lệnh đã chạm giới hạn {steps} bước trong «What is allowed on the screen».",
+    "gone": "Điều khiển màn hình đã dừng.",
+    "done_before": "Việc này đã làm xong trên màn hình: hãy nói lệnh mới.",
+    "heard": "Yêu cầu: «{text}»",
+    "took": "{line} · {seconds} giây",
+    "waited": "Đang chờ bạn trả lời · {seconds} giây",
+    "held": "Chưa nhấn «{name}»: cần bạn đồng ý",
+    "goes_to": "Màn hình → {who}",
+    "goes_via": "Màn hình → {router} (mô hình của {company})",
+    "stays": "Màn hình ở lại trong nhà",
+    "badge_waiting": "Đang chờ bạn",
+    "badge_done": "Xong",
+    "badge_failed": "Không được",
+    "badge_held": "Cần bạn đồng ý",
+    "risky": [
+      "gửi",
+      "gửi ngay",
+      "xóa",
+      "xóa vĩnh viễn",
+      "dọn sạch thùng rác",
+      "chuyển vào thùng rác",
+      "thanh toán",
+      "trả tiền",
+      "mua",
+      "mua ngay",
+      "đặt hàng",
+      "đăng bài",
+      "xuất bản"
+    ],
+    "back_out": ["hủy", "hủy bỏ", "không gửi", "đóng", "quay lại"],
+    "instant": {
+      "scroll_down": ["cuộn xuống", "xuống", "kéo xuống"],
+      "scroll_down_little": ["xuống một chút", "cuộn xuống một chút"],
+      "page_down": ["xuống một trang"],
+      "scroll_up": ["cuộn lên", "lên", "kéo lên"],
+      "scroll_up_little": ["lên một chút", "cuộn lên một chút"],
+      "page_up": ["lên một trang"],
+      "again": ["nữa", "lần nữa", "tiếp"],
+      "little_more": ["thêm chút nữa", "một chút nữa"],
+      "next_tab": ["tab tiếp theo", "thẻ tiếp theo"],
+      "previous_tab": ["tab trước", "thẻ trước"],
+      "back": ["quay lại", "trở lại"],
+      "forward": ["tiến tới", "đi tiếp"],
+      "reload": ["tải lại", "tải lại trang", "làm mới"],
+      "new_tab": ["tab mới", "mở tab mới"],
+      "find": ["tìm trên trang"],
+      "zoom_in": ["phóng to"],
+      "zoom_out": ["thu nhỏ"],
+      "undo": ["hoàn tác"],
+      "opens": ["mở", "khởi động"],
+      "opens_last": [],
+      "presses": ["nhấn", "bấm"],
+      "presses_last": [],
+      "keys": [
+        ["return", "enter"],
+        ["escape", "escape"],
+        ["escape", "esc"],
+        ["tab", "tab"],
+        ["space", "phím cách"],
+        ["space", "dấu cách"],
+        ["backspace", "backspace"],
+        ["up", "mũi tên lên"],
+        ["down", "mũi tên xuống"],
+        ["left", "mũi tên trái"],
+        ["right", "mũi tên phải"]
+      ]
+    },
+    "show": ["chỉ cho tôi", "cho tôi xem", "ở đâu", "làm sao", "làm thế nào"],
+    "mark_here": "Ở đây",
+    "would_press": "Sẽ nhấn ở đây",
+    "would_type": "Sẽ gõ: {text}"
+  },
   "failed": "Tôi không trả lời được. Chi tiết trong bảng điều khiển.",
   "examples": {
     "chat.create": ["tạo dự án chuyển nhà", "bắt đầu một dự án mới bếp"],
@@ -620,6 +732,7 @@
     "chat.places.chat": ["mở khung chat", "chat"],
     "chat.places.projects": ["cho xem các dự án của tôi"],
     "chat.places.desk": ["đi tới bàn", "bàn"],
+    "chat.desk": ["mở bàn dự án chuyển nhà", "cho xem bàn của chuyển nhà"],
     "store.open": ["mở cửa hàng", "vào google play"],
     "store.install": ["cài ứng dụng bản tin", "tải bản tin từ cửa hàng"],
     "store.character": ["cài nhân vật arthur"],
@@ -634,14 +747,9 @@
     "work.rules.desk": ["để lên bàn", "đặt cái tiếng tây ban nha lên bàn"],
     "work.rules.details": ["chi tiết hơn", "bạn đã làm gì"],
     "work.rules.stop": ["hủy widget", "dừng trò chơi"],
-    "work.rules.door_open": ["xưởng", "mở xưởng"],
-    "work.rules.door_close": ["ra khỏi xưởng", "đóng xưởng"],
-    "work.rules.start": ["làm widget có đồng hồ", "tạo trò chơi mới về vũ trụ"],
     "work.rules.watch": ["theo dõi cái này", "báo tôi khi xong"],
     "work.rules.unwatch": ["đừng theo dõi", "đừng theo dõi cái tiếng tây ban nha"],
     "work.rules.learn": ["nhớ kiểm tra nghĩa là thế nào rồi"],
-    "work.rules.hand_work": ["giao công việc này cho codex", "để claude làm nốt"],
-    "work.rules.go_on": ["tiếp tục việc hôm qua", "làm nốt công việc lần trước"],
     "work.rules.answers.yes": ["vâng", "đặt lên bàn"],
     "work.rules.answers.fit": ["thử xem", "cho xem"],
     "work.rules.answers.no": ["không", "để sau"],
