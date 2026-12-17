@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-b5b000b1f3c6",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "New Relic",
+  "description": "Сущности, дашборды, оповещения, инциденты, логи, трассировки и запросы NRQL в New Relic. Вход вашим аккаунтом New Relic, нужен платный план. Эта карточка для аккаунтов в США, для Европы есть «New Relic (Европа)». Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "New Relic",
+      "description": "Entities, dashboards, alerts, incidents, logs, traces and NRQL queries in New Relic. You sign in with your New Relic account, on a paid plan. This card is for accounts in the US, for Europe there is New Relic (Europe). At first the agent can only read."
+    },
+    "de": {
+      "title": "New Relic",
+      "description": "Entitäten, Dashboards, Alarme, Vorfälle, Logs, Traces und NRQL-Abfragen in New Relic. Sie melden sich mit Ihrem Konto bei New Relic an, in einem bezahlten Tarif. Diese Karte ist für Konten in den USA, für Europa gibt es New Relic (Europa). Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "New Relic",
+      "description": "Entidades, paneles, alertas, incidentes, logs, trazas y consultas NRQL en New Relic. Inicias sesión con tu cuenta de New Relic, en un plan de pago. Esta tarjeta es para cuentas en Estados Unidos, para Europa está New Relic (Europa). Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "New Relic",
+      "description": "Entités, tableaux de bord, alertes, incidents, logs, traces et requêtes NRQL dans New Relic. Vous vous connectez avec votre compte New Relic, avec un forfait payant. Cette carte est pour les comptes aux États-Unis. Pour l’Europe, il y a New Relic (Europe). Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "New Relic",
+      "description": "Entidades, dashboards, alertas, incidentes, logs, traces e consultas NRQL no New Relic. Você entra com sua conta do New Relic, num plano pago. Este cartão é para contas nos Estados Unidos, para a Europa existe o New Relic (Europa). No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "New Relic",
+      "description": "Сутності, дашборди, сповіщення, інциденти, логи, трейси й запити NRQL у New Relic. Ви входите через свій акаунт New Relic на платному тарифі. Ця картка для акаунтів у США, а для Європи є New Relic (Європа). Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "New Relic",
+      "description": "New Relic'teki varlıklar, panolar, uyarılar, olaylar, loglar, izler ve NRQL sorguları. New Relic hesabınızla, ücretli bir planda giriş yaparsınız. Bu kart ABD'deki hesaplar içindir, Avrupa için New Relic (Avrupa) kartı var. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "New Relic",
+      "description": "New Relic-এর এন্টিটি, ড্যাশবোর্ড, অ্যালার্ট, ইনসিডেন্ট, লগ, ট্রেস ও NRQL কোয়েরি। আপনি পেইড প্ল্যানে নিজের New Relic অ্যাকাউন্ট দিয়ে সাইন ইন করেন। এই কার্ড আমেরিকার অ্যাকাউন্টের জন্য, ইউরোপের জন্য আছে New Relic (ইউরোপ)। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "New Relic",
+      "description": "New Relic में एंटिटी, डैशबोर्ड, अलर्ट, इंसिडेंट, लॉग, ट्रेस और NRQL क्वेरी। आप पेड प्लान पर अपने New Relic अकाउंट से साइन इन करते हैं। यह कार्ड अमेरिका के अकाउंट के लिए है, यूरोप के लिए New Relic (यूरोप) है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "New Relic",
+      "description": "Entitas, dasbor, peringatan, insiden, log, trace, dan kueri NRQL di New Relic. Anda masuk dengan akun New Relic Anda, dengan paket berbayar. Kartu ini untuk akun di AS, untuk Eropa ada New Relic (Eropa). Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "New Relic",
+      "description": "Mga entity, dashboard, alert, incident, log, trace at NRQL query sa New Relic. Magsa-sign in ka gamit ang iyong New Relic account, sa bayad na plan. Para sa mga account sa US ang card na ito, at para sa Europa, may New Relic (Europa). Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "New Relic",
+      "description": "New Relic میں اینٹیٹیز، ڈیش بورڈز، الرٹس، انسیڈنٹس، لاگز، ٹریسز اور NRQL کوئریز۔ آپ پیڈ پلان پر اپنے New Relic اکاؤنٹ سے سائن ان کرتے ہیں۔ یہ کارڈ امریکہ کے اکاؤنٹس کے لیے ہے، یورپ کے لیے New Relic (یورپ) ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "New Relic",
+      "description": "Thực thể, bảng điều khiển, cảnh báo, sự cố, nhật ký, trace và truy vấn NRQL trong New Relic. Bạn đăng nhập bằng tài khoản New Relic của mình, với gói trả phí. Thẻ này dành cho tài khoản ở Mỹ, còn với châu Âu đã có New Relic (Châu Âu). Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "newrelic",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.newrelic.com/mcp/",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "long": [
+      "generate_alert_insights_report",
+      "generate_user_impact_report",
+      "analyze_deployment_impact"
+    ],
+    "paid": [
+      "natural_language_to_nrql_query",
+      "generate_alert_insights_report",
+      "generate_user_impact_report",
+      "analyze_deployment_impact"
+    ],
+    "outside": true,
+    "note": "Каждый вызов тратит вычисления New Relic. Не больше 2000 вызовов в час на человека. Четыре инструмента с ИИ работают только с платным дополнением Advanced Compute.",
+    "scopes": [
+      "observability:read",
+      "offline",
+      "offline_access"
+    ],
+    "locales": {
+      "en": {
+        "note": "Every call spends New Relic compute. No more than 2,000 calls an hour per person. Four AI tools work only with the paid Advanced Compute add-on."
+      },
+      "de": {
+        "note": "Jeder Aufruf verbraucht Rechenleistung von New Relic. Höchstens 2000 Aufrufe pro Stunde und Person. Vier KI-Tools funktionieren nur mit dem bezahlten Add-on Advanced Compute."
+      },
+      "es": {
+        "note": "Cada llamada gasta cómputo de New Relic. No más de 2000 llamadas por hora y persona. Cuatro herramientas de IA solo funcionan con el complemento de pago Advanced Compute."
+      },
+      "fr": {
+        "note": "Chaque appel consomme du calcul New Relic. Pas plus de 2000 appels par heure et par personne. Quatre outils d’IA fonctionnent seulement avec l’option payante Advanced Compute."
+      },
+      "pt": {
+        "note": "Cada chamada gasta processamento do New Relic. No máximo 2.000 chamadas por hora por pessoa. Quatro ferramentas de IA só funcionam com o complemento pago Advanced Compute."
+      },
+      "uk": {
+        "note": "Кожен виклик витрачає обчислення New Relic. Не більше 2 000 викликів на годину на людину. Чотири ІІ-інструменти працюють лише з платним доповненням Advanced Compute."
+      },
+      "tr": {
+        "note": "Her çağrı New Relic işlem gücü harcar. Kişi başına saatte en fazla 2.000 çağrı. Dört yapay zekâ aracı yalnızca ücretli Advanced Compute eklentisiyle çalışır."
+      },
+      "bn": {
+        "note": "প্রতিটি কলে New Relic-এর কম্পিউট খরচ হয়। একজনের জন্য ঘণ্টায় 2,000-এর বেশি কল নয়। চারটি AI টুল শুধু পেইড Advanced Compute অ্যাড-অনের সঙ্গে চলে।"
+      },
+      "hi": {
+        "note": "हर कॉल में New Relic की कंप्यूट खर्च होती है। एक व्यक्ति के लिए घंटे में 2,000 से ज़्यादा कॉल नहीं। चार AI टूल सिर्फ़ पेड Advanced Compute ऐड-ऑन के साथ चलते हैं।"
+      },
+      "id": {
+        "note": "Setiap panggilan memakai komputasi New Relic. Maksimal 2.000 panggilan per jam untuk setiap orang. Empat alat AI hanya berfungsi dengan add-on berbayar Advanced Compute."
+      },
+      "tl": {
+        "note": "Gumagastos ng New Relic compute ang bawat tawag. Hindi hihigit sa 2,000 tawag kada oras para sa bawat tao. Gumagana lang ang apat na AI tool kapag may bayad na add-on na Advanced Compute."
+      },
+      "ur": {
+        "note": "ہر کال میں New Relic کی کمپیوٹ خرچ ہوتی ہے۔ ایک شخص کے لیے گھنٹے میں 2,000 سے زیادہ کالز نہیں۔ چار AI ٹولز صرف پیڈ Advanced Compute ایڈ آن کے ساتھ چلتے ہیں۔"
+      },
+      "vi": {
+        "note": "Mỗi lệnh gọi đều tiêu tốn tài nguyên tính toán của New Relic. Không quá 2.000 lệnh gọi mỗi giờ cho mỗi người. Bốn công cụ AI chỉ hoạt động khi có add-on trả phí Advanced Compute."
+      }
+    },
+    "icon": {
+      "path": "M8.0015 14.3091v7.384L12.0008 24V12.0008L1.6078 5.9996v4.6167ZM12.0008 0 2.8232 5.2976 6.8209 7.606l5.1799-2.9893 6.3936 3.6913v7.384l-5.1783 2.9908v4.6167l9.176-5.2991V5.9996Z",
+      "dark": "#1CE783",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-7537cb4a2ec6",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Strava",
+  "description": "Тренировки, нагрузка, пульсовые зоны, снаряжение и клубы в Strava: спросить, как идут тренировки. Вход вашим аккаунтом Strava, нужна подписка Strava. Сервер Strava только читает.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Strava",
+      "description": "Workouts, training load, heart rate zones, gear and clubs in Strava: ask how training is going. You sign in with your Strava account, with a Strava subscription. Strava’s server only reads."
+    },
+    "de": {
+      "title": "Strava",
+      "description": "Trainings, Trainingsbelastung, Herzfrequenzzonen, Ausrüstung und Clubs in Strava: fragen, wie das Training läuft. Sie melden sich mit Ihrem Strava-Konto an, mit einem Strava-Abo. Der Server von Strava liest nur."
+    },
+    "es": {
+      "title": "Strava",
+      "description": "Entrenamientos, carga de entrenamiento, zonas de frecuencia cardíaca, equipo y clubes en Strava: preguntar cómo va el entrenamiento. Inicias sesión con tu cuenta de Strava, con una suscripción de Strava. El servidor de Strava solo lee."
+    },
+    "fr": {
+      "title": "Strava",
+      "description": "Entraînements, charge d’entraînement, zones de fréquence cardiaque, matériel et clubs dans Strava : demander comment se passe l’entraînement. Vous vous connectez avec votre compte Strava, avec un abonnement Strava. Le serveur de Strava peut seulement lire."
+    },
+    "pt": {
+      "title": "Strava",
+      "description": "Treinos, carga de treino, zonas de frequência cardíaca, equipamentos e clubes no Strava: pergunte como vão os treinos. Você entra com sua conta do Strava, com uma assinatura do Strava. O servidor do Strava só lê."
+    },
+    "uk": {
+      "title": "Strava",
+      "description": "Тренування, навантаження, зони пульсу, спорядження й клуби в Strava: спитайте, як ідуть тренування. Ви входите через свій акаунт Strava з підпискою Strava. Сервер Strava лише читає."
+    },
+    "tr": {
+      "title": "Strava",
+      "description": "Strava'daki antrenmanlar, antrenman yükü, nabız bölgeleri, ekipmanlar ve kulüpler: antrenmanların nasıl gittiğini sorun. Strava hesabınızla, bir Strava aboneliğiyle giriş yaparsınız. Strava'nın sunucusu yalnızca okur."
+    },
+    "bn": {
+      "title": "Strava",
+      "description": "Strava-র ওয়ার্কআউট, ট্রেনিং লোড, হার্ট রেট জোন, গিয়ার ও ক্লাব: ট্রেনিং কেমন চলছে জিজ্ঞেস করুন। আপনি Strava সাবস্ক্রিপশনসহ নিজের Strava অ্যাকাউন্ট দিয়ে সাইন ইন করেন। Strava-র সার্ভার শুধু পড়ে।"
+    },
+    "hi": {
+      "title": "Strava",
+      "description": "Strava में वर्कआउट, ट्रेनिंग लोड, हार्ट रेट ज़ोन, गियर और क्लब: पूछें कि ट्रेनिंग कैसी चल रही है। आप Strava सब्सक्रिप्शन के साथ अपने Strava अकाउंट से साइन इन करते हैं। Strava का सर्वर सिर्फ़ पढ़ता है।"
+    },
+    "id": {
+      "title": "Strava",
+      "description": "Latihan, beban latihan, zona detak jantung, perlengkapan, dan klub di Strava: bertanya bagaimana latihan berjalan. Anda masuk dengan akun Strava Anda, dengan langganan Strava. Server Strava hanya membaca."
+    },
+    "tl": {
+      "title": "Strava",
+      "description": "Mga workout, training load, heart rate zone, gamit at club sa Strava: itanong kung kumusta ang training. Magsa-sign in ka gamit ang iyong Strava account, na may Strava subscription. Nagbabasa lang ang server ng Strava."
+    },
+    "ur": {
+      "title": "Strava",
+      "description": "Strava میں ورک آؤٹس، ٹریننگ لوڈ، ہارٹ ریٹ زونز، گیئر اور کلبز: پوچھیں کہ ٹریننگ کیسی چل رہی ہے۔ آپ Strava سبسکرپشن کے ساتھ اپنے Strava اکاؤنٹ سے سائن ان کرتے ہیں۔ Strava کا سرور صرف پڑھتا ہے۔"
+    },
+    "vi": {
+      "title": "Strava",
+      "description": "Buổi tập, khối lượng tập, vùng nhịp tim, dụng cụ và câu lạc bộ trong Strava: hỏi việc tập luyện đang ra sao. Bạn đăng nhập bằng tài khoản Strava của mình, kèm gói đăng ký Strava. Máy chủ của Strava chỉ đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "strava",
+    "category": "other",
+    "transport": "http",
+    "url": "https://mcp.strava.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "health",
+        "get_athlete_profile",
+        "list_activities",
+        "get_athlete_zones",
+        "get_activity_streams",
+        "get_activity_performance",
+        "get_club_info",
+        "get_gear"
+      ]
+    },
+    "outside": true,
+    "note": "Треки тренировок показывают, где человек бывает и живёт, а пульс это данные о здоровье. Не повторяй их без нужды и никуда не передавай.",
+    "scopes": [
+      "read",
+      "activity:read_all",
+      "profile:read_all"
+    ],
+    "locales": {
+      "en": {
+        "note": "Workout tracks show where the person goes and lives, and heart rate is health data. Do not repeat them without need or pass them anywhere."
+      },
+      "de": {
+        "note": "Trainingsstrecken zeigen, wo die Person unterwegs ist und wohnt, und die Herzfrequenz sind Gesundheitsdaten. Wiederhole sie nicht ohne Grund und gib sie nirgendwohin weiter."
+      },
+      "es": {
+        "note": "Los recorridos de los entrenamientos muestran por dónde anda la persona y dónde vive, y el pulso es un dato de salud. No los repitas sin necesidad ni los pases a ningún sitio."
+      },
+      "fr": {
+        "note": "Les tracés des entraînements montrent où la personne va et où elle vit, et la fréquence cardiaque est une donnée de santé. Ne les répète pas sans besoin et ne les transmets nulle part."
+      },
+      "pt": {
+        "note": "Os trajetos dos treinos mostram por onde a pessoa anda e onde mora, e a frequência cardíaca é um dado de saúde. Não os repita sem necessidade nem os passe para ninguém."
+      },
+      "uk": {
+        "note": "Треки тренувань показують, де людина буває й живе, а пульс це дані про здоров'я. Не повторюй їх без потреби й нікуди не передавай."
+      },
+      "tr": {
+        "note": "Antrenman rotaları kişinin nereye gittiğini ve nerede yaşadığını gösterir, nabız da sağlık verisidir. Bunları gerekmedikçe tekrarlama ve hiçbir yere aktarma."
+      },
+      "bn": {
+        "note": "ওয়ার্কআউটের ট্র্যাক দেখায় মানুষটি কোথায় যায় আর কোথায় থাকে, আর হার্ট রেট স্বাস্থ্যের ডেটা। দরকার না হলে এগুলো আবার বোলো না, কোথাও পাঠিয়ো না।"
+      },
+      "hi": {
+        "note": "वर्कआउट के ट्रैक दिखाते हैं कि व्यक्ति कहाँ जाता है और कहाँ रहता है, और हार्ट रेट सेहत का डेटा है। इन्हें बिना ज़रूरत के मत दोहराओ और कहीं आगे मत भेजो।"
+      },
+      "id": {
+        "note": "Rekaman latihan menunjukkan ke mana orang itu pergi dan di mana ia tinggal, dan detak jantung adalah data kesehatan. Jangan ulangi jika tidak perlu dan jangan teruskan ke mana pun."
+      },
+      "tl": {
+        "note": "Ipinapakita ng mga workout track kung saan pumupunta at nakatira ang tao, at health data ang heart rate. Huwag ulitin ang mga ito kung hindi kailangan at huwag ipasa kahit saan."
+      },
+      "ur": {
+        "note": "ورک آؤٹ کے ٹریکس دکھاتے ہیں کہ یہ شخص کہاں جاتا ہے اور کہاں رہتا ہے، اور ہارٹ ریٹ صحت کا ڈیٹا ہے۔ انہیں بلا ضرورت نہ دہراؤ اور کہیں آگے نہ بھیجو۔"
+      },
+      "vi": {
+        "note": "Lộ trình tập cho thấy người dùng đi đâu và sống ở đâu, còn nhịp tim là dữ liệu sức khỏe. Đừng nhắc lại khi không cần và đừng chuyển chúng đi đâu."
+      }
+    },
+    "icon": {
+      "path": "M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169",
+      "dark": "#FC4C02",
+      "light": "#FC4C02",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

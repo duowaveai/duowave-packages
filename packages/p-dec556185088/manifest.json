@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-dec556185088",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Statsig",
+  "description": "Гейты, эксперименты, конфиги, метрики, сегменты и журнал изменений в Statsig. Вход вашим аккаунтом Statsig. Владелец организации должен разрешить вашей роли личные ключи консоли. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Statsig",
+      "description": "Gates, experiments, configs, metrics, segments and the change log in Statsig. You sign in with your Statsig account. The organization owner must allow personal console keys for your role. At first the agent can only read."
+    },
+    "de": {
+      "title": "Statsig",
+      "description": "Gates, Experimente, Konfigurationen, Metriken, Segmente und das Änderungsprotokoll in Statsig. Sie melden sich mit Ihrem Statsig-Konto an. Der Inhaber der Organisation muss persönliche Konsolenschlüssel für Ihre Rolle erlauben. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Statsig",
+      "description": "Gates, experimentos, configuraciones, métricas, segmentos y el registro de cambios en Statsig. Inicias sesión con tu cuenta de Statsig. El propietario de la organización debe permitir claves personales de consola para tu rol. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Statsig",
+      "description": "Gates, expériences, configurations, métriques, segments et le journal des modifications dans Statsig. Vous vous connectez avec votre compte Statsig. Le propriétaire de l’organisation doit autoriser les clés de console personnelles pour votre rôle. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Statsig",
+      "description": "Gates, experimentos, configs, métricas, segmentos e o registro de mudanças no Statsig. Você entra com sua conta do Statsig. O proprietário da organização precisa permitir chaves pessoais de console para a sua função. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Statsig",
+      "description": "Гейти, експерименти, конфігурації, метрики, сегменти й журнал змін у Statsig. Ви входите через свій акаунт Statsig. Власник організації має дозволити особисті ключі консолі для вашої ролі. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Statsig",
+      "description": "Statsig'deki gate'ler, deneyler, yapılandırmalar, metrikler, segmentler ve değişiklik günlüğü. Statsig hesabınızla giriş yaparsınız. Kuruluş sahibinin rolünüz için kişisel konsol anahtarlarına izin vermesi gerekir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Statsig",
+      "description": "Statsig-এর গেট, এক্সপেরিমেন্ট, কনফিগ, মেট্রিক, সেগমেন্ট ও পরিবর্তনের লগ। আপনি নিজের Statsig অ্যাকাউন্ট দিয়ে সাইন ইন করেন। প্রতিষ্ঠানের মালিককে আপনার ভূমিকার জন্য ব্যক্তিগত কনসোল key-র অনুমতি দিতে হবে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Statsig",
+      "description": "Statsig में गेट, एक्सपेरिमेंट, कॉन्फ़िग, मेट्रिक्स, सेगमेंट और बदलावों का लॉग। आप अपने Statsig अकाउंट से साइन इन करते हैं। संगठन के मालिक को आपकी भूमिका के लिए निजी कंसोल key की अनुमति देनी होगी। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Statsig",
+      "description": "Gate, eksperimen, konfigurasi, metrik, segmen, dan log perubahan di Statsig. Anda masuk dengan akun Statsig Anda. Pemilik organisasi harus mengizinkan kunci konsol pribadi untuk peran Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Statsig",
+      "description": "Mga gate, experiment, config, metric, segment at change log sa Statsig. Magsa-sign in ka gamit ang iyong Statsig account. Kailangang payagan ng owner ng organisasyon ang mga personal console key para sa iyong role. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Statsig",
+      "description": "Statsig میں گیٹس، ایکسپیریمنٹس، کنفیگز، میٹرکس، سیگمنٹس اور تبدیلیوں کا لاگ۔ آپ اپنے Statsig اکاؤنٹ سے سائن ان کرتے ہیں۔ ادارے کے مالک کو آپ کے رول کے لیے ذاتی کنسول key کی اجازت دینی ہوگی۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Statsig",
+      "description": "Gate, thử nghiệm, cấu hình, chỉ số, phân khúc và nhật ký thay đổi trong Statsig. Bạn đăng nhập bằng tài khoản Statsig của mình. Chủ sở hữu tổ chức phải cho phép khóa console cá nhân cho vai trò của bạn. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "statsig",
+    "category": "code",
+    "transport": "http",
+    "url": "https://api.statsig.com/v3/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "get_context",
+        "search",
+        "fetch",
+        "gate_read",
+        "experiment_read",
+        "dynamic_config_read",
+        "metric_read",
+        "log_read",
+        "discover_tools",
+        "api_read",
+        "layer_read",
+        "segment_read",
+        "param_store_read"
+      ]
+    },
+    "outside": true,
+    "note": "Гейты и эксперименты влияют на живых пользователей. Перед их изменением спроси человека.",
+    "scopes": [
+      "personal_read_only"
+    ],
+    "locales": {
+      "en": {
+        "note": "Gates and experiments affect live users. Ask the person before changing them."
+      },
+      "de": {
+        "note": "Gates und Experimente wirken sich auf echte Nutzer aus. Frag die Person, bevor du sie änderst."
+      },
+      "es": {
+        "note": "Los gates y los experimentos afectan a usuarios reales. Pregunta a la persona antes de cambiarlos."
+      },
+      "fr": {
+        "note": "Les gates et les expériences touchent de vrais utilisateurs. Demande à la personne avant de les modifier."
+      },
+      "pt": {
+        "note": "Gates e experimentos afetam usuários reais. Pergunte à pessoa antes de mudá-los."
+      },
+      "uk": {
+        "note": "Гейти й експерименти впливають на живих користувачів. Перш ніж їх змінювати, спитай людину."
+      },
+      "tr": {
+        "note": "Gate'ler ve deneyler canlı kullanıcıları etkiler. Bunları değiştirmeden önce kişiye sor."
+      },
+      "bn": {
+        "note": "গেট আর এক্সপেরিমেন্ট আসল ইউজারদের ওপর প্রভাব ফেলে। এগুলো বদলানোর আগে মানুষটিকে জিজ্ঞেস করো।"
+      },
+      "hi": {
+        "note": "गेट और एक्सपेरिमेंट असली यूज़र पर असर डालते हैं। इन्हें बदलने से पहले व्यक्ति से पूछो।"
+      },
+      "id": {
+        "note": "Gate dan eksperimen memengaruhi pengguna sungguhan. Tanyakan dulu kepada orang itu sebelum mengubahnya."
+      },
+      "tl": {
+        "note": "Nakaaapekto ang mga gate at experiment sa totoong mga user. Tanungin muna ang tao bago baguhin ang mga ito."
+      },
+      "ur": {
+        "note": "گیٹس اور ایکسپیریمنٹس اصلی یوزرز پر اثر ڈالتے ہیں۔ انہیں بدلنے سے پہلے اس شخص سے پوچھو۔"
+      },
+      "vi": {
+        "note": "Gate và thử nghiệm tác động đến người dùng thật của sản phẩm. Hãy hỏi người dùng trước khi thay đổi chúng."
+      }
+    },
+    "icon": {
+      "path": "M45.7134 19.0939 L33.1658 37.8535 L27.1302 28.8571 L13.1495 49.6983 L13.2109 49.7914 H38.3675 C39.2338 49.7914 40.0424 49.3615 40.5225 48.6449 L52.0702 31.4224 C52.6478 30.5589 52.6478 29.4375 52.0702 28.5741 L45.7098 19.0904 L45.7134 19.0939 Z M27.1302 21.4441 L33.1585 30.4334 L46.688 10.2084 H21.6325 C20.7662 10.2084 19.9576 10.6384 19.4775 11.3549 L7.92976 28.5739 C7.35219 29.4374 7.35219 30.5588 7.92976 31.4222 L14.1819 40.7447 L27.1302 21.4441 Z",
+      "viewBox": "7.5 7.5 45.01 45.01",
+      "source": "statsig.com, statsig.com/images/favicons/favicon.svg"
+    }
+  }
+}

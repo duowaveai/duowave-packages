@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-511bc3f17c4f",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Apollo",
+  "description": "Люди, компании, контакты, сделки, задачи и цепочки писем в Apollo. Вход вашим аккаунтом Apollo. Поиск людей и компаний нужен рабочий адрес почты, обогащение данных тратит кредиты Apollo. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Apollo",
+      "description": "People, companies, contacts, deals, tasks and sequences in Apollo. You sign in with your Apollo account. Searching people and companies needs a work email, and enrichment spends Apollo credits. At first the agent can only read."
+    },
+    "de": {
+      "title": "Apollo",
+      "description": "Personen, Unternehmen, Kontakte, Deals, Aufgaben und Sequenzen in Apollo. Sie melden sich mit Ihrem Apollo-Konto an. Die Suche nach Personen und Unternehmen braucht eine geschäftliche E-Mail-Adresse, und die Anreicherung verbraucht Apollo-Credits. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Apollo",
+      "description": "Personas, empresas, contactos, oportunidades, tareas y secuencias en Apollo. Inicias sesión con tu cuenta de Apollo. Buscar personas y empresas requiere un correo de trabajo, y el enriquecimiento gasta créditos de Apollo. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Apollo",
+      "description": "Personnes, entreprises, contacts, deals, tâches et séquences dans Apollo. Vous vous connectez avec votre compte Apollo. La recherche de personnes et d’entreprises demande une adresse e-mail professionnelle, et l’enrichissement consomme des crédits Apollo. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Apollo",
+      "description": "Pessoas, empresas, contatos, negócios, tarefas e sequências no Apollo. Você entra com sua conta do Apollo. Buscar pessoas e empresas exige um e-mail de trabalho, e o enriquecimento gasta créditos do Apollo. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Apollo",
+      "description": "Люди, компанії, контакти, угоди, завдання й послідовності в Apollo. Ви входите через свій акаунт Apollo. Для пошуку людей і компаній потрібна робоча пошта, а збагачення даних витрачає кредити Apollo. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Apollo",
+      "description": "Apollo'daki kişiler, şirketler, bağlantılar, fırsatlar, görevler ve diziler. Apollo hesabınızla giriş yaparsınız. Kişi ve şirket aramak için bir iş e-postası gerekir, veri zenginleştirme de Apollo kredisi harcar. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Apollo",
+      "description": "Apollo-র মানুষ, কোম্পানি, কন্টাক্ট, ডিল, টাস্ক ও সিকোয়েন্স। আপনি নিজের Apollo অ্যাকাউন্ট দিয়ে সাইন ইন করেন। মানুষ ও কোম্পানি খুঁজতে কাজের ইমেল লাগে, আর তথ্য পূরণে (enrichment) Apollo ক্রেডিট খরচ হয়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Apollo",
+      "description": "Apollo में लोग, कंपनियाँ, कॉन्टैक्ट, डील, टास्क और सीक्वेंस। आप अपने Apollo अकाउंट से साइन इन करते हैं। लोगों और कंपनियों की खोज के लिए काम का ईमेल चाहिए, और जानकारी भरने (enrichment) में Apollo क्रेडिट खर्च होते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Apollo",
+      "description": "Orang, perusahaan, kontak, deal, tugas, dan sequence di Apollo. Anda masuk dengan akun Apollo Anda. Mencari orang dan perusahaan perlu email kerja, dan enrichment memakai kredit Apollo. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Apollo",
+      "description": "Mga tao, kumpanya, contact, deal, gawain at sequence sa Apollo. Magsa-sign in ka gamit ang iyong Apollo account. Kailangan ng work email para maghanap ng mga tao at kumpanya, at gumagastos ng Apollo credits ang enrichment. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Apollo",
+      "description": "Apollo میں لوگ، کمپنیاں، کانٹیکٹس، ڈیلز، ٹاسکس اور سیکوینسز۔ آپ اپنے Apollo اکاؤنٹ سے سائن ان کرتے ہیں۔ لوگوں اور کمپنیوں کی تلاش کے لیے کام کی ای میل چاہیے، اور معلومات بھرنے (enrichment) میں Apollo کریڈٹس خرچ ہوتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Apollo",
+      "description": "Người, công ty, liên hệ, thương vụ, công việc và chuỗi email trong Apollo. Bạn đăng nhập bằng tài khoản Apollo của mình. Tìm người và công ty cần email công việc, và làm giàu dữ liệu sẽ tiêu tốn credit Apollo. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "apollo",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://mcp.apollo.io/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "paid": [
+      "apollo_mixed_companies_search",
+      "apollo_people_match",
+      "apollo_people_bulk_match",
+      "apollo_organizations_enrich",
+      "apollo_organizations_bulk_enrich",
+      "apollo_email_validation_validate",
+      "apollo_phone_validation_validate"
+    ],
+    "outside": true,
+    "note": "Обогащение и проверка адресов тратят кредиты. Добавление в цепочку и отправка письма доходят до настоящих людей, перед ними назови человеку, кому и что уйдёт. Покупка доменов и ящиков стоит денег.",
+    "scopes": [
+      "mcp_scope",
+      "offline_access",
+      "read_user_profile",
+      "mixed_people_api_search",
+      "contacts_search",
+      "contact_read",
+      "accounts_search",
+      "opportunities_list",
+      "opportunity_read",
+      "tasks_list",
+      "emailer_campaigns_search",
+      "emailer_messages_search",
+      "email_accounts_list",
+      "users_list",
+      "tags_list",
+      "custom_objects_read",
+      "conversation_intelligence_search",
+      "report_sync",
+      "credit_usage_stats_read",
+      "webhook_result_read"
+    ],
+    "locales": {
+      "en": {
+        "note": "Enrichment and address checks spend credits. Adding someone to a sequence and sending an email reach real people, so first tell the person who gets what. Buying domains and mailboxes costs money."
+      },
+      "de": {
+        "note": "Anreicherung und Adressprüfungen verbrauchen Credits. Jemanden zu einer Sequenz hinzufügen und eine E-Mail senden erreicht echte Menschen. Sag der Person deshalb vorher, wer was bekommt. Der Kauf von Domains und Postfächern kostet Geld."
+      },
+      "es": {
+        "note": "El enriquecimiento y la verificación de direcciones gastan créditos. Añadir a alguien a una secuencia y enviar un correo llegan a personas reales, así que antes dile a la persona quién recibe qué. Comprar dominios y buzones cuesta dinero."
+      },
+      "fr": {
+        "note": "L’enrichissement et la vérification d’adresses consomment des crédits. Ajouter quelqu’un à une séquence et envoyer un e-mail touchent de vraies personnes, alors dis d’abord à la personne qui reçoit quoi. Acheter des domaines et des boîtes mail coûte de l’argent."
+      },
+      "pt": {
+        "note": "O enriquecimento e a verificação de endereços gastam créditos. Adicionar alguém a uma sequência e enviar um e-mail chegam a pessoas reais, então antes diga à pessoa quem vai receber o quê. Comprar domínios e caixas de e-mail custa dinheiro."
+      },
+      "uk": {
+        "note": "Збагачення даних і перевірка адрес витрачають кредити. Додавання когось до послідовності й надсилання листа доходять до справжніх людей, тож перед цим скажи людині, хто що отримає. Купівля доменів і поштових скриньок коштує грошей."
+      },
+      "tr": {
+        "note": "Veri zenginleştirme ve adres doğrulama kredi harcar. Birini bir diziye eklemek ve e-posta göndermek gerçek insanlara ulaşır, bu yüzden önce kişiye kimin neyi alacağını söyle. Alan adı ve posta kutusu satın almak para tutar."
+      },
+      "bn": {
+        "note": "তথ্য পূরণ আর ঠিকানা যাচাইয়ে ক্রেডিট খরচ হয়। কাউকে সিকোয়েন্সে যোগ করা আর ইমেল পাঠানো আসল মানুষের কাছে পৌঁছায়, তাই আগে মানুষটিকে বলো, কে কী পাবে। ডোমেইন আর মেলবক্স কিনতে টাকা লাগে।"
+      },
+      "hi": {
+        "note": "जानकारी भरने और पते की जाँच में क्रेडिट खर्च होते हैं। किसी को सीक्वेंस में जोड़ना और ईमेल भेजना असली लोगों तक पहुँचता है, इसलिए पहले व्यक्ति को बताओ कि किसे क्या मिलेगा। डोमेन और मेलबॉक्स खरीदने में पैसे लगते हैं।"
+      },
+      "id": {
+        "note": "Enrichment dan pemeriksaan alamat memakai kredit. Menambahkan seseorang ke sequence dan mengirim email sampai ke orang sungguhan, jadi beri tahu dulu orang itu siapa yang akan menerima apa. Membeli domain dan kotak surat memakan biaya."
+      },
+      "tl": {
+        "note": "Gumagastos ng credits ang enrichment at ang pag-check ng address. Umaabot sa totoong mga tao ang pagdagdag sa sequence at ang pagpapadala ng email, kaya sabihin muna sa tao kung sino ang makakatanggap ng ano. May bayad ang pagbili ng domain at mailbox."
+      },
+      "ur": {
+        "note": "معلومات بھرنے اور پتوں کی جانچ میں کریڈٹس خرچ ہوتے ہیں۔ کسی کو سیکوینس میں شامل کرنا اور ای میل بھیجنا اصلی لوگوں تک پہنچتا ہے، اس لیے پہلے اس شخص کو بتاؤ کہ کسے کیا ملے گا۔ ڈومینز اور میل باکسز خریدنے میں پیسے لگتے ہیں۔"
+      },
+      "vi": {
+        "note": "Làm giàu dữ liệu và kiểm tra địa chỉ tiêu tốn credit. Thêm ai đó vào chuỗi email và gửi email sẽ đến tay người thật, nên trước tiên hãy cho người dùng biết ai sẽ nhận được gì. Mua tên miền và hộp thư thì mất tiền."
+      }
+    },
+    "icon": {
+      "path": "M166.362 110.96L166.312.722C161.444.252 156.492 0 151.507 0a152.5 152.5 0 0 0-35.25 4.13l33.605 105.857c1.897 5.959-5.355 10.558-9.937 6.311L53.261 36.192a152.4 152.4 0 0 0-31.322 36.763l110.499 58.452c15.393 8.141 33.924-3.022 33.924-20.447m-30.09 81.6l.05 109.685c5.002.503 10.071.755 15.191.755a152 152 0 0 0 34.746-4.012l-33.487-105.454c-1.897-5.959 5.354-10.559 9.937-6.312l86.563 80.006a152.4 152.4 0 0 0 31.473-36.629l-110.55-58.468c-15.392-8.142-33.923 3.022-33.923 20.446zm50.505-52.189l80.268-86.854a152 152 0 0 0-36.76-31.442L171.67 132.901c-8.141 15.394 3.021 33.926 20.445 33.909l110.13-.05q.755-7.529.755-15.259c0-11.986-1.393-23.636-4.028-34.816l-105.884 33.624c-5.959 1.897-10.558-5.355-6.311-9.938m-76.261-3.66l-109.794.05a151.9 151.9 0 0 0 3.39 49.924l105.414-33.473c5.959-1.897 10.558 5.355 6.311 9.938l-79.832 86.384a152.1 152.1 0 0 0 36.626 31.341l58.313-110.255c8.141-15.394-3.021-33.926-20.445-33.926z",
+      "viewBox": "0 0 303 303",
+      "dark": "#F8FF2C",
+      "source": "@iconify-json/thesvg-color@1.2.38"
+    }
+  }
+}

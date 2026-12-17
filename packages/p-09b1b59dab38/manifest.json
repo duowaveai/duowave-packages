@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-09b1b59dab38",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Typeform",
+  "description": "Формы, ответы, итоги, контакты и автоматизации в Typeform. Вход вашим аккаунтом Typeform. При входе Typeform просит все разрешения сразу. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Typeform",
+      "description": "Forms, responses, insights, contacts and automations in Typeform. You sign in with your Typeform account. At sign-in Typeform asks for every permission at once. At first the agent can only read."
+    },
+    "de": {
+      "title": "Typeform",
+      "description": "Formulare, Antworten, Insights, Kontakte und Automatisierungen in Typeform. Sie melden sich mit Ihrem Typeform-Konto an. Bei der Anmeldung fragt Typeform alle Berechtigungen auf einmal ab. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Typeform",
+      "description": "Formularios, respuestas, insights, contactos y automatizaciones en Typeform. Inicias sesión con tu cuenta de Typeform. Al iniciar sesión, Typeform pide todos los permisos a la vez. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Typeform",
+      "description": "Formulaires, réponses, insights, contacts et automatisations dans Typeform. Vous vous connectez avec votre compte Typeform. À la connexion, Typeform demande toutes les autorisations d’un coup. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Typeform",
+      "description": "Formulários, respostas, insights, contatos e automações no Typeform. Você entra com sua conta do Typeform. Ao entrar, o Typeform pede todas as permissões de uma vez. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Typeform",
+      "description": "Форми, відповіді, інсайти, контакти й автоматизації в Typeform. Ви входите через свій акаунт Typeform. Під час входу Typeform просить усі дозволи одразу. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Typeform",
+      "description": "Typeform'daki formlar, yanıtlar, içgörüler, kişiler ve otomasyonlar. Typeform hesabınızla giriş yaparsınız. Giriş sırasında Typeform tüm izinleri bir kerede ister. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Typeform",
+      "description": "Typeform-এর ফর্ম, উত্তর, ইনসাইট, কন্টাক্ট ও অটোমেশন। আপনি নিজের Typeform অ্যাকাউন্ট দিয়ে সাইন ইন করেন। সাইন ইনের সময় Typeform সব অনুমতি একসঙ্গে চায়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Typeform",
+      "description": "Typeform में फ़ॉर्म, जवाब, इनसाइट, कॉन्टैक्ट और ऑटोमेशन। आप अपने Typeform अकाउंट से साइन इन करते हैं। साइन इन के समय Typeform सारी अनुमतियाँ एक साथ माँगता है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Typeform",
+      "description": "Formulir, respons, insight, kontak, dan otomatisasi di Typeform. Anda masuk dengan akun Typeform Anda. Saat masuk, Typeform meminta semua izin sekaligus. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Typeform",
+      "description": "Mga form, response, insight, contact at automation sa Typeform. Magsa-sign in ka gamit ang iyong Typeform account. Sa pag-sign in, hinihingi ng Typeform ang lahat ng pahintulot nang sabay-sabay. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Typeform",
+      "description": "Typeform میں فارمز، جوابات، انسائٹس، کانٹیکٹس اور آٹومیشنز۔ آپ اپنے Typeform اکاؤنٹ سے سائن ان کرتے ہیں۔ سائن ان کے وقت Typeform ساری اجازتیں ایک ساتھ مانگتا ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Typeform",
+      "description": "Biểu mẫu, câu trả lời, insight, liên hệ và tự động hóa trong Typeform. Bạn đăng nhập bằng tài khoản Typeform của mình. Khi đăng nhập, Typeform xin mọi quyền cùng lúc. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "typeform",
+    "category": "other",
+    "transport": "http",
+    "url": "https://api.typeform.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "accounts-list_accounts",
+        "workspaces-list_workspaces",
+        "forms-public_get_capabilities",
+        "forms-public_get_form",
+        "forms-public_list_forms",
+        "forms-public_preview_form",
+        "forms-public_open_library",
+        "responses-public_list_responses",
+        "insights-public_discover",
+        "insights-public_aggregate",
+        "insights-public_timeseries",
+        "insights-public_toplist",
+        "insights-public_list",
+        "themes-public_list_themes",
+        "themes-get_theme",
+        "brandkit-list_brand_kits",
+        "contacts-public_list_contacts",
+        "contacts-public_get_contact",
+        "contacts-public_list_contacts_lists",
+        "automations-public_list_automations",
+        "automations-public_get_automation",
+        "pages-public_list_pages",
+        "pages-public_get_page",
+        "studies-list_studies",
+        "studies-list_sessions",
+        "packages-public_plan_features",
+        "subscriptions-public_subscriptions"
+      ]
+    },
+    "outside": true,
+    "note": "Начни с accounts-list_accounts. В ответах личные данные респондентов: бери только нужные поля, для подсчётов зови insights. Публикуй форму только по прямой просьбе человека. Удаление не отменить.",
+    "locales": {
+      "en": {
+        "note": "Start with accounts-list_accounts. Responses hold respondents’ personal data: take only the fields you need, and use insights for counts. Publish a form only when the person asks for it. Deleting cannot be undone."
+      },
+      "de": {
+        "note": "Beginne mit accounts-list_accounts. Antworten enthalten personenbezogene Daten der Befragten: Nimm nur die Felder, die du brauchst, und nutze insights für Zahlen. Veröffentliche ein Formular nur, wenn die Person darum bittet. Löschen lässt sich nicht rückgängig machen."
+      },
+      "es": {
+        "note": "Empieza con accounts-list_accounts. Las respuestas contienen datos personales de quienes responden: toma solo los campos que necesites, y usa insights para los recuentos. Publica un formulario solo cuando la persona lo pida. Borrar no se puede deshacer."
+      },
+      "fr": {
+        "note": "Commence par accounts-list_accounts. Les réponses contiennent des données personnelles des répondants : prends seulement les champs dont tu as besoin, et utilise insights pour les comptages. Publie un formulaire seulement quand la personne le demande. La suppression ne peut pas être annulée."
+      },
+      "pt": {
+        "note": "Comece com accounts-list_accounts. As respostas têm dados pessoais de quem respondeu: pegue só os campos de que precisa e use insights para contagens. Publique um formulário só quando a pessoa pedir. Excluir não pode ser desfeito."
+      },
+      "uk": {
+        "note": "Почни з accounts-list_accounts. Відповіді містять особисті дані респондентів: бери лише потрібні поля, а для підрахунків використовуй insights. Публікуй форму, лише коли людина про це просить. Видалення не можна скасувати."
+      },
+      "tr": {
+        "note": "accounts-list_accounts ile başla. Yanıtlar yanıtlayanların kişisel verilerini içerir: yalnızca gereken alanları al, sayımlar için insights kullan. Bir formu yalnızca kişi isterse yayınla. Silme geri alınamaz."
+      },
+      "bn": {
+        "note": "accounts-list_accounts দিয়ে শুরু করো। উত্তরে উত্তরদাতাদের ব্যক্তিগত ডেটা থাকে: শুধু দরকারি ফিল্ড নাও, আর গণনার জন্য ইনসাইট ব্যবহার করো। মানুষটি বললে তবেই ফর্ম পাবলিশ করো। মুছলে তা ফেরানো যায় না।"
+      },
+      "hi": {
+        "note": "accounts-list_accounts से शुरू करो। जवाबों में जवाब देने वालों का निजी डेटा होता है: सिर्फ़ ज़रूरी फ़ील्ड लो, और गिनती के लिए इनसाइट इस्तेमाल करो। फ़ॉर्म तभी पब्लिश करो जब व्यक्ति कहे। डिलीट करने को पलटा नहीं जा सकता।"
+      },
+      "id": {
+        "note": "Mulai dengan accounts-list_accounts. Respons berisi data pribadi responden: ambil hanya kolom yang kamu perlukan, dan gunakan insights untuk hitungan. Terbitkan formulir hanya jika orang itu memintanya. Penghapusan tidak bisa dibatalkan."
+      },
+      "tl": {
+        "note": "Magsimula sa accounts-list_accounts. May personal data ng mga respondent ang mga response: kunin lang ang mga field na kailangan mo, at gamitin ang insights para sa mga bilang. Mag-publish lang ng form kapag hiniling ito ng tao. Hindi na mababawi ang pagbura."
+      },
+      "ur": {
+        "note": "accounts-list_accounts سے شروع کرو۔ جوابات میں جواب دینے والوں کا ذاتی ڈیٹا ہوتا ہے: صرف ضروری فیلڈز لو، اور گنتی کے لیے انسائٹس استعمال کرو۔ فارم تبھی پبلش کرو جب یہ شخص کہے۔ ڈیلیٹ کرنا واپس نہیں ہو سکتا۔"
+      },
+      "vi": {
+        "note": "Hãy bắt đầu với accounts-list_accounts. Câu trả lời chứa dữ liệu cá nhân của người trả lời: chỉ lấy những trường bạn cần, và dùng insights để đếm số lượng. Chỉ xuất bản biểu mẫu khi người dùng yêu cầu. Xóa thì không thể hoàn tác."
+      }
+    },
+    "icon": {
+      "path": "M15.502 13.035c-.5 0-.756-.411-.756-.917 0-.505.252-.894.756-.894.513 0 .756.407.756.894-.004.515-.261.917-.756.917Zm-4.888-1.81c.292 0 .414.17.414.317 0 .357-.365.514-1.126.536 0-.442.253-.854.712-.854Zm-3.241 1.81c-.473 0-.67-.384-.67-.917 0-.527.202-.894.67-.894.477 0 .702.38.702.894 0 .537-.234.917-.702.917Zm-3.997-2.334h-.738l1.224 2.808c-.234.519-.36.648-.522.648-.171 0-.333-.138-.45-.259l-.324.43c.22.232.522.366.832.366.387 0 .685-.224.856-.626l1.413-3.371h-.725l-.738 2.012-.828-2.008Zm19.553.523c.36 0 .432.246.432.823v1.516H24v-1.914c0-.689-.473-.988-.91-.988-.386 0-.742.241-.94.688a.901.901 0 0 0-.891-.688c-.365 0-.73.232-.927.666v-.626h-.64v2.857h.64v-1.22c0-.617.324-1.114.765-1.114.36 0 .427.246.427.823v1.516h.64l-.005-1.225c0-.617.329-1.114.77-1.114Zm-5.1-.523h-.324v2.857h.639v-1.095c0-.693.306-1.163.76-1.163.118 0 .217.005.325.05l.099-.676c-.081-.009-.153-.018-.225-.018-.45 0-.774.309-.964.707V10.7h-.31Zm-2.327-.045c-.846 0-1.418.644-1.418 1.458 0 .845.58 1.475 1.418 1.475.85 0 1.431-.648 1.431-1.475-.004-.818-.594-1.458-1.431-1.458Zm-4.852 2.38c-.333 0-.581-.17-.685-.515.847-.036 1.675-.242 1.675-.988 0-.43-.423-.872-1.03-.872-.82 0-1.374.666-1.374 1.457 0 .828.545 1.476 1.36 1.476.567 0 .927-.228 1.21-.559l-.31-.42c-.329.335-.531.42-.846.42Zm-3.151-2.38c-.324 0-.648.188-.774.483v-.438h-.64v3.98h.64v-1.422c.135.205.445.34.72.34.85 0 1.3-.631 1.3-1.48-.004-.841-.445-1.463-1.246-1.463Zm-4.483-1.1H0v.622h1.18v3.38h.67v-3.38h1.166v-.622Zm9.502 1.145h-.383v.572h.383v2.285h.639v-2.285h.621v-.572h-.621v-.447c0-.286.117-.385.382-.385.1 0 .19.027.311.068l.144-.537c-.117-.067-.351-.094-.504-.094-.612 0-.972.367-.972 1.002v.393Z",
+      "light": "#262627",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

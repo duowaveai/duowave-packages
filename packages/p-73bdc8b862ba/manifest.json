@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-73bdc8b862ba",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "LaunchDarkly",
+  "description": "Флаги, сегменты, эксперименты, релизы, наблюдение и ИИ-конфиги в LaunchDarkly. Вход вашим аккаунтом LaunchDarkly. Карточка подключает сервер без изменений, только чтение. Не для аккаунтов в Европе и федеральных.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "LaunchDarkly",
+      "description": "Flags, segments, experiments, releases, observability and AI configs in LaunchDarkly. You sign in with your LaunchDarkly account. The card connects the server with no writes, reading only. Not for EU or federal accounts."
+    },
+    "de": {
+      "title": "LaunchDarkly",
+      "description": "Flags, Segmente, Experimente, Releases, Observability und KI-Konfigurationen in LaunchDarkly. Sie melden sich mit Ihrem LaunchDarkly-Konto an. Die Karte verbindet den Server ohne Schreibzugriff, nur zum Lesen. Nicht für EU- oder Behördenkonten."
+    },
+    "es": {
+      "title": "LaunchDarkly",
+      "description": "Flags, segmentos, experimentos, lanzamientos, observabilidad y configuraciones de IA en LaunchDarkly. Inicias sesión con tu cuenta de LaunchDarkly. La tarjeta conecta el servidor sin escritura, solo lectura. No sirve para cuentas de la UE ni federales."
+    },
+    "fr": {
+      "title": "LaunchDarkly",
+      "description": "Flags, segments, expériences, releases, observabilité et configurations d’IA dans LaunchDarkly. Vous vous connectez avec votre compte LaunchDarkly. La carte connecte le serveur sans écriture, en lecture seule. Pas pour les comptes UE ou fédéraux."
+    },
+    "pt": {
+      "title": "LaunchDarkly",
+      "description": "Flags, segmentos, experimentos, releases, observabilidade e configurações de IA no LaunchDarkly. Você entra com sua conta do LaunchDarkly. O cartão conecta o servidor sem escrita, só leitura. Não serve para contas da UE nem federais."
+    },
+    "uk": {
+      "title": "LaunchDarkly",
+      "description": "Прапорці, сегменти, експерименти, релізи, спостережуваність і ІІ-конфігурації в LaunchDarkly. Ви входите через свій акаунт LaunchDarkly. Картка підключає сервер без запису, лише на читання. Не для акаунтів у ЄС чи федеральних."
+    },
+    "tr": {
+      "title": "LaunchDarkly",
+      "description": "LaunchDarkly'deki bayraklar, segmentler, deneyler, sürümler, gözlemlenebilirlik ve yapay zekâ yapılandırmaları. LaunchDarkly hesabınızla giriş yaparsınız. Kart sunucuyu yazma olmadan, yalnızca okuma için bağlar. AB ve federal hesaplar için değildir."
+    },
+    "bn": {
+      "title": "LaunchDarkly",
+      "description": "LaunchDarkly-র ফ্ল্যাগ, সেগমেন্ট, এক্সপেরিমেন্ট, রিলিজ, অবজার্ভেবিলিটি ও AI কনফিগ। আপনি নিজের LaunchDarkly অ্যাকাউন্ট দিয়ে সাইন ইন করেন। কার্ডটি সার্ভারকে লেখা ছাড়া, শুধু পড়ার জন্য যুক্ত করে। EU বা সরকারি (federal) অ্যাকাউন্টের জন্য নয়।"
+    },
+    "hi": {
+      "title": "LaunchDarkly",
+      "description": "LaunchDarkly में फ़्लैग, सेगमेंट, एक्सपेरिमेंट, रिलीज़, ऑब्ज़र्वेबिलिटी और AI कॉन्फ़िग। आप अपने LaunchDarkly अकाउंट से साइन इन करते हैं। कार्ड सर्वर को बिना लिखने के, सिर्फ़ पढ़ने के लिए जोड़ता है। EU या सरकारी (federal) अकाउंट के लिए नहीं।"
+    },
+    "id": {
+      "title": "LaunchDarkly",
+      "description": "Flag, segmen, eksperimen, rilis, observability, dan konfigurasi AI di LaunchDarkly. Anda masuk dengan akun LaunchDarkly Anda. Kartu ini menghubungkan server tanpa penulisan, hanya membaca. Tidak untuk akun EU atau federal."
+    },
+    "tl": {
+      "title": "LaunchDarkly",
+      "description": "Mga flag, segment, experiment, release, observability at AI config sa LaunchDarkly. Magsa-sign in ka gamit ang iyong LaunchDarkly account. Ikinokonekta ng card ang server nang walang pagsulat, pagbasa lang. Hindi para sa EU o federal na account."
+    },
+    "ur": {
+      "title": "LaunchDarkly",
+      "description": "LaunchDarkly میں فلیگز، سیگمنٹس، ایکسپیریمنٹس، ریلیزز، آبزرویبلٹی اور AI کنفیگز۔ آپ اپنے LaunchDarkly اکاؤنٹ سے سائن ان کرتے ہیں۔ کارڈ سرور کو لکھے بغیر، صرف پڑھنے کے لیے جوڑتا ہے۔ EU یا سرکاری (federal) اکاؤنٹس کے لیے نہیں۔"
+    },
+    "vi": {
+      "title": "LaunchDarkly",
+      "description": "Cờ tính năng, phân khúc, thử nghiệm, bản phát hành, observability và cấu hình AI trong LaunchDarkly. Bạn đăng nhập bằng tài khoản LaunchDarkly của mình. Thẻ kết nối máy chủ không có quyền ghi, chỉ đọc. Không dành cho tài khoản EU hoặc liên bang."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "launchdarkly",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.launchdarkly.com/mcp?writes=none",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "note": "get-sdk-key возвращает секретный ключ SDK: не повторяй его без прямой просьбы. Флаги и эксперименты влияют на живых пользователей.",
+    "scopes": [
+      "reader",
+      "offline_access"
+    ],
+    "locales": {
+      "en": {
+        "note": "get-sdk-key returns a secret SDK key: do not repeat it unless the person asks. Flags and experiments affect live users."
+      },
+      "de": {
+        "note": "get-sdk-key gibt einen geheimen SDK-Schlüssel zurück: Wiederhole ihn nicht, außer die Person bittet darum. Flags und Experimente wirken sich auf echte Nutzer aus."
+      },
+      "es": {
+        "note": "get-sdk-key devuelve una clave secreta del SDK: no la repitas salvo que la persona lo pida. Los flags y los experimentos afectan a usuarios reales."
+      },
+      "fr": {
+        "note": "get-sdk-key renvoie une clé SDK secrète : ne la répète pas sauf si la personne le demande. Les flags et les expériences touchent de vrais utilisateurs."
+      },
+      "pt": {
+        "note": "get-sdk-key devolve uma chave SDK secreta: não a repita a menos que a pessoa peça. Flags e experimentos afetam usuários reais."
+      },
+      "uk": {
+        "note": "get-sdk-key повертає секретний ключ SDK: не повторюй його, якщо людина не просить. Прапорці й експерименти впливають на живих користувачів."
+      },
+      "tr": {
+        "note": "get-sdk-key gizli bir SDK anahtarı döndürür: kişi istemedikçe onu tekrarlama. Bayraklar ve deneyler canlı kullanıcıları etkiler."
+      },
+      "bn": {
+        "note": "get-sdk-key একটি গোপন SDK key ফেরত দেয়: মানুষটি না বললে সেটা আবার বোলো না। ফ্ল্যাগ আর এক্সপেরিমেন্ট আসল ইউজারদের ওপর প্রভাব ফেলে।"
+      },
+      "hi": {
+        "note": "get-sdk-key एक गुप्त SDK key लौटाता है: जब तक व्यक्ति न कहे, उसे मत दोहराओ। फ़्लैग और एक्सपेरिमेंट असली यूज़र पर असर डालते हैं।"
+      },
+      "id": {
+        "note": "get-sdk-key mengembalikan kunci SDK rahasia: jangan ulangi kecuali orang itu memintanya. Flag dan eksperimen memengaruhi pengguna sungguhan."
+      },
+      "tl": {
+        "note": "Nagbabalik ang get-sdk-key ng lihim na SDK key: huwag itong ulitin maliban kung hilingin ng tao. Nakaaapekto ang mga flag at experiment sa totoong mga user."
+      },
+      "ur": {
+        "note": "get-sdk-key ایک خفیہ SDK key لوٹاتا ہے: جب تک یہ شخص نہ کہے، اسے نہ دہراؤ۔ فلیگز اور ایکسپیریمنٹس اصلی یوزرز پر اثر ڈالتے ہیں۔"
+      },
+      "vi": {
+        "note": "get-sdk-key trả về một khóa SDK bí mật: đừng nhắc lại trừ khi người dùng yêu cầu. Cờ tính năng và thử nghiệm tác động đến người dùng thật của sản phẩm."
+      }
+    },
+    "icon": {
+      "path": "M129.865 255.306a5.64 5.64 0 0 1-5.073-3.157a5.36 5.36 0 0 1 .507-5.637l59.98-82.584l-105.02 42.899a5.8 5.8 0 0 1-2.255.479a5.64 5.64 0 0 1-5.384-4.059a5.41 5.41 0 0 1 2.311-6.172l92.365-54.54l-162.632-9.357a5.637 5.637 0 0 1 0-11.106l162.717-9.33l-92.393-54.538a5.41 5.41 0 0 1-2.311-6.173a5.64 5.64 0 0 1 5.355-4.059a5.2 5.2 0 0 1 2.255.507l105.048 42.955l-59.98-82.555a5.36 5.36 0 0 1-.507-5.638A5.64 5.64 0 0 1 129.894 0c1.48.01 2.894.62 3.917 1.691L253.347 121.2a9.076 9.076 0 0 1 0 12.824L133.755 253.672a5.44 5.44 0 0 1-3.89 1.634",
+      "viewBox": "0 0 256 256",
+      "source": "@iconify-json/logos@1.2.21"
+    }
+  }
+}

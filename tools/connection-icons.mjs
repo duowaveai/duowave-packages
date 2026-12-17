@@ -139,6 +139,30 @@ const MARKS = [
   { brand: 'microsoft', source: CIB, name: 'microsoft' },
   // DeepWiki's page shows only its name and credits Devin, its maker: Devin's mark (Logos, one colour) in Devin's blue.
   { brand: 'deepwiki', source: LOGOS, name: 'devin', hex: '#0294DE' },
+  // The fifth wave (17.12).
+  { brand: 'strava', source: SIMPLE, name: 'strava' },
+  { brand: 'vimeo', source: SIMPLE, name: 'vimeo' },
+  { brand: 'wordpress', source: SIMPLE, name: 'wordpress' },
+  { brand: 'wise', source: SIMPLE, name: 'wise' },
+  { brand: 'mailchimp', source: SIMPLE, name: 'mailchimp' },
+  { brand: 'typeform', source: SIMPLE, name: 'typeform' },
+  { brand: 'surveymonkey', source: SIMPLE, name: 'surveymonkey' },
+  { brand: 'coda', source: SIMPLE, name: 'coda' },
+  { brand: 'basecamp', source: SIMPLE, name: 'basecamp' },
+  { brand: 'helpscout', source: SIMPLE, name: 'helpscout' },
+  { brand: 'dovetail', source: SIMPLE, name: 'dovetail' },
+  { brand: 'newrelic', source: SIMPLE, name: 'newrelic' },
+  { brand: 'grafana', source: SIMPLE, name: 'grafana' },
+  { brand: 'mongodb', source: SIMPLE, name: 'mongodb' },
+  { brand: 'upstash', source: SIMPLE, name: 'upstash' },
+  { brand: 'algolia', source: SIMPLE, name: 'algolia' },
+  { brand: 'cloudinary', source: SIMPLE, name: 'cloudinary' },
+  { brand: 'resend', source: SIMPLE, name: 'resend' },
+  { brand: 'elastic', source: SIMPLE, name: 'elastic' },
+  // LaunchDarkly's mark in Logos has no fill of its own, so the panel's own colour draws it.
+  { brand: 'launchdarkly', source: LOGOS, name: 'launchdarkly-icon' },
+  { brand: 'pinecone', source: LOGOS, name: 'pinecone-icon', part: '#201d1e' },
+  { brand: 'apollo', source: THESVG, name: 'apollodotio', part: '#f8ff2c' },
 ];
 
 /** Данные пути в SVG источника: команды, числа и пробелы. */

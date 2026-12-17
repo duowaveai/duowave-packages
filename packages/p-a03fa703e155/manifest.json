@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-a03fa703e155",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Vanta (Австралия)",
+  "description": "Тесты, политики, люди, поставщики, риски и доказательства в Vanta. Вход вашим аккаунтом Vanta, только для платных клиентов. Сервер в бете. Эта карточка для аккаунтов в Австралии. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Vanta (Australia)",
+      "description": "Tests, policies, people, vendors, risks and evidence in Vanta. You sign in with your Vanta account, for paying customers only. The server is in beta. This card is for accounts in Australia. At first the agent can only read."
+    },
+    "de": {
+      "title": "Vanta (Australien)",
+      "description": "Tests, Richtlinien, Personen, Anbieter, Risiken und Nachweise in Vanta. Sie melden sich mit Ihrem Vanta-Konto an, nur für zahlende Kunden. Der Server ist in der Beta. Diese Karte ist für Konten in Australien. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Vanta (Australia)",
+      "description": "Pruebas, políticas, personas, proveedores, riesgos y evidencias en Vanta. Inicias sesión con tu cuenta de Vanta, solo para clientes de pago. El servidor está en beta. Esta tarjeta es para cuentas en Australia. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Vanta (Australie)",
+      "description": "Tests, politiques, personnes, fournisseurs, risques et preuves dans Vanta. Vous vous connectez avec votre compte Vanta, seulement pour les clients payants. Le serveur est en bêta. Cette carte est pour les comptes en Australie. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Vanta (Austrália)",
+      "description": "Testes, políticas, pessoas, fornecedores, riscos e evidências no Vanta. Você entra com sua conta do Vanta, só para clientes pagantes. O servidor está em beta. Este cartão é para contas na Austrália. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Vanta (Австралія)",
+      "description": "Тести, політики, люди, постачальники, ризики й докази у Vanta. Ви входите через свій акаунт Vanta, лише для платних клієнтів. Сервер у беті. Ця картка для акаунтів в Австралії. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Vanta (Avustralya)",
+      "description": "Vanta'daki testler, politikalar, kişiler, tedarikçiler, riskler ve kanıtlar. Vanta hesabınızla giriş yaparsınız, yalnızca ücretli müşteriler için. Sunucu beta aşamasındadır. Bu kart Avustralya'daki hesaplar içindir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Vanta (অস্ট্রেলিয়া)",
+      "description": "Vanta-র টেস্ট, নীতি, মানুষ, ভেন্ডর, ঝুঁকি ও প্রমাণ। আপনি নিজের Vanta অ্যাকাউন্ট দিয়ে সাইন ইন করেন, শুধু পেইড গ্রাহকদের জন্য। সার্ভারটি এখনও বিটায়। এই কার্ড অস্ট্রেলিয়ার অ্যাকাউন্টের জন্য। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Vanta (ऑस्ट्रेलिया)",
+      "description": "Vanta में टेस्ट, नीतियाँ, लोग, वेंडर, जोखिम और सबूत। आप अपने Vanta अकाउंट से साइन इन करते हैं, सिर्फ़ पैसे देने वाले ग्राहकों के लिए। सर्वर अभी बीटा में है। यह कार्ड ऑस्ट्रेलिया के अकाउंट के लिए है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Vanta (Australia)",
+      "description": "Tes, kebijakan, orang, vendor, risiko, dan bukti di Vanta. Anda masuk dengan akun Vanta Anda, hanya untuk pelanggan berbayar. Servernya masih beta. Kartu ini untuk akun di Australia. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Vanta (Australia)",
+      "description": "Mga test, policy, tao, vendor, panganib at ebidensya sa Vanta. Magsa-sign in ka gamit ang iyong Vanta account, para lang sa mga nagbabayad na customer. Nasa beta pa ang server. Para sa mga account sa Australia ang card na ito. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Vanta (آسٹریلیا)",
+      "description": "Vanta میں ٹیسٹس، پالیسیاں، لوگ، وینڈرز، خطرات اور ثبوت۔ آپ اپنے Vanta اکاؤنٹ سے سائن ان کرتے ہیں، صرف ادائیگی کرنے والے کسٹمرز کے لیے۔ سرور ابھی بیٹا میں ہے۔ یہ کارڈ آسٹریلیا کے اکاؤنٹس کے لیے ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Vanta (Úc)",
+      "description": "Bài kiểm tra, chính sách, nhân sự, nhà cung cấp, rủi ro và bằng chứng trong Vanta. Bạn đăng nhập bằng tài khoản Vanta của mình, chỉ dành cho khách hàng trả phí. Máy chủ đang ở bản beta. Thẻ này dành cho tài khoản ở Úc. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "vanta",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.aus.vanta.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "note": "Vanta отвечает за проверку соответствия компании. Перед изменением тестов, политик и людей спроси человека. Данные сотрудников и поставщиков не повторяй без нужды.",
+    "locales": {
+      "en": {
+        "note": "Vanta runs the company’s compliance. Ask the person before changing tests, policies or people. Do not repeat employee and vendor data without need."
+      },
+      "de": {
+        "note": "Vanta steuert die Compliance des Unternehmens. Frag die Person, bevor du Tests, Richtlinien oder Personen änderst. Wiederhole Daten von Mitarbeitern und Anbietern nicht ohne Grund."
+      },
+      "es": {
+        "note": "Vanta gestiona el cumplimiento normativo de la empresa. Pregunta a la persona antes de cambiar pruebas, políticas o personas. No repitas datos de empleados y proveedores sin necesidad."
+      },
+      "fr": {
+        "note": "Vanta gère la conformité de l’entreprise. Demande à la personne avant de modifier des tests, des politiques ou des personnes. Ne répète pas les données des employés et des fournisseurs sans besoin."
+      },
+      "pt": {
+        "note": "O Vanta cuida do compliance da empresa. Pergunte à pessoa antes de mudar testes, políticas ou pessoas. Não repita dados de funcionários e fornecedores sem necessidade."
+      },
+      "uk": {
+        "note": "Vanta веде комплаєнс компанії. Перш ніж змінювати тести, політики чи людей, спитай людину. Не повторюй дані працівників і постачальників без потреби."
+      },
+      "tr": {
+        "note": "Vanta şirketin uyumluluk sürecini yönetir. Testleri, politikaları ya da kişileri değiştirmeden önce kişiye sor. Çalışan ve tedarikçi verilerini gerekmedikçe tekrarlama."
+      },
+      "bn": {
+        "note": "Vanta কোম্পানির কমপ্লায়েন্স চালায়। টেস্ট, নীতি বা মানুষ বদলানোর আগে মানুষটিকে জিজ্ঞেস করো। দরকার না হলে কর্মী আর ভেন্ডরের ডেটা আবার বোলো না।"
+      },
+      "hi": {
+        "note": "Vanta कंपनी का कंप्लायंस चलाता है। टेस्ट, नीतियाँ या लोग बदलने से पहले व्यक्ति से पूछो। कर्मचारियों और वेंडर का डेटा बिना ज़रूरत के मत दोहराओ।"
+      },
+      "id": {
+        "note": "Vanta menjalankan kepatuhan perusahaan. Tanyakan dulu kepada orang itu sebelum mengubah tes, kebijakan, atau orang. Jangan ulangi data karyawan dan vendor jika tidak perlu."
+      },
+      "tl": {
+        "note": "Pinapatakbo ng Vanta ang compliance ng kumpanya. Tanungin muna ang tao bago baguhin ang mga test, policy o tao. Huwag ulitin ang data ng mga empleyado at vendor kung hindi kailangan."
+      },
+      "ur": {
+        "note": "Vanta کمپنی کی کمپلائنس چلاتا ہے۔ ٹیسٹس، پالیسیاں یا لوگ بدلنے سے پہلے اس شخص سے پوچھو۔ ملازمین اور وینڈرز کا ڈیٹا بلا ضرورت نہ دہراؤ۔"
+      },
+      "vi": {
+        "note": "Vanta vận hành việc tuân thủ của công ty. Hãy hỏi người dùng trước khi thay đổi bài kiểm tra, chính sách hoặc nhân sự. Đừng nhắc lại dữ liệu nhân viên và nhà cung cấp khi không cần."
+      }
+    },
+    "icon": {
+      "path": "M37.1141 0.0483 H32.1925 C31.1333 0.0482757 30.4988 1.22511 31.0813 2.11024 L31.9245 3.391 C32.6447 4.48579 32.786 5.86317 32.3019 7.08103 L23.4725 29.2878 C23.0659 30.357 22.6548 31.0899 22.467 31.2704 C22.3667 31.3661 22.1999 31.3953 22.0696 31.2987 L21.6038 30.9277 C21.4561 30.8165 21.4643 30.6551 21.6001 30.5038 C21.859 30.1601 22.0194 29.7454 22.1106 29.368 C22.2191 28.9149 22.1826 28.4391 22.0167 28.0034 L14.54 8.23872 C14.0459 6.93427 14.066 5.49125 14.5938 4.20047 L15.3923 2.2488 C15.8226 1.19867 15.0496 0.0473633 13.9147 0.0473633 H1.86646 C0.242959 0.0473633 -0.60298 1.97898 0.496372 3.17222 L1.263 4.00448 C2.67138 5.53227 3.7844 7.30801 4.54739 9.24145 L15.2829 37.2968 C15.5637 38.0087 16.251 38.4764 17.0158 38.4764 H22.9602 C23.7241 38.4764 24.4105 38.0106 24.6912 37.3005 L38.5972 2.23422 C39.0129 1.18591 38.2408 0.0491882 37.1132 0.0491882 L37.1141 0.0482757 Z",
+      "viewBox": "0 -0.09 38.71 38.71",
+      "light": "#240642",
+      "source": "vanta.com, the V of the logo vanta-logo.svg in the page header (favicon is raster)"
+    }
+  }
+}

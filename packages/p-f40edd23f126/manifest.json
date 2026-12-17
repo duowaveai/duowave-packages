@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-f40edd23f126",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Dovetail",
+  "description": "Проекты, интервью, выдержки, документы, каналы обратной связи и контакты в Dovetail. Нужен токен API из настроек Dovetail. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Dovetail",
+      "description": "Projects, interviews, highlights, docs, feedback channels and contacts in Dovetail. You need an API token from your Dovetail settings. At first the agent can only read."
+    },
+    "de": {
+      "title": "Dovetail",
+      "description": "Projekte, Interviews, Highlights, Dokumente, Feedback-Kanäle und Kontakte in Dovetail. Sie brauchen einen API-Token aus Ihren Dovetail-Einstellungen. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Dovetail",
+      "description": "Proyectos, entrevistas, destacados, documentos, canales de feedback y contactos en Dovetail. Necesitas un token de API de los ajustes de Dovetail. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Dovetail",
+      "description": "Projets, entretiens, highlights, documents, canaux de feedback et contacts dans Dovetail. Il vous faut un jeton d’API depuis vos réglages Dovetail. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Dovetail",
+      "description": "Projetos, entrevistas, destaques, docs, canais de feedback e contatos no Dovetail. Você precisa de um token de API das configurações do Dovetail. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Dovetail",
+      "description": "Проєкти, інтерв'ю, виділення, документи, канали відгуків і контакти в Dovetail. Потрібен API-токен із налаштувань Dovetail. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Dovetail",
+      "description": "Dovetail'deki projeler, görüşmeler, vurgular, belgeler, geri bildirim kanalları ve kişiler. Dovetail ayarlarınızdan alınmış bir API token'ı gerekir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Dovetail",
+      "description": "Dovetail-এর প্রজেক্ট, ইন্টারভিউ, হাইলাইট, ডক, ফিডব্যাক চ্যানেল ও কন্টাক্ট। আপনার লাগবে Dovetail-এর সেটিংস থেকে একটি API টোকেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Dovetail",
+      "description": "Dovetail में प्रोजेक्ट, इंटरव्यू, हाइलाइट, डॉक, फ़ीडबैक चैनल और कॉन्टैक्ट। आपको Dovetail की सेटिंग से API टोकन चाहिए। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Dovetail",
+      "description": "Proyek, wawancara, sorotan, dokumen, kanal masukan, dan kontak di Dovetail. Anda perlu token API dari pengaturan Dovetail Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Dovetail",
+      "description": "Mga project, interview, highlight, doc, feedback channel at contact sa Dovetail. Kailangan mo ng API token mula sa iyong Dovetail settings. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Dovetail",
+      "description": "Dovetail میں پروجیکٹس، انٹرویوز، ہائی لائٹس، ڈاکس، فیڈ بیک چینلز اور کانٹیکٹس۔ آپ کو Dovetail کی سیٹنگز سے API ٹوکن چاہیے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Dovetail",
+      "description": "Dự án, phỏng vấn, đoạn đánh dấu, tài liệu, kênh phản hồi và liên hệ trong Dovetail. Bạn cần một API token từ phần cài đặt Dovetail của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "dovetail",
+    "category": "notes",
+    "transport": "http",
+    "url": "https://dovetail.com/api/mcp",
+    "auth": "token",
+    "fields": [
+      {
+        "name": "token",
+        "title": "Токен Dovetail API",
+        "secret": true,
+        "url": "https://developers.dovetail.com/docs/authorization"
+      }
+    ],
+    "enable": {
+      "names": [
+        "search_workspace",
+        "get_dovetail_projects",
+        "get_project",
+        "get_project_context",
+        "get_workspace_context",
+        "list_project_templates",
+        "list_folders",
+        "get_folder",
+        "get_folder_contents",
+        "list_project_data",
+        "get_project_data",
+        "get_data_content",
+        "get_project_highlights",
+        "get_highlight",
+        "list_docs",
+        "get_doc",
+        "get_doc_content",
+        "get_doc_blocks",
+        "get_doc_permissions",
+        "list_doc_comments",
+        "get_doc_comment",
+        "list_channels",
+        "get_channel",
+        "list_channel_data",
+        "list_channel_evidence",
+        "get_channel_datum",
+        "list_channel_themes",
+        "list_channel_tags",
+        "list_idea_evidence",
+        "list_users",
+        "get_user",
+        "list_contacts",
+        "get_contact",
+        "list_contact_fields",
+        "list_tags",
+        "get_tag",
+        "list_fields",
+        "get_field",
+        "get_file",
+        "download_file"
+      ]
+    },
+    "outside": true,
+    "note": "В интервью и контактах личные данные людей. Не повторяй их без нужды. Изменение доступа к документу может открыть его другим, перед ним спроси человека.",
+    "locales": {
+      "en": {
+        "note": "Interviews and contacts hold people’s personal data. Do not repeat them without need. Changing a doc’s access can open it to others, so ask the person first.",
+        "fields": {
+          "token": "Dovetail API token"
+        }
+      },
+      "de": {
+        "note": "Interviews und Kontakte enthalten personenbezogene Daten. Wiederhole sie nicht ohne Grund. Eine Änderung des Zugriffs auf ein Dokument kann es für andere öffnen, frag deshalb vorher die Person.",
+        "fields": {
+          "token": "Dovetail-API-Token"
+        }
+      },
+      "es": {
+        "note": "Las entrevistas y los contactos contienen datos personales. No los repitas sin necesidad. Cambiar el acceso a un documento puede abrirlo a otros, así que pregunta antes a la persona.",
+        "fields": {
+          "token": "Token de API de Dovetail"
+        }
+      },
+      "fr": {
+        "note": "Les entretiens et les contacts contiennent des données personnelles. Ne les répète pas sans besoin. Modifier l’accès à un document peut l’ouvrir à d’autres, alors demande d’abord à la personne.",
+        "fields": {
+          "token": "Jeton d’API Dovetail"
+        }
+      },
+      "pt": {
+        "note": "Entrevistas e contatos têm dados pessoais. Não os repita sem necessidade. Mudar o acesso de um doc pode abri-lo para outras pessoas, então pergunte antes à pessoa.",
+        "fields": {
+          "token": "Token de API do Dovetail"
+        }
+      },
+      "uk": {
+        "note": "Інтерв'ю й контакти містять особисті дані людей. Не повторюй їх без потреби. Зміна доступу до документа може відкрити його іншим, тож спершу спитай людину.",
+        "fields": {
+          "token": "API-токен Dovetail"
+        }
+      },
+      "tr": {
+        "note": "Görüşmeler ve kişiler insanların kişisel verilerini içerir. Bunları gerekmedikçe tekrarlama. Bir belgenin erişimini değiştirmek onu başkalarına açabilir, bu yüzden önce kişiye sor.",
+        "fields": {
+          "token": "Dovetail API token'ı"
+        }
+      },
+      "bn": {
+        "note": "ইন্টারভিউ আর কন্টাক্টে মানুষের ব্যক্তিগত ডেটা থাকে। দরকার না হলে এগুলো আবার বোলো না। ডকের অ্যাক্সেস বদলালে তা অন্যদের জন্য খুলে যেতে পারে, তাই আগে মানুষটিকে জিজ্ঞেস করো।",
+        "fields": {
+          "token": "Dovetail API টোকেন"
+        }
+      },
+      "hi": {
+        "note": "इंटरव्यू और कॉन्टैक्ट में लोगों का निजी डेटा होता है। इन्हें बिना ज़रूरत के मत दोहराओ। डॉक का एक्सेस बदलने से वह दूसरों के लिए खुल सकता है, इसलिए पहले व्यक्ति से पूछो।",
+        "fields": {
+          "token": "Dovetail API टोकन"
+        }
+      },
+      "id": {
+        "note": "Wawancara dan kontak berisi data pribadi orang. Jangan ulangi jika tidak perlu. Mengubah akses dokumen bisa membukanya untuk orang lain, jadi tanyakan dulu kepada orang itu.",
+        "fields": {
+          "token": "Token API Dovetail"
+        }
+      },
+      "tl": {
+        "note": "May personal data ng mga tao ang mga interview at contact. Huwag ulitin ang mga ito kung hindi kailangan. Puwedeng mabuksan sa iba ang isang doc kapag binago ang access nito, kaya tanungin muna ang tao.",
+        "fields": {
+          "token": "Dovetail API token"
+        }
+      },
+      "ur": {
+        "note": "انٹرویوز اور کانٹیکٹس میں لوگوں کا ذاتی ڈیٹا ہوتا ہے۔ انہیں بلا ضرورت نہ دہراؤ۔ ڈاک کی رسائی بدلنے سے وہ دوسروں کے لیے کھل سکتی ہے، اس لیے پہلے اس شخص سے پوچھو۔",
+        "fields": {
+          "token": "Dovetail API ٹوکن"
+        }
+      },
+      "vi": {
+        "note": "Phỏng vấn và liên hệ chứa dữ liệu cá nhân của mọi người. Đừng nhắc lại khi không cần. Thay đổi quyền truy cập tài liệu có thể mở nó cho người khác, nên hãy hỏi người dùng trước.",
+        "fields": {
+          "token": "API token Dovetail"
+        }
+      }
+    },
+    "icon": {
+      "path": "M6.75 0 1.5 3l5.25 3v6L12 9V3Zm0 12L1.5 15l5.25 3v6L12 21v-6Zm10.5-6L12 8.966 17.25 12v6l5.25-3V9Z",
+      "light": "#190041",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

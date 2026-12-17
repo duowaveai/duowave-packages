@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-9f8d4cb66dba",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Hex (Европа)",
+  "description": "Проекты, ячейки, результаты и подключения к данным в Hex: найти проект, посмотреть итог запуска. Вход вашим аккаунтом Hex, для чтения нужна роль Explorer. Эта карточка для eu.hex.tech. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Hex (Europe)",
+      "description": "Projects, cells, results and data connections in Hex: find a project, look at a run’s result. You sign in with your Hex account, and reading needs the Explorer role. This card is for eu.hex.tech. At first the agent can only read."
+    },
+    "de": {
+      "title": "Hex (Europa)",
+      "description": "Projekte, Zellen, Ergebnisse und Datenverbindungen in Hex: ein Projekt finden, das Ergebnis eines Laufs ansehen. Sie melden sich mit Ihrem Hex-Konto an, und zum Lesen ist die Rolle Explorer nötig. Diese Karte ist für eu.hex.tech. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Hex (Europa)",
+      "description": "Proyectos, celdas, resultados y conexiones de datos en Hex: encontrar un proyecto, ver el resultado de una ejecución. Inicias sesión con tu cuenta de Hex, y para leer hace falta el rol Explorer. Esta tarjeta es para eu.hex.tech. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Hex (Europe)",
+      "description": "Projets, cellules, résultats et connexions de données dans Hex : trouver un projet, voir le résultat d’une exécution. Vous vous connectez avec votre compte Hex, et la lecture demande le rôle Explorer. Cette carte est pour eu.hex.tech. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Hex (Europa)",
+      "description": "Projetos, células, resultados e conexões de dados no Hex: encontrar um projeto, ver o resultado de uma execução. Você entra com sua conta do Hex, e a leitura exige a função Explorer. Este cartão é para eu.hex.tech. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Hex (Європа)",
+      "description": "Проєкти, клітинки, результати й підключення даних у Hex: знайти проєкт, подивитися результат запуску. Ви входите через свій акаунт Hex, а для читання потрібна роль Explorer. Ця картка для eu.hex.tech. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Hex (Avrupa)",
+      "description": "Hex'teki projeler, hücreler, sonuçlar ve veri bağlantıları: bir projeyi bulma, bir çalıştırmanın sonucuna bakma. Hex hesabınızla giriş yaparsınız, okumak için Explorer rolü gerekir. Bu kart eu.hex.tech içindir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Hex (ইউরোপ)",
+      "description": "Hex-এর প্রজেক্ট, সেল, ফলাফল ও ডেটা সংযোগ: প্রজেক্ট খুঁজে বের করা, কোনো রানের ফলাফল দেখা। আপনি নিজের Hex অ্যাকাউন্ট দিয়ে সাইন ইন করেন, আর পড়ার জন্য Explorer ভূমিকা লাগে। এই কার্ড eu.hex.tech-এর জন্য। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Hex (यूरोप)",
+      "description": "Hex में प्रोजेक्ट, सेल, नतीजे और डेटा कनेक्शन: प्रोजेक्ट ढूँढना, किसी रन का नतीजा देखना। आप अपने Hex अकाउंट से साइन इन करते हैं, और पढ़ने के लिए Explorer भूमिका चाहिए। यह कार्ड eu.hex.tech के लिए है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Hex (Eropa)",
+      "description": "Proyek, sel, hasil, dan koneksi data di Hex: mencari proyek, melihat hasil sebuah run. Anda masuk dengan akun Hex Anda, dan membaca perlu peran Explorer. Kartu ini untuk eu.hex.tech. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Hex (Europa)",
+      "description": "Mga project, cell, resulta at data connection sa Hex: maghanap ng project, tingnan ang resulta ng isang run. Magsa-sign in ka gamit ang iyong Hex account, at kailangan ng Explorer role para makabasa. Para sa eu.hex.tech ang card na ito. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Hex (یورپ)",
+      "description": "Hex میں پروجیکٹس، سیلز، نتائج اور ڈیٹا کنکشنز: پروجیکٹ ڈھونڈنا، کسی رن کا نتیجہ دیکھنا۔ آپ اپنے Hex اکاؤنٹ سے سائن ان کرتے ہیں، اور پڑھنے کے لیے Explorer رول چاہیے۔ یہ کارڈ eu.hex.tech کے لیے ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Hex (Châu Âu)",
+      "description": "Dự án, ô, kết quả và kết nối dữ liệu trong Hex: tìm dự án, xem kết quả của một lần chạy. Bạn đăng nhập bằng tài khoản Hex của mình, và để đọc cần vai trò Explorer. Thẻ này dành cho eu.hex.tech. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "hex",
+    "category": "code",
+    "transport": "http",
+    "url": "https://eu.hex.tech/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "search_projects",
+        "get_thread",
+        "get_me",
+        "get_project",
+        "list_cells",
+        "get_cell",
+        "get_run",
+        "get_cell_output",
+        "get_cell_image",
+        "list_data_connections"
+      ]
+    },
+    "long": [
+      "create_thread",
+      "continue_thread",
+      "run_cell",
+      "run_notebook"
+    ],
+    "paid": [
+      "create_thread",
+      "continue_thread"
+    ],
+    "outside": true,
+    "note": "Ответы агента Hex тратят кредиты ИИ Hex. Запуск ячейки и проекта выполняет запросы в хранилище данных компании, правка ячейки сразу меняет черновик. Перед этим спроси человека.",
+    "locales": {
+      "en": {
+        "note": "Answers from Hex’s agent spend Hex AI credits. Running a cell or a project runs queries on the company’s data warehouse, and editing a cell changes the draft at once. Ask the person before these."
+      },
+      "de": {
+        "note": "Antworten des Hex-Agenten verbrauchen Hex AI Credits. Das Ausführen einer Zelle oder eines Projekts startet Abfragen im Data Warehouse des Unternehmens, und das Bearbeiten einer Zelle ändert den Entwurf sofort. Frag vorher die Person."
+      },
+      "es": {
+        "note": "Las respuestas del agente de Hex gastan créditos de Hex AI. Ejecutar una celda o un proyecto lanza consultas en el almacén de datos de la empresa, y editar una celda cambia el borrador al momento. Pregunta antes a la persona."
+      },
+      "fr": {
+        "note": "Les réponses de l’agent de Hex consomment des crédits Hex AI. Exécuter une cellule ou un projet lance des requêtes sur l’entrepôt de données de l’entreprise, et modifier une cellule change le brouillon tout de suite. Demande d’abord à la personne."
+      },
+      "pt": {
+        "note": "As respostas do agente do Hex gastam créditos de IA do Hex. Executar uma célula ou um projeto roda consultas no data warehouse da empresa, e editar uma célula muda o rascunho na hora. Pergunte antes à pessoa."
+      },
+      "uk": {
+        "note": "Відповіді агента Hex витрачають ІІ-кредити Hex. Запуск клітинки чи проєкту виконує запити до сховища даних компанії, а редагування клітинки одразу змінює чернетку. Перед цим спитай людину."
+      },
+      "tr": {
+        "note": "Hex ajanının yanıtları Hex yapay zekâ kredisi harcar. Bir hücreyi ya da projeyi çalıştırmak şirketin veri ambarında sorgular çalıştırır, bir hücreyi düzenlemek de taslağı hemen değiştirir. Bunlardan önce kişiye sor."
+      },
+      "bn": {
+        "note": "Hex-এর এজেন্টের উত্তরে Hex AI ক্রেডিট খরচ হয়। সেল বা প্রজেক্ট চালালে কোম্পানির ডেটা ওয়্যারহাউসে কোয়েরি চলে, আর সেল বদলালে ড্রাফট সঙ্গে সঙ্গে বদলে যায়। এগুলোর আগে মানুষটিকে জিজ্ঞেস করো।"
+      },
+      "hi": {
+        "note": "Hex के एजेंट के जवाबों में Hex AI क्रेडिट खर्च होते हैं। सेल या प्रोजेक्ट चलाने से कंपनी के डेटा वेयरहाउस पर क्वेरी चलती हैं, और सेल बदलने से ड्राफ़्ट तुरंत बदल जाता है। इनसे पहले व्यक्ति से पूछो।"
+      },
+      "id": {
+        "note": "Jawaban dari agen Hex memakai kredit AI Hex. Menjalankan sel atau proyek menjalankan kueri di gudang data perusahaan, dan mengedit sel langsung mengubah draf. Tanyakan dulu kepada orang itu sebelum melakukannya."
+      },
+      "tl": {
+        "note": "Gumagastos ng Hex AI credits ang mga sagot mula sa agent ng Hex. Ang pagpapatakbo ng cell o project ay nagpapatakbo ng mga query sa data warehouse ng kumpanya, at agad na binabago ng pag-edit ng cell ang draft. Tanungin muna ang tao bago gawin ang mga ito."
+      },
+      "ur": {
+        "note": "Hex کے ایجنٹ کے جوابات میں Hex AI کریڈٹس خرچ ہوتے ہیں۔ سیل یا پروجیکٹ چلانے سے کمپنی کے ڈیٹا ویئر ہاؤس پر کوئریز چلتی ہیں، اور سیل بدلنے سے ڈرافٹ فوراً بدل جاتا ہے۔ ان سے پہلے اس شخص سے پوچھو۔"
+      },
+      "vi": {
+        "note": "Câu trả lời từ agent của Hex tiêu tốn credit AI của Hex. Chạy một ô hoặc một dự án sẽ chạy truy vấn trên kho dữ liệu của công ty, và sửa một ô sẽ thay đổi bản nháp ngay lập tức. Hãy hỏi người dùng trước khi làm."
+      }
+    },
+    "icon": {
+      "path": "M61.5382 86 V118.184 H52.3075 V86 H20 V112.092 V112.184 V142.892 V178.307 H52.3075 V132.154 H61.5382 V178.307 H93.8456 V86 H61.5382 Z M103.075 178.307 H176.921 V141.384 H144.613 V164.461 H135.383 V132.154 H176.921 V86 H103.075 V178.307 Z M135.383 118.307 V99.8461 H144.613 V118.307 H135.383 Z M227.693 118.307 V86 H260 V109.077 L246.154 125.23 L260 141.384 V178.307 H227.693 V132.03 H218.462 V178.307 H186.154 V141.384 L200 125.23 L186.154 109.077 V86 H218.462 V118.307 H227.693 Z",
+      "viewBox": "20 12.15 240 240",
+      "fillRule": "evenodd",
+      "dark": "#F5C0C0",
+      "source": "hex.tech, hex.tech/favicon.svg"
+    }
+  }
+}

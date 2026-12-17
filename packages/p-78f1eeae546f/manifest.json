@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-78f1eeae546f",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Jam",
+  "description": "Отчёты об ошибках в Jam: видео, скриншоты, логи консоли, сетевые запросы и действия пользователя. Вход вашим аккаунтом Jam. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Jam",
+      "description": "Bug reports in Jam: videos, screenshots, console logs, network requests and user actions. You sign in with your Jam account. At first the agent can only read."
+    },
+    "de": {
+      "title": "Jam",
+      "description": "Fehlerberichte in Jam: Videos, Screenshots, Konsolen-Logs, Netzwerkanfragen und Aktionen der Nutzer. Sie melden sich mit Ihrem Jam-Konto an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Jam",
+      "description": "Informes de errores en Jam: vídeos, capturas de pantalla, logs de consola, solicitudes de red y acciones del usuario. Inicias sesión con tu cuenta de Jam. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Jam",
+      "description": "Rapports de bugs dans Jam : vidéos, captures d’écran, logs de console, requêtes réseau et actions de l’utilisateur. Vous vous connectez avec votre compte Jam. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Jam",
+      "description": "Relatórios de bugs no Jam: vídeos, capturas de tela, logs do console, requisições de rede e ações do usuário. Você entra com sua conta do Jam. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Jam",
+      "description": "Звіти про баги в Jam: відео, знімки екрана, логи консолі, мережеві запити й дії користувача. Ви входите через свій акаунт Jam. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Jam",
+      "description": "Jam'deki hata raporları: videolar, ekran görüntüleri, konsol logları, ağ istekleri ve kullanıcı eylemleri. Jam hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Jam",
+      "description": "Jam-এর বাগ রিপোর্ট: ভিডিও, স্ক্রিনশট, কনসোল লগ, নেটওয়ার্ক রিকোয়েস্ট ও ইউজারের কাজ। আপনি নিজের Jam অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Jam",
+      "description": "Jam में बग रिपोर्ट: वीडियो, स्क्रीनशॉट, कंसोल लॉग, नेटवर्क रिक्वेस्ट और यूज़र के कदम। आप अपने Jam अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Jam",
+      "description": "Laporan bug di Jam: video, tangkapan layar, log konsol, permintaan jaringan, dan tindakan pengguna. Anda masuk dengan akun Jam Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Jam",
+      "description": "Mga bug report sa Jam: video, screenshot, console log, network request at mga kilos ng user. Magsa-sign in ka gamit ang iyong Jam account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Jam",
+      "description": "Jam میں بگ رپورٹس: ویڈیوز، اسکرین شاٹس، کنسول لاگز، نیٹ ورک ریکویسٹس اور یوزر کے اقدامات۔ آپ اپنے Jam اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Jam",
+      "description": "Báo cáo lỗi trong Jam: video, ảnh chụp màn hình, nhật ký console, yêu cầu mạng và thao tác của người dùng. Bạn đăng nhập bằng tài khoản Jam của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "jam",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.jam.dev/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "getDetails",
+        "getConsoleLogs",
+        "getNetworkRequests",
+        "getUserEvents",
+        "getEvents",
+        "getMetadata",
+        "getScreenshots",
+        "getVideoTranscript",
+        "getVideoChapters",
+        "getFrames",
+        "searchJams",
+        "listMembers",
+        "listFolders",
+        "listRecordingLinks",
+        "getRecordingLink",
+        "listRecordingLinkJams",
+        "listRecordingUrls"
+      ]
+    },
+    "outside": true,
+    "note": "В записях и логах бывают пароли, токены и личные данные. Не повторяй их без нужды. Удаление отчёта и папки не отменить.",
+    "scopes": [
+      "mcp:read"
+    ],
+    "locales": {
+      "en": {
+        "note": "Recordings and logs may hold passwords, tokens and personal data. Do not repeat them without need. Deleting a report or a folder cannot be undone."
+      },
+      "de": {
+        "note": "Aufnahmen und Logs können Passwörter, Tokens und personenbezogene Daten enthalten. Wiederhole sie nicht ohne Grund. Das Löschen eines Berichts oder Ordners lässt sich nicht rückgängig machen."
+      },
+      "es": {
+        "note": "Las grabaciones y los logs pueden contener contraseñas, tokens y datos personales. No los repitas sin necesidad. Borrar un informe o una carpeta no se puede deshacer."
+      },
+      "fr": {
+        "note": "Les enregistrements et les logs peuvent contenir des mots de passe, des jetons et des données personnelles. Ne les répète pas sans besoin. Supprimer un rapport ou un dossier ne peut pas être annulé."
+      },
+      "pt": {
+        "note": "Gravações e logs podem ter senhas, tokens e dados pessoais. Não os repita sem necessidade. Excluir um relatório ou uma pasta não pode ser desfeito."
+      },
+      "uk": {
+        "note": "Записи й логи можуть містити паролі, токени й особисті дані. Не повторюй їх без потреби. Видалення звіту чи папки не можна скасувати."
+      },
+      "tr": {
+        "note": "Kayıtlar ve loglar parolalar, token'lar ve kişisel veriler içerebilir. Bunları gerekmedikçe tekrarlama. Bir raporu ya da klasörü silmek geri alınamaz."
+      },
+      "bn": {
+        "note": "রেকর্ডিং আর লগে পাসওয়ার্ড, টোকেন ও ব্যক্তিগত ডেটা থাকতে পারে। দরকার না হলে এগুলো আবার বোলো না। রিপোর্ট বা ফোল্ডার মুছলে তা ফেরানো যায় না।"
+      },
+      "hi": {
+        "note": "रिकॉर्डिंग और लॉग में पासवर्ड, टोकन और निजी डेटा हो सकता है। इन्हें बिना ज़रूरत के मत दोहराओ। रिपोर्ट या फ़ोल्डर डिलीट करने को पलटा नहीं जा सकता।"
+      },
+      "id": {
+        "note": "Rekaman dan log bisa berisi kata sandi, token, dan data pribadi. Jangan ulangi jika tidak perlu. Menghapus laporan atau folder tidak bisa dibatalkan."
+      },
+      "tl": {
+        "note": "Puwedeng may mga password, token at personal data ang mga recording at log. Huwag ulitin ang mga ito kung hindi kailangan. Hindi na mababawi ang pagbura ng report o folder."
+      },
+      "ur": {
+        "note": "ریکارڈنگز اور لاگز میں پاس ورڈز، ٹوکنز اور ذاتی ڈیٹا ہو سکتا ہے۔ انہیں بلا ضرورت نہ دہراؤ۔ رپورٹ یا فولڈر ڈیلیٹ کرنا واپس نہیں ہو سکتا۔"
+      },
+      "vi": {
+        "note": "Bản ghi và nhật ký có thể chứa mật khẩu, token và dữ liệu cá nhân. Đừng nhắc lại khi không cần. Xóa báo cáo hoặc thư mục thì không thể hoàn tác."
+      }
+    },
+    "icon": {
+      "path": "M44.339 49.269 c-2.53 -.044 -3.982 -.661 -5.396 -1.252 c-1.641 -.695 -3.333 -1.417 -7.274 -1.486 c-3.942 -.068 -5.671 .593 -7.323 1.231 c-1.422 .542 -2.895 1.107 -5.437 1.063 c-2.887 -.05 -5.098 -.844 -6.585 -2.367 c-1.486 -1.523 -2.21 -3.737 -2.158 -6.592 c.133 -7.433 2.726 -15.867 6.941 -22.537 c4.49 -7.105 10.057 -11.135 15.283 -11.044 c5.226 .092 10.645 4.313 14.877 11.57 c3.973 6.825 6.263 15.332 6.13 22.765 c-.051 2.855 -.854 5.043 -2.394 6.513 s-3.778 2.186 -6.664 2.136 M31.595 50.72 c1.718 .03 2.807 .2 3.567 .387 s1.321 .419 2.139 .765 l.02 .008 c1.004 .42 2.225 .935 3.88 1.261 v1.281 c0 .778 -.941 1.239 -1.638 .802 l-2.698 -1.693 c-.527 -.331 -1.248 -.154 -1.53 .375 l-1.445 2.721 c-.768 1.445 -2.996 1.445 -3.764 0 l-1.445 -2.721 c-.281 -.529 -1.003 -.706 -1.53 -.375 l-2.699 1.693 c-.696 .437 -1.637 -.024 -1.637 -.802 v-1.789 c1.229 -.272 2.2 -.642 3.028 -.957 l.018 -.008 c.813 -.314 1.383 -.526 2.15 -.686 c.768 -.16 1.865 -.293 3.584 -.263 M26.13 30.013 a2.45 2.45 0 0 1 2.449 2.448 v2.3 a2.45 2.45 0 0 1 -4.897 0 v-2.3 a2.45 2.45 0 0 1 2.448 -2.448 M37.887 30.013 a2.45 2.45 0 0 1 2.448 2.448 v2.3 a2.45 2.45 0 0 1 -4.897 0 v-2.3 a2.45 2.45 0 0 1 2.448 -2.448 M32.008 18.12 a2.45 2.45 0 0 1 2.45 2.448 v2.3 a2.45 2.45 0 0 1 -4.898 0 v-2.3 a2.45 2.45 0 0 1 2.448 -2.449",
+      "viewBox": "6.07 6.29 51.43 51.43",
+      "fillRule": "evenodd",
+      "dark": "#FF4063",
+      "light": "#FF4063",
+      "source": "jam.dev, the jar of the light favicon framerusercontent.com/images/3zAY5a6TukbdTWkNAkTDO1Yqpc.svg"
+    }
+  }
+}

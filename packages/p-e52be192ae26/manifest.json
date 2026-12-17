@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-e52be192ae26",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Elastic Docs",
+  "description": "Документация Elastic: Elasticsearch, Kibana, Observability, Security и их API. Без входа и бесплатно. Девять инструментов только читают.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Elastic Docs",
+      "description": "Elastic’s documentation: Elasticsearch, Kibana, Observability, Security and their APIs. No sign-in and free. Nine tools, all reading."
+    },
+    "de": {
+      "title": "Elastic Docs",
+      "description": "Die Dokumentation von Elastic: Elasticsearch, Kibana, Observability, Security und ihre APIs. Ohne Anmeldung und kostenlos. Neun Tools, alle lesen nur."
+    },
+    "es": {
+      "title": "Elastic Docs",
+      "description": "La documentación de Elastic: Elasticsearch, Kibana, Observability, Security y sus API. Sin iniciar sesión y gratis. Nueve herramientas, todas de lectura."
+    },
+    "fr": {
+      "title": "Elastic Docs",
+      "description": "La documentation d’Elastic : Elasticsearch, Kibana, Observability, Security et leurs API. Sans connexion et gratuit. Neuf outils, tous en lecture."
+    },
+    "pt": {
+      "title": "Elastic Docs",
+      "description": "A documentação da Elastic: Elasticsearch, Kibana, Observability, Security e suas APIs. Sem login e grátis. Nove ferramentas, todas de leitura."
+    },
+    "uk": {
+      "title": "Elastic Docs",
+      "description": "Документація Elastic: Elasticsearch, Kibana, Observability, Security та їхні API. Без входу й безкоштовно. Дев'ять інструментів, усі лише читають."
+    },
+    "tr": {
+      "title": "Elastic Docs",
+      "description": "Elastic'in belgeleri: Elasticsearch, Kibana, Observability, Security ve bunların API'leri. Giriş gerekmez ve ücretsizdir. Dokuz araç, hepsi yalnızca okur."
+    },
+    "bn": {
+      "title": "Elastic Docs",
+      "description": "Elastic-এর ডকুমেন্টেশন: Elasticsearch, Kibana, Observability, Security ও সেগুলোর API। সাইন ইন লাগে না, আর ফ্রি। নয়টি টুল, সবগুলোই শুধু পড়ে।"
+    },
+    "hi": {
+      "title": "Elastic Docs",
+      "description": "Elastic का डॉक्यूमेंटेशन: Elasticsearch, Kibana, Observability, Security और उनके API। साइन इन की ज़रूरत नहीं और फ़्री। नौ टूल, सभी सिर्फ़ पढ़ते हैं।"
+    },
+    "id": {
+      "title": "Elastic Docs",
+      "description": "Dokumentasi Elastic: Elasticsearch, Kibana, Observability, Security, dan API-nya. Tanpa login dan gratis. Sembilan alat, semuanya hanya membaca."
+    },
+    "tl": {
+      "title": "Elastic Docs",
+      "description": "Ang dokumentasyon ng Elastic: Elasticsearch, Kibana, Observability, Security at ang mga API nito. Walang sign-in at libre. Siyam na tool, lahat ay nagbabasa lang."
+    },
+    "ur": {
+      "title": "Elastic Docs",
+      "description": "Elastic کی ڈاکیومنٹیشن: Elasticsearch، Kibana، Observability، Security اور ان کے API۔ سائن ان کی ضرورت نہیں اور فری۔ نو ٹولز، سب صرف پڑھتے ہیں۔"
+    },
+    "vi": {
+      "title": "Elastic Docs",
+      "description": "Tài liệu của Elastic: Elasticsearch, Kibana, Observability, Security và các API của chúng. Không cần đăng nhập và miễn phí. Chín công cụ, tất cả đều chỉ đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "elastic",
+    "category": "code",
+    "transport": "http",
+    "url": "https://www.elastic.co/docs/_mcp/",
+    "auth": "none",
+    "enable": {
+      "names": [
+        "search_docs",
+        "find_related_docs",
+        "get_document_by_url",
+        "analyze_document_structure",
+        "search_api_operations",
+        "get_api_operation",
+        "list_api_operations",
+        "check_docs_coherence",
+        "find_docs_inconsistencies"
+      ]
+    },
+    "outside": true,
+    "icon": {
+      "path": "M20.345 16.33l-3.959-.926-1.05-2.01 5.177-4.535a3.962 3.962 0 012.559 3.702 4.006 4.006 0 01-2.727 3.77m-2.976 4.68c-.616 0-1.22-.207-1.714-.587l.782-4.077 3.596.841c.115.31.172.642.172.987a2.839 2.839 0 01-2.836 2.836m-2.637-.586a5.92 5.92 0 01-4.908 2.6A5.947 5.947 0 014 15.905l5.167-4.67 5.272 2.403 1.167 2.23zM.928 11.443a4.007 4.007 0 012.726-3.77l3.95.933.927 1.98-5.05 4.565a3.97 3.97 0 01-2.553-3.708m5.703-8.45a2.841 2.841 0 011.723.58l-.789 4.092-3.598-.85a2.842 2.842 0 01-.172-.986A2.84 2.84 0 016.63 2.992m2.66.59A5.92 5.92 0 0120.1 6.93c0 .4-.038.781-.114 1.164l-5.299 4.643-5.251-2.394-1.026-2.19zM24 12.571a4.723 4.723 0 00-3.124-4.454 6.695 6.695 0 00.126-1.29A6.789 6.789 0 0014.22.047 6.769 6.769 0 008.727 2.86a3.586 3.586 0 00-2.204-.754A3.604 3.604 0 003.15 6.959 4.786 4.786 0 000 11.431 4.727 4.727 0 003.139 15.9a6.876 6.876 0 00-.124 1.289 6.773 6.773 0 006.765 6.765c2.19 0 4.22-1.052 5.49-2.824a3.568 3.568 0 002.207.769 3.603 3.603 0 003.374-4.854A4.785 4.785 0 0024 12.572",
+      "light": "#005571",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

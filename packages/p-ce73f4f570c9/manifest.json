@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-ce73f4f570c9",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Pinecone Docs",
+  "description": "Документация Pinecone: векторные индексы, поиск, ассистенты и API. Без входа и бесплатно. Два инструмента только читают.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Pinecone Docs",
+      "description": "Pinecone’s documentation: vector indexes, search, assistants and the API. No sign-in and free. Two tools, both reading."
+    },
+    "de": {
+      "title": "Pinecone Docs",
+      "description": "Die Dokumentation von Pinecone: Vektorindizes, Suche, Assistants und die API. Ohne Anmeldung und kostenlos. Zwei Tools, beide lesen nur."
+    },
+    "es": {
+      "title": "Pinecone Docs",
+      "description": "La documentación de Pinecone: índices vectoriales, búsqueda, asistentes y la API. Sin iniciar sesión y gratis. Dos herramientas, ambas de lectura."
+    },
+    "fr": {
+      "title": "Pinecone Docs",
+      "description": "La documentation de Pinecone : index vectoriels, recherche, assistants et l’API. Sans connexion et gratuit. Deux outils, tous deux en lecture."
+    },
+    "pt": {
+      "title": "Pinecone Docs",
+      "description": "A documentação da Pinecone: índices vetoriais, busca, assistentes e a API. Sem login e grátis. Duas ferramentas, ambas de leitura."
+    },
+    "uk": {
+      "title": "Pinecone Docs",
+      "description": "Документація Pinecone: векторні індекси, пошук, асистенти й API. Без входу й безкоштовно. Два інструменти, обидва лише читають."
+    },
+    "tr": {
+      "title": "Pinecone Docs",
+      "description": "Pinecone'un belgeleri: vektör dizinleri, arama, asistanlar ve API. Giriş gerekmez ve ücretsizdir. İki araç, ikisi de yalnızca okur."
+    },
+    "bn": {
+      "title": "Pinecone Docs",
+      "description": "Pinecone-এর ডকুমেন্টেশন: ভেক্টর ইনডেক্স, সার্চ, অ্যাসিস্ট্যান্ট ও API। সাইন ইন লাগে না, আর ফ্রি। দুটি টুল, দুটোই শুধু পড়ে।"
+    },
+    "hi": {
+      "title": "Pinecone Docs",
+      "description": "Pinecone का डॉक्यूमेंटेशन: वेक्टर इंडेक्स, सर्च, असिस्टेंट और API। साइन इन की ज़रूरत नहीं और फ़्री। दो टूल, दोनों सिर्फ़ पढ़ते हैं।"
+    },
+    "id": {
+      "title": "Pinecone Docs",
+      "description": "Dokumentasi Pinecone: indeks vektor, pencarian, asisten, dan API. Tanpa login dan gratis. Dua alat, keduanya hanya membaca."
+    },
+    "tl": {
+      "title": "Pinecone Docs",
+      "description": "Ang dokumentasyon ng Pinecone: mga vector index, paghahanap, assistant at ang API. Walang sign-in at libre. Dalawang tool, parehong nagbabasa lang."
+    },
+    "ur": {
+      "title": "Pinecone Docs",
+      "description": "Pinecone کی ڈاکیومنٹیشن: ویکٹر انڈیکسز، سرچ، اسسٹنٹس اور API۔ سائن ان کی ضرورت نہیں اور فری۔ دو ٹولز، دونوں صرف پڑھتے ہیں۔"
+    },
+    "vi": {
+      "title": "Pinecone Docs",
+      "description": "Tài liệu của Pinecone: chỉ mục vector, tìm kiếm, trợ lý và API. Không cần đăng nhập và miễn phí. Hai công cụ, cả hai đều chỉ đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "pinecone",
+    "category": "code",
+    "transport": "http",
+    "url": "https://docs.pinecone.io/mcp",
+    "auth": "none",
+    "enable": {
+      "names": [
+        "search_pinecone_docs",
+        "query_docs_filesystem_pinecone_docs"
+      ]
+    },
+    "outside": true,
+    "icon": {
+      "path": "M108.634 254.436c9.08 0 16.44 7.361 16.44 16.442s-7.36 16.44-16.44 16.44s-16.442-7.36-16.442-16.44s7.361-16.442 16.442-16.442m91.216-29.998l16.247 4.814L203.2 272.78a8.47 8.47 0 0 1-8.7 6.046l-3.983-.273l-.098.08l-41.39-2.904l1.152-16.906l27.808 1.887l-18.205-26.262l13.926-9.656l18.229 26.295zm-176.837-30.09l16.903 1.197l-1.98 27.804L64.15 205.12l9.677 13.91l-26.248 18.248l26.792 7.895l-4.79 16.255l-43.732-12.885a8.47 8.47 0 0 1-6.058-8.726zM132.15 170.67l30.508 36.832l-13.75 11.389l-18.156-21.92l-5.886 33.702l-17.587-3.074l5.892-33.755l-24.442 14.412l-9.063-15.383l41.079-24.2a8.93 8.93 0 0 1 11.405 1.997m85.354-24.71l15.239-8.292l22.2 40.805a8.675 8.675 0 0 1-1.926 10.69l-3.141 2.714l-32.05 27.893l-11.386-13.09l21.548-18.747l-32.095-5.781l3.078-17.074l32.073 5.779zM37.782 103.298l11.48 13.008l-21.251 18.743l32.156 5.614l-2.98 17.091l-32.192-5.618l13.827 24.998l-15.18 8.398l-22.558-40.776a8.675 8.675 0 0 1 1.85-10.703zm108.694-13.42l30.404 36.734l-13.753 11.384l-18.152-21.93l-5.886 33.712l-17.587-3.074l5.872-33.624l-24.349 14.274l-9.027-15.403l37.4-21.929l.038-.142l.165.021l3.485-2.032a8.93 8.93 0 0 1 11.39 2.01m39.18-18.065l6.65-16.024l43.012 17.85a8.675 8.675 0 0 1 5.218 9.517l-.716 3.982l-7.345 41.78l-17.086-3.01l4.924-27.968l-28.537 15.772l-8.386-15.188l28.591-15.784zm-81.939-31.577l.74 17.334l-28.414 1.214l21.43 24.49l-13.056 11.424L62.95 70.173l-5.001 28l-17.078-3.054l8.184-45.759a8.674 8.674 0 0 1 8.17-7.139l4.02-.18l.09-.065zm58.121-36.965l30.267 36.965l-13.814 11.31l-17.964-21.943l-6.059 33.668l-17.57-3.162l6.068-33.743l-24.526 14.34l-9.007-15.415L150.428 1.22a8.93 8.93 0 0 1 11.41 2.052",
+      "viewBox": "0 0 256 288",
+      "light": "#201D1E",
+      "source": "@iconify-json/logos@1.2.21"
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-8dc8421f2cbc",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Cloudinary",
+  "description": "Изображения, видео, папки, теги и коллекции в Cloudinary: найти файл, посмотреть его данные. Вход вашим аккаунтом Cloudinary. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Cloudinary",
+      "description": "Images, videos, folders, tags and collections in Cloudinary: find a file, look at its details. You sign in with your Cloudinary account. At first the agent can only read."
+    },
+    "de": {
+      "title": "Cloudinary",
+      "description": "Bilder, Videos, Ordner, Tags und Sammlungen in Cloudinary: eine Datei finden, ihre Details ansehen. Sie melden sich mit Ihrem Cloudinary-Konto an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Cloudinary",
+      "description": "Imágenes, vídeos, carpetas, etiquetas y colecciones en Cloudinary: encontrar un archivo, ver sus detalles. Inicias sesión con tu cuenta de Cloudinary. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Cloudinary",
+      "description": "Images, vidéos, dossiers, tags et collections dans Cloudinary : trouver un fichier, voir ses détails. Vous vous connectez avec votre compte Cloudinary. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Cloudinary",
+      "description": "Imagens, vídeos, pastas, tags e coleções no Cloudinary: encontrar um arquivo, ver os detalhes dele. Você entra com sua conta do Cloudinary. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Cloudinary",
+      "description": "Зображення, відео, папки, теги й колекції в Cloudinary: знайти файл, подивитися його деталі. Ви входите через свій акаунт Cloudinary. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Cloudinary",
+      "description": "Cloudinary'deki görseller, videolar, klasörler, etiketler ve koleksiyonlar: bir dosyayı bulma, ayrıntılarına bakma. Cloudinary hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Cloudinary",
+      "description": "Cloudinary-র ছবি, ভিডিও, ফোল্ডার, ট্যাগ ও কালেকশন: ফাইল খুঁজে বের করা, তার বিবরণ দেখা। আপনি নিজের Cloudinary অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Cloudinary",
+      "description": "Cloudinary में इमेज, वीडियो, फ़ोल्डर, टैग और कलेक्शन: फ़ाइल ढूँढना, उसकी डिटेल देखना। आप अपने Cloudinary अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Cloudinary",
+      "description": "Gambar, video, folder, tag, dan koleksi di Cloudinary: mencari file, melihat detailnya. Anda masuk dengan akun Cloudinary Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Cloudinary",
+      "description": "Mga larawan, video, folder, tag at collection sa Cloudinary: maghanap ng file, tingnan ang mga detalye nito. Magsa-sign in ka gamit ang iyong Cloudinary account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Cloudinary",
+      "description": "Cloudinary میں تصاویر، ویڈیوز، فولڈرز، ٹیگز اور کلیکشنز: فائل ڈھونڈنا، اس کی تفصیلات دیکھنا۔ آپ اپنے Cloudinary اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Cloudinary",
+      "description": "Hình ảnh, video, thư mục, thẻ và bộ sưu tập trong Cloudinary: tìm tệp, xem chi tiết của nó. Bạn đăng nhập bằng tài khoản Cloudinary của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "cloudinary",
+    "category": "files",
+    "transport": "http",
+    "url": "https://asset-management.mcp.cloudinary.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "get-asset-details",
+        "list-images",
+        "list-files",
+        "list-tags",
+        "list-videos",
+        "get-collection",
+        "get-collection-public-page",
+        "list-collection-assets",
+        "list-collection-public-pages",
+        "list-collections",
+        "search-folders",
+        "search-assets",
+        "get-generation-task",
+        "get-usage-details",
+        "get-video-generation-job",
+        "get-tx-reference"
+      ]
+    },
+    "long": [
+      "generate-image",
+      "generate-image-from-images",
+      "generate-video-from-image"
+    ],
+    "paid": [
+      "generate-archive",
+      "generate-image",
+      "generate-image-from-images",
+      "visual-search-assets",
+      "upload-asset",
+      "generate-video-from-image",
+      "transform-asset"
+    ],
+    "outside": true,
+    "note": "Загрузка, преобразования, создание изображений и видео тратят кредиты Cloudinary. Удаление файла не отменить, перед ним спроси человека.",
+    "scopes": [
+      "openid",
+      "profile",
+      "email",
+      "offline_access",
+      "asset_management"
+    ],
+    "locales": {
+      "en": {
+        "note": "Uploads, transformations and making images and videos spend Cloudinary credits. Deleting a file cannot be undone, so ask the person first."
+      },
+      "de": {
+        "note": "Uploads, Transformationen und das Erstellen von Bildern und Videos verbrauchen Cloudinary-Credits. Das Löschen einer Datei lässt sich nicht rückgängig machen, frag deshalb vorher die Person."
+      },
+      "es": {
+        "note": "Las subidas, las transformaciones y la creación de imágenes y vídeos gastan créditos de Cloudinary. Borrar un archivo no se puede deshacer, así que pregunta antes a la persona."
+      },
+      "fr": {
+        "note": "Les envois, les transformations et la création d’images et de vidéos consomment des crédits Cloudinary. Supprimer un fichier ne peut pas être annulé, alors demande d’abord à la personne."
+      },
+      "pt": {
+        "note": "Uploads, transformações e a criação de imagens e vídeos gastam créditos do Cloudinary. Excluir um arquivo não pode ser desfeito, então pergunte antes à pessoa."
+      },
+      "uk": {
+        "note": "Завантаження, перетворення й створення зображень і відео витрачають кредити Cloudinary. Видалення файлу не можна скасувати, тож спершу спитай людину."
+      },
+      "tr": {
+        "note": "Yüklemeler, dönüşümler ve görsel ya da video oluşturmak Cloudinary kredisi harcar. Bir dosyayı silmek geri alınamaz, bu yüzden önce kişiye sor."
+      },
+      "bn": {
+        "note": "আপলোড, ট্রান্সফরমেশন আর ছবি ও ভিডিও তৈরিতে Cloudinary ক্রেডিট খরচ হয়। ফাইল মুছলে তা ফেরানো যায় না, তাই আগে মানুষটিকে জিজ্ঞেস করো।"
+      },
+      "hi": {
+        "note": "अपलोड, ट्रांसफ़ॉर्मेशन और इमेज या वीडियो बनाने में Cloudinary क्रेडिट खर्च होते हैं। फ़ाइल डिलीट करने को पलटा नहीं जा सकता, इसलिए पहले व्यक्ति से पूछो।"
+      },
+      "id": {
+        "note": "Unggahan, transformasi, dan pembuatan gambar serta video memakai kredit Cloudinary. Menghapus file tidak bisa dibatalkan, jadi tanyakan dulu kepada orang itu."
+      },
+      "tl": {
+        "note": "Gumagastos ng Cloudinary credits ang mga upload, transformation at paggawa ng mga larawan at video. Hindi na mababawi ang pagbura ng file, kaya tanungin muna ang tao."
+      },
+      "ur": {
+        "note": "اپ لوڈز، ٹرانسفارمیشنز اور تصاویر یا ویڈیوز بنانے میں Cloudinary کریڈٹس خرچ ہوتے ہیں۔ فائل ڈیلیٹ کرنا واپس نہیں ہو سکتا، اس لیے پہلے اس شخص سے پوچھو۔"
+      },
+      "vi": {
+        "note": "Tải lên, biến đổi và tạo hình ảnh, video đều tiêu tốn credit Cloudinary. Xóa tệp thì không thể hoàn tác, nên hãy hỏi người dùng trước."
+      }
+    },
+    "icon": {
+      "path": "M24 14.8598c0 2.1729-1.3757 3.974-3.5903 4.6996l-.0995.0318V17.989c1.3777-.5805 2.1869-1.7275 2.1869-3.1291-.0072-2-1.6087-3.6288-3.6082-3.6699h-.5964l-.1432-.5686c-.7025-2.8996-3.2886-4.9489-6.2721-4.97a6.3915 6.3915 0 0 0-5.811 3.664l-.1828.3757-.4175.0437a4.4311 4.4311 0 0 0-3.3052 2.088c-1.2803 2.0856-.6274 4.8143 1.4583 6.0947v1.6897h-.01l-.149-.0675a5.9402 5.9402 0 0 1-3.3658-4.3494c-.5787-3.2291 1.57-6.3161 4.7991-6.8948a7.8766 7.8766 0 0 1 6.9839-4.149c3.4724.025 6.535 2.28 7.5901 5.5883 2.5789.3366 4.5138 2.5245 4.5327 5.1251zm-15.3176-1.322h.5647a.0656.0656 0 0 0 .0457-.1113L7.084 11.2158l-.0007-.0007a.0656.0656 0 0 0-.0927.0007L4.78 13.4265a.0656.0656 0 0 0 .0477.1113h.5566a.0656.0656 0 0 1 .0657.0656v5.0574c0 .6588.534 1.1928 1.1928 1.1928H9.247a.0656.0656 0 0 0 .0457-.1113l-.33-.33a1.1928 1.1928 0 0 1-.348-.839v-4.97a.0676.0676 0 0 1 .0676-.0655zm9.769 2.5466h.5667a.0655.0655 0 0 0 .0457-.1133l-2.2107-2.2087-.0015-.0015a.0636.0636 0 0 0-.0899.0015L14.551 15.971a.0657.0657 0 0 0 .0457.1133h.5567a.0656.0656 0 0 1 .0656.0656v2.5108c0 .6588.534 1.1928 1.1928 1.1928h2.6063a.0655.0655 0 0 0 .0457-.1113l-.33-.33a1.1928 1.1928 0 0 1-.348-.839V16.15a.0656.0656 0 0 1 .0657-.0656zm-4.8844-1.2743h.5646a.0656.0656 0 0 0 .0477-.1114l-2.2107-2.2027-.0006-.0006a.0656.0656 0 0 0-.0928.0006l-2.2087 2.2068a.0656.0656 0 0 0 .0457.1113h.5626a.0676.0676 0 0 1 .0657.0676v3.7791c0 .6588.534 1.1928 1.1928 1.1928h2.5983a.0656.0656 0 0 0 .0477-.1113l-.332-.33a1.193 1.193 0 0 1-.346-.839v-3.6956c0-.0366.0291-.0665.0657-.0676z",
+      "light": "#3448C5",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

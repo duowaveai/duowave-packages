@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-df0eb89d219f",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Mux",
+  "description": "Документация и API видео Mux: ролики, прямые эфиры, просмотры. Вход вашим аккаунтом Mux. Сначала доступен только поиск по документации. Инструмент execute выполняет любой код с API Mux, включите его на странице подключения, если нужно.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Mux",
+      "description": "Mux’s video docs and API: assets, live streams, views. You sign in with your Mux account. At first only the docs search is on. The execute tool runs any code against the Mux API, so turn it on on the connection page if you need it."
+    },
+    "de": {
+      "title": "Mux",
+      "description": "Video-Dokumentation und API von Mux: Assets, Livestreams, Aufrufe. Sie melden sich mit Ihrem Mux-Konto an. Anfangs ist nur die Suche in der Dokumentation an. Das Tool execute führt beliebigen Code gegen die Mux-API aus. Schalten Sie es auf der Verbindungsseite ein, wenn Sie es brauchen."
+    },
+    "es": {
+      "title": "Mux",
+      "description": "La documentación de vídeo y la API de Mux: assets, transmisiones en directo, visualizaciones. Inicias sesión con tu cuenta de Mux. Al principio solo está activada la búsqueda en la documentación. La herramienta execute ejecuta cualquier código contra la API de Mux, así que actívala en la página de conexión si la necesitas."
+    },
+    "fr": {
+      "title": "Mux",
+      "description": "La documentation vidéo et l’API de Mux : assets, diffusions en direct, vues. Vous vous connectez avec votre compte Mux. Au début, seule la recherche dans la documentation est activée. L’outil execute lance n’importe quel code sur l’API Mux, alors activez-le sur la page de connexion si vous en avez besoin."
+    },
+    "pt": {
+      "title": "Mux",
+      "description": "A documentação de vídeo e a API do Mux: assets, transmissões ao vivo, visualizações. Você entra com sua conta do Mux. No início, só a busca na documentação fica ativada. A ferramenta execute roda qualquer código na API do Mux, então ative-a na página de conexão se precisar."
+    },
+    "uk": {
+      "title": "Mux",
+      "description": "Документація з відео й API Mux: ресурси, прямі трансляції, перегляди. Ви входите через свій акаунт Mux. Спершу увімкнено лише пошук у документації. Інструмент execute виконує будь-який код через API Mux, тож увімкніть його на сторінці підключення, якщо він потрібен."
+    },
+    "tr": {
+      "title": "Mux",
+      "description": "Mux'ın video belgeleri ve API'si: varlıklar, canlı yayınlar, izlenmeler. Mux hesabınızla giriş yaparsınız. Başlangıçta yalnızca belgelerde arama açıktır. execute aracı Mux API'sine karşı herhangi bir kodu çalıştırır, bu yüzden gerekirse onu bağlantı sayfasında açın."
+    },
+    "bn": {
+      "title": "Mux",
+      "description": "Mux-এর ভিডিও ডকুমেন্টেশন ও API: অ্যাসেট, লাইভ স্ট্রিম, ভিউ। আপনি নিজের Mux অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে শুধু ডকুমেন্টেশন সার্চ চালু থাকে। execute টুল Mux API-তে যেকোনো কোড চালায়, তাই দরকার হলে সংযোগের পাতায় এটা চালু করুন।"
+    },
+    "hi": {
+      "title": "Mux",
+      "description": "Mux का वीडियो डॉक्यूमेंटेशन और API: एसेट, लाइव स्ट्रीम, व्यू। आप अपने Mux अकाउंट से साइन इन करते हैं। शुरू में सिर्फ़ डॉक्यूमेंटेशन की खोज चालू रहती है। execute टूल Mux API पर कोई भी कोड चलाता है, इसलिए ज़रूरत हो तो इसे कनेक्शन पेज पर चालू करें।"
+    },
+    "id": {
+      "title": "Mux",
+      "description": "Dokumentasi video dan API Mux: aset, siaran langsung, tayangan. Anda masuk dengan akun Mux Anda. Awalnya hanya pencarian dokumentasi yang aktif. Alat execute menjalankan kode apa pun terhadap API Mux, jadi aktifkan di halaman koneksi jika Anda membutuhkannya."
+    },
+    "tl": {
+      "title": "Mux",
+      "description": "Ang video docs at API ng Mux: mga asset, live stream, view. Magsa-sign in ka gamit ang iyong Mux account. Sa simula, ang paghahanap sa docs lang ang naka-on. Nagpapatakbo ang execute tool ng kahit anong code laban sa Mux API, kaya i-on ito sa pahina ng koneksyon kung kailangan mo."
+    },
+    "ur": {
+      "title": "Mux",
+      "description": "Mux کی ویڈیو ڈاکیومنٹیشن اور API: ایسٹس، لائیو اسٹریمز، ویوز۔ آپ اپنے Mux اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں صرف ڈاکیومنٹیشن کی سرچ آن ہوتی ہے۔ execute ٹول Mux API پر کوئی بھی کوڈ چلاتا ہے، اس لیے ضرورت ہو تو اسے کنکشن کے صفحے پر آن کریں۔"
+    },
+    "vi": {
+      "title": "Mux",
+      "description": "Tài liệu video và API của Mux: asset, phát trực tiếp, lượt xem. Bạn đăng nhập bằng tài khoản Mux của mình. Lúc đầu chỉ bật tìm kiếm tài liệu. Công cụ execute chạy bất kỳ đoạn mã nào với API Mux, nên hãy bật nó trên trang kết nối nếu bạn cần."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "mux",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.mux.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "search_docs"
+      ]
+    },
+    "paid": [
+      "execute"
+    ],
+    "outside": true,
+    "note": "execute может создавать и удалять ролики и эфиры, а кодирование, хранение и показ стоят денег. Перед каждым таким вызовом покажи человеку, что сделает код.",
+    "locales": {
+      "en": {
+        "note": "execute can create and delete assets and live streams, and encoding, storage and delivery cost money. Before each such call, show the person what the code will do."
+      },
+      "de": {
+        "note": "execute kann Assets und Livestreams erstellen und löschen, und Kodierung, Speicher und Auslieferung kosten Geld. Zeig der Person vor jedem solchen Aufruf, was der Code tun wird."
+      },
+      "es": {
+        "note": "execute puede crear y borrar assets y transmisiones en directo, y la codificación, el almacenamiento y la entrega cuestan dinero. Antes de cada llamada así, muéstrale a la persona qué hará el código."
+      },
+      "fr": {
+        "note": "execute peut créer et supprimer des assets et des diffusions en direct, et l’encodage, le stockage et la diffusion coûtent de l’argent. Avant chaque appel de ce type, montre à la personne ce que le code va faire."
+      },
+      "pt": {
+        "note": "execute pode criar e excluir assets e transmissões ao vivo, e a codificação, o armazenamento e a entrega custam dinheiro. Antes de cada chamada assim, mostre à pessoa o que o código vai fazer."
+      },
+      "uk": {
+        "note": "execute може створювати й видаляти ресурси та прямі трансляції, а кодування, зберігання й доставка коштують грошей. Перед кожним таким викликом покажи людині, що зробить код."
+      },
+      "tr": {
+        "note": "execute varlıklar ve canlı yayınlar oluşturup silebilir, kodlama, depolama ve dağıtım da para tutar. Böyle her çağrıdan önce kişiye kodun ne yapacağını göster."
+      },
+      "bn": {
+        "note": "execute অ্যাসেট আর লাইভ স্ট্রিম তৈরি ও মুছতে পারে, আর এনকোডিং, স্টোরেজ ও ডেলিভারিতে টাকা লাগে। এমন প্রতিটি কলের আগে মানুষটিকে দেখাও কোডটা কী করবে।"
+      },
+      "hi": {
+        "note": "execute एसेट और लाइव स्ट्रीम बना और डिलीट कर सकता है, और एन्कोडिंग, स्टोरेज और डिलीवरी में पैसे लगते हैं। ऐसी हर कॉल से पहले व्यक्ति को दिखाओ कि कोड क्या करेगा।"
+      },
+      "id": {
+        "note": "execute bisa membuat dan menghapus aset serta siaran langsung, dan encoding, penyimpanan, serta pengiriman memakan biaya. Sebelum setiap panggilan seperti itu, tunjukkan kepada orang itu apa yang akan dilakukan kodenya."
+      },
+      "tl": {
+        "note": "Kayang gumawa at magbura ng execute ng mga asset at live stream, at may bayad ang encoding, storage at delivery. Bago ang bawat ganitong tawag, ipakita sa tao kung ano ang gagawin ng code."
+      },
+      "ur": {
+        "note": "execute ایسٹس اور لائیو اسٹریمز بنا اور ڈیلیٹ کر سکتا ہے، اور انکوڈنگ، اسٹوریج اور ڈیلیوری میں پیسے لگتے ہیں۔ ایسی ہر کال سے پہلے اس شخص کو دکھاؤ کہ کوڈ کیا کرے گا۔"
+      },
+      "vi": {
+        "note": "execute có thể tạo và xóa asset và luồng phát trực tiếp, còn mã hóa, lưu trữ và phân phối đều mất tiền. Trước mỗi lệnh gọi như vậy, hãy cho người dùng xem đoạn mã sẽ làm gì."
+      }
+    },
+    "icon": {
+      "path": "M11.44 2.439 A1.5 1.5 0 0 1 14 3.499 V12.5 a1.5 1.5 0 0 1 -3 0 V7.12 L9.06 9.06 a1.5 1.5 0 0 1 -2.12 0 L5 7.12 v5.38 a1.5 1.5 0 0 1 -3 0 v-9 a1.5 1.5 0 0 1 2.56 -1.061 L8 5.879 l3.44 -3.44 Z M11.756 12.5 a.744 .744 0 1 0 1.488 0 a.744 .744 0 0 0 -1.488 0 Z",
+      "viewBox": "2 2 12 12",
+      "fillRule": "evenodd",
+      "dark": "#FA50B5",
+      "light": "#FA50B5",
+      "source": "mux.com, the M of mux.com/icon-pwu6ef.svg"
+    }
+  }
+}

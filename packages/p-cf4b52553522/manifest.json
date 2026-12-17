@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-cf4b52553522",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Algolia",
+  "description": "Индексы, поиск, правила, синонимы, аналитика и A/B-тесты в Algolia. Вход вашим аккаунтом Algolia. Сначала включите сервер в панели Algolia: Generative AI, MCP Servers, Productivity. Сервер только читает.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Algolia",
+      "description": "Indices, search, rules, synonyms, analytics and A/B tests in Algolia. You sign in with your Algolia account. First turn the server on in the Algolia dashboard: Generative AI, MCP Servers, Productivity. The server only reads."
+    },
+    "de": {
+      "title": "Algolia",
+      "description": "Indizes, Suche, Regeln, Synonyme, Analysen und A/B-Tests in Algolia. Sie melden sich mit Ihrem Algolia-Konto an. Schalten Sie den Server zuerst im Algolia-Dashboard ein: Generative AI, MCP Servers, Productivity. Der Server liest nur."
+    },
+    "es": {
+      "title": "Algolia",
+      "description": "Índices, búsqueda, reglas, sinónimos, analíticas y pruebas A/B en Algolia. Inicias sesión con tu cuenta de Algolia. Primero activa el servidor en el panel de Algolia: Generative AI, MCP Servers, Productivity. El servidor solo lee."
+    },
+    "fr": {
+      "title": "Algolia",
+      "description": "Index, recherche, règles, synonymes, statistiques et tests A/B dans Algolia. Vous vous connectez avec votre compte Algolia. Activez d’abord le serveur dans le tableau de bord Algolia : Generative AI, MCP Servers, Productivity. Le serveur peut seulement lire."
+    },
+    "pt": {
+      "title": "Algolia",
+      "description": "Índices, busca, regras, sinônimos, análises e testes A/B no Algolia. Você entra com sua conta do Algolia. Primeiro ative o servidor no painel do Algolia: Generative AI, MCP Servers, Productivity. O servidor só lê."
+    },
+    "uk": {
+      "title": "Algolia",
+      "description": "Індекси, пошук, правила, синоніми, аналітика й A/B-тести в Algolia. Ви входите через свій акаунт Algolia. Спершу увімкніть сервер у панелі Algolia: Generative AI, MCP Servers, Productivity. Сервер лише читає."
+    },
+    "tr": {
+      "title": "Algolia",
+      "description": "Algolia'daki dizinler, arama, kurallar, eş anlamlılar, analizler ve A/B testleri. Algolia hesabınızla giriş yaparsınız. Önce sunucuyu Algolia panelinde açın: Generative AI, MCP Servers, Productivity. Sunucu yalnızca okur."
+    },
+    "bn": {
+      "title": "Algolia",
+      "description": "Algolia-র ইনডেক্স, সার্চ, নিয়ম, সমার্থক শব্দ, অ্যানালিটিক্স ও A/B টেস্ট। আপনি নিজের Algolia অ্যাকাউন্ট দিয়ে সাইন ইন করেন। আগে Algolia ড্যাশবোর্ডে সার্ভার চালু করুন: Generative AI, MCP Servers, Productivity। সার্ভারটি শুধু পড়ে।"
+    },
+    "hi": {
+      "title": "Algolia",
+      "description": "Algolia में इंडेक्स, सर्च, नियम, समानार्थी शब्द, एनालिटिक्स और A/B टेस्ट। आप अपने Algolia अकाउंट से साइन इन करते हैं। पहले Algolia डैशबोर्ड में सर्वर चालू करें: Generative AI, MCP Servers, Productivity। सर्वर सिर्फ़ पढ़ता है।"
+    },
+    "id": {
+      "title": "Algolia",
+      "description": "Indeks, pencarian, aturan, sinonim, analitik, dan uji A/B di Algolia. Anda masuk dengan akun Algolia Anda. Aktifkan dulu server di dasbor Algolia: Generative AI, MCP Servers, Productivity. Servernya hanya membaca."
+    },
+    "tl": {
+      "title": "Algolia",
+      "description": "Mga index, paghahanap, rule, synonym, analytics at A/B test sa Algolia. Magsa-sign in ka gamit ang iyong Algolia account. I-on muna ang server sa Algolia dashboard: Generative AI, MCP Servers, Productivity. Nagbabasa lang ang server."
+    },
+    "ur": {
+      "title": "Algolia",
+      "description": "Algolia میں انڈیکسز، سرچ، قواعد، مترادفات، اینالیٹکس اور A/B ٹیسٹس۔ آپ اپنے Algolia اکاؤنٹ سے سائن ان کرتے ہیں۔ پہلے Algolia ڈیش بورڈ میں سرور آن کریں: Generative AI، MCP Servers، Productivity۔ سرور صرف پڑھتا ہے۔"
+    },
+    "vi": {
+      "title": "Algolia",
+      "description": "Chỉ mục, tìm kiếm, quy tắc, từ đồng nghĩa, phân tích và thử nghiệm A/B trong Algolia. Bạn đăng nhập bằng tài khoản Algolia của mình. Trước tiên hãy bật máy chủ trong bảng điều khiển Algolia: Generative AI, MCP Servers, Productivity. Máy chủ chỉ đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "algolia",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.algolia.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "algolia_discover_tools",
+        "algolia_describe_tool",
+        "algolia_call_read_tool"
+      ]
+    },
+    "outside": true,
+    "note": "Начни с algolia_discover_tools. Поисковые запросы засчитываются в использование плана Algolia.",
+    "scopes": [
+      "public"
+    ],
+    "locales": {
+      "en": {
+        "note": "Start with algolia_discover_tools. Search requests count toward the Algolia plan’s usage."
+      },
+      "de": {
+        "note": "Beginne mit algolia_discover_tools. Suchanfragen zählen zur Nutzung des Algolia-Tarifs."
+      },
+      "es": {
+        "note": "Empieza con algolia_discover_tools. Las solicitudes de búsqueda cuentan para el uso del plan de Algolia."
+      },
+      "fr": {
+        "note": "Commence par algolia_discover_tools. Les requêtes de recherche comptent dans l’utilisation du forfait Algolia."
+      },
+      "pt": {
+        "note": "Comece com algolia_discover_tools. As buscas contam no uso do plano do Algolia."
+      },
+      "uk": {
+        "note": "Почни з algolia_discover_tools. Пошукові запити рахуються у використання тарифу Algolia."
+      },
+      "tr": {
+        "note": "algolia_discover_tools ile başla. Arama istekleri Algolia planının kullanımına sayılır."
+      },
+      "bn": {
+        "note": "algolia_discover_tools দিয়ে শুরু করো। সার্চ রিকোয়েস্ট Algolia প্ল্যানের ব্যবহারে গোনা হয়।"
+      },
+      "hi": {
+        "note": "algolia_discover_tools से शुरू करो। सर्च रिक्वेस्ट Algolia प्लान के इस्तेमाल में गिनी जाती हैं।"
+      },
+      "id": {
+        "note": "Mulai dengan algolia_discover_tools. Permintaan pencarian dihitung dalam pemakaian paket Algolia."
+      },
+      "tl": {
+        "note": "Magsimula sa algolia_discover_tools. Ibinibilang ang mga search request sa paggamit ng Algolia plan."
+      },
+      "ur": {
+        "note": "algolia_discover_tools سے شروع کرو۔ سرچ ریکویسٹس Algolia پلان کے استعمال میں گنی جاتی ہیں۔"
+      },
+      "vi": {
+        "note": "Hãy bắt đầu với algolia_discover_tools. Các yêu cầu tìm kiếm được tính vào mức sử dụng của gói Algolia."
+      }
+    },
+    "icon": {
+      "path": "M12 0C5.445 0 .103 5.285.01 11.817c-.097 6.634 5.285 12.131 11.92 12.17a11.91 11.91 0 0 0 5.775-1.443.281.281 0 0 0 .052-.457l-1.122-.994a.79.79 0 0 0-.833-.14 9.693 9.693 0 0 1-3.923.77c-5.36-.067-9.692-4.527-9.607-9.888.084-5.293 4.417-9.573 9.73-9.573h9.73v17.296l-5.522-4.907a.407.407 0 0 0-.596.063 4.52 4.52 0 0 1-3.934 1.793 4.538 4.538 0 0 1-4.192-4.168 4.53 4.53 0 0 1 4.512-4.872 4.532 4.532 0 0 1 4.509 4.126c.018.205.11.397.265.533l1.438 1.275a.28.28 0 0 0 .462-.158 6.82 6.82 0 0 0 .099-1.725c-.232-3.376-2.966-6.092-6.345-6.3-3.873-.24-7.11 2.79-7.214 6.588-.1 3.7 2.933 6.892 6.634 6.974a6.75 6.75 0 0 0 4.136-1.294l7.212 6.394a.48.48 0 0 0 .797-.36V.456A.456.456 0 0 0 23.54 0Z",
+      "light": "#003DFF",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}
