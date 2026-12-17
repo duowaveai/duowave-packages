@@ -4,6 +4,7 @@
   "id": "p-639ff362fdaa",
   "version": "1.0.0",
   "api": "^1",
+  "minGateway": "0.38.0",
   "title": "DigitalOcean Docs",
   "description": "Поиск по документации DigitalOcean: руководства, быстрый старт и разбор ошибок. Работает без входа.",
   "languages": [

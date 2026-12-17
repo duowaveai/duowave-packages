@@ -66,8 +66,10 @@ jobs:
           # catalog.json, and reach.json beside it («где что работает»): a gateway with the catalog's keys takes
           # reach.json only with reach.json.minisig that holds, as it does the feed. packs/index.json: the speech
           # language packs (site/packs, written by the gateway's scripts/packs/bundle-language.mjs); a gateway takes a
-          # pack only when this index's signature holds and the pack's sha256 is the one it names.
-          for file in dist/catalog.json dist/reach.json dist/packs/index.json; do
+          # pack only when this index's signature holds and the pack's sha256 is the one it names. catalog/index.json:
+          # the catalog in pages (the gateway's docs/plans/catalog-pages.md), each page and its texts by language named
+          # by sha256 in this index, so it is the one file of them signed.
+          for file in dist/catalog.json dist/catalog/index.json dist/reach.json dist/packs/index.json; do
             [ -f "$file" ] || continue
             printf '%s\n' "$PACKAGES_KEY_PASSWORD" | minisign -S -s "$key" -m "$file" \
               -x "$file.minisig" -t "duowave catalog $(date -u +%Y-%m-%dT%H:%M:%SZ)"
@@ -80,7 +82,7 @@ jobs:
         run: |
           keys=$(tr -d '\r' < packages.pub | grep -v -e '^untrusted comment:' -e '^[[:space:]]*$' || true)
           [ -n "$keys" ] || { echo "::error::packages.pub has no key"; exit 1; }
-          for file in dist/catalog.json dist/reach.json dist/packs/index.json; do
+          for file in dist/catalog.json dist/catalog/index.json dist/reach.json dist/packs/index.json; do
             [ -f "$file" ] || continue
             signed=
             for key in $keys; do

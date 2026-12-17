@@ -4,6 +4,7 @@
   "id": "p-f2e32e22e339",
   "version": "1.0.0",
   "api": "^1",
+  "minGateway": "0.38.0",
   "title": "DigitalOcean App Platform",
   "description": "Приложения App Platform в DigitalOcean: список, состояние развёртываний и логи. Вход вашим аккаунтом DigitalOcean. Дроплеты, базы и Kubernetes подключаются своими карточками DigitalOcean. Сначала агенту доступно только чтение.",
   "languages": [

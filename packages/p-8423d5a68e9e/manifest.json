@@ -4,6 +4,7 @@
   "id": "p-8423d5a68e9e",
   "version": "1.0.0",
   "api": "^1",
+  "minGateway": "0.38.0",
   "title": "DigitalOcean Droplets",
   "description": "Дроплеты, образы и снимки в DigitalOcean: список, состояние, размеры. Вход вашим аккаунтом DigitalOcean. Сначала агенту доступно только чтение.",
   "languages": [

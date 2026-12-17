@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://duowave.app/packages/schemas/catalog-texts.schema.json",
+  "title": "The DuoWave catalog in pages: one language's texts of one page (catalog/texts/<code>/<sha256>.json)",
+  "description": "For each package of the page that has this language: `texts` is what catalog.json gives as its `locales[code]` (title, description, downloads), `connection` what its connection card gives as `locales[code]`. A gateway puts them back where they were.",
+  "type": "object",
+  "required": ["format", "language", "packages"],
+  "properties": {
+    "format": { "const": 2 },
+    "language": { "type": "string", "pattern": "^[a-z]{2,3}$" },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "version"],
+        "properties": {
+          "id": { "type": "string" },
+          "version": { "type": "string" },
+          "texts": { "type": "object" },
+          "connection": { "type": "object" }
+        }
+      }
+    }
+  }
+}

@@ -4,6 +4,7 @@
   "id": "p-d3d36f640378",
   "version": "1.0.0",
   "api": "^1",
+  "minGateway": "0.38.0",
   "title": "DigitalOcean Databases",
   "description": "Управляемые базы DigitalOcean: кластеры, резервные копии, настройки и правила доступа. Вход вашим аккаунтом DigitalOcean. Сначала агенту доступно только чтение.",
   "languages": [

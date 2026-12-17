@@ -4,6 +4,7 @@
   "id": "p-65afaca8c6b2",
   "version": "1.0.0",
   "api": "^1",
+  "minGateway": "0.38.0",
   "title": "Shortcut",
   "description": "Истории, эпики, итерации, цели, документы и команды в Shortcut. Вход вашим аккаунтом Shortcut. Сначала агенту доступно только чтение.",
   "languages": [

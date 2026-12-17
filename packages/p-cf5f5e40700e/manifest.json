@@ -4,6 +4,7 @@
   "id": "p-cf5f5e40700e",
   "version": "1.0.0",
   "api": "^1",
+  "minGateway": "0.38.0",
   "title": "PlanetScale",
   "description": "Базы, ветки, схемы, запросы на развёртывание, резервные копии и подсказки Insights в PlanetScale. Вход вашим аккаунтом PlanetScale, при входе вы выбираете доступ к базам. Бесплатного плана у PlanetScale нет. Агенту доступно только чтение.",
   "languages": [

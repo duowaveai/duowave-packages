@@ -342,8 +342,22 @@ dist/
   packages/<id>-<version>-<платформа>.vgp   у приложения со сборками — архив под каждую платформу
   previews/<id>/<version>/image.webp картинка для галереи (папка по версии: новая версия — новый адрес)
   previews/<id>/<version>/1.opus …   фразы, если есть
+  catalog/index.json                 the catalog in pages, for gateways from 0.38.0 (below)
+  catalog/pages/<sha256>.json        packages with their own language's texts
+  catalog/texts/<code>/<sha256>.json one language's texts of one page
   index.html, site.css, site.js      страница каталога
 ```
+
+**The catalog in pages** (the gateway's `docs/plans/catalog-pages.md`). A gateway reads at most 1 MiB of a feed, and
+every package carries its texts in all languages, so one `catalog.json` stops fitting. Gateways from 0.38.0
+(`PAGES_GATEWAY` in `tools/check.mjs`) read `catalog/index.json` first: it names the pages and each page's texts by
+language with their sha256 (schemas `catalog-index`, `catalog-page`, `catalog-texts`), and CI signs it as it signs
+`catalog.json`. A gateway downloads every page and only the languages its home holds, and takes a file only when its
+hash is the one the signed index names. A file's name is its hash, so a publish that adds a package changes the index
+and the last page with its texts, nothing else. `catalog.json` stays for the gateways before 0.38.0 with the packages
+whose `minGateway` is below it, and the build fails when it passes 1 MiB: give a new package `minGateway` 0.38.0 in
+its manifest, and it goes only to the pages. The build prints each file's size against its limit. The page of the
+site reads the pages too.
 
 В ленте у каждого пакета — `sha256` и `size` архива (шлюз сверяет их до распаковки), `needs` — модели, под которые
 у персонажа есть снимки (`optional: true`: без них он говорит запасным голосом), `minGateway` — с какой версии шлюза

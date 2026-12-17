@@ -38,6 +38,7 @@ import {
   SIGNED_KINDS,
   CODE_LIMITS,
   CONNECTIONS_GATEWAY,
+  PAGES_GATEWAY,
   checkLinks,
   checkPackage,
   codeMinGateway,
@@ -187,6 +188,17 @@ function readReach(ids) {
   }
   return data;
 }
+
+/** The most a gateway reads of a feed, as MAX_FEED in its plugins/catalog.rs. */
+const MAX_FEED = 1024 * 1024;
+/** The catalog in pages (docs/plans/catalog-pages.md of the gateway), as plugins/catalog_pages.rs reads it. */
+const PAGES_FORMAT = 2;
+/** The most a gateway reads of the index, of a page and of a page's texts in one language, and how many pages. */
+const MAX_INDEX = 256 * 1024;
+const MAX_PAGE = 1024 * 1024;
+const MAX_PAGES = 64;
+/** A page is filled up to this, half of what a gateway reads: room for a package that grows. */
+const PAGE_TARGET = 512 * 1024;
 
 function fail(message) {
   console.error(`✗ ${message}`);
@@ -588,16 +600,27 @@ function main() {
 
   // Пакеты чужих лент, которые мы посмотрели и рекомендуем (feed.config.json `recommends`): шлюз читает их только у
   // главной ленты и метит пакет, только если хеш его архива тот же.
+  // catalog.json is for the gateways before PAGES_GATEWAY: a package that needs a newer one is only in the pages.
+  const older = packages.filter((p) => p.hidden || !p.minGateway || compareSemver(p.minGateway, PAGES_GATEWAY) < 0);
   const catalog = {
     format: FORMAT,
     updatedAt: updatedAt(args.src),
-    packages,
+    packages: older,
     ...(feeds.length ? { feeds } : {}),
     ...(config.recommends.length ? { recommends: config.recommends } : {}),
     // Коронные фразы персонажей (phrases.json): шлюз новее 0.13.0 говорит их изредка, старые поле пропускают.
     ...(phraseCount ? { phrases } : {}),
   };
-  writeFileSync(join(out, 'catalog.json'), pretty(catalog) + '\n');
+  // A gateway reads a feed of at most 1 MiB (MAX_FEED in the gateway's crates/duowave-apps/src/plugins/catalog.rs).
+  // A bigger catalog.json is refused whole by every installed app: it keeps its copy before and gets nothing new.
+  const catalogText = pretty(catalog) + '\n';
+  const catalogBytes = Buffer.byteLength(catalogText);
+  if (catalogBytes > MAX_FEED) {
+    fail(`catalog.json is ${Math.ceil(catalogBytes / 1024)} KB, over the ${MAX_FEED / 1024} KB a gateway takes (MAX_FEED): every installed app would refuse the whole catalog`);
+  }
+  writeFileSync(join(out, 'catalog.json'), catalogText);
+  const { packages: _older, format: _format, ...head } = catalog;
+  const paged = writePages(join(out, 'catalog'), packages, head);
   if (reach) {
     const { apps: _apps, ...shared } = reach;
     writeFileSync(join(out, 'reach.json'), pretty(shared) + '\n');
@@ -658,11 +681,99 @@ function main() {
   if (packages.some((p) => !p.hidden) && !packages.some((p) => p.addedAt)) {
     console.log('  addedAt не записан: нет всей истории git (CI — fetch-depth: 0) — ряд «Новое» в MagicPlace будет пуст');
   }
+  const share = catalogBytes / MAX_FEED;
+  const close = share > 0.9 ? `, close to the limit: give new packages minGateway ${PAGES_GATEWAY}, so they go only to the pages` : '';
+  const left = packages.length - older.length;
+  const pagesOnly = left ? `, ${left} only in the pages (minGateway ${PAGES_GATEWAY} or newer)` : '';
+  console.log(`  catalog.json for gateways before ${PAGES_GATEWAY}: ${older.filter((p) => !p.hidden).length} packages${pagesOnly}, ${Math.ceil(catalogBytes / 1024)} KB of the ${MAX_FEED / 1024} KB they take${close}`);
+  console.log(`  catalog/index.json: ${paged.pages.length} of ${MAX_PAGES} pages, ${Math.ceil(paged.indexBytes / 1024)} KB of ${MAX_INDEX / 1024} KB`);
+  for (const [n, page] of paged.pages.entries()) {
+    const texts = Object.values(page.texts).map((file) => file.size);
+    const most = texts.length ? `, texts in ${texts.length} languages up to ${Math.ceil(Math.max(...texts) / 1024)} KB` : '';
+    console.log(`    page ${n + 1}: ${page.count} packages, ${Math.ceil(page.size / 1024)} KB of ${MAX_PAGE / 1024} KB${most}`);
+  }
   console.log(`  catalog.json, сайт: ${site.length ? site.map((s) => s.split(sep).pop()).join(', ') : 'нет'}`);
   for (const feed of feeds) console.log(`  дополнительная лента: ${feed.url} — ${feed.title ?? feed.publisher}${feed.verified ? ', проверенная' : ''}`);
 }
 
 main();
+
+/**
+ * The catalog in pages (docs/plans/catalog-pages.md of the gateway), into `dir` (dist/catalog):
+ *
+ *   index.json                   format 2: the feed's own fields (updatedAt, feeds, recommends, phrases) and `pages`,
+ *                                each page and its texts by language with their sha256. The one file CI signs.
+ *   pages/<sha256>.json          {format, packages}: every package as in catalog.json, without its other languages.
+ *   texts/<code>/<sha256>.json   {format, language, packages: [{id, version, texts, connection}]}: one language's texts
+ *                                of one page, `texts` its `locales[code]` and `connection` its card's `locales[code]`.
+ *
+ * A gateway downloads every page and only the languages its home holds, and takes a file only when its hash is the one
+ * the signed index names. A file's name is its hash, so a file never changes under its name: a publish that adds a
+ * package changes the index and the last page with its texts, and a gateway downloads only those. Pages are filled in
+ * `addedAt` order, then by id, so a new package lands on the last one. Relative addresses in a package (archives,
+ * previews) stay relative to catalog.json, as in catalog.json.
+ */
+function writePages(dir, packages, head) {
+  const order = [...packages].sort((a, b) => (a.addedAt ?? '').localeCompare(b.addedAt ?? '') || a.id.localeCompare(b.id));
+  const split = order.map((p) => {
+    const { locales, ...entry } = p;
+    const languages = {};
+    const texts = (code) => (languages[code] ??= { id: p.id, version: p.version });
+    for (const [code, given] of Object.entries(locales ?? {})) texts(code).texts = given;
+    if (p.connection?.locales) {
+      const { locales: cardLocales, ...card } = p.connection;
+      entry.connection = card;
+      for (const [code, given] of Object.entries(cardLocales)) texts(code).connection = given;
+    }
+    for (const code of Object.keys(languages)) {
+      // A language's code names a folder: two or three small letters, as the manifests' `locales` are checked.
+      if (!/^[a-z]{2,3}$/.test(code)) fail(`${p.id}: the language ${JSON.stringify(code)} is not a code of two or three small letters`);
+    }
+    return { entry, languages };
+  });
+
+  const pageText = (items) => JSON.stringify({ format: PAGES_FORMAT, packages: items.map((item) => item.entry) });
+  const groups = [];
+  let current = [];
+  for (const item of split) {
+    if (current.length && Buffer.byteLength(pageText([...current, item])) > PAGE_TARGET) {
+      groups.push(current);
+      current = [];
+    }
+    current.push(item);
+  }
+  if (current.length || !groups.length) groups.push(current);
+  if (groups.length > MAX_PAGES) fail(`catalog/index.json: ${groups.length} pages, over the ${MAX_PAGES} a gateway takes`);
+
+  const put = (folder, text) => {
+    const bytes = Buffer.from(text);
+    const sha256 = createHash('sha256').update(bytes).digest('hex');
+    if (bytes.length > MAX_PAGE) {
+      fail(`catalog/${folder}/${sha256}.json is ${Math.ceil(bytes.length / 1024)} KB, over the ${MAX_PAGE / 1024} KB a gateway takes of a page`);
+    }
+    mkdirSync(join(dir, folder), { recursive: true });
+    writeFileSync(join(dir, folder, `${sha256}.json`), bytes);
+    return { url: `${folder}/${sha256}.json`, sha256, size: bytes.length };
+  };
+  const pages = groups.map((items) => {
+    const page = put('pages', pageText(items));
+    const codes = [...new Set(items.flatMap((item) => Object.keys(item.languages)))].sort();
+    const texts = {};
+    for (const code of codes) {
+      const list = items.filter((item) => item.languages[code]).map((item) => item.languages[code]);
+      texts[code] = put(`texts/${code}`, JSON.stringify({ format: PAGES_FORMAT, language: code, packages: list }));
+    }
+    return { ...page, count: items.length, texts };
+  });
+
+  const indexText = pretty({ format: PAGES_FORMAT, ...head, pages }) + '\n';
+  const indexBytes = Buffer.byteLength(indexText);
+  if (indexBytes > MAX_INDEX) {
+    fail(`catalog/index.json is ${Math.ceil(indexBytes / 1024)} KB, over the ${MAX_INDEX / 1024} KB a gateway takes`);
+  }
+  writeFileSync(join(dir, 'index.json'), indexText);
+  return { pages, indexBytes };
+}
 
 /**
  * Из переводов манифеста — то, что нужно каталогу: название и описание на каждом языке и названия загрузок

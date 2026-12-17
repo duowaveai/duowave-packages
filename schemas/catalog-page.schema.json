@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://duowave.app/packages/schemas/catalog-page.schema.json",
+  "title": "The DuoWave catalog in pages: a page (catalog/pages/<sha256>.json)",
+  "description": "Packages as in catalog.json, each with its own language's texts only: no `locales`, and a connection card without its `locales`. The other languages are in the page's texts files. A package's addresses (archives, previews) stay relative to catalog.json.",
+  "type": "object",
+  "required": ["format", "packages"],
+  "properties": {
+    "format": { "const": 2 },
+    "packages": { "$ref": "catalog.schema.json#/properties/packages" }
+  }
+}

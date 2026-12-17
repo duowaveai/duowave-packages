@@ -160,6 +160,12 @@ const CONNECTION_KEYS = [
 const CONNECTION_BUILT_IN = ['microsoft365'];
 /** С какой версии шлюз читает карточки подключений и наборы из ленты: старые пропускают такие пакеты. */
 export const CONNECTIONS_GATEWAY = '0.37.0';
+/**
+ * The first gateway that reads the catalog in pages (catalog/index.json, docs/plans/catalog-pages.md of the gateway).
+ * A package whose minGateway is this or newer goes only to the pages: catalog.json keeps the rest for the gateways
+ * before it, under the 1 MiB they read.
+ */
+export const PAGES_GATEWAY = '0.38.0';
 /** Пределы набора (sets/mod.rs): приложений, разделов «Работает с» (раздел один раз), карточек в разделе, скиллов, слов `~~`, своих серверов. */
 export const SET_LIMITS = { apps: 16, worksWith: 14, cards: 16, skills: 64, connectors: 32, servers: 24 };
 /**

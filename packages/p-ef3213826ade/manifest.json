@@ -4,6 +4,7 @@
   "id": "p-ef3213826ade",
   "version": "1.0.0",
   "api": "^1",
+  "minGateway": "0.38.0",
   "title": "AWS Knowledge",
   "description": "Поиск по документации AWS: руководства, справка по API, доступность сервисов по регионам. Работает без входа.",
   "languages": [

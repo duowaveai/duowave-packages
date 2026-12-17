@@ -4,6 +4,7 @@
   "id": "p-9e66327e9d01",
   "version": "1.0.0",
   "api": "^1",
+  "minGateway": "0.38.0",
   "title": "Prisma",
   "description": "Базы Prisma Postgres, проекты, ветки, резервные копии и развёртывания Prisma Compute. Вход вашим аккаунтом Prisma. Сначала агенту доступно только чтение.",
   "languages": [

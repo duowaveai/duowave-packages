@@ -4,6 +4,8 @@
 
 (function () {
   const CATALOG = 'catalog.json';
+  // The catalog in pages (docs/plans/catalog-pages.md of the gateway): catalog.json keeps only what older gateways take.
+  const INDEX = 'catalog/index.json';
   const STORAGE_KEY = 'duowave.gatewayAddress';
   const DEFAULT_ADDRESS = 'http://localhost';
 
@@ -510,14 +512,42 @@
     status.textContent = 'Загружаю каталог…';
     const url = new URL(CATALOG, window.location.href);
     try {
-      const response = await fetch(url, { cache: 'no-cache' });
-      if (!response.ok) throw new Error(`сервер ответил ${response.status}`);
-      const catalog = await response.json();
-      if (!catalog || catalog.format !== 1) throw new Error('формат ленты не тот, что понимает эта страница');
+      const catalog = (await paged(url)) ?? (await whole(url));
       render(catalog, url.href);
     } catch (error) {
       showError(error && error.message ? error.message : 'нет связи');
     }
+  }
+
+  /** catalog.json as it is: the site before pages, or one built without them. */
+  async function whole(url) {
+    const response = await fetch(url, { cache: 'no-cache' });
+    if (!response.ok) throw new Error(`сервер ответил ${response.status}`);
+    const catalog = await response.json();
+    if (!catalog || catalog.format !== 1) throw new Error('формат ленты не тот, что понимает эта страница');
+    return catalog;
+  }
+
+  /**
+   * Every package from the pages, in the shape of catalog.json. A page carries each package's own language, Russian
+   * for ours, so the page needs no texts files. A package's addresses stay relative to catalog.json. None: no pages.
+   */
+  async function paged(url) {
+    const index = new URL(INDEX, url);
+    const response = await fetch(index, { cache: 'no-cache' }).catch(() => null);
+    if (!response || !response.ok) return null;
+    const head = await response.json().catch(() => null);
+    if (!head || head.format !== 2 || !Array.isArray(head.pages)) return null;
+    const pages = await Promise.all(
+      head.pages.map(async (page) => {
+        // Named by its hash: a page never changes under its name, so the browser's copy is good.
+        const answer = await fetch(new URL(page.url, index));
+        if (!answer.ok) throw new Error(`страница каталога: сервер ответил ${answer.status}`);
+        return answer.json();
+      }),
+    );
+    const { pages: _pages, ...rest } = head;
+    return { ...rest, format: 1, packages: pages.flatMap((page) => (Array.isArray(page.packages) ? page.packages : [])) };
   }
 
   wireGatewayDialog();

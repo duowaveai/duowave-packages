@@ -4,6 +4,7 @@
   "id": "p-2831fed296f2",
   "version": "1.0.0",
   "api": "^1",
+  "minGateway": "0.38.0",
   "title": "Cloudflare Docs",
   "description": "Поиск по документации Cloudflare: Workers, Pages, DNS, R2 и другие продукты. Работает без входа.",
   "languages": [

@@ -4,6 +4,7 @@
   "id": "p-9397efef50d8",
   "version": "1.0.0",
   "api": "^1",
+  "minGateway": "0.38.0",
   "title": "DigitalOcean Kubernetes",
   "description": "Кластеры Kubernetes в DigitalOcean: состояние, пулы узлов и настройки. Вход вашим аккаунтом DigitalOcean. Сначала агенту доступно только чтение.",
   "languages": [
