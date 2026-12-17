@@ -186,6 +186,9 @@ const SET_REFUSED_FOLDERS = ['hooks', 'agents', 'scripts'];
  *   в MagicPlace, каталоге персонажей и голосом его не видно, пока администратор не включил скрытую возможность
  *   разработчика «Показывать скрытые пакеты»; поставленный остаётся на виду. В catalog.json — `unlisted: true`. Старые
  *   шлюзы поле пропускают и показывают пакет как обычно. Не `hidden`: тот убирает пакет у всех.
+ * - `hideInApp` — id пакетов, которых нет в приложении на телефоне (шлюз новее 0.37.3, docs/plans/mobile-app.md шлюза):
+ *   хаб не показывает их приложению ни в каталоге, ни среди поставленных, ни в «Подключениях» и не ставит оттуда. Пульт
+ *   видит их как обычно. В catalog.json — `hideInApp: true`. Старые шлюзы поле пропускают.
  * - `recommended` — id пакетов, которые мы рекомендуем (MagicPlace шлюза 0.9.0: ряд «Рекомендуем» и шаг первого
  *   запуска). Рекомендует каталог, а не автор пакета: в манифесте такого поля нет. В catalog.json — `recommended: true`.
  * - `recommends` — пакеты чужих лент, которые мы посмотрели и рекомендуем: `[{ feed, id, sha256 }]` — адрес той ленты,
@@ -199,7 +202,7 @@ const SET_REFUSED_FOLDERS = ['hooks', 'agents', 'scripts'];
  */
 export function feedConfig() {
   const file = join(ROOT, 'feed.config.json');
-  if (!existsSync(file)) return { own: false, pinnedCode: false, hidden: [], unlisted: [], recommended: [], recommends: [] };
+  if (!existsSync(file)) return { own: false, pinnedCode: false, hidden: [], unlisted: [], hideInApp: [], recommended: [], recommends: [] };
   let value;
   try {
     value = JSON.parse(readFileSync(file, 'utf8'));
@@ -231,8 +234,22 @@ export function feedConfig() {
     const twice = unlisted.filter((id) => list.includes(id));
     if (twice.length) throw new Error(`feed.config.json: ${twice.join(', ')} — и в unlisted, и в ${name}`);
   }
+  const hideInApp = value.hideInApp ?? [];
+  if (!Array.isArray(hideInApp) || hideInApp.some((id) => !isPackageId(id))) {
+    throw new Error('feed.config.json: hideInApp — список id пакетов');
+  }
+  const hiddenToo = hideInApp.filter((id) => hidden.includes(id));
+  if (hiddenToo.length) throw new Error(`feed.config.json: ${hiddenToo.join(', ')} — и в hidden, и в hideInApp: hidden и так убирает пакет у всех`);
   const recommends = pinnedRecommendations(value.recommends ?? [], own);
-  return { own, pinnedCode, hidden: [...new Set(hidden)], unlisted: [...new Set(unlisted)], recommended: [...new Set(recommended)], recommends };
+  return {
+    own,
+    pinnedCode,
+    hidden: [...new Set(hidden)],
+    unlisted: [...new Set(unlisted)],
+    hideInApp: [...new Set(hideInApp)],
+    recommended: [...new Set(recommended)],
+    recommends,
+  };
 }
 
 /** Сколько пакетов чужих лент каталог может рекомендовать: столько же читает шлюз. */

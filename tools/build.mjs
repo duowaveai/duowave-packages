@@ -395,6 +395,8 @@ function main() {
   const phraseCount = Object.values(phrases).flatMap((byCharacter) => Object.values(byCharacter)).reduce((n, c) => n + c.lines.length, 0);
   const unknownUnlisted = config.unlisted.filter((id) => !results.some((r) => r.manifest.id === id));
   if (unknownUnlisted.length) fail(`feed.config.json: unlisted — нет таких пакетов: ${unknownUnlisted.join(', ')}`);
+  const unknownInApp = config.hideInApp.filter((id) => !results.some((r) => r.manifest.id === id));
+  if (unknownInApp.length) fail(`feed.config.json: hideInApp — нет таких пакетов: ${unknownInApp.join(', ')}`);
   const unknownRecommended = config.recommended.filter((id) => !results.some((r) => r.manifest.id === id));
   if (unknownRecommended.length) fail(`feed.config.json: recommended — нет таких пакетов: ${unknownRecommended.join(', ')}`);
 
@@ -423,10 +425,11 @@ function main() {
     const extra = feeds.length ? `, ${plural(feeds.length, ['дополнительная лента', 'дополнительные ленты', 'дополнительных лент'])}` : '';
     const hidden = config.hidden.length ? `, скрыто: ${config.hidden.join(', ')}` : '';
     const unlisted = config.unlisted.length ? `, скрыты от списков: ${config.unlisted.join(', ')}` : '';
+    const inApp = config.hideInApp.length ? `, нет в приложении на телефоне: ${config.hideInApp.join(', ')}` : '';
     const recommended = config.recommended.length ? `, рекомендуем: ${config.recommended.join(', ')}` : '';
     const pinned = config.recommends.length ? `, из чужих лент: ${config.recommends.map((pin) => pin.id).join(', ')}` : '';
     const said = phraseCount ? `, коронных фраз: ${phraseCount}` : '';
-    console.log(`Проверка пройдена: ${plural(results.length, ['пакет', 'пакета', 'пакетов'])}${extra}${hidden}${unlisted}${recommended}${pinned}${said}.`);
+    console.log(`Проверка пройдена: ${plural(results.length, ['пакет', 'пакета', 'пакетов'])}${extra}${hidden}${unlisted}${inApp}${recommended}${pinned}${said}.`);
     tellSkipped();
     return;
   }
@@ -560,6 +563,8 @@ function main() {
       ...(config.recommended.includes(m.id) ? { recommended: true } : {}),
       // Скрытый лентой (шлюз новее 0.11.1; старые поле пропускают): виден со скрытой возможностью разработчика.
       ...(config.unlisted.includes(m.id) ? { unlisted: true } : {}),
+      // Нет в приложении на телефоне (шлюз новее 0.37.3; старые поле пропускают): хаб не показывает и не ставит его там.
+      ...(config.hideInApp.includes(m.id) ? { hideInApp: true } : {}),
       ...(addedAt ? { addedAt } : {}),
       ...(downloads.length ? { downloads } : {}),
       // Пакеты-пара (шлюз 0.15.0; старые поле пропускают): поставили один — пульт предлагает другой. И сколько места
