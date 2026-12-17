@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Поддержка клиентов: ответ в чате</title>
+  <!-- Drawn for DuoWave (CC0): a question in a chat bubble and the answer under it. Dark tile as the panel's icons. -->
+  <rect width="512" height="512" fill="#2B2C31"/>
+  <path d="M 140 112 L 372 112 Q 404 112 404 144 L 404 248 Q 404 280 372 280 L 228 280 L 172 326 L 176 280 L 140 280 Q 108 280 108 248 L 108 144 Q 108 112 140 112 Z" fill="#B49CFF"/>
+  <circle cx="190" cy="196" r="20" fill="#2B2C31"/>
+  <circle cx="256" cy="196" r="20" fill="#2B2C31"/>
+  <circle cx="322" cy="196" r="20" fill="#2B2C31"/>
+  <rect x="196" y="330" width="208" height="64" rx="32" fill="#6B5A9E"/>
+</svg>

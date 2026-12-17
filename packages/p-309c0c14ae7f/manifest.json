@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-309c0c14ae7f",
+  "version": "1.2.1",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Разработка",
+  "description": "Стендапы, ревью кода, решения по архитектуре, разбор сбоев и техническая документация. Работает с GitHub, трекером задач и чатом команды или сам по себе. Скиллы Anthropic для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Engineering",
+      "description": "Standups, code review, architecture decisions, incident response and technical documentation. Works with GitHub, your issue tracker and team chat, or on its own."
+    },
+    "de": {
+      "title": "Entwicklung",
+      "description": "Standups, Code-Reviews, Architekturentscheidungen, Störungsanalyse und technische Dokumentation. Arbeitet mit GitHub, Ihrem Issue-Tracker und dem Team-Chat oder für sich allein."
+    },
+    "es": {
+      "title": "Ingeniería",
+      "description": "Reuniones diarias, revisión de código, decisiones de arquitectura, respuesta a incidentes y documentación técnica. Funciona con GitHub, tu gestor de tareas y el chat del equipo, o por su cuenta."
+    },
+    "fr": {
+      "title": "Ingénierie",
+      "description": "Points quotidiens, revue de code, décisions d’architecture, gestion des incidents et documentation technique. Fonctionne avec GitHub, votre outil de suivi et le chat de l’équipe, ou seul."
+    },
+    "pt": {
+      "title": "Engenharia",
+      "description": "Reuniões diárias, revisão de código, decisões de arquitetura, resposta a incidentes e documentação técnica. Funciona com o GitHub, o seu gestor de tarefas e o chat da equipa, ou sozinho."
+    },
+    "uk": {
+      "title": "Розробка",
+      "description": "Стендапи, рев’ю коду, рішення щодо архітектури, розбір збоїв і технічна документація. Працює з GitHub, трекером задач і чатом команди або сам по собі."
+    },
+    "tr": {
+      "title": "Yazılım geliştirme",
+      "description": "Günlük toplantılar, kod incelemesi, mimari kararlar, olay müdahalesi ve teknik belgeler. GitHub, iş takip aracınız ve ekip sohbetiyle ya da tek başına çalışır."
+    },
+    "bn": {
+      "title": "ইঞ্জিনিয়ারিং",
+      "description": "স্ট্যান্ডআপ, কোড রিভিউ, আর্কিটেকচারের সিদ্ধান্ত, বিভ্রাটের মোকাবিলা আর প্রযুক্তিগত ডকুমেন্টেশন। GitHub, কাজের ট্র্যাকার আর দলের চ্যাটের সঙ্গে বা একাই কাজ করে।"
+    },
+    "hi": {
+      "title": "इंजीनियरिंग",
+      "description": "स्टैंडअप, कोड रिव्यू, आर्किटेक्चर के फ़ैसले, गड़बड़ियों से निपटना और तकनीकी दस्तावेज़। GitHub, काम के ट्रैकर और टीम चैट के साथ या अकेले काम करता है।"
+    },
+    "id": {
+      "title": "Engineering",
+      "description": "Standup, tinjauan kode, keputusan arsitektur, penanganan insiden, dan dokumentasi teknis. Bekerja dengan GitHub, pelacak tugas, dan chat tim, atau sendiri."
+    },
+    "tl": {
+      "title": "Engineering",
+      "description": "Mga standup, pagsusuri ng code, mga desisyon sa arkitektura, pagtugon sa insidente at teknikal na dokumentasyon. Gumagana kasama ng GitHub, ng issue tracker at ng chat ng team, o nang mag-isa."
+    },
+    "ur": {
+      "title": "انجینئرنگ",
+      "description": "اسٹینڈ اپ، کوڈ ریویو، آرکیٹیکچر کے فیصلے، خرابیوں سے نمٹنا اور تکنیکی دستاویزات۔ GitHub، کاموں کے ٹریکر اور ٹیم چیٹ کے ساتھ یا اکیلے کام کرتا ہے۔"
+    },
+    "vi": {
+      "title": "Kỹ thuật",
+      "description": "Họp đứng, review code, quyết định kiến trúc, xử lý sự cố và tài liệu kỹ thuật. Làm việc với GitHub, công cụ theo dõi việc và chat của nhóm, hoặc tự chạy riêng."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Anthropic"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "connectors": [
+      {
+        "category": "chat",
+        "placeholder": "~~chat"
+      },
+      {
+        "category": "code",
+        "placeholder": "~~source control"
+      },
+      {
+        "category": "tasks",
+        "placeholder": "~~project tracker"
+      },
+      {
+        "category": "notes",
+        "placeholder": "~~knowledge base"
+      },
+      {
+        "category": "code",
+        "placeholder": "~~monitoring"
+      },
+      {
+        "category": "code",
+        "placeholder": "~~incident management"
+      },
+      {
+        "category": "code",
+        "placeholder": "~~CI/CD"
+      }
+    ],
+    "skills": [
+      "architecture",
+      "code-review",
+      "debug",
+      "deploy-checklist",
+      "documentation",
+      "incident-response",
+      "standup",
+      "system-design",
+      "tech-debt",
+      "testing-strategy"
+    ],
+    "worksWith": [
+      {
+        "cards": [
+          "p-425becf4b6aa"
+        ],
+        "category": "chat"
+      },
+      {
+        "cards": [
+          "p-b6e1ac6a8226",
+          "p-71325cc22203",
+          "p-94990d3b374a"
+        ],
+        "category": "code"
+      },
+      {
+        "cards": [
+          "p-5fce898df8a8",
+          "p-aad291fb278a",
+          "p-2d5b61016f21"
+        ],
+        "category": "tasks"
+      },
+      {
+        "cards": [
+          "p-1619444c0c30"
+        ],
+        "category": "notes"
+      },
+      {
+        "cards": [
+          "p-192ff2419059"
+        ],
+        "category": "calendar"
+      },
+      {
+        "cards": [
+          "p-b82ed41cc757"
+        ],
+        "category": "mail"
+      }
+    ]
+  },
+  "imported": {
+    "commit": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+    "from": "github",
+    "path": "engineering",
+    "repo": "anthropics/knowledge-work-plugins"
+  }
+}

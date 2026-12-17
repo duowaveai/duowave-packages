@@ -170,7 +170,7 @@ forma, который пакет везёт собранным в WASM (`engine/
 из 15 моделей); тесты — `node tests/run.mjs`. План — `docs/plans/models-3d.md` в репозитории шлюза.
 
 Значок приложения, плагина, набора или карточки агента (`art/<id>.svg`: у Junie, Codex CLI, OpenCode, AirPlay и YouTube — знаки их владельцев из LobeHub Icons, MIT, и
-Simple Icons, CC0, на тёмной стеклянной плитке; у Factory Droid и четырёх наборов Anthropic — свои знаки; пути в SVG — с пробелами между числами,
+Simple Icons, CC0, на тёмной стеклянной плитке; у Factory Droid и девяти наборов Anthropic — свои знаки; пути в SVG — с пробелами между числами,
 иначе ImageMagick (MSVG) их не читает) — `"icon": "avatar.webp"` в манифесте: квадратная WebP или PNG в `assets/` (128–1024
 точек, до 256 КБ). Сборка кладёт её превью пакета (`preview.image`) — MagicPlace показывает её на карточке, а стол
 пульта — на ярлыке. Без значка — цветная плитка с первой буквой.
@@ -271,7 +271,7 @@ duowave set-from-plugin <папка плагина> <папка набора> --
   --repo anthropics/knowledge-work-plugins --path sales --commit <sha>
 ```
 
-Первые наборы: скиллы плагинов Anthropic из
+Наборы: скиллы плагинов Anthropic из
 [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins), Apache-2.0, коммит `f25a35d97b8f`.
 
 | id пакета | Набор | Скиллов | Работает с | Своих серверов |
@@ -280,6 +280,11 @@ duowave set-from-plugin <папка плагина> <папка набора> --
 | `p-50a170732939` | Управление продуктом | 9 | calendar, chat, search, design, mail, notes, meetings, tasks | 7 |
 | `p-9fc5ed6e2d2a` | Маркетинг | 8 | chat, design, notes, search, mail, calendar, sales | 7 |
 | `p-95b21e0b618c` | Продажи | 36 | sales, mail, calendar, chat, notes, meetings, search, tasks, files | 14 |
+| `p-309c0c14ae7f` | Разработка | 10 | chat, code, tasks, notes, calendar, mail | 0 |
+| `p-5642680b9e3d` | Поддержка клиентов | 5 | chat, mail, files, sales, notes, tasks, calendar | 0 |
+| `p-1b794cf663fe` | Дизайн | 7 | chat, design, notes, tasks, calendar, mail | 0 |
+| `p-9a2fbd37fe54` | Юристы | 9 | calendar, chat, files, sales, mail, tasks | 0 |
+| `p-9d7e2045b14d` | Кадры | 9 | calendar, chat, mail, notes, tasks | 0 |
 
 ## Голоса персонажей: `tools/design.py`
 

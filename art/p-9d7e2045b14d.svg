@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Кадры: люди</title>
+  <!-- Drawn for DuoWave (CC0): two people, one in front. Dark tile as the panel's icons. -->
+  <rect width="512" height="512" fill="#2B2C31"/>
+  <circle cx="320" cy="176" r="54" fill="#9C6238"/>
+  <path d="M 222 352 Q 230 256 320 256 Q 410 256 418 352 Z" fill="#9C6238"/>
+  <circle cx="210" cy="200" r="64" fill="#FFA463"/>
+  <path d="M 94 400 Q 102 288 210 288 Q 318 288 326 400 Z" fill="#FFA463"/>
+</svg>

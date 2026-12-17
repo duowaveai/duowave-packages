@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-9a2fbd37fe54",
+  "version": "1.3.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Юристы",
+  "description": "Разбор договоров и NDA, соответствие правилам и черновики юридических документов для юристов компании. Работает с Box, Egnyte и DocuSign. Скиллы Anthropic для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Legal",
+      "description": "Contract review, NDA triage, compliance work and legal drafts for in-house legal teams. Works with Box, Egnyte and DocuSign."
+    },
+    "de": {
+      "title": "Recht",
+      "description": "Vertragsprüfung, Vorsortierung von NDAs, Compliance und juristische Entwürfe für Rechtsabteilungen. Arbeitet mit Box, Egnyte und DocuSign."
+    },
+    "es": {
+      "title": "Legal",
+      "description": "Revisión de contratos, clasificación de NDA, cumplimiento normativo y borradores legales para equipos jurídicos internos. Funciona con Box, Egnyte y DocuSign."
+    },
+    "fr": {
+      "title": "Juridique",
+      "description": "Revue de contrats, tri des NDA, conformité et projets d’actes pour les juristes d’entreprise. Fonctionne avec Box, Egnyte et DocuSign."
+    },
+    "pt": {
+      "title": "Jurídico",
+      "description": "Revisão de contratos, triagem de NDA, conformidade e rascunhos jurídicos para equipas jurídicas internas. Funciona com Box, Egnyte e DocuSign."
+    },
+    "uk": {
+      "title": "Юристи",
+      "description": "Розбір договорів і NDA, відповідність правилам і чернетки юридичних документів для юристів компанії. Працює з Box, Egnyte і DocuSign."
+    },
+    "tr": {
+      "title": "Hukuk",
+      "description": "Sözleşme incelemesi, gizlilik sözleşmelerinin ön değerlendirmesi, uyum işleri ve şirket hukukçuları için hukuki taslaklar. Box, Egnyte ve DocuSign ile çalışır."
+    },
+    "bn": {
+      "title": "আইন",
+      "description": "চুক্তি পর্যালোচনা, NDA বাছাই, নিয়ম মেনে চলা আর কোম্পানির আইনজীবীদের জন্য আইনি খসড়া। Box, Egnyte আর DocuSign-এর সঙ্গে কাজ করে।"
+    },
+    "hi": {
+      "title": "कानूनी",
+      "description": "अनुबंधों और NDA की समीक्षा, नियमों का पालन और कंपनी के वकीलों के लिए कानूनी मसौदे। Box, Egnyte और DocuSign के साथ काम करता है।"
+    },
+    "id": {
+      "title": "Hukum",
+      "description": "Tinjauan kontrak, pemilahan NDA, kepatuhan, dan draf hukum untuk tim hukum perusahaan. Bekerja dengan Box, Egnyte, dan DocuSign."
+    },
+    "tl": {
+      "title": "Legal",
+      "description": "Pagsusuri ng kontrata at NDA, pagsunod sa mga patakaran at mga draft na legal para sa in-house na legal team. Gumagana kasama ng Box, Egnyte at DocuSign."
+    },
+    "ur": {
+      "title": "قانونی",
+      "description": "معاہدوں اور NDA کا جائزہ، قواعد کی پابندی اور کمپنی کے وکلا کے لیے قانونی مسودے۔ Box، Egnyte اور DocuSign کے ساتھ کام کرتا ہے۔"
+    },
+    "vi": {
+      "title": "Pháp lý",
+      "description": "Rà soát hợp đồng và NDA, tuân thủ quy định và bản nháp pháp lý cho đội pháp chế nội bộ. Làm việc với Box, Egnyte và DocuSign."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Anthropic"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "connectors": [
+      {
+        "category": "calendar",
+        "placeholder": "~~calendar"
+      },
+      {
+        "category": "chat",
+        "placeholder": "~~chat"
+      },
+      {
+        "category": "files",
+        "placeholder": "~~cloud storage"
+      },
+      {
+        "category": "files",
+        "placeholder": "~~CLM"
+      },
+      {
+        "category": "sales",
+        "placeholder": "~~CRM"
+      },
+      {
+        "category": "mail",
+        "placeholder": "~~email"
+      },
+      {
+        "category": "files",
+        "placeholder": "~~e-signature"
+      },
+      {
+        "category": "files",
+        "placeholder": "~~office suite"
+      },
+      {
+        "category": "tasks",
+        "placeholder": "~~project tracker"
+      }
+    ],
+    "skills": [
+      "brief",
+      "compliance-check",
+      "legal-response",
+      "legal-risk-assessment",
+      "meeting-briefing",
+      "review-contract",
+      "signature-request",
+      "triage-nda",
+      "vendor-check"
+    ],
+    "worksWith": [
+      {
+        "cards": [
+          "p-192ff2419059"
+        ],
+        "category": "calendar"
+      },
+      {
+        "cards": [
+          "p-425becf4b6aa"
+        ],
+        "category": "chat"
+      },
+      {
+        "cards": [
+          "p-90831df93485",
+          "p-eb256c9ec52c",
+          "p-d707bd0e3bc5"
+        ],
+        "category": "files"
+      },
+      {
+        "cards": [],
+        "category": "sales"
+      },
+      {
+        "cards": [
+          "p-b82ed41cc757"
+        ],
+        "category": "mail"
+      },
+      {
+        "cards": [
+          "p-aad291fb278a"
+        ],
+        "category": "tasks"
+      }
+    ]
+  },
+  "imported": {
+    "commit": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+    "from": "github",
+    "path": "legal",
+    "repo": "anthropics/knowledge-work-plugins"
+  }
+}

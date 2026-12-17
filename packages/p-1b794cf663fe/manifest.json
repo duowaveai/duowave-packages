@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-1b794cf663fe",
+  "version": "1.2.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Дизайн",
+  "description": "Разбор макетов, дизайн-система, тексты интерфейса, проверка доступности и выводы из исследований. Работает с Figma и трекером задач. Скиллы Anthropic для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Design",
+      "description": "Design critique, design system upkeep, UX writing, accessibility audits and research synthesis. Works with Figma and your issue tracker."
+    },
+    "de": {
+      "title": "Design",
+      "description": "Design-Kritik, Pflege des Designsystems, UX-Texte, Barrierefreiheitsprüfungen und Auswertung von Nutzerforschung. Arbeitet mit Figma und Ihrem Issue-Tracker."
+    },
+    "es": {
+      "title": "Diseño",
+      "description": "Crítica de diseños, sistema de diseño, textos de interfaz, revisiones de accesibilidad y síntesis de investigación. Funciona con Figma y tu gestor de tareas."
+    },
+    "fr": {
+      "title": "Design",
+      "description": "Critique de maquettes, système de design, textes d’interface, audits d’accessibilité et synthèse de recherche. Fonctionne avec Figma et votre outil de suivi."
+    },
+    "pt": {
+      "title": "Design",
+      "description": "Crítica de design, sistema de design, textos de interface, auditorias de acessibilidade e síntese de pesquisa. Funciona com o Figma e o seu gestor de tarefas."
+    },
+    "uk": {
+      "title": "Дизайн",
+      "description": "Розбір макетів, дизайн-система, тексти інтерфейсу, перевірка доступності та висновки з досліджень. Працює з Figma і трекером задач."
+    },
+    "tr": {
+      "title": "Tasarım",
+      "description": "Tasarım eleştirisi, tasarım sistemi, arayüz metinleri, erişilebilirlik denetimleri ve araştırma özetleri. Figma ve iş takip aracınızla çalışır."
+    },
+    "bn": {
+      "title": "ডিজাইন",
+      "description": "ডিজাইনের পর্যালোচনা, ডিজাইন সিস্টেম, ইন্টারফেসের লেখা, অ্যাক্সেসিবিলিটি যাচাই আর গবেষণার সারাংশ। Figma আর কাজের ট্র্যাকারের সঙ্গে কাজ করে।"
+    },
+    "hi": {
+      "title": "डिज़ाइन",
+      "description": "डिज़ाइन की समीक्षा, डिज़ाइन सिस्टम, इंटरफ़ेस के टेक्स्ट, सुलभता की जाँच और शोध का सार। Figma और काम के ट्रैकर के साथ काम करता है।"
+    },
+    "id": {
+      "title": "Desain",
+      "description": "Kritik desain, sistem desain, teks antarmuka, audit aksesibilitas, dan rangkuman riset. Bekerja dengan Figma dan pelacak tugas."
+    },
+    "tl": {
+      "title": "Disenyo",
+      "description": "Pagsusuri ng disenyo, design system, mga teksto ng interface, pagsusuri ng accessibility at buod ng pananaliksik. Gumagana kasama ng Figma at ng issue tracker."
+    },
+    "ur": {
+      "title": "ڈیزائن",
+      "description": "ڈیزائن کا جائزہ، ڈیزائن سسٹم، انٹرفیس کی تحریریں، رسائی کی جانچ اور تحقیق کا خلاصہ۔ Figma اور کاموں کے ٹریکر کے ساتھ کام کرتا ہے۔"
+    },
+    "vi": {
+      "title": "Thiết kế",
+      "description": "Góp ý thiết kế, hệ thống thiết kế, câu chữ giao diện, kiểm tra khả năng tiếp cận và tổng hợp nghiên cứu. Làm việc với Figma và công cụ theo dõi việc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Anthropic"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "connectors": [
+      {
+        "category": "chat",
+        "placeholder": "~~chat"
+      },
+      {
+        "category": "design",
+        "placeholder": "~~design tool"
+      },
+      {
+        "category": "notes",
+        "placeholder": "~~knowledge base"
+      },
+      {
+        "category": "tasks",
+        "placeholder": "~~project tracker"
+      },
+      {
+        "category": "other",
+        "placeholder": "~~user feedback"
+      },
+      {
+        "category": "other",
+        "placeholder": "~~product analytics"
+      }
+    ],
+    "skills": [
+      "accessibility-review",
+      "design-critique",
+      "design-handoff",
+      "design-system",
+      "research-synthesis",
+      "user-research",
+      "ux-copy"
+    ],
+    "worksWith": [
+      {
+        "cards": [
+          "p-6199fb51b88c",
+          "p-425becf4b6aa"
+        ],
+        "category": "chat"
+      },
+      {
+        "cards": [
+          "p-580325a25f57"
+        ],
+        "category": "design"
+      },
+      {
+        "cards": [
+          "p-1619444c0c30"
+        ],
+        "category": "notes"
+      },
+      {
+        "cards": [
+          "p-5fce898df8a8",
+          "p-aad291fb278a",
+          "p-2d5b61016f21"
+        ],
+        "category": "tasks"
+      },
+      {
+        "cards": [
+          "p-192ff2419059"
+        ],
+        "category": "calendar"
+      },
+      {
+        "cards": [
+          "p-b82ed41cc757"
+        ],
+        "category": "mail"
+      }
+    ]
+  },
+  "imported": {
+    "commit": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+    "from": "github",
+    "path": "design",
+    "repo": "anthropics/knowledge-work-plugins"
+  }
+}

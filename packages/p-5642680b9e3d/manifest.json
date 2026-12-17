@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-5642680b9e3d",
+  "version": "1.3.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Поддержка клиентов",
+  "description": "Разбор обращений, черновики ответов, передача сложных случаев и база знаний. Перед ответом смотрит, что известно о клиенте. Скиллы Anthropic для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Customer Support",
+      "description": "Triage tickets, draft responses, escalate issues and build your knowledge base. Looks up what is known about the customer before answering."
+    },
+    "de": {
+      "title": "Kundensupport",
+      "description": "Anfragen sortieren, Antworten entwerfen, schwierige Fälle weitergeben und eine Wissensdatenbank aufbauen. Sieht vor der Antwort nach, was über den Kunden bekannt ist."
+    },
+    "es": {
+      "title": "Atención al cliente",
+      "description": "Clasifica solicitudes, redacta respuestas, escala los casos difíciles y construye la base de conocimiento. Antes de responder revisa lo que se sabe del cliente."
+    },
+    "fr": {
+      "title": "Support client",
+      "description": "Trier les demandes, préparer les réponses, faire remonter les cas difficiles et bâtir la base de connaissances. Regarde ce que l’on sait du client avant de répondre."
+    },
+    "pt": {
+      "title": "Apoio ao cliente",
+      "description": "Triar pedidos, redigir respostas, escalar casos difíceis e construir a base de conhecimento. Antes de responder, vê o que se sabe sobre o cliente."
+    },
+    "uk": {
+      "title": "Підтримка клієнтів",
+      "description": "Розбір звернень, чернетки відповідей, передача складних випадків і база знань. Перед відповіддю дивиться, що відомо про клієнта."
+    },
+    "tr": {
+      "title": "Müşteri desteği",
+      "description": "Talepleri ayıklar, yanıt taslakları yazar, zor durumları üst kademeye aktarır ve bilgi bankası kurar. Yanıtlamadan önce müşteri hakkında bilinenlere bakar."
+    },
+    "bn": {
+      "title": "গ্রাহক সহায়তা",
+      "description": "অনুরোধ বাছাই, উত্তরের খসড়া, কঠিন ঘটনা ওপরে পাঠানো আর জ্ঞানভান্ডার তৈরি। উত্তর দেওয়ার আগে গ্রাহক সম্পর্কে যা জানা আছে তা দেখে নেয়।"
+    },
+    "hi": {
+      "title": "ग्राहक सहायता",
+      "description": "अनुरोधों की छँटाई, जवाबों के मसौदे, मुश्किल मामलों को आगे बढ़ाना और ज्ञान आधार बनाना। जवाब देने से पहले देखता है कि ग्राहक के बारे में क्या पता है।"
+    },
+    "id": {
+      "title": "Dukungan pelanggan",
+      "description": "Memilah tiket, menyusun draf balasan, meneruskan kasus sulit, dan membangun basis pengetahuan. Memeriksa apa yang diketahui tentang pelanggan sebelum membalas."
+    },
+    "tl": {
+      "title": "Suporta sa customer",
+      "description": "Pag-uuri ng mga ticket, mga draft na sagot, pagpapasa ng mahihirap na kaso at pagbuo ng knowledge base. Tinitingnan muna kung ano ang alam tungkol sa customer bago sumagot."
+    },
+    "ur": {
+      "title": "کسٹمر سپورٹ",
+      "description": "درخواستوں کی چھانٹی، جوابات کے مسودے، مشکل معاملات آگے بھیجنا اور معلومات کا ذخیرہ بنانا۔ جواب سے پہلے دیکھتا ہے کہ گاہک کے بارے میں کیا معلوم ہے۔"
+    },
+    "vi": {
+      "title": "Hỗ trợ khách hàng",
+      "description": "Phân loại yêu cầu, soạn nháp câu trả lời, chuyển các ca khó và xây dựng kho kiến thức. Xem những gì đã biết về khách hàng trước khi trả lời."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Anthropic"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "connectors": [
+      {
+        "category": "chat",
+        "placeholder": "~~chat"
+      },
+      {
+        "category": "mail",
+        "placeholder": "~~email"
+      },
+      {
+        "category": "files",
+        "placeholder": "~~cloud storage"
+      },
+      {
+        "category": "other",
+        "placeholder": "~~support platform"
+      },
+      {
+        "category": "sales",
+        "placeholder": "~~CRM"
+      },
+      {
+        "category": "notes",
+        "placeholder": "~~knowledge base"
+      },
+      {
+        "category": "tasks",
+        "placeholder": "~~project tracker"
+      }
+    ],
+    "skills": [
+      "customer-escalation",
+      "customer-research",
+      "draft-response",
+      "kb-article",
+      "ticket-triage"
+    ],
+    "worksWith": [
+      {
+        "cards": [
+          "p-6199fb51b88c",
+          "p-425becf4b6aa"
+        ],
+        "category": "chat"
+      },
+      {
+        "cards": [
+          "p-b82ed41cc757"
+        ],
+        "category": "mail"
+      },
+      {
+        "cards": [],
+        "category": "files"
+      },
+      {
+        "cards": [
+          "p-d6e87415c902"
+        ],
+        "category": "sales"
+      },
+      {
+        "cards": [
+          "p-874668d3acd5",
+          "p-1619444c0c30"
+        ],
+        "category": "notes"
+      },
+      {
+        "cards": [
+          "p-aad291fb278a"
+        ],
+        "category": "tasks"
+      },
+      {
+        "cards": [
+          "p-192ff2419059"
+        ],
+        "category": "calendar"
+      }
+    ]
+  },
+  "imported": {
+    "commit": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+    "from": "github",
+    "path": "customer-support",
+    "repo": "anthropics/knowledge-work-plugins"
+  }
+}

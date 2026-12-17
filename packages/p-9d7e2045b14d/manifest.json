@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-9d7e2045b14d",
+  "version": "1.3.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Кадры",
+  "description": "Найм, ввод новичков в работу, оценка, зарплаты и правила компании. Работает с календарём, почтой и вики команды. Скиллы Anthropic для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Human Resources",
+      "description": "Recruiting, onboarding, performance reviews, compensation and company policies. Works with your calendar, mail and team wiki."
+    },
+    "de": {
+      "title": "Personal",
+      "description": "Recruiting, Einarbeitung, Leistungsbeurteilungen, Vergütung und Unternehmensrichtlinien. Arbeitet mit Kalender, E-Mail und dem Team-Wiki."
+    },
+    "es": {
+      "title": "Recursos humanos",
+      "description": "Selección, incorporación, evaluaciones de desempeño, salarios y políticas de la empresa. Funciona con tu calendario, correo y wiki del equipo."
+    },
+    "fr": {
+      "title": "Ressources humaines",
+      "description": "Recrutement, intégration, entretiens d’évaluation, rémunération et règles de l’entreprise. Fonctionne avec votre agenda, vos e-mails et le wiki de l’équipe."
+    },
+    "pt": {
+      "title": "Recursos humanos",
+      "description": "Recrutamento, integração, avaliações de desempenho, remuneração e políticas da empresa. Funciona com o seu calendário, e-mail e wiki da equipa."
+    },
+    "uk": {
+      "title": "Кадри",
+      "description": "Найм, введення новачків у роботу, оцінювання, зарплати й правила компанії. Працює з календарем, поштою та вікі команди."
+    },
+    "tr": {
+      "title": "İnsan kaynakları",
+      "description": "İşe alım, işe başlatma, performans değerlendirmeleri, ücretler ve şirket politikaları. Takviminiz, e-postanız ve ekip wiki’siyle çalışır."
+    },
+    "bn": {
+      "title": "মানবসম্পদ",
+      "description": "নিয়োগ, নতুনদের কাজে আনা, কাজের মূল্যায়ন, বেতন আর কোম্পানির নিয়ম। ক্যালেন্ডার, মেইল আর দলের উইকির সঙ্গে কাজ করে।"
+    },
+    "hi": {
+      "title": "मानव संसाधन",
+      "description": "भर्ती, नए लोगों को काम में लाना, प्रदर्शन समीक्षा, वेतन और कंपनी की नीतियाँ। कैलेंडर, मेल और टीम विकी के साथ काम करता है।"
+    },
+    "id": {
+      "title": "SDM",
+      "description": "Rekrutmen, orientasi karyawan baru, penilaian kinerja, kompensasi, dan kebijakan perusahaan. Bekerja dengan kalender, email, dan wiki tim."
+    },
+    "tl": {
+      "title": "Human Resources",
+      "description": "Pag-recruit, onboarding, pagsusuri ng performance, sahod at mga patakaran ng kumpanya. Gumagana kasama ng calendar, mail at wiki ng team."
+    },
+    "ur": {
+      "title": "انسانی وسائل",
+      "description": "بھرتی، نئے لوگوں کو کام میں لانا، کارکردگی کا جائزہ، تنخواہیں اور کمپنی کے قواعد۔ کیلنڈر، میل اور ٹیم وکی کے ساتھ کام کرتا ہے۔"
+    },
+    "vi": {
+      "title": "Nhân sự",
+      "description": "Tuyển dụng, hội nhập nhân viên mới, đánh giá hiệu suất, lương thưởng và chính sách công ty. Làm việc với lịch, thư và wiki của nhóm."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Anthropic"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "connectors": [
+      {
+        "category": "other",
+        "placeholder": "~~ATS"
+      },
+      {
+        "category": "calendar",
+        "placeholder": "~~calendar"
+      },
+      {
+        "category": "chat",
+        "placeholder": "~~chat"
+      },
+      {
+        "category": "mail",
+        "placeholder": "~~email"
+      },
+      {
+        "category": "other",
+        "placeholder": "~~HRIS"
+      },
+      {
+        "category": "notes",
+        "placeholder": "~~knowledge base"
+      },
+      {
+        "category": "other",
+        "placeholder": "~~compensation data"
+      }
+    ],
+    "skills": [
+      "comp-analysis",
+      "draft-offer",
+      "interview-prep",
+      "onboarding",
+      "org-planning",
+      "people-report",
+      "performance-review",
+      "policy-lookup",
+      "recruiting-pipeline"
+    ],
+    "worksWith": [
+      {
+        "cards": [
+          "p-192ff2419059"
+        ],
+        "category": "calendar"
+      },
+      {
+        "cards": [
+          "p-425becf4b6aa"
+        ],
+        "category": "chat"
+      },
+      {
+        "cards": [
+          "p-b82ed41cc757"
+        ],
+        "category": "mail"
+      },
+      {
+        "cards": [
+          "p-1619444c0c30"
+        ],
+        "category": "notes"
+      },
+      {
+        "cards": [
+          "p-aad291fb278a"
+        ],
+        "category": "tasks"
+      }
+    ]
+  },
+  "imported": {
+    "commit": "f25a35d97b8f776bae5361a19172c4d23b7694d6",
+    "from": "github",
+    "path": "human-resources",
+    "repo": "anthropics/knowledge-work-plugins"
+  }
+}
