@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-242d3553d378",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Vercel",
+  "description": "Проекты, выкладки и журналы Vercel, а ещё поиск по документации Vercel. Вход вашим аккаунтом Vercel. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Vercel",
+      "description": "Vercel projects, deployments and logs, and a search of Vercel's docs. You sign in with your Vercel account. At first the agent can only read."
+    },
+    "de": {
+      "title": "Vercel",
+      "description": "Vercel-Projekte, Deployments und Logs sowie eine Suche in der Vercel-Dokumentation. Sie melden sich mit Ihrem Vercel-Konto an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Vercel",
+      "description": "Proyectos, despliegues y registros de Vercel, y una búsqueda en la documentación de Vercel. Inicias sesión con tu cuenta de Vercel. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Vercel",
+      "description": "Projets, déploiements et journaux Vercel, ainsi qu’une recherche dans la documentation Vercel. Vous vous connectez avec votre compte Vercel. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Vercel",
+      "description": "Projetos, deploys e logs da Vercel, além de uma busca na documentação da Vercel. Você entra com sua conta da Vercel. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Vercel",
+      "description": "Проєкти, розгортання й журнали Vercel, а ще пошук у документації Vercel. Ви входите через свій акаунт Vercel. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Vercel",
+      "description": "Vercel projeleri, dağıtımları ve günlükleri, ayrıca Vercel belgelerinde arama. Vercel hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Vercel",
+      "description": "Vercel-এর প্রজেক্ট, ডিপ্লয়মেন্ট ও লগ, আর Vercel-এর ডকসে সার্চ। আপনি নিজের Vercel অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Vercel",
+      "description": "Vercel के प्रोजेक्ट, डिप्लॉयमेंट और लॉग, साथ ही Vercel के डॉक्स में सर्च। आप अपने Vercel अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Vercel",
+      "description": "Proyek, deployment, dan log Vercel, serta pencarian di dokumentasi Vercel. Anda masuk dengan akun Vercel Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Vercel",
+      "description": "Mga project, deployment at log sa Vercel, at paghahanap sa dokumentasyon ng Vercel. Magsa-sign in ka gamit ang iyong Vercel account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Vercel",
+      "description": "Vercel کے پروجیکٹس، ڈیپلائمنٹس اور لاگز، ساتھ ہی Vercel کے ڈاکس میں سرچ۔ آپ اپنے Vercel اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Vercel",
+      "description": "Dự án, bản triển khai và nhật ký của Vercel, cùng tìm kiếm trong tài liệu của Vercel. Bạn đăng nhập bằng tài khoản Vercel của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "vercel",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.vercel.com",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "icon": {
+      "path": "m12 1.608 12 20.784H0Z",
+      "light": "#000000",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

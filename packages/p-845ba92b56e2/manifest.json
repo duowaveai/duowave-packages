@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-845ba92b56e2",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Miro",
+  "description": "Доски Miro: прочитать доску, нарисовать схему по описанию. Вход вашим аккаунтом Miro. В компании на тарифе Enterprise его сначала включает администратор. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Miro",
+      "description": "Miro boards: read a board, draw a diagram from a description. You sign in with your Miro account. On an Enterprise plan an admin turns it on first. At first the agent can only read."
+    },
+    "de": {
+      "title": "Miro",
+      "description": "Miro-Boards: ein Board lesen, ein Diagramm nach einer Beschreibung zeichnen. Sie melden sich mit Ihrem Miro-Konto an. Im Enterprise-Tarif schaltet zuerst ein Administrator den Zugang frei. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Miro",
+      "description": "Tableros de Miro: leer un tablero, dibujar un diagrama a partir de una descripción. Inicias sesión con tu cuenta de Miro. En el plan Enterprise, primero lo activa un administrador. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Miro",
+      "description": "Tableaux Miro : lire un tableau, dessiner un schéma à partir d’une description. Vous vous connectez avec votre compte Miro. Avec le forfait Enterprise, un administrateur active d’abord cet accès. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Miro",
+      "description": "Quadros do Miro: ler um quadro, desenhar um diagrama a partir de uma descrição. Você entra com sua conta do Miro. No plano Enterprise, um administrador ativa isso primeiro. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Miro",
+      "description": "Дошки Miro: прочитати дошку, намалювати схему за описом. Ви входите через свій акаунт Miro. На тарифі Enterprise підключення спочатку вмикає адміністратор. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Miro",
+      "description": "Miro panoları: bir panoyu okuma, açıklamaya göre diyagram çizme. Miro hesabınızla giriş yaparsınız. Enterprise planında bunu önce bir yönetici açar. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Miro",
+      "description": "Miro বোর্ড: বোর্ড পড়া, বর্ণনা থেকে ডায়াগ্রাম আঁকা। আপনি নিজের Miro অ্যাকাউন্ট দিয়ে সাইন ইন করেন। Enterprise প্ল্যানে প্রথমে অ্যাডমিন এটা চালু করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Miro",
+      "description": "Miro बोर्ड: बोर्ड पढ़ना, विवरण से डायग्राम बनाना। आप अपने Miro अकाउंट से साइन इन करते हैं। Enterprise प्लान पर पहले एडमिन इसे चालू करता है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Miro",
+      "description": "Papan Miro: membaca papan, menggambar diagram dari deskripsi. Anda masuk dengan akun Miro Anda. Di paket Enterprise, admin perlu mengaktifkannya dulu. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Miro",
+      "description": "Mga board sa Miro: basahin ang isang board, gumuhit ng diagram mula sa paglalarawan. Magsa-sign in ka gamit ang iyong Miro account. Sa Enterprise plan, kailangan muna itong i-on ng admin. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Miro",
+      "description": "Miro بورڈز: بورڈ پڑھنا، تفصیل کے مطابق ڈایاگرام بنانا۔ آپ اپنے Miro اکاؤنٹ سے سائن ان کرتے ہیں۔ Enterprise پلان پر پہلے ایڈمن اسے آن کرتا ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Miro",
+      "description": "Bảng Miro: đọc một bảng, vẽ sơ đồ theo mô tả. Bạn đăng nhập bằng tài khoản Miro của mình. Với gói Enterprise, quản trị viên cần bật tính năng này trước. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "miro",
+    "category": "design",
+    "transport": "http",
+    "url": "https://mcp.miro.com/",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "icon": {
+      "path": "M17.392 0H13.9L17 4.808 10.444 0H6.949l3.102 6.3L3.494 0H0l3.05 8.131L0 24h3.494L10.05 6.985 6.949 24h3.494L17 5.494 13.899 24h3.493L24 3.672 17.392 0z",
+      "light": "#050038",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

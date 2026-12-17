@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-e52dad0f2a4d",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Context7",
+  "description": "Свежая документация и примеры кода к библиотекам и фреймворкам. Работает без входа.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Context7",
+      "description": "Up-to-date documentation and code examples for libraries and frameworks. Works without signing in."
+    },
+    "de": {
+      "title": "Context7",
+      "description": "Aktuelle Dokumentation und Codebeispiele für Bibliotheken und Frameworks. Funktioniert ohne Anmeldung."
+    },
+    "es": {
+      "title": "Context7",
+      "description": "Documentación actualizada y ejemplos de código para bibliotecas y frameworks. Funciona sin iniciar sesión."
+    },
+    "fr": {
+      "title": "Context7",
+      "description": "Documentation à jour et exemples de code pour les bibliothèques et les frameworks. Fonctionne sans se connecter."
+    },
+    "pt": {
+      "title": "Context7",
+      "description": "Documentação atualizada e exemplos de código para bibliotecas e frameworks. Funciona sem precisar entrar."
+    },
+    "uk": {
+      "title": "Context7",
+      "description": "Свіжа документація й приклади коду для бібліотек і фреймворків. Працює без входу."
+    },
+    "tr": {
+      "title": "Context7",
+      "description": "Kütüphaneler ve framework'ler için güncel belgeler ve kod örnekleri. Giriş yapmadan çalışır."
+    },
+    "bn": {
+      "title": "Context7",
+      "description": "লাইব্রেরি ও ফ্রেমওয়ার্কের সর্বশেষ ডকুমেন্টেশন আর কোডের উদাহরণ। সাইন ইন ছাড়াই কাজ করে।"
+    },
+    "hi": {
+      "title": "Context7",
+      "description": "लाइब्रेरी और फ़्रेमवर्क के लिए ताज़ा डॉक्यूमेंटेशन और कोड के उदाहरण। बिना साइन इन के काम करता है।"
+    },
+    "id": {
+      "title": "Context7",
+      "description": "Dokumentasi terbaru dan contoh kode untuk library dan framework. Bisa dipakai tanpa masuk."
+    },
+    "tl": {
+      "title": "Context7",
+      "description": "Napapanahong dokumentasyon at mga halimbawa ng code para sa mga library at framework. Gumagana kahit hindi nagsa-sign in."
+    },
+    "ur": {
+      "title": "Context7",
+      "description": "لائبریریوں اور فریم ورکس کے لیے تازہ ڈاکیومنٹیشن اور کوڈ کی مثالیں۔ سائن ان کے بغیر کام کرتا ہے۔"
+    },
+    "vi": {
+      "title": "Context7",
+      "description": "Tài liệu mới nhất và ví dụ mã cho các thư viện và framework. Dùng được mà không cần đăng nhập."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "context7",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.context7.com/mcp",
+    "auth": "none",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "note": "Когда человек спрашивает о библиотеке или фреймворке, сначала найди её через resolve-library-id, потом возьми документацию через query-docs.",
+    "locales": {
+      "en": {
+        "note": "When the person asks about a library or framework, first find it with resolve-library-id, then get its documentation with query-docs."
+      },
+      "de": {
+        "note": "Wenn die Person nach einer Bibliothek oder einem Framework fragt, finde es zuerst mit resolve-library-id und hol dann die Dokumentation mit query-docs."
+      },
+      "es": {
+        "note": "Cuando la persona pregunte por una biblioteca o un framework, primero encuéntralo con resolve-library-id y luego obtén su documentación con query-docs."
+      },
+      "fr": {
+        "note": "Quand la personne pose une question sur une bibliothèque ou un framework, trouve-le d’abord avec resolve-library-id, puis récupère sa documentation avec query-docs."
+      },
+      "pt": {
+        "note": "Quando a pessoa perguntar sobre uma biblioteca ou um framework, primeiro encontre-o com resolve-library-id e depois obtenha a documentação com query-docs."
+      },
+      "uk": {
+        "note": "Коли людина питає про бібліотеку чи фреймворк, спершу знайди її через resolve-library-id, потім візьми її документацію через query-docs."
+      },
+      "tr": {
+        "note": "Kişi bir kütüphane ya da framework hakkında sorduğunda önce resolve-library-id ile onu bul, sonra query-docs ile belgelerini al."
+      },
+      "bn": {
+        "note": "মানুষটি কোনো লাইব্রেরি বা ফ্রেমওয়ার্ক নিয়ে জিজ্ঞেস করলে আগে resolve-library-id দিয়ে সেটা খুঁজে বের করো, তারপর query-docs দিয়ে তার ডকুমেন্টেশন আনো।"
+      },
+      "hi": {
+        "note": "जब व्यक्ति किसी लाइब्रेरी या फ़्रेमवर्क के बारे में पूछे, तो पहले resolve-library-id से उसे ढूँढो, फिर query-docs से उसका डॉक्यूमेंटेशन लो।"
+      },
+      "id": {
+        "note": "Saat orang itu bertanya tentang sebuah library atau framework, temukan dulu lewat resolve-library-id, lalu ambil dokumentasinya lewat query-docs."
+      },
+      "tl": {
+        "note": "Kapag nagtanong ang tao tungkol sa isang library o framework, hanapin muna ito gamit ang resolve-library-id, saka kunin ang dokumentasyon nito gamit ang query-docs."
+      },
+      "ur": {
+        "note": "جب وہ شخص کسی لائبریری یا فریم ورک کے بارے میں پوچھے تو پہلے resolve-library-id سے اسے ڈھونڈو، پھر query-docs سے اس کی ڈاکیومنٹیشن لو۔"
+      },
+      "vi": {
+        "note": "Khi người dùng hỏi về một thư viện hoặc framework, trước hết hãy tìm nó bằng resolve-library-id, sau đó lấy tài liệu của nó bằng query-docs."
+      }
+    },
+    "icon": {
+      "path": "M10.572 15.257c0 2.246-.91 4.12-2.394 5.848h3.454v1.674H6.335v-1.59c1.62-1.832 2.246-3.326 2.246-5.932zm6.856 0c0 2.246.91 4.12 2.394 5.848h-3.454v1.674h5.297v-1.59c-1.62-1.832-2.246-3.326-2.246-5.932zm-6.856-2.513c0-2.246-.91-4.122-2.394-5.849h3.454V5.221H6.335v1.59c1.62 1.832 2.246 3.326 2.246 5.932zm6.856 0c0-2.246.91-4.122 2.394-5.849h-3.454V5.221h5.297v1.59c-1.62 1.832-2.246 3.326-2.246 5.932z",
+      "viewBox": "5 5 18 18",
+      "dark": "#059669",
+      "light": "#059669",
+      "source": "@iconify-json/thesvg-color@1.2.38"
+    }
+  }
+}

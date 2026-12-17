@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-c7f69be5dacd",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Firecrawl",
+  "description": "Поиск в интернете и чтение сайтов целиком: страницы, карты сайтов, обход разделов. Нужен ключ Firecrawl.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Firecrawl",
+      "description": "Web search and reading whole sites: pages, site maps, crawling sections. Needs a Firecrawl key."
+    },
+    "de": {
+      "title": "Firecrawl",
+      "description": "Websuche und Lesen ganzer Websites: Seiten, Sitemaps, Crawlen von Bereichen. Benötigt einen Firecrawl-Schlüssel."
+    },
+    "es": {
+      "title": "Firecrawl",
+      "description": "Búsqueda web y lectura de sitios completos: páginas, mapas del sitio, rastreo de secciones. Necesita una clave de Firecrawl."
+    },
+    "fr": {
+      "title": "Firecrawl",
+      "description": "Recherche sur le web et lecture de sites entiers : pages, plans de site, exploration de rubriques. Nécessite une clé Firecrawl."
+    },
+    "pt": {
+      "title": "Firecrawl",
+      "description": "Busca na web e leitura de sites inteiros: páginas, mapas de sites, rastreamento de seções. Precisa de uma chave da Firecrawl."
+    },
+    "uk": {
+      "title": "Firecrawl",
+      "description": "Пошук в інтернеті й читання сайтів цілком: сторінки, карти сайтів, обхід розділів. Потрібен ключ Firecrawl."
+    },
+    "tr": {
+      "title": "Firecrawl",
+      "description": "Web araması ve sitelerin tamamını okuma: sayfalar, site haritaları, bölümleri tarama. Firecrawl anahtarı gerekir."
+    },
+    "bn": {
+      "title": "Firecrawl",
+      "description": "ওয়েব সার্চ ও পুরো সাইট পড়া: পেজ, সাইট ম্যাপ, সেকশন ক্রল করা। Firecrawl কী লাগবে।"
+    },
+    "hi": {
+      "title": "Firecrawl",
+      "description": "वेब सर्च और पूरी साइटें पढ़ना: पेज, साइट मैप, सेक्शन क्रॉल करना। Firecrawl कुंजी चाहिए।"
+    },
+    "id": {
+      "title": "Firecrawl",
+      "description": "Pencarian web dan membaca seluruh situs: halaman, peta situs, perayapan bagian situs. Perlu kunci Firecrawl."
+    },
+    "tl": {
+      "title": "Firecrawl",
+      "description": "Paghahanap sa web at pagbasa ng buong site: mga page, site map, pag-crawl ng mga seksyon. Kailangan ng Firecrawl key."
+    },
+    "ur": {
+      "title": "Firecrawl",
+      "description": "ویب سرچ اور پوری سائٹس پڑھنا: صفحات، سائٹ میپس، سیکشنز کو کرال کرنا۔ Firecrawl کلید چاہیے۔"
+    },
+    "vi": {
+      "title": "Firecrawl",
+      "description": "Tìm kiếm trên web và đọc toàn bộ trang web: từng trang, sơ đồ trang web, duyệt qua các mục. Cần khóa API của Firecrawl."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "firecrawl",
+    "category": "search",
+    "transport": "http",
+    "url": "https://mcp.firecrawl.dev/v2/mcp",
+    "auth": "token",
+    "fields": [
+      {
+        "name": "token",
+        "title": "Ключ Firecrawl API",
+        "secret": true,
+        "placeholder": "fc-…",
+        "url": "https://www.firecrawl.dev/app/api-keys"
+      }
+    ],
+    "enable": {
+      "readOnly": true
+    },
+    "long": [
+      "firecrawl_crawl"
+    ],
+    "paid": [
+      "firecrawl_crawl",
+      "firecrawl_agent"
+    ],
+    "outside": true,
+    "webSearch": true,
+    "note": "Бери, когда нужно прочитать сайт или много его страниц. Называй источник словами, без ссылок. Обход сайта и задание агенту Firecrawl тратят много кредитов. Запускай их, только когда одной страницы мало.",
+    "locales": {
+      "en": {
+        "note": "Use it when you need to read a site or many of its pages. Name the source in words, without links. A crawl and a Firecrawl agent task use many credits. Run them only when one page is not enough.",
+        "fields": {
+          "token": "Firecrawl API key"
+        }
+      },
+      "de": {
+        "note": "Nutze es, wenn du eine Website oder viele ihrer Seiten lesen musst. Nenne die Quelle in Worten, ohne Links. Ein Crawl und ein Auftrag an den Firecrawl-Agenten verbrauchen viele Credits. Starte sie nur, wenn eine einzelne Seite nicht reicht.",
+        "fields": {
+          "token": "Firecrawl API-Schlüssel"
+        }
+      },
+      "es": {
+        "note": "Úsalo cuando necesites leer un sitio o muchas de sus páginas. Nombra la fuente con palabras, sin enlaces. Un rastreo del sitio y una tarea del agente de Firecrawl consumen muchos créditos. Ejecútalos solo cuando no baste con una página.",
+        "fields": {
+          "token": "Clave de Firecrawl API"
+        }
+      },
+      "fr": {
+        "note": "Utilise-le quand tu dois lire un site ou beaucoup de ses pages. Nomme la source avec des mots, sans liens. Une exploration du site et une tâche de l’agent Firecrawl consomment beaucoup de crédits. Lance-les seulement quand une seule page ne suffit pas.",
+        "fields": {
+          "token": "Clé Firecrawl API"
+        }
+      },
+      "pt": {
+        "note": "Use quando precisar ler um site ou muitas páginas dele. Diga a fonte com palavras, sem links. Um rastreamento do site e uma tarefa do agente da Firecrawl consomem muitos créditos. Execute-os só quando uma única página não bastar.",
+        "fields": {
+          "token": "Chave da Firecrawl API"
+        }
+      },
+      "uk": {
+        "note": "Використовуй, коли потрібно прочитати сайт або багато його сторінок. Називай джерело словами, без посилань. Обхід сайту й завдання для агента Firecrawl витрачають багато кредитів. Запускай їх лише тоді, коли однієї сторінки замало.",
+        "fields": {
+          "token": "API-ключ Firecrawl"
+        }
+      },
+      "tr": {
+        "note": "Bir siteyi ya da birçok sayfasını okuman gerektiğinde kullan. Kaynağı bağlantı vermeden, kelimelerle söyle. Bir site taraması ve Firecrawl ajanına verilen bir görev çok kredi harcar. Bunları yalnızca tek bir sayfa yetmediğinde çalıştır.",
+        "fields": {
+          "token": "Firecrawl API anahtarı"
+        }
+      },
+      "bn": {
+        "note": "কোনো সাইট বা তার অনেক পেজ পড়ার দরকার হলে এটা ব্যবহার করো। উৎসের নাম কথায় বলো, লিংক ছাড়া। সাইট ক্রল করা আর Firecrawl এজেন্টকে কাজ দেওয়ায় অনেক ক্রেডিট খরচ হয়। এগুলো তখনই চালাও, যখন একটা পেজ যথেষ্ট নয়।",
+        "fields": {
+          "token": "Firecrawl API কী"
+        }
+      },
+      "hi": {
+        "note": "जब कोई साइट या उसके कई पेज पढ़ने हों, तब इसे इस्तेमाल करो। स्रोत का नाम शब्दों में बताओ, लिंक के बिना। साइट क्रॉल करने और Firecrawl एजेंट को काम देने में बहुत क्रेडिट ख़र्च होते हैं। इन्हें तभी चलाओ जब एक पेज काफ़ी न हो।",
+        "fields": {
+          "token": "Firecrawl API कुंजी"
+        }
+      },
+      "id": {
+        "note": "Pakai saat kamu perlu membaca situs atau banyak halamannya. Sebut sumbernya dengan kata-kata, tanpa tautan. Perayapan situs dan tugas untuk agen Firecrawl memakai banyak kredit. Jalankan keduanya hanya jika satu halaman tidak cukup.",
+        "fields": {
+          "token": "Kunci Firecrawl API"
+        }
+      },
+      "tl": {
+        "note": "Gamitin ito kapag kailangan mong basahin ang isang site o marami sa mga page nito. Banggitin ang pinagmulan sa salita, walang link. Maraming credit ang nauubos sa crawl at sa task para sa Firecrawl agent. Patakbuhin lang ang mga ito kapag hindi sapat ang isang page.",
+        "fields": {
+          "token": "Firecrawl API key"
+        }
+      },
+      "ur": {
+        "note": "جب کوئی سائٹ یا اس کے کئی صفحات پڑھنے ہوں تو اسے استعمال کرو۔ ذریعے کا نام الفاظ میں بتاؤ، لنک کے بغیر۔ سائٹ کرال کرنے اور Firecrawl ایجنٹ کو کام دینے پر بہت سے کریڈٹس خرچ ہوتے ہیں۔ انہیں صرف تب چلاؤ جب ایک صفحہ کافی نہ ہو۔",
+        "fields": {
+          "token": "Firecrawl API کلید"
+        }
+      },
+      "vi": {
+        "note": "Hãy dùng khi bạn cần đọc một trang web hoặc nhiều trang của nó. Nêu nguồn bằng lời, không kèm liên kết. Duyệt cả trang web và giao việc cho agent của Firecrawl đều tốn nhiều credit. Chỉ chạy chúng khi một trang không đủ.",
+        "fields": {
+          "token": "Khóa Firecrawl API"
+        }
+      }
+    },
+    "icon": {
+      "path": "M18.183 7.67c-.939.278-1.647.905-2.166 1.586-.11.146-.343.036-.299-.143.993-4.058-.318-7.432-4.407-9.092a.272.272 0 00-.368.317C12.803 7.76 4.98 7.135 5.969 15.55a.17.17 0 01-.266.159c-.37-.265-.784-.817-1.068-1.205a.17.17 0 00-.302.054A8.631 8.631 0 004 16.9a8.43 8.43 0 003.843 7.07c.133.086.303-.038.258-.189a4.533 4.533 0 01-.133-2.041c.097-.637.32-1.244.694-1.797 1.283-1.914 3.854-3.763 3.443-6.273-.026-.16.162-.264.281-.155 1.812 1.645 2.17 3.858 1.873 5.844-.026.172.192.264.302.129.277-.345.615-.647.983-.875a.17.17 0 01.25.088c.204.592.508 1.148.796 1.704a4.528 4.528 0 01.307 3.375.17.17 0 00.257.192A8.43 8.43 0 0021 16.9a8.746 8.746 0 00-.524-2.98c-.718-1.982-2.54-3.47-2.08-6.053a.17.17 0 00-.213-.195z",
+      "fillRule": "evenodd",
+      "dark": "#FF4D00",
+      "light": "#FF4D00",
+      "source": "@lobehub/icons-static-svg@1.102.0"
+    }
+  }
+}

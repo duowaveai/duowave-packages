@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-c77dd2891b51",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Zapier",
+  "description": "Тысячи приложений через Zapier: действия, которые вы сами выбрали на mcp.zapier.com. Для входа создайте там сервер и токен в разделе «API token». Каждый удачный вызов тратит задачи вашего тарифа Zapier.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Zapier",
+      "description": "Thousands of apps through Zapier: the actions you picked yourself at mcp.zapier.com. To sign in, make a server there and a token under API token. Each successful call uses tasks of your Zapier plan."
+    },
+    "de": {
+      "title": "Zapier",
+      "description": "Tausende Apps über Zapier: die Aktionen, die Sie selbst auf mcp.zapier.com ausgewählt haben. Zum Anmelden legen Sie dort einen Server an und unter API token ein Token. Jeder erfolgreiche Aufruf verbraucht Tasks Ihres Zapier-Tarifs."
+    },
+    "es": {
+      "title": "Zapier",
+      "description": "Miles de apps a través de Zapier: las acciones que elegiste tú en mcp.zapier.com. Para iniciar sesión, crea allí un servidor y un token en API token. Cada llamada exitosa consume tareas de tu plan de Zapier."
+    },
+    "fr": {
+      "title": "Zapier",
+      "description": "Des milliers d’applications via Zapier : les actions que vous avez choisies vous-même sur mcp.zapier.com. Pour vous connecter, créez-y un serveur et un jeton dans API token. Chaque appel réussi consomme des tâches de votre forfait Zapier."
+    },
+    "pt": {
+      "title": "Zapier",
+      "description": "Milhares de apps pelo Zapier: as ações escolhidas por você em mcp.zapier.com. Para entrar, crie lá um servidor e um token em API token. Cada chamada bem-sucedida consome tarefas do seu plano do Zapier."
+    },
+    "uk": {
+      "title": "Zapier",
+      "description": "Тисячі застосунків через Zapier: дії, які ви самі вибрали на mcp.zapier.com. Щоб увійти, створіть там сервер і токен у розділі API token. Кожен успішний виклик витрачає завдання вашого тарифу Zapier."
+    },
+    "tr": {
+      "title": "Zapier",
+      "description": "Zapier üzerinden binlerce uygulama: mcp.zapier.com'da kendiniz seçtiğiniz eylemler. Giriş yapmak için orada bir sunucu ve API token bölümünde bir token oluşturun. Her başarılı çağrı Zapier planınızdan görev harcar."
+    },
+    "bn": {
+      "title": "Zapier",
+      "description": "Zapier দিয়ে হাজারো অ্যাপ: mcp.zapier.com-এ আপনার নিজের বেছে নেওয়া অ্যাকশন। সাইন ইন করতে সেখানে একটি সার্ভার আর API token অংশে একটি টোকেন তৈরি করুন। প্রতিটি সফল কলে আপনার Zapier প্ল্যানের টাস্ক খরচ হয়।"
+    },
+    "hi": {
+      "title": "Zapier",
+      "description": "Zapier के ज़रिए हज़ारों ऐप: वे एक्शन जो आपने ख़ुद mcp.zapier.com पर चुने हैं। साइन इन के लिए वहाँ एक सर्वर और API token सेक्शन में एक टोकन बनाएँ। हर सफल कॉल पर आपके Zapier प्लान के टास्क ख़र्च होते हैं।"
+    },
+    "id": {
+      "title": "Zapier",
+      "description": "Ribuan aplikasi lewat Zapier: tindakan yang Anda pilih sendiri di mcp.zapier.com. Untuk masuk, buat server di sana dan token di bagian API token. Setiap panggilan yang berhasil memakai task dari paket Zapier Anda."
+    },
+    "tl": {
+      "title": "Zapier",
+      "description": "Libu-libong app sa pamamagitan ng Zapier: ang mga aksyong ikaw mismo ang pumili sa mcp.zapier.com. Para makapag-sign in, gumawa roon ng server at ng token sa seksyong API token. Bawat matagumpay na tawag ay gumagamit ng mga task ng iyong Zapier plan."
+    },
+    "ur": {
+      "title": "Zapier",
+      "description": "Zapier کے ذریعے ہزاروں ایپس: وہ ایکشنز جو آپ نے خود mcp.zapier.com پر چنے ہیں۔ سائن ان کے لیے وہاں ایک سرور اور API token والے حصے میں ایک ٹوکن بنائیں۔ ہر کامیاب کال پر آپ کے Zapier پلان کے ٹاسکس خرچ ہوتے ہیں۔"
+    },
+    "vi": {
+      "title": "Zapier",
+      "description": "Hàng nghìn ứng dụng qua Zapier: những hành động do chính bạn chọn trên mcp.zapier.com. Để đăng nhập, hãy tạo ở đó một máy chủ và một token trong mục API token. Mỗi lần gọi thành công đều tốn tác vụ trong gói Zapier của bạn."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "zapier",
+    "category": "other",
+    "transport": "http",
+    "url": "https://mcp.zapier.com/api/v1/connect",
+    "auth": "token",
+    "fields": [
+      {
+        "name": "token",
+        "title": "Токен Zapier MCP",
+        "secret": true,
+        "url": "https://mcp.zapier.com"
+      }
+    ],
+    "enable": {
+      "readOnly": true
+    },
+    "paid": [
+      "*"
+    ],
+    "outside": true,
+    "note": "Инструменты здесь это действия, которые человек выбрал в Zapier. Каждый удачный вызов тратит две задачи его тарифа Zapier, поэтому зови их, только когда человек просит сделать дело в другом приложении.",
+    "locales": {
+      "en": {
+        "note": "The tools here are the actions the person picked in Zapier. Each successful call uses two tasks of their Zapier plan, so call them only when the person asks to get something done in another app.",
+        "fields": {
+          "token": "Zapier MCP token"
+        }
+      },
+      "de": {
+        "note": "Die Tools hier sind die Aktionen, die die Person in Zapier ausgewählt hat. Jeder erfolgreiche Aufruf verbraucht zwei Tasks ihres Zapier-Tarifs. Ruf sie deshalb nur auf, wenn die Person darum bittet, etwas in einer anderen App zu erledigen.",
+        "fields": {
+          "token": "Zapier MCP-Token"
+        }
+      },
+      "es": {
+        "note": "Las herramientas de aquí son las acciones que la persona eligió en Zapier. Cada llamada exitosa consume dos tareas de su plan de Zapier, así que llámalas solo cuando la persona pida hacer algo en otra app.",
+        "fields": {
+          "token": "Token de Zapier MCP"
+        }
+      },
+      "fr": {
+        "note": "Les outils ici sont les actions que la personne a choisies dans Zapier. Chaque appel réussi consomme deux tâches de son forfait Zapier, alors appelle-les seulement quand la personne demande de faire quelque chose dans une autre application.",
+        "fields": {
+          "token": "Jeton Zapier MCP"
+        }
+      },
+      "pt": {
+        "note": "As ferramentas aqui são as ações que a pessoa escolheu no Zapier. Cada chamada bem-sucedida consome duas tarefas do plano dela no Zapier, então chame-as só quando a pessoa pedir para fazer algo em outro app.",
+        "fields": {
+          "token": "Token do Zapier MCP"
+        }
+      },
+      "uk": {
+        "note": "Інструменти тут є діями, які людина вибрала в Zapier. Кожен успішний виклик витрачає два завдання її тарифу Zapier, тож викликай їх лише тоді, коли людина просить зробити щось в іншому застосунку.",
+        "fields": {
+          "token": "Токен Zapier MCP"
+        }
+      },
+      "tr": {
+        "note": "Buradaki araçlar, kişinin Zapier'da seçtiği eylemlerdir. Her başarılı çağrı kişinin Zapier planından iki görev harcar, bu yüzden onları yalnızca kişi başka bir uygulamada bir iş yapılmasını istediğinde çağır.",
+        "fields": {
+          "token": "Zapier MCP token'ı"
+        }
+      },
+      "bn": {
+        "note": "এখানকার টুলগুলো হলো সেই অ্যাকশন, যেগুলো মানুষটি Zapier-এ বেছে নিয়েছে। প্রতিটি সফল কলে তার Zapier প্ল্যানের দুটি টাস্ক খরচ হয়, তাই এগুলো তখনই কল করো, যখন মানুষটি অন্য কোনো অ্যাপে কোনো কাজ করে দিতে বলে।",
+        "fields": {
+          "token": "Zapier MCP টোকেন"
+        }
+      },
+      "hi": {
+        "note": "यहाँ के टूल वे एक्शन हैं जो व्यक्ति ने Zapier में चुने हैं। हर सफल कॉल पर उसके Zapier प्लान के दो टास्क ख़र्च होते हैं, इसलिए इन्हें तभी कॉल करो जब व्यक्ति किसी दूसरे ऐप में कोई काम करवाने को कहे।",
+        "fields": {
+          "token": "Zapier MCP टोकन"
+        }
+      },
+      "id": {
+        "note": "Alat di sini adalah tindakan yang dipilih orang itu di Zapier. Setiap panggilan yang berhasil memakai dua task dari paket Zapier miliknya, jadi panggil alat ini hanya jika orang itu meminta sesuatu dikerjakan di aplikasi lain.",
+        "fields": {
+          "token": "Token Zapier MCP"
+        }
+      },
+      "tl": {
+        "note": "Ang mga tool dito ay ang mga aksyong pinili ng tao sa Zapier. Bawat matagumpay na tawag ay gumagamit ng dalawang task ng kanyang Zapier plan, kaya tawagin lang ang mga ito kapag hiniling ng tao na may gawin sa ibang app.",
+        "fields": {
+          "token": "Zapier MCP token"
+        }
+      },
+      "ur": {
+        "note": "یہاں کے ٹولز وہ ایکشنز ہیں جو اس شخص نے Zapier میں چنے ہیں۔ ہر کامیاب کال پر اس کے Zapier پلان کے دو ٹاسکس خرچ ہوتے ہیں، اس لیے انہیں صرف تب کال کرو جب وہ شخص کسی دوسری ایپ میں کوئی کام کروانے کو کہے۔",
+        "fields": {
+          "token": "Zapier MCP ٹوکن"
+        }
+      },
+      "vi": {
+        "note": "Các công cụ ở đây là những hành động mà người dùng đã chọn trong Zapier. Mỗi lần gọi thành công tốn hai tác vụ trong gói Zapier của họ, vì vậy chỉ gọi chúng khi người dùng yêu cầu làm việc gì đó trong một ứng dụng khác.",
+        "fields": {
+          "token": "Token Zapier MCP"
+        }
+      }
+    },
+    "icon": {
+      "path": "M4.157 0A4.151 4.151 0 0 0 0 4.161v15.678A4.151 4.151 0 0 0 4.157 24h15.682A4.152 4.152 0 0 0 24 19.839V4.161A4.152 4.152 0 0 0 19.839 0H4.157Zm10.61 8.761h.03a.577.577 0 0 1 .23.038.585.585 0 0 1 .201.124.63.63 0 0 1 .162.431.612.612 0 0 1-.162.435.58.58 0 0 1-.201.128.58.58 0 0 1-.23.042.529.529 0 0 1-.235-.042.585.585 0 0 1-.332-.328.559.559 0 0 1-.038-.235.613.613 0 0 1 .17-.431.59.59 0 0 1 .405-.162Zm2.853 1.572c.03.004.061.004.095.004.325-.011.646.064.937.219.238.144.431.355.552.609.128.279.189.582.185.888v.193a2 2 0 0 1 0 .219h-2.498c.003.227.075.45.204.642a.78.78 0 0 0 .646.265.714.714 0 0 0 .484-.136.642.642 0 0 0 .23-.318l.915.257a1.398 1.398 0 0 1-.28.537c-.14.159-.321.284-.521.355a2.234 2.234 0 0 1-.836.136 1.923 1.923 0 0 1-1.001-.245 1.618 1.618 0 0 1-.665-.703 2.221 2.221 0 0 1-.227-1.036 1.95 1.95 0 0 1 .48-1.398 1.9 1.9 0 0 1 1.3-.488Zm-9.607.023c.162.004.325.026.48.079.207.065.4.174.563.314.26.302.393.692.366 1.088v2.276H8.53l-.109-.711h-.065c-.064.163-.155.31-.272.439a1.122 1.122 0 0 1-.374.264 1.023 1.023 0 0 1-.453.083 1.334 1.334 0 0 1-.866-.264.965.965 0 0 1-.329-.801.993.993 0 0 1 .076-.431 1.02 1.02 0 0 1 .242-.363 1.478 1.478 0 0 1 1.043-.303h.952v-.181a.696.696 0 0 0-.136-.454.553.553 0 0 0-.438-.154.695.695 0 0 0-.378.086.48.48 0 0 0-.193.254l-.99-.144a1.26 1.26 0 0 1 .257-.563c.14-.174.321-.302.533-.378.261-.091.54-.136.82-.129.053-.003.106-.007.163-.007Zm4.384.007c.174 0 .347.038.506.114.182.083.34.211.458.374.257.423.377.911.351 1.406a2.53 2.53 0 0 1-.355 1.448 1.148 1.148 0 0 1-1.009.517c-.204 0-.401-.045-.582-.136a1.052 1.052 0 0 1-.48-.457 1.298 1.298 0 0 1-.114-.234h-.045l.004 1.784h-1.059v-4.713h.904l.117.805h.057c.068-.208.177-.401.328-.56a1.129 1.129 0 0 1 .843-.344h.076v-.004Zm7.559.084h.903l.113.805h.053a1.37 1.37 0 0 1 .235-.484.813.813 0 0 1 .313-.242.82.82 0 0 1 .39-.076h.234v1.051h-.401a.662.662 0 0 0-.313.008.623.623 0 0 0-.272.155.663.663 0 0 0-.174.26.683.683 0 0 0-.027.314v1.875h-1.054v-3.666Zm-17.515.003h3.262v.896L3.73 13.104l.034.113h1.973l.042.9H2.4v-.9l1.931-1.754-.045-.117H2.441v-.896Zm11.815 0h1.055v3.659h-1.055V10.45Zm3.443.684.019.016a.69.69 0 0 0-.351.045.756.756 0 0 0-.287.204c-.11.155-.174.336-.189.522h1.545c-.034-.526-.257-.787-.74-.787h.003Zm-5.718.163c-.026 0-.057 0-.083.004a.78.78 0 0 0-.31.053.746.746 0 0 0-.257.189 1.016 1.016 0 0 0-.204.695v.064c-.015.257.057.507.204.711a.634.634 0 0 0 .253.196.638.638 0 0 0 .314.061.644.644 0 0 0 .578-.265c.14-.223.204-.48.189-.74a1.216 1.216 0 0 0-.181-.711.677.677 0 0 0-.503-.257Zm-4.509 1.266a.464.464 0 0 0-.268.102.373.373 0 0 0-.114.276c0 .053.008.106.027.155a.375.375 0 0 0 .087.132.576.576 0 0 0 .397.11v.004a.863.863 0 0 0 .563-.182.573.573 0 0 0 .211-.457v-.14h-.903Z",
+      "dark": "#FF4F00",
+      "light": "#FF4F00",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

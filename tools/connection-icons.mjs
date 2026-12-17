@@ -43,7 +43,12 @@ const LOBE = { title: 'LobeHub Icons', pkg: '@lobehub/icons-static-svg', version
  */
 const CIB = { title: 'CoreUI Brands (Iconify)', pkg: '@iconify-json/cib', version: '1.2.3', license: 'CC0-1.0', iconify: true };
 const LOGOS = { title: 'Logos (Iconify)', pkg: '@iconify-json/logos', version: '1.2.21', license: 'CC0-1.0', iconify: true };
-const LIBRARIES = [SIMPLE, LOBE, CIB, LOGOS];
+/**
+ * theSVG's colour set (Iconify), for brands no library above carries: `part` names the fill of the one <path> that is
+ * the mark, and the rest may only be what frames it (see onlyPart).
+ */
+const THESVG = { title: 'theSVG Color (Iconify)', pkg: '@iconify-json/thesvg-color', version: '1.2.38', license: 'MIT', iconify: true };
+const LIBRARIES = [SIMPLE, LOBE, CIB, LOGOS, THESVG];
 
 /**
  * Бренд карточки (`connection.brand`) и откуда его знак: slug в Simple Icons или имя в LobeHub Icons. pick нужен, если
@@ -64,6 +69,22 @@ const MARKS = [
   { brand: 'slack', source: CIB, name: 'slack', hex: '#4A154B' },
   { brand: 'canva', source: CIB, name: 'canva', hex: '#00C4CC' },
   { brand: 'monday', source: LOGOS, name: 'monday-icon', merge: true, pick: '#F62B54' },
+  // The second wave (17.12).
+  { brand: 'github', source: SIMPLE, name: 'github' },
+  { brand: 'dropbox', source: SIMPLE, name: 'dropbox' },
+  { brand: 'miro', source: SIMPLE, name: 'miro' },
+  { brand: 'vercel', source: SIMPLE, name: 'vercel' },
+  { brand: 'zapier', source: SIMPLE, name: 'zapier' },
+  { brand: 'shopify', source: SIMPLE, name: 'shopify' },
+  { brand: 'figma', source: SIMPLE, name: 'figma' },
+  { brand: 'zoom', source: SIMPLE, name: 'zoom' },
+  { brand: 'firecrawl', source: LOBE, name: 'firecrawl' },
+  { brand: 'adobe', source: LOBE, name: 'adobe' },
+  // Granola's spiral and Context7's mark, from theSVG. Context7's is white on its green tile, as its own icon
+  // (context7.com/context7-icon-green.svg) is: the panel draws the tile, so `viewBox` frames the mark without the tile's
+  // margin, and `hex` is that tile's green.
+  { brand: 'granola', source: THESVG, name: 'granola-light', part: '#1e1e1e' },
+  { brand: 'context7', source: THESVG, name: 'context7-light', part: '#fff', hex: '#059669', viewBox: '5 5 18 18' },
 ];
 
 /** Данные пути в SVG источника: команды, числа и пробелы. */
@@ -247,6 +268,10 @@ async function readIconify(mark, set) {
   const height = icon.height ?? set.height ?? 16;
   let body = icon.body;
   let hex = mark.hex ? hexOf(mark.hex, `MARKS «${mark.brand}»`) : null;
+  if (mark.part) {
+    body = onlyPart(body, width, height, mark.part, where);
+    if (hex === null && !/^#fff(fff)?$/i.test(mark.part)) hex = hexOf(mark.part, where);
+  }
   if (mark.merge) {
     // A part is a <path> or an <ellipse> (drawn as two arcs), with its own fill and nothing else.
     const allowed = { path: ['d', 'fill'], ellipse: ['cx', 'cy', 'rx', 'ry', 'fill'] };
@@ -268,6 +293,10 @@ async function readIconify(mark, set) {
   }
   const shape = readShape(`<svg viewBox="0 0 ${width} ${height}">${body}</svg>`, where);
   const found = { ...mark, ...shape, hex };
+  if (mark.viewBox !== undefined) {
+    if (!/^-?[\d.]+ -?[\d.]+ [\d.]+ [\d.]+$/.test(mark.viewBox)) throw new Error(`MARKS «${mark.brand}»: странный viewBox`);
+    found.viewBox = mark.viewBox === DEFAULT_VIEWBOX ? undefined : mark.viewBox;
+  }
   const out = { path: found.path };
   if (found.viewBox) out.viewBox = found.viewBox;
   if (found.fillRule) out.fillRule = found.fillRule;
@@ -281,6 +310,41 @@ async function readIconify(mark, set) {
   if (!ICON_PATH.test(out.path) || Buffer.byteLength(out.path) > MAX_ICON_PATH) throw new Error(`${where}: контур не годится для карточки`);
   found.icon = out;
   return found;
+}
+
+/**
+ * The one <path> of a colour mark whose fill is `part`, as a one-colour body. The rest may only frame it: a <g> with no
+ * fill or with a clip, <defs>, a <clipPath> of the whole square (dropping it loses nothing), a <rect> tile behind the
+ * mark (the panel draws its own). Anything else stops the script rather than being lost.
+ */
+function onlyPart(body, width, height, part, where) {
+  const square = new RegExp(`^M0 0h${width}v${height}H0z$`);
+  const clip = /<clipPath\b[^>]*>([\s\S]*?)<\/clipPath>/g;
+  for (const [, inner] of body.matchAll(clip)) {
+    const shapes = tags(inner);
+    if (shapes.length !== 1 || shapes[0].name !== 'path' || !square.test((shapes[0].attributes.d ?? '').trim())) {
+      throw new Error(`${where}: <clipPath> вырезает не весь квадрат`);
+    }
+  }
+  let mark = null;
+  for (const tag of tags(body.replace(clip, ''))) {
+    const keys = Object.keys(tag.attributes);
+    const frame =
+      (tag.name === 'g' && keys.every((key) => (key === 'fill' && tag.attributes.fill === 'none') || (key === 'clip-path' && /^url\(#[\w-]+\)$/.test(tag.attributes[key])))) ||
+      (tag.name === 'defs' && !keys.length) ||
+      tag.name === 'rect';
+    if (frame) continue;
+    if (tag.name === 'path' && tag.attributes.fill?.toLowerCase() === part.toLowerCase()) {
+      if (mark) throw new Error(`${where}: два контура цвета ${part}`);
+      if (keys.some((key) => !['d', 'fill', 'fill-rule', 'clip-rule'].includes(key))) throw new Error(`${where}: у контура знака лишние атрибуты`);
+      mark = tag;
+      continue;
+    }
+    throw new Error(`${where}: <${tag.name}> мешает взять знак цвета ${part}`);
+  }
+  if (!mark) throw new Error(`${where}: нет контура цвета ${part}`);
+  const rule = mark.attributes['fill-rule'] ? ` fill-rule="${mark.attributes['fill-rule']}"` : '';
+  return `<path${rule} d="${mark.attributes.d}"/>`;
 }
 
 /** Записи Simple Icons по slug: имя и hex. Slug: поле slug или имя, сведённое так же, как это делает сам Simple Icons. */

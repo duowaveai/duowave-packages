@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-bb898ba980d8",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Shopify",
+  "description": "Новый магазин на Shopify: превью по описанию дела, создание магазина и первая настройка. Магазин, который уже работает, эта карточка не ведёт. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Shopify",
+      "description": "A new store on Shopify: a preview from a description of the business, making the store and setting it up. This card does not run a store that already exists. At first the agent can only read."
+    },
+    "de": {
+      "title": "Shopify",
+      "description": "Ein neuer Shop auf Shopify: eine Vorschau nach einer Beschreibung des Geschäfts, das Anlegen und Einrichten des Shops. Diese Karte verwaltet keinen bestehenden Shop. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Shopify",
+      "description": "Una tienda nueva en Shopify: una vista previa a partir de una descripción del negocio, la creación de la tienda y su configuración. Esta tarjeta no gestiona tiendas que ya existen. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Shopify",
+      "description": "Une nouvelle boutique sur Shopify : un aperçu à partir d’une description de l’activité, la création de la boutique et sa configuration. Cette carte ne gère pas les boutiques qui existent déjà. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Shopify",
+      "description": "Uma loja nova na Shopify: uma prévia a partir de uma descrição do negócio, a criação da loja e a configuração dela. Este cartão não gerencia lojas que já existem. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Shopify",
+      "description": "Новий магазин на Shopify: попередній перегляд за описом бізнесу, створення магазину та його налаштування. Магазином, що вже існує, ця картка не керує. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Shopify",
+      "description": "Shopify'da yeni bir mağaza: işinizin tanımına göre bir önizleme, mağazayı oluşturma ve kurma. Bu kart zaten var olan bir mağazayı yönetmez. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Shopify",
+      "description": "Shopify-তে নতুন স্টোর: ব্যবসার বর্ণনা থেকে প্রিভিউ, স্টোর তৈরি করা আর সেটা সেট আপ করা। এই কার্ড আগে থেকে থাকা স্টোর চালায় না। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Shopify",
+      "description": "Shopify पर नया स्टोर: बिज़नेस के विवरण से प्रीव्यू, स्टोर बनाना और उसे सेट अप करना। यह कार्ड पहले से मौजूद स्टोर नहीं चलाता। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Shopify",
+      "description": "Toko baru di Shopify: pratinjau dari deskripsi usaha, membuat toko, dan menyiapkannya. Kartu ini tidak mengelola toko yang sudah ada. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Shopify",
+      "description": "Bagong tindahan sa Shopify: preview mula sa paglalarawan ng negosyo, paggawa ng tindahan at pag-set up nito. Hindi pinapatakbo ng card na ito ang tindahang mayroon na. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Shopify",
+      "description": "Shopify پر نیا اسٹور: کاروبار کی تفصیل کے مطابق پری ویو، اسٹور بنانا اور اسے سیٹ اپ کرنا۔ یہ کارڈ پہلے سے موجود اسٹور نہیں چلاتا۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Shopify",
+      "description": "Cửa hàng mới trên Shopify: bản xem trước theo mô tả việc kinh doanh, tạo và thiết lập cửa hàng. Thẻ này không quản lý cửa hàng đã có sẵn. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "shopify",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://setup.shopify.com/mcp",
+    "auth": "none",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "icon": {
+      "path": "M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z",
+      "dark": "#7AB55C",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-c1cfec38b041",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Adobe",
+  "description": "Adobe для творчества: правка фото, макеты Adobe Express, PDF в Acrobat и файлы Adobe Stock. Вход вашим Adobe ID. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Adobe",
+      "description": "Adobe for creativity: photo edits, Adobe Express designs, PDFs in Acrobat and Adobe Stock files. You sign in with your Adobe ID. At first the agent can only read."
+    },
+    "de": {
+      "title": "Adobe",
+      "description": "Adobe für kreatives Arbeiten: Fotobearbeitung, Designs in Adobe Express, PDFs in Acrobat und Dateien aus Adobe Stock. Sie melden sich mit Ihrer Adobe ID an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Adobe",
+      "description": "Adobe para la creatividad: edición de fotos, diseños de Adobe Express, PDF en Acrobat y archivos de Adobe Stock. Inicias sesión con tu Adobe ID. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Adobe",
+      "description": "Adobe pour la création : retouches photo, designs Adobe Express, PDF dans Acrobat et fichiers Adobe Stock. Vous vous connectez avec votre Adobe ID. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Adobe",
+      "description": "Adobe para a criatividade: edição de fotos, designs do Adobe Express, PDFs no Acrobat e arquivos do Adobe Stock. Você entra com seu Adobe ID. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Adobe",
+      "description": "Adobe для творчості: редагування фото, дизайни Adobe Express, PDF в Acrobat і файли Adobe Stock. Ви входите через свій Adobe ID. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Adobe",
+      "description": "Yaratıcılık için Adobe: fotoğraf düzenleme, Adobe Express tasarımları, Acrobat'ta PDF'ler ve Adobe Stock dosyaları. Adobe ID'nizle giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Adobe",
+      "description": "সৃজনশীল কাজের জন্য Adobe: ছবি এডিট করা, Adobe Express ডিজাইন, Acrobat-এ PDF আর Adobe Stock-এর ফাইল। আপনি নিজের Adobe ID দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Adobe",
+      "description": "क्रिएटिव काम के लिए Adobe: फ़ोटो एडिटिंग, Adobe Express डिज़ाइन, Acrobat में PDF और Adobe Stock की फ़ाइलें। आप अपनी Adobe ID से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Adobe",
+      "description": "Adobe untuk kreativitas: edit foto, desain Adobe Express, PDF di Acrobat, dan file Adobe Stock. Anda masuk dengan Adobe ID Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Adobe",
+      "description": "Adobe para sa pagkamalikhain: pag-edit ng mga larawan, mga design sa Adobe Express, mga PDF sa Acrobat at mga file sa Adobe Stock. Magsa-sign in ka gamit ang iyong Adobe ID. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Adobe",
+      "description": "تخلیقی کام کے لیے Adobe: فوٹو ایڈیٹنگ، Adobe Express ڈیزائن، Acrobat میں PDF اور Adobe Stock کی فائلیں۔ آپ اپنی Adobe ID سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Adobe",
+      "description": "Adobe cho công việc sáng tạo: chỉnh sửa ảnh, thiết kế Adobe Express, PDF trong Acrobat và tệp Adobe Stock. Bạn đăng nhập bằng Adobe ID của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "adobe",
+    "category": "design",
+    "transport": "http",
+    "url": "https://adobe-creativity.adobe.io/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "icon": {
+      "path": "M14.86 3H23v19zM9.14 3H1v19zM11.992 9.998L17.182 22h-3.394l-1.549-3.813h-3.79z",
+      "fillRule": "evenodd",
+      "light": "#EB1000",
+      "source": "@lobehub/icons-static-svg@1.102.0"
+    }
+  }
+}

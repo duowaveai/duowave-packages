@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-db3bc75281d7",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Dropbox",
+  "description": "Файлы и папки в Dropbox: найти, прочитать, поделиться. Вход вашим аккаунтом Dropbox. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Dropbox",
+      "description": "Files and folders in Dropbox: find, read, share. You sign in with your Dropbox account. At first the agent can only read."
+    },
+    "de": {
+      "title": "Dropbox",
+      "description": "Dateien und Ordner in Dropbox: finden, lesen, teilen. Sie melden sich mit Ihrem Dropbox-Konto an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Dropbox",
+      "description": "Archivos y carpetas en Dropbox: encontrar, leer, compartir. Inicias sesión con tu cuenta de Dropbox. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Dropbox",
+      "description": "Fichiers et dossiers dans Dropbox : trouver, lire, partager. Vous vous connectez avec votre compte Dropbox. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Dropbox",
+      "description": "Arquivos e pastas no Dropbox: encontrar, ler, compartilhar. Você entra com sua conta do Dropbox. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Dropbox",
+      "description": "Файли й папки в Dropbox: знайти, прочитати, поділитися. Ви входите через свій акаунт Dropbox. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Dropbox",
+      "description": "Dropbox'taki dosyalar ve klasörler: bulma, okuma, paylaşma. Dropbox hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Dropbox",
+      "description": "Dropbox-এর ফাইল ও ফোল্ডার: খুঁজে বের করা, পড়া, শেয়ার করা। আপনি নিজের Dropbox অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Dropbox",
+      "description": "Dropbox में फ़ाइलें और फ़ोल्डर: ढूँढना, पढ़ना, शेयर करना। आप अपने Dropbox अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Dropbox",
+      "description": "File dan folder di Dropbox: mencari, membaca, membagikan. Anda masuk dengan akun Dropbox Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Dropbox",
+      "description": "Mga file at folder sa Dropbox: hanapin, basahin, ibahagi. Magsa-sign in ka gamit ang iyong Dropbox account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Dropbox",
+      "description": "Dropbox میں فائلیں اور فولڈرز: ڈھونڈنا، پڑھنا، شیئر کرنا۔ آپ اپنے Dropbox اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Dropbox",
+      "description": "Tệp và thư mục trong Dropbox: tìm, đọc, chia sẻ. Bạn đăng nhập bằng tài khoản Dropbox của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "dropbox",
+    "category": "files",
+    "transport": "http",
+    "url": "https://mcp.dropbox.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "icon": {
+      "path": "M6 1.807L0 5.629l6 3.822 6.001-3.822L6 1.807zM18 1.807l-6 3.822 6 3.822 6-3.822-6-3.822zM0 13.274l6 3.822 6.001-3.822L6 9.452l-6 3.822zM18 9.452l-6 3.822 6 3.822 6-3.822-6-3.822zM6 18.371l6.001 3.822 6-3.822-6-3.822L6 18.371z",
+      "light": "#0061FF",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

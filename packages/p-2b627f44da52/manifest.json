@@ -1,0 +1,241 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-2b627f44da52",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Zoom",
+  "description": "Встречи Zoom: найти встречу, её запись и заметки, назначить новую. Для входа нужно своё приложение Zoom, шаги покажет страница подключения. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Zoom",
+      "description": "Zoom meetings: find a meeting, its recording and notes, schedule a new one. To sign in you need your own Zoom app, and the connection page shows the steps. At first the agent can only read."
+    },
+    "de": {
+      "title": "Zoom",
+      "description": "Zoom-Meetings: ein Meeting, seine Aufzeichnung und Notizen finden, ein neues planen. Zum Anmelden brauchen Sie eine eigene Zoom-App, und die Verbindungsseite zeigt die Schritte. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Zoom",
+      "description": "Reuniones de Zoom: encontrar una reunión, su grabación y sus notas, programar una nueva. Para iniciar sesión necesitas tu propia app de Zoom, y la página de conexión muestra los pasos. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Zoom",
+      "description": "Réunions Zoom : trouver une réunion, son enregistrement et ses notes, en planifier une nouvelle. Pour vous connecter, il vous faut votre propre application Zoom, et la page de connexion montre les étapes. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Zoom",
+      "description": "Reuniões do Zoom: encontrar uma reunião, a gravação e as notas dela, agendar uma nova. Para entrar, você precisa de um app próprio no Zoom, e a página de conexão mostra os passos. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Zoom",
+      "description": "Зустрічі Zoom: знайти зустріч, її запис і нотатки, призначити нову. Щоб увійти, потрібен власний застосунок Zoom, а кроки покаже сторінка підключення. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Zoom",
+      "description": "Zoom toplantıları: bir toplantıyı, kaydını ve notlarını bulma, yenisini planlama. Giriş yapmak için kendi Zoom uygulamanız gerekir. Adımlar bağlantı sayfasında gösterilir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Zoom",
+      "description": "Zoom মিটিং: মিটিং, তার রেকর্ডিং ও নোট খুঁজে বের করা, নতুন মিটিং শিডিউল করা। সাইন ইন করতে আপনার নিজের একটি Zoom অ্যাপ লাগবে, আর সংযোগের পাতায় ধাপগুলো দেখানো আছে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Zoom",
+      "description": "Zoom मीटिंग्स: मीटिंग, उसकी रिकॉर्डिंग और नोट्स ढूँढना, नई मीटिंग शेड्यूल करना। साइन इन के लिए आपका अपना Zoom ऐप चाहिए, और कनेक्शन पेज पर सारे कदम दिए गए हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Zoom",
+      "description": "Rapat Zoom: mencari rapat beserta rekaman dan catatannya, menjadwalkan rapat baru. Untuk masuk, Anda perlu aplikasi Zoom sendiri, dan langkah-langkahnya ada di halaman koneksi. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Zoom",
+      "description": "Mga meeting sa Zoom: hanapin ang isang meeting, ang recording at mga note nito, mag-iskedyul ng bago. Para makapag-sign in, kailangan mo ng sarili mong Zoom app, at nasa pahina ng koneksyon ang mga hakbang. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Zoom",
+      "description": "Zoom میٹنگز: میٹنگ، اس کی ریکارڈنگ اور نوٹس ڈھونڈنا، نئی میٹنگ شیڈول کرنا۔ سائن ان کے لیے آپ کی اپنی Zoom ایپ چاہیے، اور کنکشن کے صفحے پر سارے مراحل دکھائے گئے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Zoom",
+      "description": "Cuộc họp Zoom: tìm cuộc họp, bản ghi và ghi chú của nó, lên lịch cuộc họp mới. Để đăng nhập, bạn cần một ứng dụng Zoom của riêng mình, và trang kết nối có hướng dẫn từng bước. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "zoom",
+    "category": "meetings",
+    "transport": "http",
+    "url": "https://mcp.zoom.us/mcp/zoom/streamable",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "register": false,
+    "scopes": [
+      "meeting:read:search",
+      "meeting:read:assets",
+      "meeting:write:meeting",
+      "meeting:update:meeting",
+      "cloud_recording:read:list_user_recordings",
+      "cloud_recording:read:content",
+      "my_notes:read:content"
+    ],
+    "ownKey": {
+      "url": "https://marketplace.zoom.us/user/build",
+      "steps": [
+        "Откройте Zoom App Marketplace, нажмите «Develop», «Build App», выберите «General App» и нажмите «Create».",
+        "В «Basic Information» выберите «User-managed app».",
+        "В «OAuth Redirect URL» и в «OAuth Allow List» впишите адрес возврата этого хаба, он показан рядом с полями.",
+        "В «Scopes» нажмите «Add Scopes» и добавьте meeting:read:search, meeting:read:assets, meeting:write:meeting, meeting:update:meeting, cloud_recording:read:list_user_recordings, cloud_recording:read:content и my_notes:read:content.",
+        "В «App Credentials» скопируйте Client ID и Client Secret и вставьте их в поля рядом."
+      ],
+      "secret": true
+    },
+    "locales": {
+      "en": {
+        "steps": [
+          "Open the Zoom App Marketplace, click Develop, Build App, choose General App and click Create.",
+          "Under Basic Information, choose User-managed app.",
+          "In OAuth Redirect URL and in OAuth Allow List, enter this hub's return address, shown beside the fields.",
+          "Under Scopes, click Add Scopes and add meeting:read:search, meeting:read:assets, meeting:write:meeting, meeting:update:meeting, cloud_recording:read:list_user_recordings, cloud_recording:read:content and my_notes:read:content.",
+          "Under App Credentials, copy the Client ID and Client Secret and paste them into the fields beside."
+        ]
+      },
+      "de": {
+        "steps": [
+          "Öffnen Sie den Zoom App Marketplace, klicken Sie auf Develop, Build App, wählen Sie General App und klicken Sie auf Create.",
+          "Wählen Sie unter Basic Information die Option User-managed app.",
+          "Tragen Sie unter OAuth Redirect URL und unter OAuth Allow List die Rückgabeadresse dieses Hubs ein. Sie steht neben den Feldern.",
+          "Klicken Sie unter Scopes auf Add Scopes und fügen Sie meeting:read:search, meeting:read:assets, meeting:write:meeting, meeting:update:meeting, cloud_recording:read:list_user_recordings, cloud_recording:read:content und my_notes:read:content hinzu.",
+          "Kopieren Sie unter App Credentials Client ID und Client Secret und fügen Sie beide in die Felder daneben ein."
+        ]
+      },
+      "es": {
+        "steps": [
+          "Abre el Zoom App Marketplace, haz clic en Develop, Build App, elige General App y haz clic en Create.",
+          "En Basic Information, elige User-managed app.",
+          "En OAuth Redirect URL y en OAuth Allow List, escribe la dirección de retorno de este hub, que aparece junto a los campos.",
+          "En Scopes, haz clic en Add Scopes y añade meeting:read:search, meeting:read:assets, meeting:write:meeting, meeting:update:meeting, cloud_recording:read:list_user_recordings, cloud_recording:read:content y my_notes:read:content.",
+          "En App Credentials, copia el Client ID y el Client Secret y pégalos en los campos de al lado."
+        ]
+      },
+      "fr": {
+        "steps": [
+          "Ouvrez le Zoom App Marketplace, cliquez sur Develop, Build App, choisissez General App et cliquez sur Create.",
+          "Dans Basic Information, choisissez User-managed app.",
+          "Dans OAuth Redirect URL et dans OAuth Allow List, saisissez l’adresse de retour de ce hub, affichée à côté des champs.",
+          "Dans Scopes, cliquez sur Add Scopes et ajoutez meeting:read:search, meeting:read:assets, meeting:write:meeting, meeting:update:meeting, cloud_recording:read:list_user_recordings, cloud_recording:read:content et my_notes:read:content.",
+          "Dans App Credentials, copiez le Client ID et le Client Secret, puis collez-les dans les champs à côté."
+        ]
+      },
+      "pt": {
+        "steps": [
+          "Abra o Zoom App Marketplace, clique em Develop, Build App, escolha General App e clique em Create.",
+          "Em Basic Information, escolha User-managed app.",
+          "Em OAuth Redirect URL e em OAuth Allow List, digite o endereço de retorno deste hub, que aparece ao lado dos campos.",
+          "Em Scopes, clique em Add Scopes e adicione meeting:read:search, meeting:read:assets, meeting:write:meeting, meeting:update:meeting, cloud_recording:read:list_user_recordings, cloud_recording:read:content e my_notes:read:content.",
+          "Em App Credentials, copie o Client ID e o Client Secret e cole nos campos ao lado."
+        ]
+      },
+      "uk": {
+        "steps": [
+          "Відкрийте Zoom App Marketplace, натисніть Develop, Build App, виберіть General App і натисніть Create.",
+          "У розділі Basic Information виберіть User-managed app.",
+          "У полі OAuth Redirect URL і в OAuth Allow List введіть адресу повернення цього хаба, вона показана біля полів.",
+          "У розділі Scopes натисніть Add Scopes і додайте meeting:read:search, meeting:read:assets, meeting:write:meeting, meeting:update:meeting, cloud_recording:read:list_user_recordings, cloud_recording:read:content та my_notes:read:content.",
+          "У розділі App Credentials скопіюйте Client ID та Client Secret і вставте їх у поля поруч."
+        ]
+      },
+      "tr": {
+        "steps": [
+          "Zoom App Marketplace'i açın, Develop ve ardından Build App düğmesine tıklayın, General App seçeneğini seçin ve Create düğmesine tıklayın.",
+          "Basic Information bölümünde User-managed app seçeneğini seçin.",
+          "OAuth Redirect URL ve OAuth Allow List alanlarına bu hub'ın dönüş adresini girin. Adres, alanların yanında gösterilir.",
+          "Scopes bölümünde Add Scopes düğmesine tıklayın ve meeting:read:search, meeting:read:assets, meeting:write:meeting, meeting:update:meeting, cloud_recording:read:list_user_recordings, cloud_recording:read:content ve my_notes:read:content kapsamlarını ekleyin.",
+          "App Credentials bölümünde Client ID ve Client Secret değerlerini kopyalayıp yandaki alanlara yapıştırın."
+        ]
+      },
+      "bn": {
+        "steps": [
+          "Zoom App Marketplace খুলে Develop, Build App-এ ক্লিক করুন, General App বেছে নিন এবং Create-এ ক্লিক করুন।",
+          "Basic Information অংশে User-managed app বেছে নিন।",
+          "OAuth Redirect URL ও OAuth Allow List অংশে এই হাবের ফেরার ঠিকানা লিখুন, যেটা ফিল্ডগুলোর পাশে দেখানো আছে।",
+          "Scopes অংশে Add Scopes-এ ক্লিক করুন এবং meeting:read:search, meeting:read:assets, meeting:write:meeting, meeting:update:meeting, cloud_recording:read:list_user_recordings, cloud_recording:read:content ও my_notes:read:content যোগ করুন।",
+          "App Credentials অংশে Client ID এবং Client Secret কপি করে পাশের ফিল্ডগুলোতে পেস্ট করুন।"
+        ]
+      },
+      "hi": {
+        "steps": [
+          "Zoom App Marketplace खोलें, Develop, Build App पर क्लिक करें, General App चुनें और Create पर क्लिक करें।",
+          "Basic Information में User-managed app चुनें।",
+          "OAuth Redirect URL में और OAuth Allow List में इस हब का वापसी पता डालें, जो फ़ील्ड के पास दिखाया गया है।",
+          "Scopes में Add Scopes पर क्लिक करें और meeting:read:search, meeting:read:assets, meeting:write:meeting, meeting:update:meeting, cloud_recording:read:list_user_recordings, cloud_recording:read:content और my_notes:read:content जोड़ें।",
+          "App Credentials में Client ID और Client Secret कॉपी करें और पास वाले फ़ील्ड में पेस्ट करें।"
+        ]
+      },
+      "id": {
+        "steps": [
+          "Buka Zoom App Marketplace, klik Develop, Build App, pilih General App, lalu klik Create.",
+          "Di Basic Information, pilih User-managed app.",
+          "Di OAuth Redirect URL dan di OAuth Allow List, masukkan alamat kembali hub ini, yang ditampilkan di samping kolom isian.",
+          "Di Scopes, klik Add Scopes dan tambahkan meeting:read:search, meeting:read:assets, meeting:write:meeting, meeting:update:meeting, cloud_recording:read:list_user_recordings, cloud_recording:read:content, dan my_notes:read:content.",
+          "Di App Credentials, salin Client ID dan Client Secret, lalu tempelkan ke kolom di sampingnya."
+        ]
+      },
+      "tl": {
+        "steps": [
+          "Buksan ang Zoom App Marketplace, i-click ang Develop, Build App, piliin ang General App at i-click ang Create.",
+          "Sa Basic Information, piliin ang User-managed app.",
+          "Sa OAuth Redirect URL at sa OAuth Allow List, ilagay ang return address ng hub na ito, na nakikita sa tabi ng mga field.",
+          "Sa Scopes, i-click ang Add Scopes at idagdag ang meeting:read:search, meeting:read:assets, meeting:write:meeting, meeting:update:meeting, cloud_recording:read:list_user_recordings, cloud_recording:read:content at my_notes:read:content.",
+          "Sa App Credentials, kopyahin ang Client ID at Client Secret at i-paste sa mga field sa tabi."
+        ]
+      },
+      "ur": {
+        "steps": [
+          "Zoom App Marketplace کھولیں، Develop، Build App پر کلک کریں، General App چنیں اور Create پر کلک کریں۔",
+          "Basic Information میں User-managed app چنیں۔",
+          "OAuth Redirect URL میں اور OAuth Allow List میں اس ہب کا واپسی کا پتہ لکھیں، جو خانوں کے ساتھ دکھایا گیا ہے۔",
+          "Scopes میں Add Scopes پر کلک کریں اور meeting:read:search، meeting:read:assets، meeting:write:meeting، meeting:update:meeting، cloud_recording:read:list_user_recordings، cloud_recording:read:content اور my_notes:read:content شامل کریں۔",
+          "App Credentials میں Client ID اور Client Secret کاپی کریں اور ساتھ والے خانوں میں پیسٹ کریں۔"
+        ]
+      },
+      "vi": {
+        "steps": [
+          "Mở Zoom App Marketplace, bấm Develop, Build App, chọn General App và bấm Create.",
+          "Trong Basic Information, chọn User-managed app.",
+          "Trong OAuth Redirect URL và trong OAuth Allow List, nhập địa chỉ quay về của hub này, được hiện bên cạnh các ô nhập.",
+          "Trong Scopes, bấm Add Scopes và thêm meeting:read:search, meeting:read:assets, meeting:write:meeting, meeting:update:meeting, cloud_recording:read:list_user_recordings, cloud_recording:read:content và my_notes:read:content.",
+          "Trong App Credentials, sao chép Client ID và Client Secret rồi dán vào các ô bên cạnh."
+        ]
+      }
+    },
+    "icon": {
+      "path": "M5.033 14.649H.743a.74.74 0 0 1-.686-.458.74.74 0 0 1 .16-.808L3.19 10.41H1.06A1.06 1.06 0 0 1 0 9.35h3.957c.301 0 .57.18.686.458a.74.74 0 0 1-.161.808L1.51 13.59h2.464c.585 0 1.06.475 1.06 1.06zM24 11.338c0-1.14-.927-2.066-2.066-2.066-.61 0-1.158.265-1.537.686a2.061 2.061 0 0 0-1.536-.686c-1.14 0-2.066.926-2.066 2.066v3.311a1.06 1.06 0 0 0 1.06-1.06v-2.251a1.004 1.004 0 0 1 2.013 0v2.251c0 .586.474 1.06 1.06 1.06v-3.311a1.004 1.004 0 0 1 2.012 0v2.251c0 .586.475 1.06 1.06 1.06zM16.265 12a2.728 2.728 0 1 1-5.457 0 2.728 2.728 0 0 1 5.457 0zm-1.06 0a1.669 1.669 0 1 0-3.338 0 1.669 1.669 0 0 0 3.338 0zm-4.82 0a2.728 2.728 0 1 1-5.458 0 2.728 2.728 0 0 1 5.457 0zm-1.06 0a1.669 1.669 0 1 0-3.338 0 1.669 1.669 0 0 0 3.338 0z",
+      "light": "#0B5CFF",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}
