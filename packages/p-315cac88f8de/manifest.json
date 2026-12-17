@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-315cac88f8de",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Google Maps",
+  "description": "Места, маршруты, погода и адреса от Google Maps. Для входа нужен свой проект в Google Cloud с включённой оплатой, шаги покажет страница подключения. Запросы сверх бесплатного объёма в месяц оплачиваются с проекта. Инструменты только ищут и ничего не меняют.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Google Maps",
+      "description": "Places, routes, weather and addresses from Google Maps. To sign in you need your own Google Cloud project with billing on, and the connection page shows the steps. Requests beyond the free monthly allowance are billed to the project. The tools only look things up and change nothing."
+    },
+    "de": {
+      "title": "Google Maps",
+      "description": "Orte, Routen, Wetter und Adressen von Google Maps. Zum Anmelden brauchen Sie ein eigenes Projekt in Google Cloud mit aktivierter Abrechnung, und die Verbindungsseite zeigt die Schritte. Anfragen über das kostenlose Monatskontingent hinaus werden dem Projekt berechnet. Die Tools schlagen nur nach und ändern nichts."
+    },
+    "es": {
+      "title": "Google Maps",
+      "description": "Lugares, rutas, clima y direcciones de Google Maps. Para iniciar sesión necesitas tu propio proyecto en Google Cloud con la facturación activada, y la página de conexión muestra los pasos. Las solicitudes que superan la cuota gratuita mensual se cobran al proyecto. Las herramientas solo consultan y no cambian nada."
+    },
+    "fr": {
+      "title": "Google Maps",
+      "description": "Lieux, itinéraires, météo et adresses de Google Maps. Pour vous connecter, il vous faut votre propre projet dans Google Cloud avec la facturation activée, et la page de connexion montre les étapes. Les requêtes au-delà du quota mensuel gratuit sont facturées au projet. Les outils font seulement des recherches et ne changent rien."
+    },
+    "pt": {
+      "title": "Google Maps",
+      "description": "Lugares, rotas, clima e endereços do Google Maps. Para entrar, você precisa de um projeto próprio no Google Cloud com o faturamento ativado, e a página de conexão mostra os passos. As requisições além da cota mensal gratuita são cobradas no projeto. As ferramentas só fazem consultas e não alteram nada."
+    },
+    "uk": {
+      "title": "Google Maps",
+      "description": "Місця, маршрути, погода й адреси з Google Maps. Щоб увійти, потрібен власний проєкт у Google Cloud з увімкненою оплатою, а кроки покаже сторінка підключення. Запити понад безкоштовний місячний обсяг оплачуються з проєкту. Інструменти лише шукають і нічого не змінюють."
+    },
+    "tr": {
+      "title": "Google Maps",
+      "description": "Google Maps'ten yerler, rotalar, hava durumu ve adresler. Giriş yapmak için Google Cloud'da faturalandırması açık kendi projeniz gerekir. Adımlar bağlantı sayfasında gösterilir. Ücretsiz aylık kotayı aşan istekler projeye faturalandırılır. Araçlar yalnızca bilgi arar ve hiçbir şeyi değiştirmez."
+    },
+    "bn": {
+      "title": "Google Maps",
+      "description": "Google Maps থেকে জায়গা, রুট, আবহাওয়া ও ঠিকানা। সাইন ইন করতে আপনার নিজের একটি Google Cloud প্রজেক্ট লাগবে, যাতে বিলিং চালু আছে, আর সংযোগের পাতায় ধাপগুলো দেখানো আছে। মাসিক ফ্রি সীমার বেশি রিকোয়েস্টের বিল প্রজেক্টে যোগ হয়। টুলগুলো শুধু তথ্য খোঁজে, কিছু বদলায় না।"
+    },
+    "hi": {
+      "title": "Google Maps",
+      "description": "Google Maps से जगहें, रास्ते, मौसम और पते। साइन इन के लिए आपका अपना Google Cloud प्रोजेक्ट चाहिए जिसमें बिलिंग चालू हो, और कनेक्शन पेज पर सारे कदम दिए गए हैं। हर महीने की फ़्री सीमा से ज़्यादा रिक्वेस्ट का बिल प्रोजेक्ट पर आता है। टूल सिर्फ़ जानकारी ढूँढते हैं और कुछ नहीं बदलते।"
+    },
+    "id": {
+      "title": "Google Maps",
+      "description": "Tempat, rute, cuaca, dan alamat dari Google Maps. Untuk masuk, Anda perlu proyek Google Cloud sendiri dengan penagihan aktif, dan langkah-langkahnya ada di halaman koneksi. Permintaan di luar jatah gratis bulanan ditagihkan ke proyek. Alat-alatnya hanya mencari dan tidak mengubah apa pun."
+    },
+    "tl": {
+      "title": "Google Maps",
+      "description": "Mga lugar, ruta, panahon at address mula sa Google Maps. Para makapag-sign in, kailangan mo ng sarili mong Google Cloud project na naka-on ang billing, at nasa pahina ng koneksyon ang mga hakbang. Sisingilin sa project ang mga request na lampas sa libreng buwanang allowance. Naghahanap lang ang mga tool at walang binabago."
+    },
+    "ur": {
+      "title": "Google Maps",
+      "description": "Google Maps سے جگہیں، راستے، موسم اور پتے۔ سائن ان کے لیے آپ کا اپنا Google Cloud پروجیکٹ چاہیے جس میں بلنگ آن ہو، اور کنکشن کے صفحے پر سارے مراحل دکھائے گئے ہیں۔ ہر مہینے کی فری حد سے زیادہ ریکویسٹس کا بل پروجیکٹ پر آتا ہے۔ ٹولز صرف معلومات ڈھونڈتے ہیں اور کچھ نہیں بدلتے۔"
+    },
+    "vi": {
+      "title": "Google Maps",
+      "description": "Địa điểm, chỉ đường, thời tiết và địa chỉ từ Google Maps. Để đăng nhập, bạn cần một dự án Google Cloud của riêng mình đã bật thanh toán, và trang kết nối có hướng dẫn từng bước. Các yêu cầu vượt hạn mức miễn phí hằng tháng sẽ được tính phí vào dự án. Các công cụ chỉ tra cứu và không thay đổi gì."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "googlemaps",
+    "category": "other",
+    "transport": "http",
+    "url": "https://mapstools.googleapis.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "search_places",
+        "lookup_weather",
+        "compute_routes",
+        "search_along_route",
+        "resolve_names",
+        "resolve_maps_urls"
+      ]
+    },
+    "outside": true,
+    "note": "Условия Google требуют показывать источники: оставляй в ответе ссылки на Google Maps из результата. Результаты не сохраняй.",
+    "register": false,
+    "scopes": [
+      "https://www.googleapis.com/auth/maps-platform.mapstools"
+    ],
+    "ownKey": {
+      "url": "https://console.cloud.google.com/auth/clients",
+      "steps": [
+        "Откройте Google Cloud Console и выберите проект или создайте новый. Включите в нём оплату, без неё Google Maps не отвечает.",
+        "В «APIs & Services», «Library» включите API mapstools.googleapis.com, в библиотеке он называется Maps Grounding Lite или Maps Experience agent tools.",
+        "Откройте «Google Auth Platform» и нажмите «Get Started». Впишите название приложения, например DuoWave, и свою почту. В «Audience» выберите Internal и дойдите до «Create».",
+        "Internal есть только у аккаунта компании на Google Workspace. С личным аккаунтом выберите External и добавьте себя в «Audience», «Test users». Тогда вход придётся повторять раз в неделю.",
+        "В «Data Access» нажмите «Add or Remove Scopes», отметьте maps-platform.mapstools и сохраните.",
+        "В «Clients» нажмите «Create Client», выберите тип «Web application» и отметьте «Use this client for an AI-powered agent».",
+        "В «Authorized redirect URIs» добавьте адрес возврата этого хаба, он показан рядом с полями. Нажмите «Create».",
+        "Скопируйте Client ID и Client Secret и вставьте их в поля рядом."
+      ],
+      "secret": true
+    },
+    "locales": {
+      "en": {
+        "note": "Google's terms require showing the sources: keep the Google Maps links from the result in your answer. Do not store the results.",
+        "steps": [
+          "Open the Google Cloud Console and pick a project or create a new one. Turn on billing in it, Google Maps does not answer without it.",
+          "Under APIs & Services, Library, enable the API mapstools.googleapis.com, called Maps Grounding Lite or Maps Experience agent tools in the library.",
+          "Open Google Auth Platform and click “Get Started”. Enter an app name, for example DuoWave, and your email. Under Audience choose Internal, then go on to Create.",
+          "Internal is there only for a company account on Google Workspace. With a personal account choose External and add yourself under Audience, Test users. Then you will sign in again every week.",
+          "Under Data Access, click “Add or Remove Scopes”, tick maps-platform.mapstools and save.",
+          "Under Clients, click “Create Client”, choose the type Web application and tick “Use this client for an AI-powered agent”.",
+          "Under Authorized redirect URIs, add this hub's return address, shown beside the fields. Click Create.",
+          "Copy the Client ID and Client Secret and paste them into the fields beside."
+        ]
+      },
+      "de": {
+        "note": "Die Bedingungen von Google verlangen, die Quellen zu zeigen: Behalte die Links zu Google Maps aus dem Ergebnis in deiner Antwort. Speichere die Ergebnisse nicht.",
+        "steps": [
+          "Öffnen Sie die Google Cloud Console und wählen Sie ein Projekt aus oder legen Sie ein neues an. Aktivieren Sie darin die Abrechnung. Ohne sie antwortet Google Maps nicht.",
+          "Aktivieren Sie unter APIs & Services, Library die API mapstools.googleapis.com. In der Bibliothek heißt sie Maps Grounding Lite oder Maps Experience agent tools.",
+          "Öffnen Sie Google Auth Platform und klicken Sie auf “Get Started”. Geben Sie einen App-Namen ein, zum Beispiel DuoWave, und Ihre E-Mail-Adresse. Wählen Sie unter Audience die Option Internal und gehen Sie weiter bis Create.",
+          "Internal gibt es nur für ein Firmenkonto in Google Workspace. Mit einem privaten Konto wählen Sie External und tragen sich unter Audience, Test users selbst ein. Dann müssen Sie sich jede Woche neu anmelden.",
+          "Klicken Sie unter Data Access auf “Add or Remove Scopes”, haken Sie maps-platform.mapstools an und speichern Sie.",
+          "Klicken Sie unter Clients auf “Create Client”, wählen Sie den Typ Web application und haken Sie “Use this client for an AI-powered agent” an.",
+          "Fügen Sie unter Authorized redirect URIs die Rückgabeadresse dieses Hubs hinzu. Sie steht neben den Feldern. Klicken Sie auf Create.",
+          "Kopieren Sie Client ID und Client Secret und fügen Sie beide in die Felder daneben ein."
+        ]
+      },
+      "es": {
+        "note": "Los términos de Google exigen mostrar las fuentes: deja en tu respuesta los enlaces a Google Maps del resultado. No guardes los resultados.",
+        "steps": [
+          "Abre la Google Cloud Console y elige un proyecto o crea uno nuevo. Activa en él la facturación. Sin ella, Google Maps no responde.",
+          "En APIs & Services, Library, activa la API mapstools.googleapis.com. En la biblioteca se llama Maps Grounding Lite o Maps Experience agent tools.",
+          "Abre Google Auth Platform y haz clic en “Get Started”. Escribe un nombre para la app, por ejemplo DuoWave, y tu correo. En Audience elige Internal y sigue hasta Create.",
+          "Internal solo existe para una cuenta de empresa en Google Workspace. Con una cuenta personal elige External y añádete en Audience, Test users. En ese caso tendrás que volver a iniciar sesión cada semana.",
+          "En Data Access, haz clic en “Add or Remove Scopes”, marca maps-platform.mapstools y guarda.",
+          "En Clients, haz clic en “Create Client”, elige el tipo Web application y marca “Use this client for an AI-powered agent”.",
+          "En Authorized redirect URIs, añade la dirección de retorno de este hub, que aparece junto a los campos. Haz clic en Create.",
+          "Copia el Client ID y el Client Secret y pégalos en los campos de al lado."
+        ]
+      },
+      "fr": {
+        "note": "Les conditions de Google exigent de montrer les sources : garde dans ta réponse les liens Google Maps du résultat. Ne conserve pas les résultats.",
+        "steps": [
+          "Ouvrez la Google Cloud Console et choisissez un projet ou créez-en un nouveau. Activez-y la facturation. Sans elle, Google Maps ne répond pas.",
+          "Dans APIs & Services, Library, activez l’API mapstools.googleapis.com. Dans la bibliothèque, elle s’appelle Maps Grounding Lite ou Maps Experience agent tools.",
+          "Ouvrez Google Auth Platform et cliquez sur “Get Started”. Saisissez un nom d’application, par exemple DuoWave, et votre adresse e-mail. Dans Audience, choisissez Internal, puis allez jusqu’à Create.",
+          "Internal n’existe que pour un compte d’entreprise sur Google Workspace. Avec un compte personnel, choisissez External et ajoutez-vous dans Audience, Test users. Vous devrez alors vous reconnecter chaque semaine.",
+          "Dans Data Access, cliquez sur “Add or Remove Scopes”, cochez maps-platform.mapstools, puis enregistrez.",
+          "Dans Clients, cliquez sur “Create Client”, choisissez le type Web application et cochez “Use this client for an AI-powered agent”.",
+          "Dans Authorized redirect URIs, ajoutez l’adresse de retour de ce hub, affichée à côté des champs. Cliquez sur Create.",
+          "Copiez le Client ID et le Client Secret, puis collez-les dans les champs à côté."
+        ]
+      },
+      "pt": {
+        "note": "Os termos do Google exigem mostrar as fontes: mantenha na sua resposta os links do Google Maps que vieram no resultado. Não guarde os resultados.",
+        "steps": [
+          "Abra o Google Cloud Console e escolha um projeto ou crie um novo. Ative o faturamento nele, sem isso o Google Maps não responde.",
+          "Em APIs & Services, Library, ative a API mapstools.googleapis.com, que na biblioteca se chama Maps Grounding Lite ou Maps Experience agent tools.",
+          "Abra o Google Auth Platform e clique em “Get Started”. Digite um nome para o app, por exemplo DuoWave, e seu e-mail. Em Audience, escolha Internal e siga até Create.",
+          "Internal só existe para uma conta de empresa no Google Workspace. Com uma conta pessoal, escolha External e adicione seu próprio e-mail em Audience, Test users. Nesse caso, você vai precisar entrar de novo toda semana.",
+          "Em Data Access, clique em “Add or Remove Scopes”, marque maps-platform.mapstools e salve.",
+          "Em Clients, clique em “Create Client”, escolha o tipo Web application e marque “Use this client for an AI-powered agent”.",
+          "Em Authorized redirect URIs, adicione o endereço de retorno deste hub, que aparece ao lado dos campos. Clique em Create.",
+          "Copie o Client ID e o Client Secret e cole nos campos ao lado."
+        ]
+      },
+      "uk": {
+        "note": "Умови Google вимагають показувати джерела: залишай у відповіді посилання на Google Maps із результату. Не зберігай результати.",
+        "steps": [
+          "Відкрийте Google Cloud Console і виберіть проєкт або створіть новий. Увімкніть у ньому оплату, без неї Google Maps не відповідає.",
+          "У розділі APIs & Services, Library увімкніть API mapstools.googleapis.com, у бібліотеці він називається Maps Grounding Lite або Maps Experience agent tools.",
+          "Відкрийте Google Auth Platform і натисніть “Get Started”. Введіть назву застосунку, наприклад DuoWave, і свою електронну пошту. У розділі Audience виберіть Internal, а далі пройдіть до Create.",
+          "Internal доступний лише для акаунта компанії в Google Workspace. З особистим акаунтом виберіть External і додайте себе в розділі Audience, Test users. Тоді входити знову доведеться щотижня.",
+          "У розділі Data Access натисніть “Add or Remove Scopes”, позначте maps-platform.mapstools і збережіть.",
+          "У розділі Clients натисніть “Create Client”, виберіть тип Web application і позначте “Use this client for an AI-powered agent”.",
+          "У розділі Authorized redirect URIs додайте адресу повернення цього хаба, вона показана біля полів. Натисніть Create.",
+          "Скопіюйте Client ID та Client Secret і вставте їх у поля поруч."
+        ]
+      },
+      "tr": {
+        "note": "Google'ın koşulları kaynakların gösterilmesini ister: sonuçtaki Google Maps bağlantılarını yanıtında koru. Sonuçları saklama.",
+        "steps": [
+          "Google Cloud Console'u açın ve bir proje seçin ya da yeni bir proje oluşturun. Projede faturalandırmayı açın, o olmadan Google Maps yanıt vermez.",
+          "APIs & Services, Library bölümünde mapstools.googleapis.com API'sini etkinleştirin. Kütüphanede adı Maps Grounding Lite ya da Maps Experience agent tools olarak geçer.",
+          "Google Auth Platform'u açın ve “Get Started” düğmesine tıklayın. Uygulama adı olarak örneğin DuoWave yazın ve e-posta adresinizi girin. Audience bölümünde Internal seçeneğini seçin, ardından Create adımına kadar ilerleyin.",
+          "Internal yalnızca Google Workspace'teki şirket hesaplarında bulunur. Kişisel hesapta External seçeneğini seçin ve kendinizi Audience, Test users bölümüne ekleyin. Bu durumda her hafta yeniden giriş yapmanız gerekir.",
+          "Data Access bölümünde “Add or Remove Scopes” düğmesine tıklayın, maps-platform.mapstools kapsamını işaretleyin ve kaydedin.",
+          "Clients bölümünde “Create Client” düğmesine tıklayın, Web application türünü seçin ve “Use this client for an AI-powered agent” kutusunu işaretleyin.",
+          "Authorized redirect URIs bölümüne bu hub'ın dönüş adresini ekleyin. Adres, alanların yanında gösterilir. Create düğmesine tıklayın.",
+          "Client ID ve Client Secret değerlerini kopyalayıp yandaki alanlara yapıştırın."
+        ]
+      },
+      "bn": {
+        "note": "Google-এর শর্ত অনুযায়ী উৎস দেখাতেই হবে: ফলাফলে থাকা Google Maps-এর লিংকগুলো তোমার উত্তরে রাখো। ফলাফল সেভ করে রেখো না।",
+        "steps": [
+          "Google Cloud Console খুলুন এবং একটি প্রজেক্ট বেছে নিন বা নতুন তৈরি করুন। তাতে বিলিং চালু করুন, এটা ছাড়া Google Maps উত্তর দেয় না।",
+          "APIs & Services, Library অংশে API mapstools.googleapis.com চালু করুন, লাইব্রেরিতে এর নাম Maps Grounding Lite বা Maps Experience agent tools।",
+          "Google Auth Platform খুলুন এবং “Get Started”-এ ক্লিক করুন। অ্যাপের নাম, যেমন DuoWave, আর আপনার ইমেল লিখুন। Audience অংশে Internal বেছে নিন, তারপর Create পর্যন্ত এগিয়ে যান।",
+          "Internal শুধু Google Workspace-এর কোম্পানি অ্যাকাউন্টে থাকে। ব্যক্তিগত অ্যাকাউন্ট হলে External বেছে নিন এবং Audience, Test users অংশে নিজেকে যোগ করুন। তখন প্রতি সপ্তাহে আবার সাইন ইন করতে হবে।",
+          "Data Access অংশে “Add or Remove Scopes”-এ ক্লিক করুন, maps-platform.mapstools টিক দিন এবং সেভ করুন।",
+          "Clients অংশে “Create Client”-এ ক্লিক করুন, টাইপ হিসেবে Web application বেছে নিন এবং “Use this client for an AI-powered agent” টিক দিন।",
+          "Authorized redirect URIs অংশে এই হাবের ফেরার ঠিকানা যোগ করুন, যেটা ফিল্ডগুলোর পাশে দেখানো আছে। Create-এ ক্লিক করুন।",
+          "Client ID এবং Client Secret কপি করে পাশের ফিল্ডগুলোতে পেস্ট করুন।"
+        ]
+      },
+      "hi": {
+        "note": "Google की शर्तों के मुताबिक़ स्रोत दिखाना ज़रूरी है: नतीजे में आए Google Maps के लिंक अपने जवाब में रखो। नतीजों को सेव मत करो।",
+        "steps": [
+          "Google Cloud Console खोलें और कोई प्रोजेक्ट चुनें या नया बनाएँ। उसमें बिलिंग चालू करें, इसके बिना Google Maps जवाब नहीं देता।",
+          "APIs & Services, Library में API mapstools.googleapis.com चालू करें, लाइब्रेरी में इसका नाम Maps Grounding Lite या Maps Experience agent tools है।",
+          "Google Auth Platform खोलें और “Get Started” पर क्लिक करें। ऐप का नाम, जैसे DuoWave, और अपना ईमेल डालें। Audience में Internal चुनें, फिर Create तक आगे बढ़ें।",
+          "Internal सिर्फ़ Google Workspace वाले कंपनी अकाउंट में होता है। निजी अकाउंट हो तो External चुनें और Audience, Test users में ख़ुद को जोड़ें। तब आपको हर हफ़्ते फिर से साइन इन करना होगा।",
+          "Data Access में “Add or Remove Scopes” पर क्लिक करें, maps-platform.mapstools पर टिक लगाएँ और सेव करें।",
+          "Clients में “Create Client” पर क्लिक करें, टाइप Web application चुनें और “Use this client for an AI-powered agent” पर टिक लगाएँ।",
+          "Authorized redirect URIs में इस हब का वापसी पता जोड़ें, जो फ़ील्ड के पास दिखाया गया है। Create पर क्लिक करें।",
+          "Client ID और Client Secret कॉपी करें और पास वाले फ़ील्ड में पेस्ट करें।"
+        ]
+      },
+      "id": {
+        "note": "Ketentuan Google mewajibkan sumber ditampilkan: sertakan tautan Google Maps dari hasil di jawabanmu. Jangan simpan hasilnya.",
+        "steps": [
+          "Buka Google Cloud Console, lalu pilih proyek atau buat proyek baru. Aktifkan penagihan di proyek itu, karena tanpa penagihan Google Maps tidak menjawab.",
+          "Di APIs & Services, Library, aktifkan API mapstools.googleapis.com, yang di library bernama Maps Grounding Lite atau Maps Experience agent tools.",
+          "Buka Google Auth Platform dan klik “Get Started”. Isi nama aplikasi, misalnya DuoWave, dan email Anda. Di Audience pilih Internal, lalu lanjutkan sampai Create.",
+          "Internal hanya ada untuk akun perusahaan di Google Workspace. Dengan akun pribadi, pilih External dan tambahkan diri Anda di Audience, Test users. Dengan begitu, Anda perlu masuk lagi setiap minggu.",
+          "Di Data Access, klik “Add or Remove Scopes”, centang maps-platform.mapstools, lalu simpan.",
+          "Di Clients, klik “Create Client”, pilih jenis Web application, dan centang “Use this client for an AI-powered agent”.",
+          "Di Authorized redirect URIs, tambahkan alamat kembali hub ini, yang ditampilkan di samping kolom isian. Klik Create.",
+          "Salin Client ID dan Client Secret, lalu tempelkan ke kolom di sampingnya."
+        ]
+      },
+      "tl": {
+        "note": "Hinihingi ng terms ng Google na ipakita ang mga pinagmulan: isama sa sagot mo ang mga link ng Google Maps mula sa resulta. Huwag i-store ang mga resulta.",
+        "steps": [
+          "Buksan ang Google Cloud Console at pumili ng project o gumawa ng bago. I-on dito ang billing, dahil hindi sumasagot ang Google Maps kung wala ito.",
+          "Sa APIs & Services, Library, i-enable ang API na mapstools.googleapis.com, na tinatawag na Maps Grounding Lite o Maps Experience agent tools sa library.",
+          "Buksan ang Google Auth Platform at i-click ang “Get Started”. Ilagay ang pangalan ng app, halimbawa DuoWave, at ang iyong email. Sa Audience, piliin ang Internal, saka magpatuloy hanggang Create.",
+          "Para lang sa company account sa Google Workspace ang Internal. Kung personal account ang gamit mo, piliin ang External at idagdag ang sarili mo sa Audience, Test users. Kung ganito, kailangan mong mag-sign in ulit linggo-linggo.",
+          "Sa Data Access, i-click ang “Add or Remove Scopes”, lagyan ng tsek ang maps-platform.mapstools at i-save.",
+          "Sa Clients, i-click ang “Create Client”, piliin ang type na Web application at lagyan ng tsek ang “Use this client for an AI-powered agent”.",
+          "Sa Authorized redirect URIs, idagdag ang return address ng hub na ito, na nakikita sa tabi ng mga field. I-click ang Create.",
+          "Kopyahin ang Client ID at Client Secret at i-paste sa mga field sa tabi."
+        ]
+      },
+      "ur": {
+        "note": "Google کی شرائط کے مطابق ذرائع دکھانا ضروری ہے: نتیجے میں آئے Google Maps کے لنکس اپنے جواب میں رکھو۔ نتائج محفوظ نہ کرو۔",
+        "steps": [
+          "Google Cloud Console کھولیں اور کوئی پروجیکٹ چنیں یا نیا بنائیں۔ اس میں بلنگ آن کریں، اس کے بغیر Google Maps جواب نہیں دیتا۔",
+          "APIs & Services، Library میں API mapstools.googleapis.com کو آن کریں، لائبریری میں اس کا نام Maps Grounding Lite یا Maps Experience agent tools ہے۔",
+          "Google Auth Platform کھولیں اور “Get Started” پر کلک کریں۔ ایپ کا نام، مثلاً DuoWave، اور اپنی ای میل لکھیں۔ Audience میں Internal چنیں، پھر Create تک آگے بڑھیں۔",
+          "Internal صرف Google Workspace والے کمپنی اکاؤنٹ میں ہوتا ہے۔ ذاتی اکاؤنٹ ہو تو External چنیں اور Audience، Test users میں خود کو شامل کریں۔ پھر آپ کو ہر ہفتے دوبارہ سائن ان کرنا ہوگا۔",
+          "Data Access میں “Add or Remove Scopes” پر کلک کریں، maps-platform.mapstools پر ٹک لگائیں اور محفوظ کریں۔",
+          "Clients میں “Create Client” پر کلک کریں، ٹائپ Web application چنیں اور “Use this client for an AI-powered agent” پر ٹک لگائیں۔",
+          "Authorized redirect URIs میں اس ہب کا واپسی کا پتہ شامل کریں، جو خانوں کے ساتھ دکھایا گیا ہے۔ Create پر کلک کریں۔",
+          "Client ID اور Client Secret کاپی کریں اور ساتھ والے خانوں میں پیسٹ کریں۔"
+        ]
+      },
+      "vi": {
+        "note": "Điều khoản của Google yêu cầu hiển thị nguồn: hãy giữ các liên kết Google Maps từ kết quả trong câu trả lời của bạn. Đừng lưu trữ kết quả.",
+        "steps": [
+          "Mở Google Cloud Console và chọn một dự án hoặc tạo dự án mới. Bật thanh toán trong dự án đó, vì không có nó Google Maps sẽ không trả lời.",
+          "Trong APIs & Services, Library, bật API mapstools.googleapis.com, trong thư viện nó có tên Maps Grounding Lite hoặc Maps Experience agent tools.",
+          "Mở Google Auth Platform và bấm “Get Started”. Nhập tên ứng dụng, ví dụ DuoWave, và email của bạn. Trong Audience chọn Internal, rồi làm tiếp cho đến Create.",
+          "Internal chỉ có với tài khoản công ty trên Google Workspace. Với tài khoản cá nhân, hãy chọn External và thêm chính bạn vào Audience, Test users. Khi đó bạn sẽ phải đăng nhập lại mỗi tuần.",
+          "Trong Data Access, bấm “Add or Remove Scopes”, đánh dấu maps-platform.mapstools rồi lưu.",
+          "Trong Clients, bấm “Create Client”, chọn loại Web application và đánh dấu “Use this client for an AI-powered agent”.",
+          "Trong Authorized redirect URIs, thêm địa chỉ quay về của hub này, được hiện bên cạnh các ô nhập. Bấm Create.",
+          "Sao chép Client ID và Client Secret rồi dán vào các ô bên cạnh."
+        ]
+      }
+    },
+    "icon": {
+      "path": "M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z",
+      "dark": "#4285F4",
+      "light": "#4285F4",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

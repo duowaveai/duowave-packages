@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-65afaca8c6b2",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Shortcut",
+  "description": "Истории, эпики, итерации, цели, документы и команды в Shortcut. Вход вашим аккаунтом Shortcut. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Shortcut",
+      "description": "Stories, epics, iterations, objectives, docs and teams in Shortcut. You sign in with your Shortcut account. At first the agent can only read."
+    },
+    "de": {
+      "title": "Shortcut",
+      "description": "Storys, Epics, Iterationen, Ziele, Dokumente und Teams in Shortcut. Sie melden sich mit Ihrem Shortcut-Konto an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Shortcut",
+      "description": "Historias, épicas, iteraciones, objetivos, documentos y equipos en Shortcut. Inicias sesión con tu cuenta de Shortcut. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Shortcut",
+      "description": "Stories, epics, itérations, objectifs, documents et équipes dans Shortcut. Vous vous connectez avec votre compte Shortcut. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Shortcut",
+      "description": "Histórias, épicos, iterações, objetivos, documentos e equipes no Shortcut. Você entra com sua conta do Shortcut. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Shortcut",
+      "description": "Історії, епіки, ітерації, цілі, документи й команди в Shortcut. Ви входите через свій акаунт Shortcut. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Shortcut",
+      "description": "Shortcut'taki hikâyeler, epikler, iterasyonlar, hedefler, belgeler ve ekipler. Shortcut hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Shortcut",
+      "description": "Shortcut-এর স্টোরি, এপিক, ইটারেশন, লক্ষ্য, ডকস ও টিম। আপনি নিজের Shortcut অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Shortcut",
+      "description": "Shortcut में स्टोरी, एपिक, इटरेशन, लक्ष्य, डॉक्स और टीमें। आप अपने Shortcut अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Shortcut",
+      "description": "Story, epic, iterasi, sasaran, dokumen, dan tim di Shortcut. Anda masuk dengan akun Shortcut Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Shortcut",
+      "description": "Mga story, epic, iteration, objective, doc at team sa Shortcut. Magsa-sign in ka gamit ang iyong Shortcut account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Shortcut",
+      "description": "Shortcut میں اسٹوریز، ایپکس، اٹریشنز، اہداف، ڈاکس اور ٹیمیں۔ آپ اپنے Shortcut اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Shortcut",
+      "description": "Story, epic, vòng lặp, mục tiêu, tài liệu và nhóm trong Shortcut. Bạn đăng nhập bằng tài khoản Shortcut của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "shortcut",
+    "category": "tasks",
+    "transport": "http",
+    "url": "https://mcp.shortcut.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "get_current_iterations",
+        "get_doc",
+        "get_epic",
+        "get_file",
+        "get_iteration",
+        "get_member",
+        "get_objective",
+        "get_project",
+        "get_story",
+        "get_story_history",
+        "get_team",
+        "get_upcoming_iterations",
+        "get_whoami",
+        "get_workflow",
+        "list_custom_fields",
+        "list_docs",
+        "list_epic_comment_replies",
+        "list_epic_comments",
+        "list_epic_stories",
+        "list_epics",
+        "list_iteration_stories",
+        "list_iterations",
+        "list_label_stories",
+        "list_labels",
+        "list_members",
+        "list_objectives",
+        "list_project_stories",
+        "list_projects",
+        "list_stories",
+        "list_story_comments",
+        "list_teams",
+        "list_workflow_states",
+        "list_workflows",
+        "read_file",
+        "search_docs",
+        "search_epics",
+        "search_iterations",
+        "search_objectives",
+        "search_stories"
+      ]
+    },
+    "outside": true,
+    "note": "Удаление эпика и итерации не отменить. Удаление токена пространства ломает другие интеграции. Перед ними спроси человека.",
+    "scopes": [
+      "read",
+      "write",
+      "story-write",
+      "comment-write"
+    ],
+    "locales": {
+      "en": {
+        "note": "Deleting an epic or an iteration cannot be undone. Deleting a workspace token breaks other integrations. Ask the person before them."
+      },
+      "de": {
+        "note": "Das Löschen eines Epics oder einer Iteration lässt sich nicht rückgängig machen. Das Löschen eines Workspace-Tokens legt andere Integrationen lahm. Frag vorher die Person."
+      },
+      "es": {
+        "note": "Borrar una épica o una iteración no se puede deshacer. Borrar un token del espacio de trabajo rompe otras integraciones. Pregunta antes a la persona."
+      },
+      "fr": {
+        "note": "La suppression d’un epic ou d’une itération ne peut pas être annulée. Supprimer un jeton de l’espace de travail casse d’autres intégrations. Demande d’abord à la personne."
+      },
+      "pt": {
+        "note": "A exclusão de um épico ou de uma iteração não pode ser desfeita. Excluir um token do workspace quebra outras integrações. Pergunte antes à pessoa."
+      },
+      "uk": {
+        "note": "Видалення епіка чи ітерації не можна скасувати. Видалення токена робочого простору ламає інші інтеграції. Перед цим спитай людину."
+      },
+      "tr": {
+        "note": "Bir epiği ya da iterasyonu silmek geri alınamaz. Bir çalışma alanı token'ını silmek diğer entegrasyonları bozar. Bunlardan önce kişiye sor."
+      },
+      "bn": {
+        "note": "এপিক বা ইটারেশন মুছে ফেললে ফেরানো যায় না। ওয়ার্কস্পেস টোকেন মুছে ফেললে অন্য ইন্টিগ্রেশনগুলো কাজ করা বন্ধ করে দেয়। এগুলোর আগে মানুষটিকে জিজ্ঞেস করো।"
+      },
+      "hi": {
+        "note": "एपिक या इटरेशन डिलीट करना पलटा नहीं जा सकता। वर्कस्पेस टोकन डिलीट करने से दूसरे इंटीग्रेशन काम करना बंद कर देते हैं। इनसे पहले व्यक्ति से पूछो।"
+      },
+      "id": {
+        "note": "Menghapus epic atau iterasi tidak bisa dibatalkan. Menghapus token workspace merusak integrasi lain. Tanyakan dulu kepada orang itu sebelum melakukannya."
+      },
+      "tl": {
+        "note": "Hindi na mababawi ang pagbura ng epic o iteration. Masisira ang ibang integration kapag binura ang workspace token. Tanungin muna ang tao bago gawin ang mga ito."
+      },
+      "ur": {
+        "note": "ایپک یا اٹریشن ڈیلیٹ کرنا واپس نہیں ہو سکتا۔ ورک اسپیس ٹوکن ڈیلیٹ کرنے سے دوسری انٹیگریشنز کام کرنا چھوڑ دیتی ہیں۔ ان سے پہلے اس شخص سے پوچھو۔"
+      },
+      "vi": {
+        "note": "Xóa epic hoặc vòng lặp không thể hoàn tác. Xóa token của không gian làm việc sẽ làm hỏng các tích hợp khác. Hãy hỏi người dùng trước khi làm."
+      }
+    },
+    "icon": {
+      "path": "M7.665.545H24L16.604 8.44l7.254 7.036-7.473 7.978L0 23.451l7.427-7.929L.202 8.514Zm1.095 16.27-4.476 4.78 9.406.002Zm7.19 4.387 5.304-5.663-5.92-5.742-5.304 5.663ZM14 8.503 8.11 2.788 2.805 8.452l5.892 5.714Zm1.27-1.356 4.445-4.745h-9.336Z",
+      "light": "#494BCB",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

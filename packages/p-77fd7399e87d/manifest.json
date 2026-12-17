@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-77fd7399e87d",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Replicate",
+  "description": "Модели, запуски, обучения и развёртывания в Replicate: найти модель, запустить, проверить результат. При входе Replicate просит вставить ваш токен API Replicate на своей странице. Каждый запуск модели платный. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Replicate",
+      "description": "Models, predictions, trainings and deployments in Replicate: find a model, run it, check the result. While signing in, Replicate asks you to paste your Replicate API token on its own page. Each model run is paid. At first the agent can only read."
+    },
+    "de": {
+      "title": "Replicate",
+      "description": "Modelle, Ausführungen, Trainings und Deployments in Replicate: ein Modell finden, ausführen, das Ergebnis prüfen. Beim Anmelden bittet Replicate Sie, Ihr API-Token von Replicate auf seiner eigenen Seite einzufügen. Jede Ausführung eines Modells kostet Geld. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Replicate",
+      "description": "Modelos, ejecuciones, entrenamientos y despliegues en Replicate: encontrar un modelo, ejecutarlo, comprobar el resultado. Al iniciar sesión, Replicate te pide que pegues tu token de API de Replicate en su propia página. Cada ejecución de un modelo es de pago. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Replicate",
+      "description": "Modèles, exécutions, entraînements et déploiements dans Replicate : trouver un modèle, le lancer, vérifier le résultat. Pendant la connexion, Replicate vous demande de coller votre jeton d’API Replicate sur sa propre page. Chaque exécution d’un modèle est payante. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Replicate",
+      "description": "Modelos, execuções, treinamentos e deploys no Replicate: encontrar um modelo, executá-lo, conferir o resultado. Ao entrar, o Replicate pede que você cole seu token de API do Replicate na página dele. Cada execução de modelo é paga. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Replicate",
+      "description": "Моделі, запуски, навчання й розгортання в Replicate: знайти модель, запустити її, перевірити результат. Під час входу Replicate просить вставити ваш API-токен Replicate на своїй сторінці. Кожен запуск моделі платний. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Replicate",
+      "description": "Replicate'teki modeller, çalıştırmalar, eğitimler ve dağıtımlar: bir model bulma, onu çalıştırma, sonucu kontrol etme. Giriş sırasında Replicate, Replicate API token'ınızı kendi sayfasına yapıştırmanızı ister. Her model çalıştırması ücretlidir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Replicate",
+      "description": "Replicate-এর মডেল, প্রেডিকশন, ট্রেনিং ও ডিপ্লয়মেন্ট: মডেল খুঁজে বের করা, চালানো, ফলাফল দেখা। সাইন ইন করার সময় Replicate নিজের পাতায় আপনার Replicate API টোকেন পেস্ট করতে বলে। মডেল প্রতিবার চালাতে টাকা লাগে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Replicate",
+      "description": "Replicate में मॉडल, प्रेडिक्शन, ट्रेनिंग और डिप्लॉयमेंट: मॉडल ढूँढना, उसे चलाना, नतीजा देखना। साइन इन करते समय Replicate अपने पेज पर आपसे आपका Replicate API टोकन पेस्ट करने को कहता है। मॉडल को हर बार चलाने के पैसे लगते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Replicate",
+      "description": "Model, prediksi, pelatihan, dan deployment di Replicate: mencari model, menjalankannya, memeriksa hasilnya. Saat masuk, Replicate meminta Anda menempelkan token API Replicate Anda di halamannya sendiri. Setiap kali model dijalankan, ada biayanya. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Replicate",
+      "description": "Mga model, prediction, training at deployment sa Replicate: maghanap ng model, patakbuhin ito, tingnan ang resulta. Habang nagsa-sign in, hihilingin ng Replicate na i-paste mo ang iyong Replicate API token sa sarili nitong pahina. May bayad ang bawat run ng model. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Replicate",
+      "description": "Replicate میں ماڈلز، پریڈکشنز، ٹریننگز اور ڈیپلائمنٹس: ماڈل ڈھونڈنا، اسے چلانا، نتیجہ دیکھنا۔ سائن ان کرتے وقت Replicate اپنے صفحے پر آپ سے آپ کا Replicate API ٹوکن پیسٹ کرنے کو کہتا ہے۔ ماڈل کو ہر بار چلانے کے پیسے لگتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Replicate",
+      "description": "Mô hình, lượt dự đoán, lượt huấn luyện và bản triển khai trong Replicate: tìm mô hình, chạy nó, kiểm tra kết quả. Khi đăng nhập, Replicate sẽ yêu cầu bạn dán API token Replicate của mình trên trang riêng của họ. Mỗi lần chạy mô hình đều mất phí. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "replicate",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.replicate.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "search_models",
+        "list_models",
+        "get_models",
+        "get_models_readme",
+        "list_models_examples",
+        "list_models_versions",
+        "get_models_versions",
+        "list_collections",
+        "get_collections",
+        "list_predictions",
+        "get_predictions",
+        "list_trainings",
+        "get_trainings",
+        "list_deployments",
+        "get_deployments",
+        "list_hardware",
+        "get_account",
+        "list_files",
+        "get_files",
+        "download_files"
+      ]
+    },
+    "paid": [
+      "create_predictions",
+      "create_models_predictions",
+      "create_deployments_predictions",
+      "create_trainings",
+      "create_deployments",
+      "update_deployments"
+    ],
+    "outside": true,
+    "note": "Перед запуском назови человеку модель и примерную цену. Видео и обучение могут стоить долларов за раз. Развёртывание с запасом машин оплачивается круглые сутки, пока его не удалят.",
+    "locales": {
+      "en": {
+        "note": "Before a run, tell the person the model and the rough price. Video and training can cost dollars each time. A deployment with instances kept on is billed around the clock until it is deleted."
+      },
+      "de": {
+        "note": "Nenne der Person vor einer Ausführung das Modell und den ungefähren Preis. Video und Training können jedes Mal mehrere Dollar kosten. Ein Deployment mit dauerhaft eingeschalteten Instanzen wird rund um die Uhr berechnet, bis es gelöscht wird."
+      },
+      "es": {
+        "note": "Antes de una ejecución, dile a la persona el modelo y el precio aproximado. El vídeo y el entrenamiento pueden costar varios dólares cada vez. Un despliegue con instancias siempre encendidas se cobra día y noche hasta que se borra."
+      },
+      "fr": {
+        "note": "Avant une exécution, indique à la personne le modèle et le prix approximatif. La vidéo et l’entraînement peuvent coûter plusieurs dollars à chaque fois. Un déploiement avec des instances toujours allumées est facturé jour et nuit jusqu’à sa suppression."
+      },
+      "pt": {
+        "note": "Antes de uma execução, diga à pessoa o modelo e o preço aproximado. Vídeo e treinamento podem custar alguns dólares a cada vez. Um deploy com instâncias sempre ligadas é cobrado 24 horas por dia, até ser excluído."
+      },
+      "uk": {
+        "note": "Перед запуском назви людині модель і приблизну ціну. Відео й навчання можуть щоразу коштувати кілька доларів. Розгортання з постійно ввімкненими екземплярами оплачується цілодобово, доки його не видалять."
+      },
+      "tr": {
+        "note": "Bir çalıştırmadan önce kişiye modeli ve yaklaşık fiyatı söyle. Video ve eğitim her seferinde birkaç dolar tutabilir. Örnekleri sürekli açık tutulan bir dağıtım, silinene kadar günün her saati ücretlendirilir."
+      },
+      "bn": {
+        "note": "চালানোর আগে মানুষটিকে মডেল আর আনুমানিক দাম বলো। ভিডিও আর ট্রেনিংয়ে প্রতিবার কয়েক ডলার খরচ হতে পারে। যে ডিপ্লয়মেন্টে ইনস্ট্যান্স চালু রাখা আছে, মুছে না ফেলা পর্যন্ত সেটার বিল দিনরাত চলতে থাকে।"
+      },
+      "hi": {
+        "note": "चलाने से पहले व्यक्ति को मॉडल और अंदाज़न क़ीमत बताओ। वीडियो और ट्रेनिंग पर हर बार कई डॉलर लग सकते हैं। जिस डिप्लॉयमेंट में इंस्टेंस चालू रखे गए हों, उसका बिल डिलीट होने तक चौबीसों घंटे बनता रहता है।"
+      },
+      "id": {
+        "note": "Sebelum menjalankan model, beri tahu orang itu modelnya dan perkiraan harganya. Video dan pelatihan bisa menghabiskan beberapa dolar setiap kali. Deployment dengan instance yang tetap menyala ditagih 24 jam sehari sampai dihapus."
+      },
+      "tl": {
+        "note": "Bago magpatakbo, sabihin sa tao ang model at ang tantiyang presyo. Puwedeng umabot nang ilang dolyar bawat beses ang video at training. Sinisingil araw at gabi ang deployment na may mga instance na laging naka-on, hanggang burahin ito."
+      },
+      "ur": {
+        "note": "چلانے سے پہلے اس شخص کو ماڈل اور اندازاً قیمت بتاؤ۔ ویڈیو اور ٹریننگ پر ہر بار کئی ڈالر لگ سکتے ہیں۔ جس ڈیپلائمنٹ میں انسٹینسز آن رکھے گئے ہوں، اس کا بل ڈیلیٹ ہونے تک چوبیس گھنٹے بنتا رہتا ہے۔"
+      },
+      "vi": {
+        "note": "Trước khi chạy, hãy cho người dùng biết mô hình và giá ước tính. Video và huấn luyện có thể tốn vài đô la mỗi lần. Một bản triển khai luôn giữ instance chạy sẽ bị tính phí suốt ngày đêm cho đến khi bị xóa."
+      }
+    },
+    "icon": {
+      "path": "M24 10.262v2.712h-9.518V24h-3.034V10.262zm0-5.131v2.717H8.755V24H5.722V5.131zM24 0v2.717H3.034V24H0V0z",
+      "light": "#000000",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

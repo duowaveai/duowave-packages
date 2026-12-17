@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-9e66327e9d01",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Prisma",
+  "description": "Базы Prisma Postgres, проекты, ветки, резервные копии и развёртывания Prisma Compute. Вход вашим аккаунтом Prisma. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Prisma",
+      "description": "Prisma Postgres databases, projects, branches, backups and Prisma Compute deployments. You sign in with your Prisma account. At first the agent can only read."
+    },
+    "de": {
+      "title": "Prisma",
+      "description": "Datenbanken in Prisma Postgres, Projekte, Branches, Backups und Deployments in Prisma Compute. Sie melden sich mit Ihrem Prisma-Konto an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Prisma",
+      "description": "Bases de datos de Prisma Postgres, proyectos, ramas, copias de seguridad y despliegues de Prisma Compute. Inicias sesión con tu cuenta de Prisma. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Prisma",
+      "description": "Bases de données Prisma Postgres, projets, branches, sauvegardes et déploiements Prisma Compute. Vous vous connectez avec votre compte Prisma. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Prisma",
+      "description": "Bancos de dados Prisma Postgres, projetos, branches, backups e deploys do Prisma Compute. Você entra com sua conta do Prisma. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Prisma",
+      "description": "Бази даних Prisma Postgres, проєкти, гілки, резервні копії й розгортання Prisma Compute. Ви входите через свій акаунт Prisma. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Prisma",
+      "description": "Prisma Postgres veritabanları, projeler, dallar, yedekler ve Prisma Compute dağıtımları. Prisma hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Prisma",
+      "description": "Prisma Postgres ডেটাবেস, প্রজেক্ট, ব্রাঞ্চ, ব্যাকআপ আর Prisma Compute ডিপ্লয়মেন্ট। আপনি নিজের Prisma অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Prisma",
+      "description": "Prisma Postgres डेटाबेस, प्रोजेक्ट, ब्रांच, बैकअप और Prisma Compute डिप्लॉयमेंट। आप अपने Prisma अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Prisma",
+      "description": "Database Prisma Postgres, proyek, branch, cadangan, dan deployment Prisma Compute. Anda masuk dengan akun Prisma Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Prisma",
+      "description": "Mga Prisma Postgres database, project, branch, backup at Prisma Compute deployment. Magsa-sign in ka gamit ang iyong Prisma account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Prisma",
+      "description": "Prisma Postgres ڈیٹا بیسز، پروجیکٹس، برانچز، بیک اپس اور Prisma Compute ڈیپلائمنٹس۔ آپ اپنے Prisma اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Prisma",
+      "description": "Cơ sở dữ liệu Prisma Postgres, dự án, nhánh, bản sao lưu và bản triển khai Prisma Compute. Bạn đăng nhập bằng tài khoản Prisma của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "prisma",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.prisma.io/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "fetch_workspace_details",
+        "list_prisma_postgres_databases",
+        "list_prisma_projects",
+        "list_prisma_branches",
+        "get_prisma_github_setup",
+        "list_prisma_github_installations",
+        "list_prisma_github_repositories",
+        "list_prisma_postgres_backups",
+        "get_prisma_postgres_pitr_window",
+        "introspect_database_schema",
+        "get_database_schema",
+        "get_prisma_postgres_query_insights",
+        "list_object_store_buckets",
+        "search_prisma_documentation",
+        "list_prisma_compute_apps",
+        "list_prisma_compute_builds",
+        "list_prisma_compute_deployments",
+        "get_prisma_compute_build_logs",
+        "get_prisma_compute_deployment_logs",
+        "list_prisma_variable_groups",
+        "get_prisma_composer_topology",
+        "get_agent_connection",
+        "get_agent_approval"
+      ]
+    },
+    "outside": true,
+    "note": "Удаление базы или приложения не отменить. Перед ним назови человеку, что удалишь, и дождись его согласия. Строки подключения и секретные переменные не показывай в ответе.",
+    "locales": {
+      "en": {
+        "note": "Deleting a database or an app cannot be undone. Before it, tell the person what you will delete and wait for their approval. Never show connection strings or secret variables in your answer."
+      },
+      "de": {
+        "note": "Das Löschen einer Datenbank oder einer App lässt sich nicht rückgängig machen. Sag der Person vorher, was du löschen wirst, und warte, bis sie zustimmt. Zeig in deiner Antwort nie Verbindungsstrings oder geheime Variablen."
+      },
+      "es": {
+        "note": "Borrar una base de datos o una app no se puede deshacer. Antes, dile a la persona qué vas a borrar y espera a que lo apruebe. Nunca muestres en tu respuesta cadenas de conexión ni variables secretas."
+      },
+      "fr": {
+        "note": "La suppression d’une base de données ou d’une application ne peut pas être annulée. Avant, dis à la personne ce que tu vas supprimer et attends son accord. Ne montre jamais de chaînes de connexion ni de variables secrètes dans ta réponse."
+      },
+      "pt": {
+        "note": "A exclusão de um banco de dados ou de um app não pode ser desfeita. Antes, diga à pessoa o que você vai excluir e espere a aprovação dela. Nunca mostre strings de conexão nem variáveis secretas na sua resposta."
+      },
+      "uk": {
+        "note": "Видалення бази даних чи застосунку не можна скасувати. Перед цим скажи людині, що видалиш, і дочекайся її згоди. Ніколи не показуй у відповіді рядки підключення чи секретні змінні."
+      },
+      "tr": {
+        "note": "Bir veritabanını ya da uygulamayı silmek geri alınamaz. Bundan önce kişiye neyi sileceğini söyle ve onayını bekle. Bağlantı dizelerini ve gizli değişkenleri yanıtında asla gösterme."
+      },
+      "bn": {
+        "note": "ডেটাবেস বা অ্যাপ মুছে ফেললে ফেরানো যায় না। তার আগে মানুষটিকে বলো, তুমি কী মুছবে, এবং তার অনুমোদনের জন্য অপেক্ষা করো। উত্তরে কখনও কানেকশন স্ট্রিং বা সিক্রেট ভেরিয়েবল দেখিয়ো না।"
+      },
+      "hi": {
+        "note": "डेटाबेस या ऐप डिलीट करना पलटा नहीं जा सकता। इससे पहले व्यक्ति को बताओ कि तुम क्या डिलीट करोगे, और उसकी मंज़ूरी का इंतज़ार करो। अपने जवाब में कनेक्शन स्ट्रिंग या सीक्रेट वेरिएबल कभी मत दिखाओ।"
+      },
+      "id": {
+        "note": "Menghapus database atau aplikasi tidak bisa dibatalkan. Sebelum itu, beri tahu orang itu apa yang akan kamu hapus dan tunggu persetujuannya. Jangan pernah menampilkan connection string atau variabel rahasia di jawabanmu."
+      },
+      "tl": {
+        "note": "Hindi na mababawi ang pagbura ng database o app. Bago ito gawin, sabihin sa tao kung ano ang buburahin mo at hintayin ang kanyang pag-apruba. Huwag kailanman ipakita sa sagot mo ang mga connection string o secret variable."
+      },
+      "ur": {
+        "note": "ڈیٹا بیس یا ایپ ڈیلیٹ کرنا واپس نہیں ہو سکتا۔ اس سے پہلے اس شخص کو بتاؤ کہ تم کیا ڈیلیٹ کرو گے، اور اس کی منظوری کا انتظار کرو۔ اپنے جواب میں کنکشن اسٹرنگز یا سیکرٹ ویری ایبلز کبھی نہ دکھاؤ۔"
+      },
+      "vi": {
+        "note": "Xóa cơ sở dữ liệu hoặc ứng dụng không thể hoàn tác. Trước khi xóa, hãy cho người dùng biết bạn sẽ xóa gì và chờ họ đồng ý. Không bao giờ hiển thị chuỗi kết nối hoặc biến bí mật trong câu trả lời của bạn."
+      }
+    },
+    "icon": {
+      "path": "M21.8068 18.2848L13.5528.7565c-.207-.4382-.639-.7273-1.1286-.7541-.5023-.0293-.9523.213-1.2062.6253L2.266 15.1271c-.2773.4518-.2718 1.0091.0158 1.4555l4.3759 6.7786c.2608.4046.7127.6388 1.1823.6388.1332 0 .267-.0188.3987-.0577l12.7019-3.7568c.3891-.1151.7072-.3904.8737-.7553s.1633-.7828-.0075-1.1454zm-1.8481.7519L9.1814 22.2242c-.3292.0975-.6448-.1873-.5756-.5194l3.8501-18.4386c.072-.3448.5486-.3996.699-.0803l7.1288 15.138c.1344.2856-.019.6224-.325.7128z",
+      "light": "#2D3748",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

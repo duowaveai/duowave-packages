@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-8194736e3fcc",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Amplitude (Европа)",
+  "description": "Графики, дашборды, когорты, эксперименты и события в Amplitude, для организаций в Европе. Вход вашим аккаунтом Amplitude. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Amplitude (Europe)",
+      "description": "Charts, dashboards, cohorts, experiments and events in Amplitude, for organizations in Europe. You sign in with your Amplitude account. At first the agent can only read."
+    },
+    "de": {
+      "title": "Amplitude (Europa)",
+      "description": "Diagramme, Dashboards, Kohorten, Experimente und Events in Amplitude, für Organisationen in Europa. Sie melden sich mit Ihrem Amplitude-Konto an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Amplitude (Europa)",
+      "description": "Gráficos, paneles, cohortes, experimentos y eventos en Amplitude, para organizaciones en Europa. Inicias sesión con tu cuenta de Amplitude. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Amplitude (Europe)",
+      "description": "Graphiques, tableaux de bord, cohortes, expériences et événements dans Amplitude, pour les organisations en Europe. Vous vous connectez avec votre compte Amplitude. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Amplitude (Europa)",
+      "description": "Gráficos, painéis, coortes, experimentos e eventos no Amplitude, para organizações na Europa. Você entra com sua conta do Amplitude. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Amplitude (Європа)",
+      "description": "Графіки, дашборди, когорти, експерименти й події в Amplitude, для організацій у Європі. Ви входите через свій акаунт Amplitude. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Amplitude (Avrupa)",
+      "description": "Amplitude'deki grafikler, panolar, kohortlar, deneyler ve olaylar. Bu kart Avrupa'daki kuruluşlar içindir. Amplitude hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Amplitude (ইউরোপ)",
+      "description": "Amplitude-এর চার্ট, ড্যাশবোর্ড, কোহর্ট, এক্সপেরিমেন্ট ও ইভেন্ট, ইউরোপের প্রতিষ্ঠানগুলোর জন্য। আপনি নিজের Amplitude অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Amplitude (यूरोप)",
+      "description": "Amplitude में चार्ट, डैशबोर्ड, कोहॉर्ट, एक्सपेरिमेंट और इवेंट, यूरोप के संगठनों के लिए। आप अपने Amplitude अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Amplitude (Eropa)",
+      "description": "Grafik, dasbor, kohort, eksperimen, dan event di Amplitude, untuk organisasi di Eropa. Anda masuk dengan akun Amplitude Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Amplitude (Europa)",
+      "description": "Mga chart, dashboard, cohort, experiment at event sa Amplitude, para sa mga organisasyon sa Europa. Magsa-sign in ka gamit ang iyong Amplitude account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Amplitude (یورپ)",
+      "description": "Amplitude میں چارٹس، ڈیش بورڈز، کوہورٹس، تجربات اور ایونٹس، یورپ کی تنظیموں کے لیے۔ آپ اپنے Amplitude اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Amplitude (Châu Âu)",
+      "description": "Biểu đồ, bảng điều khiển, nhóm người dùng, thử nghiệm và sự kiện trong Amplitude, dành cho tổ chức ở châu Âu. Bạn đăng nhập bằng tài khoản Amplitude của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "amplitude",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.eu.amplitude.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "get_amplitude_context",
+        "search_amp_entities",
+        "get_from_url",
+        "query_amplitude_data",
+        "get_amplitude_charts",
+        "render_amplitude_chart",
+        "get_amp_user_data",
+        "search_amp_data_taxonomy",
+        "get_amp_taxonomy",
+        "get_transformations",
+        "get_group_types",
+        "get_amp_session_replay_info",
+        "get_agent_results",
+        "get_amplitude_agent_analytics_info",
+        "get_data_ingestion_sources",
+        "get_data_source_details",
+        "get_data_warehouse_jobs",
+        "get_data_warehouse_destinations",
+        "query_wave_opportunities",
+        "query_wave_product_areas",
+        "list_tool_categories",
+        "get_category_tools",
+        "describe_tool"
+      ]
+    },
+    "outside": true,
+    "note": "Начни с get_amplitude_context. Слияние событий и свойств сразу меняет весь проект, и прошлые данные тоже. Флаги и эксперименты влияют на живых пользователей. Перед такими изменениями спроси человека.",
+    "locales": {
+      "en": {
+        "note": "Start with get_amplitude_context. Merging events and properties changes the whole project at once, past data included. Flags and experiments affect live users. Ask the person before such changes."
+      },
+      "de": {
+        "note": "Beginne mit get_amplitude_context. Das Zusammenführen von Events und Eigenschaften ändert sofort das ganze Projekt, auch die früheren Daten. Flags und Experimente wirken auf echte Nutzer. Frag die Person vor solchen Änderungen."
+      },
+      "es": {
+        "note": "Empieza con get_amplitude_context. Fusionar eventos y propiedades cambia todo el proyecto de golpe, incluidos los datos pasados. Los flags y los experimentos afectan a usuarios reales. Pregunta a la persona antes de hacer cambios así."
+      },
+      "fr": {
+        "note": "Commence par get_amplitude_context. Fusionner des événements et des propriétés change tout le projet d’un coup, données passées comprises. Les flags et les expériences touchent de vrais utilisateurs. Demande à la personne avant de tels changements."
+      },
+      "pt": {
+        "note": "Comece com get_amplitude_context. Mesclar eventos e propriedades muda o projeto inteiro de uma vez, inclusive os dados antigos. Flags e experimentos afetam usuários reais. Pergunte à pessoa antes dessas alterações."
+      },
+      "uk": {
+        "note": "Почни з get_amplitude_context. Злиття подій і властивостей одразу змінює весь проєкт, разом із минулими даними. Прапорці й експерименти впливають на живих користувачів. Перед такими змінами спитай людину."
+      },
+      "tr": {
+        "note": "get_amplitude_context ile başla. Olayları ve özellikleri birleştirmek, geçmiş veriler dahil tüm projeyi bir anda değiştirir. Özellik bayrakları ve deneyler gerçek kullanıcıları etkiler. Bu tür değişikliklerden önce kişiye sor."
+      },
+      "bn": {
+        "note": "get_amplitude_context দিয়ে শুরু করো। ইভেন্ট আর প্রপার্টি মার্জ করলে পুরো প্রজেক্ট একসঙ্গে বদলে যায়, পুরোনো ডেটাও। ফ্ল্যাগ আর এক্সপেরিমেন্ট আসল ব্যবহারকারীদের ওপর প্রভাব ফেলে। এমন পরিবর্তনের আগে মানুষটিকে জিজ্ঞেস করো।"
+      },
+      "hi": {
+        "note": "get_amplitude_context से शुरू करो। इवेंट और प्रॉपर्टी मर्ज करने से पूरा प्रोजेक्ट एक साथ बदल जाता है, पुराना डेटा भी। फ़्लैग और एक्सपेरिमेंट असली यूज़र पर असर डालते हैं। ऐसे बदलावों से पहले व्यक्ति से पूछो।"
+      },
+      "id": {
+        "note": "Mulai dengan get_amplitude_context. Menggabungkan event dan properti langsung mengubah seluruh proyek, termasuk data lama. Flag dan eksperimen memengaruhi pengguna sungguhan. Tanyakan dulu kepada orang itu sebelum melakukan perubahan seperti ini."
+      },
+      "tl": {
+        "note": "Magsimula sa get_amplitude_context. Kapag nag-merge ng mga event at property, agad na nagbabago ang buong project, kasama ang mga lumang data. Nakaaapekto ang mga flag at experiment sa totoong mga user. Tanungin muna ang tao bago ang ganitong mga pagbabago."
+      },
+      "ur": {
+        "note": "get_amplitude_context سے شروع کرو۔ ایونٹس اور پراپرٹیز کو مرج کرنے سے پورا پروجیکٹ ایک ساتھ بدل جاتا ہے، پرانا ڈیٹا بھی۔ فلیگز اور تجربات اصلی صارفین پر اثر ڈالتے ہیں۔ ایسی تبدیلیوں سے پہلے اس شخص سے پوچھو۔"
+      },
+      "vi": {
+        "note": "Hãy bắt đầu với get_amplitude_context. Gộp sự kiện và thuộc tính sẽ thay đổi ngay toàn bộ dự án, kể cả dữ liệu cũ. Cờ tính năng và thử nghiệm tác động đến người dùng thật của sản phẩm. Hãy hỏi người dùng trước những thay đổi như vậy."
+      }
+    },
+    "icon": {
+      "path": "M128 0c70.683 0 128 57.317 128 128s-57.317 128-128 128S0 198.734 0 128S57.317 0 128 0m-16.912 39.12c-15.782.051-30.073 25.445-42.359 75.412c-8.687-.103-16.655-.257-24.109-.36h-1.13c-.926-.052-1.851 0-2.777.103c-4.215.77-7.248 4.472-7.248 8.739c0 4.37 3.239 8.122 7.557 8.79l.102.103H64.72a578 578 0 0 0-5.706 29.404l-.72 4.164v.205a5.84 5.84 0 0 0 2.724 4.935c2.725 1.748 6.375.926 8.123-1.799l.154.154l11.566-37.063h55.724c4.266 16.141 8.687 32.745 14.548 48.373c3.135 8.379 10.435 27.913 22.67 28.016h.154c18.917 0 26.32-30.587 31.203-50.84c1.08-4.37 1.953-8.123 2.827-10.899l.36-1.13l.052-.167c.4-1.445-.416-2.988-1.851-3.483c-1.491-.514-3.187.257-3.701 1.799l-.412 1.13c-1.593 4.473-3.084 8.637-4.42 12.39l-.103.308c-8.225 23.184-11.926 33.774-19.277 33.774h-.463c-9.407 0-18.198-38.143-21.54-52.486c-.565-2.467-1.079-4.78-1.593-6.785h60.659c1.08 0 2.159-.257 3.136-.771l.047-.039a2 2 0 0 1 .21-.115l.308-.206l.154-.103c.155-.103.309-.206.463-.36l.227-.188c1.114-.969 1.903-2.321 2.24-3.719c.772-3.65-1.644-7.248-5.294-7.967h-.309c-.36-.052-.668-.103-1.028-.103l-.925-.103c-21.436-1.542-43.49-2.16-64.206-2.57l-.051-.155c-10.024-37.783-22.62-76.388-39.582-76.388m-.669 17.015c.874 0 1.697.514 2.416 1.44c1.748 2.775 4.832 8.995 9.408 22.772c3.135 9.459 6.528 21.23 10.126 34.904c-13.673-.205-27.45-.36-40.816-.514l-6.785-.051c7.66-29.918 16.964-52.588 23.8-57.934c.566-.36 1.183-.617 1.851-.617",
+      "viewBox": "0 0 256 256",
+      "light": "#10069F",
+      "source": "@iconify-json/logos@1.2.21"
+    }
+  }
+}

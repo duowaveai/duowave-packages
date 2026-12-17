@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-1e00f4f0a22f",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Honeycomb (Европа)",
+  "description": "Трассировки, запросы, дашборды, триггеры и SLO в Honeycomb: найти причину сбоя, посмотреть сервисы. Вход вашим аккаунтом Honeycomb. Владелец команды должен сначала включить Honeycomb Intelligence. Эта карточка для команд в Европе. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Honeycomb (Europe)",
+      "description": "Traces, queries, boards, triggers and SLOs in Honeycomb: find the cause of an outage, look at services. You sign in with your Honeycomb account. A team owner must first turn on Honeycomb Intelligence. This card is for teams in Europe. At first the agent can only read."
+    },
+    "de": {
+      "title": "Honeycomb (Europa)",
+      "description": "Traces, Abfragen, Boards, Trigger und SLOs in Honeycomb: die Ursache eines Ausfalls finden, Dienste ansehen. Sie melden sich mit Ihrem Honeycomb-Konto an. Ein Team-Inhaber muss zuerst Honeycomb Intelligence einschalten. Diese Karte ist für Teams in Europa. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Honeycomb (Europa)",
+      "description": "Trazas, consultas, tableros, disparadores y SLO en Honeycomb: encontrar la causa de una caída, revisar servicios. Inicias sesión con tu cuenta de Honeycomb. Primero, un propietario del equipo debe activar Honeycomb Intelligence. Esta tarjeta es para equipos en Europa. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Honeycomb (Europe)",
+      "description": "Traces, requêtes, tableaux, déclencheurs et SLO dans Honeycomb : trouver la cause d’une panne, examiner les services. Vous vous connectez avec votre compte Honeycomb. Un propriétaire de l’équipe doit d’abord activer Honeycomb Intelligence. Cette carte est pour les équipes en Europe. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Honeycomb (Europa)",
+      "description": "Traces, consultas, painéis, gatilhos e SLOs no Honeycomb: encontrar a causa de uma falha, ver os serviços. Você entra com sua conta do Honeycomb. Antes, um proprietário da equipe precisa ativar o Honeycomb Intelligence. Este cartão é para equipes na Europa. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Honeycomb (Європа)",
+      "description": "Трасування, запити, дашборди, тригери й SLO в Honeycomb: знайти причину збою, переглянути сервіси. Ви входите через свій акаунт Honeycomb. Власник команди має спочатку ввімкнути Honeycomb Intelligence. Ця картка для команд у Європі. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Honeycomb (Avrupa)",
+      "description": "Honeycomb'daki izler, sorgular, panolar, tetikleyiciler ve SLO'lar: bir kesintinin nedenini bulma, servislere bakma. Honeycomb hesabınızla giriş yaparsınız. Önce bir ekip sahibinin Honeycomb Intelligence özelliğini açması gerekir. Bu kart Avrupa'daki ekipler içindir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Honeycomb (ইউরোপ)",
+      "description": "Honeycomb-এর ট্রেস, কোয়েরি, বোর্ড, ট্রিগার ও SLO: আউটেজের কারণ খুঁজে বের করা, সার্ভিসগুলো দেখা। আপনি নিজের Honeycomb অ্যাকাউন্ট দিয়ে সাইন ইন করেন। প্রথমে টিমের মালিককে Honeycomb Intelligence চালু করতে হবে। এই কার্ড ইউরোপের টিমগুলোর জন্য। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Honeycomb (यूरोप)",
+      "description": "Honeycomb में ट्रेस, क्वेरी, बोर्ड, ट्रिगर और SLO: आउटेज की वजह ढूँढना, सर्विस देखना। आप अपने Honeycomb अकाउंट से साइन इन करते हैं। पहले टीम के मालिक को Honeycomb Intelligence चालू करना होगा। यह कार्ड यूरोप की टीमों के लिए है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Honeycomb (Eropa)",
+      "description": "Trace, kueri, papan, pemicu, dan SLO di Honeycomb: mencari penyebab gangguan, melihat layanan. Anda masuk dengan akun Honeycomb Anda. Pemilik tim harus mengaktifkan Honeycomb Intelligence terlebih dulu. Kartu ini untuk tim di Eropa. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Honeycomb (Europa)",
+      "description": "Mga trace, query, board, trigger at SLO sa Honeycomb: hanapin ang sanhi ng outage, tingnan ang mga serbisyo. Magsa-sign in ka gamit ang iyong Honeycomb account. Kailangan munang i-on ng team owner ang Honeycomb Intelligence. Para sa mga team sa Europa ang card na ito. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Honeycomb (یورپ)",
+      "description": "Honeycomb میں ٹریسز، کوئریز، بورڈز، ٹرگرز اور SLOs: کسی آؤٹیج کی وجہ ڈھونڈنا، سروسز دیکھنا۔ آپ اپنے Honeycomb اکاؤنٹ سے سائن ان کرتے ہیں۔ پہلے ٹیم کے مالک کو Honeycomb Intelligence آن کرنا ہوگا۔ یہ کارڈ یورپ کی ٹیموں کے لیے ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Honeycomb (Châu Âu)",
+      "description": "Trace, truy vấn, bảng, trigger và SLO trong Honeycomb: tìm nguyên nhân sự cố, xem các dịch vụ. Bạn đăng nhập bằng tài khoản Honeycomb của mình. Chủ sở hữu nhóm phải bật Honeycomb Intelligence trước. Thẻ này dành cho nhóm ở châu Âu. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "honeycomb",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.eu1.honeycomb.io/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "get_workspace_context",
+        "get_environment",
+        "get_dataset",
+        "get_dataset_columns",
+        "run_query",
+        "get_query_results",
+        "find_queries",
+        "find_columns",
+        "run_bubbleup",
+        "get_trace",
+        "list_spans",
+        "get_span_details",
+        "get_service_map",
+        "get_anomaly_service_profiles",
+        "search_semconv",
+        "get_semconv_attribute",
+        "list_semconv_namespaces",
+        "list_boards",
+        "get_triggers",
+        "get_slos",
+        "list_recipients",
+        "canvas_agent_poll_response",
+        "goal_agent_poll_response",
+        "list_memories",
+        "read_memory",
+        "list_aiconversations",
+        "get_aiconversation",
+        "refinery_docs"
+      ]
+    },
+    "outside": true,
+    "note": "Триггеры и получатели могут будить людей оповещениями. Перед их изменением спроси человека.",
+    "locales": {
+      "en": {
+        "note": "Triggers and recipients can wake people up with alerts. Ask the person before changing them."
+      },
+      "de": {
+        "note": "Trigger und Empfänger können Menschen mit Alarmen wecken. Frag die Person, bevor du Trigger oder Empfänger änderst."
+      },
+      "es": {
+        "note": "Los disparadores y los destinatarios pueden despertar a la gente con alertas. Pregunta a la persona antes de cambiarlos."
+      },
+      "fr": {
+        "note": "Les déclencheurs et les destinataires peuvent réveiller des gens avec des alertes. Demande à la personne avant de les modifier."
+      },
+      "pt": {
+        "note": "Os gatilhos e os destinatários podem acordar pessoas com alertas. Pergunte à pessoa antes de alterá-los."
+      },
+      "uk": {
+        "note": "Тригери й отримувачі можуть будити людей сповіщеннями. Перед тим як їх змінювати, спитай людину."
+      },
+      "tr": {
+        "note": "Tetikleyiciler ve alıcılar insanları uyarılarla uyandırabilir. Onları değiştirmeden önce kişiye sor."
+      },
+      "bn": {
+        "note": "ট্রিগার আর প্রাপকদের কারণে অ্যালার্ট গিয়ে মানুষের ঘুম ভাঙাতে পারে। এগুলো বদলানোর আগে মানুষটিকে জিজ্ঞেস করো।"
+      },
+      "hi": {
+        "note": "ट्रिगर और रिसीवर की वजह से अलर्ट लोगों को नींद से जगा सकते हैं। इन्हें बदलने से पहले व्यक्ति से पूछो।"
+      },
+      "id": {
+        "note": "Pemicu dan penerima bisa membangunkan orang dengan peringatan. Tanyakan dulu kepada orang itu sebelum mengubahnya."
+      },
+      "tl": {
+        "note": "Puwedeng gisingin ng mga trigger at recipient ang mga tao gamit ang mga alert. Tanungin muna ang tao bago baguhin ang mga ito."
+      },
+      "ur": {
+        "note": "ٹرگرز اور وصول کنندگان کی وجہ سے الرٹس لوگوں کو نیند سے جگا سکتے ہیں۔ انہیں بدلنے سے پہلے اس شخص سے پوچھو۔"
+      },
+      "vi": {
+        "note": "Trigger và người nhận có thể đánh thức mọi người bằng cảnh báo. Hãy hỏi người dùng trước khi thay đổi chúng."
+      }
+    },
+    "icon": {
+      "path": "M26.0654 32.7012 L30.4387 40.3482 L26.0654 48 H17.3706 L13.002 40.3482 L17.3706 32.7012 H26.0654 Z M26.0654 14.24 L30.4387 21.8871 L26.0654 29.5388 H17.3706 L13.002 21.8871 L17.3706 14.24 H26.0654 Z M10.6741 24.7906 L14.2369 31.1154 L10.6741 37.4495 H3.56276 L0 31.1154 L3.56276 24.7906 H10.6741 Z M44.9918 0 L50.647 10.0141 L44.9918 20.0424 H33.6249 L27.9697 10.0141 L33.6249 0 H44.9918 Z",
+      "viewBox": "0 -1.32 50.65 50.65",
+      "dark": "#0298EC",
+      "light": "#0298EC",
+      "source": "honeycomb.io, the hexagons of the logo in the page header"
+    }
+  }
+}

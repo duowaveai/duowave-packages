@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-f2e32e22e339",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "DigitalOcean App Platform",
+  "description": "Приложения App Platform в DigitalOcean: список, состояние развёртываний и логи. Вход вашим аккаунтом DigitalOcean. Дроплеты, базы и Kubernetes подключаются своими карточками DigitalOcean. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "DigitalOcean App Platform",
+      "description": "App Platform apps in DigitalOcean: the list, deployment status and logs. You sign in with your DigitalOcean account. Droplets, databases and Kubernetes have DigitalOcean cards of their own. At first the agent can only read."
+    },
+    "de": {
+      "title": "DigitalOcean App Platform",
+      "description": "Apps auf App Platform in DigitalOcean: die Liste, der Status der Deployments und die Logs. Sie melden sich mit Ihrem DigitalOcean-Konto an. Für Droplets, Datenbanken und Kubernetes gibt es eigene DigitalOcean-Karten. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "DigitalOcean App Platform",
+      "description": "Apps de App Platform en DigitalOcean: la lista, el estado de los despliegues y los registros. Inicias sesión con tu cuenta de DigitalOcean. Los Droplets, las bases de datos y Kubernetes tienen sus propias tarjetas de DigitalOcean. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "DigitalOcean App Platform",
+      "description": "Applications App Platform dans DigitalOcean : la liste, l’état des déploiements et les journaux. Vous vous connectez avec votre compte DigitalOcean. Les Droplets, les bases de données et Kubernetes ont leurs propres cartes DigitalOcean. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "DigitalOcean App Platform",
+      "description": "Apps do App Platform na DigitalOcean: a lista, o status dos deploys e os logs. Você entra com sua conta da DigitalOcean. Droplets, bancos de dados e Kubernetes têm cartões próprios da DigitalOcean. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "DigitalOcean App Platform",
+      "description": "Застосунки App Platform у DigitalOcean: список, стан розгортань і журнали. Ви входите через свій акаунт DigitalOcean. Для Droplets, баз даних і Kubernetes є окремі картки DigitalOcean. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "DigitalOcean App Platform",
+      "description": "DigitalOcean'daki App Platform uygulamaları: liste, dağıtım durumu ve günlükler. DigitalOcean hesabınızla giriş yaparsınız. Droplets, veritabanları ve Kubernetes için ayrı DigitalOcean kartları var. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "DigitalOcean App Platform",
+      "description": "DigitalOcean-এর App Platform অ্যাপ: তালিকা, ডিপ্লয়মেন্টের অবস্থা আর লগ। আপনি নিজের DigitalOcean অ্যাকাউন্ট দিয়ে সাইন ইন করেন। Droplets, ডেটাবেস আর Kubernetes-এর জন্য DigitalOcean-এর আলাদা কার্ড আছে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "DigitalOcean App Platform",
+      "description": "DigitalOcean में App Platform के ऐप: लिस्ट, डिप्लॉयमेंट का स्टेटस और लॉग। आप अपने DigitalOcean अकाउंट से साइन इन करते हैं। Droplets, डेटाबेस और Kubernetes के लिए DigitalOcean के अलग कार्ड हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "DigitalOcean App Platform",
+      "description": "Aplikasi App Platform di DigitalOcean: daftar, status deployment, dan log. Anda masuk dengan akun DigitalOcean Anda. Droplet, database, dan Kubernetes punya kartu DigitalOcean sendiri. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "DigitalOcean App Platform",
+      "description": "Mga App Platform app sa DigitalOcean: ang listahan, status ng deployment at mga log. Magsa-sign in ka gamit ang iyong DigitalOcean account. May sariling DigitalOcean card ang mga Droplet, database at Kubernetes. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "DigitalOcean App Platform",
+      "description": "DigitalOcean میں App Platform کی ایپس: لسٹ، ڈیپلائمنٹ کا اسٹیٹس اور لاگز۔ آپ اپنے DigitalOcean اکاؤنٹ سے سائن ان کرتے ہیں۔ Droplets، ڈیٹا بیسز اور Kubernetes کے لیے DigitalOcean کے الگ کارڈز ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "DigitalOcean App Platform",
+      "description": "Ứng dụng App Platform trong DigitalOcean: danh sách, trạng thái triển khai và nhật ký. Bạn đăng nhập bằng tài khoản DigitalOcean của mình. Droplet, cơ sở dữ liệu và Kubernetes có thẻ DigitalOcean riêng. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "digitalocean",
+    "category": "code",
+    "transport": "http",
+    "url": "https://apps.mcp.digitalocean.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "apps-list",
+        "apps-get-info",
+        "apps-get-deployment-status",
+        "apps-get-logs"
+      ]
+    },
+    "paid": [
+      "apps-create-app-from-spec",
+      "apps-update"
+    ],
+    "outside": true,
+    "note": "Создание и изменение приложения меняют счёт DigitalOcean, удаление не отменить. Перед ними спроси человека.",
+    "locales": {
+      "en": {
+        "note": "Creating and changing an app change the DigitalOcean bill, and a delete cannot be undone. Ask the person before them."
+      },
+      "de": {
+        "note": "Das Erstellen und Ändern einer App wirkt sich auf die DigitalOcean-Rechnung aus, und ein Löschen lässt sich nicht rückgängig machen. Frag vorher die Person."
+      },
+      "es": {
+        "note": "Crear y modificar una app cambian la factura de DigitalOcean, y un borrado no se puede deshacer. Pregunta antes a la persona."
+      },
+      "fr": {
+        "note": "Créer et modifier une application changent la facture DigitalOcean, et une suppression ne peut pas être annulée. Demande d’abord à la personne."
+      },
+      "pt": {
+        "note": "Criar e alterar um app muda a fatura da DigitalOcean, e uma exclusão não pode ser desfeita. Pergunte antes à pessoa."
+      },
+      "uk": {
+        "note": "Створення й зміна застосунку змінюють рахунок DigitalOcean, а видалення не можна скасувати. Перед цим спитай людину."
+      },
+      "tr": {
+        "note": "Bir uygulama oluşturmak ve değiştirmek DigitalOcean faturasını değiştirir, silme işlemi de geri alınamaz. Bunlardan önce kişiye sor."
+      },
+      "bn": {
+        "note": "অ্যাপ তৈরি করলে বা বদলালে DigitalOcean-এর বিল বদলে যায়, আর মুছে ফেললে ফেরানো যায় না। এগুলোর আগে মানুষটিকে জিজ্ঞেস করো।"
+      },
+      "hi": {
+        "note": "ऐप बनाने और बदलने से DigitalOcean का बिल बदल जाता है, और डिलीट करना पलटा नहीं जा सकता। इनसे पहले व्यक्ति से पूछो।"
+      },
+      "id": {
+        "note": "Membuat dan mengubah aplikasi mengubah tagihan DigitalOcean, dan penghapusan tidak bisa dibatalkan. Tanyakan dulu kepada orang itu sebelum melakukannya."
+      },
+      "tl": {
+        "note": "Nagbabago ang bill sa DigitalOcean kapag gumawa o nagbago ng app, at hindi na mababawi ang pagbura. Tanungin muna ang tao bago gawin ang mga ito."
+      },
+      "ur": {
+        "note": "ایپ بنانے اور بدلنے سے DigitalOcean کا بل بدل جاتا ہے، اور ڈیلیٹ کرنا واپس نہیں ہو سکتا۔ ان سے پہلے اس شخص سے پوچھو۔"
+      },
+      "vi": {
+        "note": "Tạo và thay đổi ứng dụng sẽ làm thay đổi hóa đơn DigitalOcean, và việc xóa không thể hoàn tác. Hãy hỏi người dùng trước khi làm."
+      }
+    },
+    "icon": {
+      "path": "M12.04 0C5.408-.02.005 5.37.005 11.992h4.638c0-4.923 4.882-8.731 10.064-6.855a6.95 6.95 0 014.147 4.148c1.889 5.177-1.924 10.055-6.84 10.064v-4.61H7.391v4.623h4.61V24c7.86 0 13.967-7.588 11.397-15.83-1.115-3.59-3.985-6.446-7.575-7.575A12.8 12.8 0 0012.039 0zM7.39 19.362H3.828v3.564H7.39zm-3.563 0v-2.978H.85v2.978z",
+      "dark": "#0080FF",
+      "light": "#0080FF",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

@@ -109,6 +109,36 @@ const MARKS = [
   { brand: 'docusign', source: CIB, name: 'docusign', hex: '#FFCC22' },
   // Otter's ring and bars, one colour in Logos: framed square, centred, as the panel's slot is.
   { brand: 'otter', source: LOGOS, name: 'otter-ai', merge: true, viewBox: '0 -156.5 512 512' },
+  // The fourth wave.
+  { brand: 'buffer', source: SIMPLE, name: 'buffer' },
+  { brand: 'square', source: SIMPLE, name: 'square' },
+  { brand: 'mixpanel', source: SIMPLE, name: 'mixpanel' },
+  { brand: 'plane', source: SIMPLE, name: 'plane' },
+  { brand: 'shortcut', source: SIMPLE, name: 'shortcut' },
+  { brand: 'make', source: SIMPLE, name: 'make' },
+  { brand: 'datadog', source: SIMPLE, name: 'datadog' },
+  { brand: 'pagerduty', source: SIMPLE, name: 'pagerduty' },
+  { brand: 'sanity', source: SIMPLE, name: 'sanity' },
+  { brand: 'prisma', source: SIMPLE, name: 'prisma' },
+  { brand: 'planetscale', source: SIMPLE, name: 'planetscale' },
+  { brand: 'railway', source: SIMPLE, name: 'railway' },
+  { brand: 'digitalocean', source: SIMPLE, name: 'digitalocean' },
+  { brand: 'socket', source: SIMPLE, name: 'socket' },
+  { brand: 'replicate', source: SIMPLE, name: 'replicate' },
+  { brand: 'mapbox', source: SIMPLE, name: 'mapbox' },
+  { brand: 'googlemaps', source: SIMPLE, name: 'googlemaps' },
+  // Attio's mark in theSVG has no fill of its own, so the panel's own colour draws it.
+  { brand: 'attio', source: THESVG, name: 'attio-light' },
+  { brand: 'ramp', source: THESVG, name: 'ramp', part: '#1f1f1f' },
+  { brand: 'ahrefs', source: THESVG, name: 'ahrefs', part: '#f80' },
+  // Amplitude's circle with the A, one colour in Logos.
+  { brand: 'amplitude', source: LOGOS, name: 'amplitude-icon', part: '#10069f' },
+  // AWS's word and smile as one shape, in the smile's orange.
+  { brand: 'aws', source: LOGOS, name: 'aws', merge: true, pick: '#FF9900' },
+  // Microsoft's four squares, one colour in CoreUI Brands, drawn in the panel's own colour.
+  { brand: 'microsoft', source: CIB, name: 'microsoft' },
+  // DeepWiki's page shows only its name and credits Devin, its maker: Devin's mark (Logos, one colour) in Devin's blue.
+  { brand: 'deepwiki', source: LOGOS, name: 'devin', hex: '#0294DE' },
 ];
 
 /** Данные пути в SVG источника: команды, числа и пробелы. */

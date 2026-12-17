@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-d707bd0e3bc5",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Egnyte",
+  "description": "Файлы, папки, проекты и комментарии в Egnyte: найти, прочитать, спросить ИИ о документе. Вход вашим аккаунтом Egnyte, домен Egnyte вы вводите при входе. Нужен бизнес-план, и администратор должен разрешить сервер MCP и «Local AI Apps». Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Egnyte",
+      "description": "Files, folders, projects and comments in Egnyte: find, read, ask AI about a document. You sign in with your Egnyte account and type your Egnyte domain while signing in. It needs a business plan, and an admin must allow the MCP server and Local AI Apps. At first the agent can only read."
+    },
+    "de": {
+      "title": "Egnyte",
+      "description": "Dateien, Ordner, Projekte und Kommentare in Egnyte: finden, lesen, die KI zu einem Dokument fragen. Sie melden sich mit Ihrem Egnyte-Konto an und geben dabei Ihre Egnyte-Domain ein. Nötig ist ein Business-Tarif, und ein Administrator muss den MCP-Server und Local AI Apps erlauben. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Egnyte",
+      "description": "Archivos, carpetas, proyectos y comentarios en Egnyte: encontrar, leer, preguntar a la IA sobre un documento. Inicias sesión con tu cuenta de Egnyte y escribes tu dominio de Egnyte al iniciar sesión. Hace falta un plan para empresas, y un administrador debe permitir el servidor MCP y Local AI Apps. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Egnyte",
+      "description": "Fichiers, dossiers, projets et commentaires dans Egnyte : trouver, lire, interroger l’IA sur un document. Vous vous connectez avec votre compte Egnyte et saisissez votre domaine Egnyte pendant la connexion. Il faut un forfait professionnel, et un administrateur doit autoriser le serveur MCP et Local AI Apps. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Egnyte",
+      "description": "Arquivos, pastas, projetos e comentários no Egnyte: encontrar, ler, perguntar à IA sobre um documento. Você entra com sua conta do Egnyte e digita seu domínio do Egnyte ao entrar. É preciso um plano empresarial, e um administrador precisa permitir o servidor MCP e Local AI Apps. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Egnyte",
+      "description": "Файли, папки, проєкти й коментарі в Egnyte: знайти, прочитати, спитати ШІ про документ. Ви входите через свій акаунт Egnyte і під час входу вводите свій домен Egnyte. Потрібен бізнес-тариф, а адміністратор має дозволити сервер MCP і Local AI Apps. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Egnyte",
+      "description": "Egnyte'taki dosyalar, klasörler, projeler ve yorumlar: bulma, okuma, bir belge hakkında yapay zekâya soru sorma. Egnyte hesabınızla giriş yaparsınız ve giriş sırasında Egnyte alan adınızı yazarsınız. Bir işletme planı gerekir ve bir yönetici MCP sunucusuna ve Local AI Apps'e izin vermelidir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Egnyte",
+      "description": "Egnyte-এর ফাইল, ফোল্ডার, প্রজেক্ট ও কমেন্ট: খুঁজে বের করা, পড়া, কোনো ডকুমেন্ট নিয়ে AI-কে জিজ্ঞেস করা। আপনি নিজের Egnyte অ্যাকাউন্ট দিয়ে সাইন ইন করেন এবং সাইন ইন করার সময় নিজের Egnyte ডোমেন লেখেন। এর জন্য বিজনেস প্ল্যান লাগবে, আর অ্যাডমিনকে MCP সার্ভার ও Local AI Apps-এর অনুমতি দিতে হবে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Egnyte",
+      "description": "Egnyte में फ़ाइलें, फ़ोल्डर, प्रोजेक्ट और कमेंट: ढूँढना, पढ़ना, किसी डॉक्यूमेंट के बारे में AI से पूछना। आप अपने Egnyte अकाउंट से साइन इन करते हैं और साइन इन करते समय अपना Egnyte डोमेन लिखते हैं। इसके लिए बिज़नेस प्लान चाहिए, और एडमिन को MCP सर्वर और Local AI Apps की अनुमति देनी होगी। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Egnyte",
+      "description": "File, folder, proyek, dan komentar di Egnyte: mencari, membaca, bertanya kepada AI tentang dokumen. Anda masuk dengan akun Egnyte Anda dan mengetik domain Egnyte Anda saat masuk. Perlu paket bisnis, dan admin harus mengizinkan server MCP dan Local AI Apps. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Egnyte",
+      "description": "Mga file, folder, project at komento sa Egnyte: hanapin, basahin, magtanong sa AI tungkol sa isang dokumento. Magsa-sign in ka gamit ang iyong Egnyte account at ita-type mo ang iyong Egnyte domain habang nagsa-sign in. Kailangan ng business plan, at dapat payagan ng admin ang MCP server at Local AI Apps. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Egnyte",
+      "description": "Egnyte میں فائلیں، فولڈرز، پروجیکٹس اور کمنٹس: ڈھونڈنا، پڑھنا، کسی دستاویز کے بارے میں AI سے پوچھنا۔ آپ اپنے Egnyte اکاؤنٹ سے سائن ان کرتے ہیں اور سائن ان کرتے وقت اپنا Egnyte ڈومین لکھتے ہیں۔ اس کے لیے بزنس پلان چاہیے، اور ایڈمن کو MCP سرور اور Local AI Apps کی اجازت دینی ہوگی۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Egnyte",
+      "description": "Tệp, thư mục, dự án và bình luận trong Egnyte: tìm, đọc, hỏi AI về một tài liệu. Bạn đăng nhập bằng tài khoản Egnyte của mình và nhập tên miền Egnyte khi đăng nhập. Cần gói dành cho doanh nghiệp, và quản trị viên phải cho phép máy chủ MCP và Local AI Apps. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "egnyte",
+    "category": "files",
+    "transport": "http",
+    "url": "https://mcp-server.egnyte.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "search",
+        "advanced_search",
+        "fetch",
+        "ask_document",
+        "summarize_document",
+        "get_ai_assistant_status",
+        "list_agents",
+        "get_agent_ask_status",
+        "list_filesystem_by_path",
+        "get_file_content",
+        "get_download_url",
+        "list_metadata_namespaces",
+        "list_projects",
+        "list_comments",
+        "get_comment",
+        "list_links",
+        "get_link_details",
+        "whoami",
+        "ask_knowledge_base",
+        "list_knowledge_bases"
+      ]
+    },
+    "outside": true,
+    "note": "Ссылка на файл может открыть его посторонним. Перед созданием ссылки спроси человека, кому она нужна.",
+    "locales": {
+      "en": {
+        "note": "A file link can open the file to outsiders. Before making a link, ask the person who needs it."
+      },
+      "de": {
+        "note": "Ein Link zu einer Datei kann sie für Fremde öffnen. Frag die Person vor dem Erstellen eines Links, wer ihn braucht."
+      },
+      "es": {
+        "note": "Un enlace a un archivo puede abrirlo a personas ajenas. Antes de crear un enlace, pregunta a la persona quién lo necesita."
+      },
+      "fr": {
+        "note": "Un lien vers un fichier peut l’ouvrir à des inconnus. Avant de créer un lien, demande à la personne qui en a besoin."
+      },
+      "pt": {
+        "note": "Um link de arquivo pode abrir o arquivo para pessoas de fora. Antes de criar um link, pergunte à pessoa quem precisa dele."
+      },
+      "uk": {
+        "note": "Посилання на файл може відкрити його стороннім людям. Перед створенням посилання спитай людину, кому воно потрібне."
+      },
+      "tr": {
+        "note": "Bir dosya bağlantısı dosyayı dışarıdan kişilere açabilir. Bağlantı oluşturmadan önce kişiye bağlantının kime gerektiğini sor."
+      },
+      "bn": {
+        "note": "ফাইলের লিংক বাইরের লোকের কাছে ফাইলটা খুলে দিতে পারে। লিংক তৈরির আগে মানুষটিকে জিজ্ঞেস করো, এটা কার দরকার।"
+      },
+      "hi": {
+        "note": "फ़ाइल का लिंक उसे बाहरी लोगों के लिए खोल सकता है। लिंक बनाने से पहले व्यक्ति से पूछो कि यह किसे चाहिए।"
+      },
+      "id": {
+        "note": "Tautan file bisa membuka file itu untuk orang luar. Sebelum membuat tautan, tanyakan kepada orang itu siapa yang membutuhkannya."
+      },
+      "tl": {
+        "note": "Puwedeng mabuksan ng mga tagalabas ang file gamit ang link nito. Bago gumawa ng link, tanungin ang tao kung sino ang nangangailangan nito."
+      },
+      "ur": {
+        "note": "فائل کا لنک اسے باہر کے لوگوں کے لیے کھول سکتا ہے۔ لنک بنانے سے پہلے اس شخص سے پوچھو کہ یہ کسے چاہیے۔"
+      },
+      "vi": {
+        "note": "Liên kết tệp có thể mở tệp cho người ngoài xem. Trước khi tạo liên kết, hãy hỏi người dùng ai cần nó."
+      }
+    },
+    "icon": {
+      "path": "M16.742 11.214 l-.447 -.78 a.06 .06 0 0 0 -.082 -.022 l-2.014 1.162 l-1.986 -1.167 a.06 .06 0 0 0 -.082 .021 l-.458 .78 a.06 .06 0 0 0 .021 .083 l2.009 1.178 v2.363 c0 .033 .027 .06 .06 .06 h.89 a.06 .06 0 0 0 .06 -.06 v-2.374 l2.007 -1.162 c.028 -.016 .039 -.055 .022 -.082 M12.879 12.797 c-.017 -.028 -.055 -.038 -.088 -.022 l-1.342 .797 c-.027 .016 -.038 .054 -.022 .087 l.191 .327 c.016 .028 .055 .039 .087 .022 l1.343 -.797 c.027 -.016 .038 -.054 .022 -.087 z M14.412 9.107 l-.442 .006 q-.025 0 -.027 .033 l.005 1.62 q0 .027 .033 .028 h.442 q.025 0 .027 -.033 l-.005 -1.62 a.035 .035 0 0 0 -.033 -.033 z M16.966 13.484 l-1.413 -.791 c-.017 -.005 -.033 -.005 -.039 .011 l-.218 .387 c-.005 .017 -.005 .033 .011 .039 l1.413 .79 c.017 .006 .033 .006 .039 -.01 l.218 -.388 c.01 -.01 .005 -.032 -.011 -.038",
+      "viewBox": "11.31 9.11 5.79 5.79",
+      "dark": "#00968F",
+      "light": "#00968F",
+      "source": "egnyte.com, the star Y of the Egnyte logo, as on its app icon (theSVG egnyte)"
+    }
+  }
+}

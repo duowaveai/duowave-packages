@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-9c316b8767f1",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Microsoft Learn",
+  "description": "Поиск по документации Microsoft Learn: Azure, .NET, Microsoft 365 и другие продукты, статьи и примеры кода. Работает без входа.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Microsoft Learn",
+      "description": "A search of Microsoft Learn docs: Azure, .NET, Microsoft 365 and other products, articles and code samples. Works without signing in."
+    },
+    "de": {
+      "title": "Microsoft Learn",
+      "description": "Eine Suche in der Dokumentation von Microsoft Learn: Azure, .NET, Microsoft 365 und andere Produkte, Artikel und Codebeispiele. Funktioniert ohne Anmeldung."
+    },
+    "es": {
+      "title": "Microsoft Learn",
+      "description": "Una búsqueda en la documentación de Microsoft Learn: Azure, .NET, Microsoft 365 y otros productos, artículos y ejemplos de código. Funciona sin iniciar sesión."
+    },
+    "fr": {
+      "title": "Microsoft Learn",
+      "description": "Une recherche dans la documentation Microsoft Learn : Azure, .NET, Microsoft 365 et d’autres produits, articles et exemples de code. Fonctionne sans se connecter."
+    },
+    "pt": {
+      "title": "Microsoft Learn",
+      "description": "Uma busca na documentação do Microsoft Learn: Azure, .NET, Microsoft 365 e outros produtos, artigos e exemplos de código. Funciona sem precisar entrar."
+    },
+    "uk": {
+      "title": "Microsoft Learn",
+      "description": "Пошук у документації Microsoft Learn: Azure, .NET, Microsoft 365 та інші продукти, статті й приклади коду. Працює без входу."
+    },
+    "tr": {
+      "title": "Microsoft Learn",
+      "description": "Microsoft Learn belgelerinde arama: Azure, .NET, Microsoft 365 ve diğer ürünler, makaleler ve kod örnekleri. Giriş yapmadan çalışır."
+    },
+    "bn": {
+      "title": "Microsoft Learn",
+      "description": "Microsoft Learn-এর ডকসে সার্চ: Azure, .NET, Microsoft 365 আর অন্যান্য প্রোডাক্ট, আর্টিকেল ও কোডের উদাহরণ। সাইন ইন ছাড়াই কাজ করে।"
+    },
+    "hi": {
+      "title": "Microsoft Learn",
+      "description": "Microsoft Learn के डॉक्स में सर्च: Azure, .NET, Microsoft 365 और दूसरे प्रोडक्ट, आर्टिकल और कोड के उदाहरण। बिना साइन इन के काम करता है।"
+    },
+    "id": {
+      "title": "Microsoft Learn",
+      "description": "Pencarian di dokumentasi Microsoft Learn: Azure, .NET, Microsoft 365, dan produk lain, artikel, serta contoh kode. Bisa dipakai tanpa masuk."
+    },
+    "tl": {
+      "title": "Microsoft Learn",
+      "description": "Paghahanap sa dokumentasyon ng Microsoft Learn: Azure, .NET, Microsoft 365 at iba pang produkto, mga artikulo at halimbawa ng code. Gumagana kahit hindi nagsa-sign in."
+    },
+    "ur": {
+      "title": "Microsoft Learn",
+      "description": "Microsoft Learn کے ڈاکس میں سرچ: Azure، .NET، Microsoft 365 اور دوسری پروڈکٹس، آرٹیکلز اور کوڈ کی مثالیں۔ سائن ان کے بغیر کام کرتا ہے۔"
+    },
+    "vi": {
+      "title": "Microsoft Learn",
+      "description": "Tìm kiếm trong tài liệu Microsoft Learn: Azure, .NET, Microsoft 365 và các sản phẩm khác, bài viết và mã mẫu. Dùng được mà không cần đăng nhập."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "microsoft",
+    "category": "code",
+    "transport": "http",
+    "url": "https://learn.microsoft.com/api/mcp",
+    "auth": "none",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "microsoft_docs_search",
+        "microsoft_docs_fetch",
+        "microsoft_code_sample_search"
+      ]
+    },
+    "outside": true,
+    "note": "Называй статью, на которую опираешься.",
+    "locales": {
+      "en": {
+        "note": "Name the article you rely on."
+      },
+      "de": {
+        "note": "Nenne den Artikel, auf den du dich stützt."
+      },
+      "es": {
+        "note": "Nombra el artículo en el que te basas."
+      },
+      "fr": {
+        "note": "Nomme l’article sur lequel tu t’appuies."
+      },
+      "pt": {
+        "note": "Diga o nome do artigo em que você se baseia."
+      },
+      "uk": {
+        "note": "Називай статтю, на яку спираєшся."
+      },
+      "tr": {
+        "note": "Dayandığın makalenin adını söyle."
+      },
+      "bn": {
+        "note": "যে আর্টিকেলের ওপর ভরসা করছ, তার নাম বলো।"
+      },
+      "hi": {
+        "note": "जिस आर्टिकल के आधार पर जवाब दे रहे हो, उसका नाम बताओ।"
+      },
+      "id": {
+        "note": "Sebutkan artikel yang kamu jadikan dasar."
+      },
+      "tl": {
+        "note": "Banggitin ang artikulong pinagbabatayan mo."
+      },
+      "ur": {
+        "note": "جس آرٹیکل پر بھروسہ کر رہے ہو، اس کا نام بتاؤ۔"
+      },
+      "vi": {
+        "note": "Hãy nêu tên bài viết bạn dựa vào."
+      }
+    },
+    "icon": {
+      "path": "M15.198 32H0V16.802h15.198zM32 32H16.802V16.802H32zM15.198 15.198H0V0h15.198zm16.802 0H16.802V0H32z",
+      "viewBox": "0 0 32 32",
+      "source": "@iconify-json/cib@1.2.3"
+    }
+  }
+}

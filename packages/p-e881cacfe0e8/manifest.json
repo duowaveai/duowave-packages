@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-e881cacfe0e8",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "HeyGen",
+  "description": "Видео с аватарами, переводы видео, озвучка, голоса и шаблоны в HeyGen. Вход вашим аккаунтом HeyGen. Создание видео и озвучки тратит кредиты плана. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "HeyGen",
+      "description": "Avatar videos, video translations, speech, voices and templates in HeyGen. You sign in with your HeyGen account. Making videos and speech uses your plan credits. At first the agent can only read."
+    },
+    "de": {
+      "title": "HeyGen",
+      "description": "Avatar-Videos, Videoübersetzungen, Sprachausgabe, Stimmen und Vorlagen in HeyGen. Sie melden sich mit Ihrem HeyGen-Konto an. Das Erstellen von Videos und Sprachausgabe verbraucht Credits Ihres Tarifs. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "HeyGen",
+      "description": "Vídeos con avatares, traducciones de vídeos, locuciones, voces y plantillas en HeyGen. Inicias sesión con tu cuenta de HeyGen. Crear vídeos y locuciones consume los créditos de tu plan. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "HeyGen",
+      "description": "Vidéos d’avatars, traductions de vidéos, synthèse vocale, voix et modèles dans HeyGen. Vous vous connectez avec votre compte HeyGen. La création de vidéos et la synthèse vocale consomment les crédits de votre forfait. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "HeyGen",
+      "description": "Vídeos com avatar, traduções de vídeo, narrações, vozes e modelos no HeyGen. Você entra com sua conta do HeyGen. Criar vídeos e narrações consome os créditos do seu plano. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "HeyGen",
+      "description": "Відео з аватарами, переклади відео, озвучення, голоси й шаблони в HeyGen. Ви входите через свій акаунт HeyGen. Створення відео й озвучення витрачає кредити вашого тарифу. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "HeyGen",
+      "description": "HeyGen'deki avatar videoları, video çevirileri, seslendirmeler, sesler ve şablonlar. HeyGen hesabınızla giriş yaparsınız. Video ve seslendirme oluşturmak planınızın kredilerini harcar. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "HeyGen",
+      "description": "HeyGen-এর অ্যাভাটার ভিডিও, ভিডিওর অনুবাদ, ভয়েসওভার, ভয়েস ও টেমপ্লেট। আপনি নিজের HeyGen অ্যাকাউন্ট দিয়ে সাইন ইন করেন। ভিডিও আর ভয়েসওভার তৈরি করলে আপনার প্ল্যানের ক্রেডিট খরচ হয়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "HeyGen",
+      "description": "HeyGen में अवतार वाले वीडियो, वीडियो के अनुवाद, वॉइसओवर, आवाज़ें और टेम्पलेट। आप अपने HeyGen अकाउंट से साइन इन करते हैं। वीडियो और वॉइसओवर बनाने पर आपके प्लान के क्रेडिट ख़र्च होते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "HeyGen",
+      "description": "Video avatar, terjemahan video, sulih suara, suara, dan templat di HeyGen. Anda masuk dengan akun HeyGen Anda. Membuat video dan sulih suara memakai kredit paket Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "HeyGen",
+      "description": "Mga avatar video, pagsasalin ng video, voiceover, boses at template sa HeyGen. Magsa-sign in ka gamit ang iyong HeyGen account. Gumagamit ng credits ng iyong plan ang paggawa ng video at voiceover. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "HeyGen",
+      "description": "HeyGen میں اوتار والی ویڈیوز، ویڈیوز کے ترجمے، وائس اوور، آوازیں اور ٹیمپلیٹس۔ آپ اپنے HeyGen اکاؤنٹ سے سائن ان کرتے ہیں۔ ویڈیوز اور وائس اوور بنانے پر آپ کے پلان کے کریڈٹس خرچ ہوتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "HeyGen",
+      "description": "Video avatar, bản dịch video, lồng tiếng, giọng nói và mẫu trong HeyGen. Bạn đăng nhập bằng tài khoản HeyGen của mình. Tạo video và lồng tiếng sẽ tốn credit trong gói của bạn. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "heygen",
+    "category": "design",
+    "transport": "http",
+    "url": "https://mcp.heygen.com/mcp/v1",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "list_video_agent_sessions",
+        "list_video_agent_styles",
+        "get_video_agent_session",
+        "get_video_agent_resource",
+        "list_video_agent_session_videos",
+        "list_videos",
+        "get_video_voice_capabilities",
+        "get_video",
+        "get_video_scenes",
+        "list_templates",
+        "get_template",
+        "search_audio_sounds",
+        "list_video_translations",
+        "list_video_translation_languages",
+        "get_video_translation",
+        "list_ai_clipping",
+        "get_ai_clipping",
+        "get_video_batch",
+        "bulk_video_statuses",
+        "get_video_translation_batch",
+        "bulk_video_translation_statuses",
+        "get_lipsync_batch",
+        "bulk_lipsync_statuses",
+        "get_asset_batch",
+        "bulk_asset_statuses",
+        "get_current_user",
+        "list_avatar_groups",
+        "list_look_templates",
+        "list_avatar_looks",
+        "get_avatar_look",
+        "get_avatar_group",
+        "get_asset",
+        "get_folder",
+        "list_lipsyncs",
+        "get_lipsync",
+        "list_brand_glossaries",
+        "get_brand_glossary",
+        "list_brand_kits",
+        "get_brand_kit",
+        "list_voices",
+        "list_voice_languages",
+        "get_voice",
+        "get_look_remix",
+        "get_model_video",
+        "get_filler_word_removal"
+      ]
+    },
+    "paid": [
+      "create_video_agent",
+      "send_video_agent_message",
+      "create_video_from_avatar",
+      "create_video_from_cinematic_avatar",
+      "create_video_from_image",
+      "create_video_from_studio",
+      "generate_from_template",
+      "create_video_translation",
+      "create_ai_clipping",
+      "create_video_batch",
+      "create_video_translation_batch",
+      "create_lipsync_batch",
+      "create_digital_twin",
+      "create_photo_avatar",
+      "create_prompt_avatar",
+      "create_look_pack_looks",
+      "create_template_looks",
+      "create_lipsync",
+      "convert_speech",
+      "create_speech",
+      "design_voice",
+      "clone_voice",
+      "create_professional_voice",
+      "create_look_remix",
+      "image_to_video",
+      "reference_to_video",
+      "text_to_video",
+      "create_filler_word_removal"
+    ],
+    "outside": true,
+    "note": "Каждый запуск создания стоит кредитов. Если исход неясен, не запускай снова: проверь состояние по номеру задачи. Лицо и голос бери только самого человека или того, кто согласился.",
+    "locales": {
+      "en": {
+        "note": "Each run that makes something costs credits. If the outcome is unclear, do not run it again: check the status by the job id. Use only the face and voice of the person, or of someone who agreed."
+      },
+      "de": {
+        "note": "Jeder Lauf, der etwas erstellt, kostet Credits. Wenn das Ergebnis unklar ist, starte ihn nicht noch einmal: Prüfe den Status über die Job-ID. Nutze nur das Gesicht und die Stimme der Person selbst oder von jemandem, der zugestimmt hat."
+      },
+      "es": {
+        "note": "Cada ejecución que crea algo cuesta créditos. Si el resultado no está claro, no la vuelvas a lanzar: comprueba el estado con el id de la tarea. Usa solo la cara y la voz de la propia persona o de alguien que haya dado su permiso."
+      },
+      "fr": {
+        "note": "Chaque exécution qui crée quelque chose coûte des crédits. Si le résultat n’est pas clair, ne la relance pas : vérifie l’état avec l’identifiant de la tâche. N’utilise que le visage et la voix de la personne elle-même ou de quelqu’un qui a donné son accord."
+      },
+      "pt": {
+        "note": "Cada execução que cria algo custa créditos. Se o resultado não estiver claro, não execute de novo: confira o status pelo id da tarefa. Use só o rosto e a voz da própria pessoa ou de alguém que concordou."
+      },
+      "uk": {
+        "note": "Кожен запуск, що щось створює, коштує кредитів. Якщо результат незрозумілий, не запускай знову: перевір стан за id завдання. Бери лише обличчя й голос самої людини або того, хто погодився."
+      },
+      "tr": {
+        "note": "Bir şey oluşturan her çalıştırma kredi harcar. Sonuç belirsizse yeniden çalıştırma: durumu iş kimliğiyle kontrol et. Yalnızca kişinin kendi yüzünü ve sesini ya da buna onay vermiş birinin yüzünü ve sesini kullan."
+      },
+      "bn": {
+        "note": "প্রতিবার কিছু তৈরি করলে ক্রেডিট খরচ হয়। ফল কী হলো বোঝা না গেলে আবার চালিয়ো না: জবের ID দিয়ে স্ট্যাটাস দেখে নাও। শুধু মানুষটির নিজের মুখ আর কণ্ঠ ব্যবহার করো, অথবা এমন কারও, যিনি রাজি হয়েছেন।"
+      },
+      "hi": {
+        "note": "हर बार कुछ बनाने पर क्रेडिट ख़र्च होते हैं। अगर नतीजा साफ़ न हो, तो दोबारा मत चलाओ: जॉब की ID से स्टेटस देखो। सिर्फ़ उसी व्यक्ति का चेहरा और आवाज़ इस्तेमाल करो, या किसी ऐसे व्यक्ति का जिसने इसके लिए हाँ कहा हो।"
+      },
+      "id": {
+        "note": "Setiap proses yang membuat sesuatu memakan kredit. Jika hasilnya tidak jelas, jangan jalankan lagi: cek statusnya lewat ID job. Pakai hanya wajah dan suara orang itu sendiri, atau orang lain yang sudah setuju."
+      },
+      "tl": {
+        "note": "Gumagastos ng credits ang bawat run na may ginagawa. Kung hindi malinaw ang kinalabasan, huwag itong patakbuhin ulit: tingnan ang status gamit ang job id. Gamitin lang ang mukha at boses ng tao mismo, o ng taong pumayag."
+      },
+      "ur": {
+        "note": "ہر بار کچھ بنانے پر کریڈٹس خرچ ہوتے ہیں۔ اگر نتیجہ واضح نہ ہو تو دوبارہ نہ چلاؤ: جاب ID سے اسٹیٹس دیکھو۔ صرف اسی شخص کا چہرہ اور آواز استعمال کرو، یا کسی ایسے شخص کا جس نے اجازت دی ہو۔"
+      },
+      "vi": {
+        "note": "Mỗi lần chạy để tạo ra thứ gì đó đều tốn credit. Nếu chưa rõ kết quả, đừng chạy lại: hãy kiểm tra trạng thái theo job id. Chỉ dùng khuôn mặt và giọng nói của chính người dùng, hoặc của người đã đồng ý."
+      }
+    },
+    "icon": {
+      "path": "M86.4129 14.116 L96.2803 21.014 C97.6168 21.9463 99.8963 20.89 100.311 19.1494 L104.305 2.33556 C104.72 0.594895 102.936 -0.461358 101.163 0.470947 L88.0189 7.36893 C85.028 8.93714 84.1711 12.5478 86.4129 14.116 Z M119.69 13.992 L106.546 20.89 C104.768 21.8223 102.99 20.766 103.405 19.0254 L107.398 2.21153 C107.813 0.470872 110.092 -0.585381 111.429 0.346924 L121.296 7.2449 C123.543 8.81312 122.681 12.4238 119.69 13.992 Z",
+      "viewBox": "85.15 -8.03 37.42 37.42",
+      "dark": "#06E3FA",
+      "source": "heygen.com, the mark of the logo on docs.heygen.com"
+    }
+  }
+}

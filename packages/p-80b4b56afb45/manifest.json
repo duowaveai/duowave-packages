@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-80b4b56afb45",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Make",
+  "description": "Сценарии, подключения, хранилища данных, запуски и вебхуки в Make. Вход вашим аккаунтом Make, при входе вы выбираете организацию. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Make",
+      "description": "Scenarios, connections, data stores, runs and webhooks in Make. You sign in with your Make account and pick an organization. At first the agent can only read."
+    },
+    "de": {
+      "title": "Make",
+      "description": "Szenarien, Verbindungen, Datenspeicher, Ausführungen und Webhooks in Make. Sie melden sich mit Ihrem Make-Konto an und wählen eine Organisation. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Make",
+      "description": "Escenarios, conexiones, almacenes de datos, ejecuciones y webhooks en Make. Inicias sesión con tu cuenta de Make y eliges una organización. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Make",
+      "description": "Scénarios, connexions, stockages de données, exécutions et webhooks dans Make. Vous vous connectez avec votre compte Make et choisissez une organisation. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Make",
+      "description": "Cenários, conexões, armazenamentos de dados, execuções e webhooks no Make. Você entra com sua conta do Make e escolhe uma organização. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Make",
+      "description": "Сценарії, підключення, сховища даних, запуски й вебхуки в Make. Ви входите через свій акаунт Make і вибираєте організацію. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Make",
+      "description": "Make'teki senaryolar, bağlantılar, veri depoları, çalıştırmalar ve webhook'lar. Make hesabınızla giriş yapar, bir kuruluş seçersiniz. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Make",
+      "description": "Make-এর সিনারিও, কানেকশন, ডেটা স্টোর, রান ও ওয়েবহুক। আপনি নিজের Make অ্যাকাউন্ট দিয়ে সাইন ইন করেন এবং একটি প্রতিষ্ঠান বেছে নেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Make",
+      "description": "Make में सिनेरियो, कनेक्शन, डेटा स्टोर, रन और वेबहुक। आप अपने Make अकाउंट से साइन इन करते हैं और एक संगठन चुनते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Make",
+      "description": "Skenario, koneksi, penyimpanan data, eksekusi, dan webhook di Make. Anda masuk dengan akun Make Anda dan memilih organisasi. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Make",
+      "description": "Mga scenario, koneksyon, data store, run at webhook sa Make. Magsa-sign in ka gamit ang iyong Make account at pipili ka ng organisasyon. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Make",
+      "description": "Make میں سیناریوز، کنکشنز، ڈیٹا اسٹورز، رنز اور ویب ہکس۔ آپ اپنے Make اکاؤنٹ سے سائن ان کرتے ہیں اور ایک تنظیم چنتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Make",
+      "description": "Kịch bản, kết nối, kho dữ liệu, lượt chạy và webhook trong Make. Bạn đăng nhập bằng tài khoản Make của mình và chọn một tổ chức. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "make",
+    "category": "other",
+    "transport": "http",
+    "url": "https://mcp.make.com/v2",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "scenarios_list",
+        "scenarios_get",
+        "scenarios_interface",
+        "connections_list",
+        "connections_get",
+        "data-stores_list",
+        "data-stores_get",
+        "data-store-records_list",
+        "teams_list",
+        "teams_get",
+        "organizations_list",
+        "organizations_get",
+        "users_me",
+        "executions_list",
+        "executions_get_detail",
+        "executions_get",
+        "hooks_list",
+        "hooks_get",
+        "folders_list",
+        "data-structures_list",
+        "data-structures_get",
+        "enums_countries",
+        "enums_regions",
+        "enums_timezones",
+        "app-modules_list",
+        "app-module_get",
+        "apps_recommend",
+        "tools_get",
+        "validate_module_configuration",
+        "validate_blueprint_schema",
+        "validate_scheduling_schema"
+      ]
+    },
+    "paid": [
+      "scenarios_run"
+    ],
+    "outside": true,
+    "note": "Запуск сценария тратит операции Make и делает в других сервисах то, что в нём настроено. Перед запуском назови человеку сценарий.",
+    "locales": {
+      "en": {
+        "note": "Running a scenario uses Make operations and does in other services whatever it is set up to do. Before a run, name the scenario to the person."
+      },
+      "de": {
+        "note": "Ein gestartetes Szenario verbraucht Make-Operationen und tut in anderen Diensten alles, wofür es eingerichtet ist. Nenne der Person vor dem Start das Szenario."
+      },
+      "es": {
+        "note": "Al ejecutarse, un escenario consume operaciones de Make y hace en otros servicios todo lo que tiene configurado. Antes de ejecutarlo, dile a la persona qué escenario es."
+      },
+      "fr": {
+        "note": "Un scénario lancé consomme des opérations Make et fait dans d’autres services tout ce pour quoi il est configuré. Avant de le lancer, indique à la personne de quel scénario il s’agit."
+      },
+      "pt": {
+        "note": "Executar um cenário consome operações do Make e faz em outros serviços tudo o que estiver configurado nele. Antes de executar, diga à pessoa o nome do cenário."
+      },
+      "uk": {
+        "note": "Запуск сценарію витрачає операції Make і робить в інших сервісах усе, що в ньому налаштовано. Перед запуском назви людині сценарій."
+      },
+      "tr": {
+        "note": "Bir senaryoyu çalıştırmak Make işlemlerini harcar ve diğer servislerde senaryoda ne ayarlandıysa onu yapar. Çalıştırmadan önce kişiye senaryonun adını söyle."
+      },
+      "bn": {
+        "note": "সিনারিও চালালে Make-এর অপারেশন খরচ হয়, আর সেটা অন্য সার্ভিসে তা-ই করে, যা তাতে সেট করা আছে। চালানোর আগে মানুষটিকে সিনারিওর নাম বলো।"
+      },
+      "hi": {
+        "note": "सिनेरियो चलाने पर Make के ऑपरेशन ख़र्च होते हैं, और वह दूसरी सर्विस में वही करता है जो उसमें सेट किया गया है। चलाने से पहले व्यक्ति को सिनेरियो का नाम बताओ।"
+      },
+      "id": {
+        "note": "Menjalankan skenario memakai operasi Make dan melakukan di layanan lain apa pun yang sudah diatur di dalamnya. Sebelum menjalankannya, sebutkan nama skenarionya kepada orang itu."
+      },
+      "tl": {
+        "note": "Gumagamit ng Make operations ang pagpapatakbo ng scenario, at ginagawa nito sa ibang mga serbisyo ang anumang naka-set up dito. Bago ito patakbuhin, sabihin sa tao ang pangalan ng scenario."
+      },
+      "ur": {
+        "note": "سیناریو چلانے پر Make کے آپریشنز خرچ ہوتے ہیں، اور وہ دوسری سروسز میں وہی کرتا ہے جو اس میں سیٹ کیا گیا ہے۔ چلانے سے پہلے اس شخص کو سیناریو کا نام بتاؤ۔"
+      },
+      "vi": {
+        "note": "Chạy một kịch bản sẽ tốn lượt thao tác của Make và làm ở các dịch vụ khác bất cứ việc gì nó được thiết lập để làm. Trước khi chạy, hãy nói tên kịch bản cho người dùng."
+      }
+    },
+    "icon": {
+      "path": "M13.38 3.498c-.27 0-.511.19-.566.465L9.85 18.986a.578.578 0 0 0 .453.678l4.095.826a.58.58 0 0 0 .682-.455l2.963-15.021a.578.578 0 0 0-.453-.678l-4.096-.826a.589.589 0 0 0-.113-.012zm-5.876.098a.576.576 0 0 0-.516.318L.062 17.697a.575.575 0 0 0 .256.774l3.733 1.877a.578.578 0 0 0 .775-.258l6.926-13.781a.577.577 0 0 0-.256-.776L7.762 3.658a.571.571 0 0 0-.258-.062zm11.74.115a.576.576 0 0 0-.576.576v15.426c0 .318.258.578.576.578h4.178a.58.58 0 0 0 .578-.578V4.287a.578.578 0 0 0-.578-.576Z",
+      "light": "#6D00CC",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

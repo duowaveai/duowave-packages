@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-9f986b9c892d",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Buffer",
+  "description": "Посты, идеи, каналы и статистика в Buffer: найти, прочитать, подготовить пост. Вход вашим аккаунтом Buffer, подходит и бесплатный план. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Buffer",
+      "description": "Posts, ideas, channels and stats in Buffer: find, read, draft a post. You sign in with your Buffer account, and the free plan works too. At first the agent can only read."
+    },
+    "de": {
+      "title": "Buffer",
+      "description": "Beiträge, Ideen, Kanäle und Statistiken in Buffer: finden, lesen, einen Beitrag entwerfen. Sie melden sich mit Ihrem Buffer-Konto an, und auch der kostenlose Tarif reicht. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Buffer",
+      "description": "Publicaciones, ideas, canales y estadísticas en Buffer: encontrar, leer, preparar el borrador de una publicación. Inicias sesión con tu cuenta de Buffer, y también sirve el plan gratuito. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Buffer",
+      "description": "Publications, idées, canaux et statistiques dans Buffer : trouver, lire, rédiger le brouillon d’une publication. Vous vous connectez avec votre compte Buffer, et le forfait gratuit convient aussi. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Buffer",
+      "description": "Posts, ideias, canais e estatísticas no Buffer: encontrar, ler, escrever o rascunho de um post. Você entra com sua conta do Buffer, e o plano gratuito também serve. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Buffer",
+      "description": "Пости, ідеї, канали й статистика в Buffer: знайти, прочитати, підготувати чернетку поста. Ви входите через свій акаунт Buffer, підходить і безкоштовний тариф. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Buffer",
+      "description": "Buffer'daki gönderiler, fikirler, kanallar ve istatistikler: bulma, okuma, gönderi taslağı hazırlama. Buffer hesabınızla giriş yaparsınız, ücretsiz planla da çalışır. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Buffer",
+      "description": "Buffer-এর পোস্ট, আইডিয়া, চ্যানেল ও পরিসংখ্যান: খুঁজে বের করা, পড়া, পোস্টের খসড়া লেখা। আপনি নিজের Buffer অ্যাকাউন্ট দিয়ে সাইন ইন করেন, আর ফ্রি প্ল্যানেও চলে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Buffer",
+      "description": "Buffer में पोस्ट, आइडिया, चैनल और आँकड़े: ढूँढना, पढ़ना, पोस्ट का ड्राफ़्ट बनाना। आप अपने Buffer अकाउंट से साइन इन करते हैं, और फ़्री प्लान भी चलता है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Buffer",
+      "description": "Postingan, ide, kanal, dan statistik di Buffer: mencari, membaca, membuat draf postingan. Anda masuk dengan akun Buffer Anda, dan paket gratis juga bisa. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Buffer",
+      "description": "Mga post, ideya, channel at stats sa Buffer: hanapin, basahin, gumawa ng draft ng post. Magsa-sign in ka gamit ang iyong Buffer account, at puwede rin ang libreng plan. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Buffer",
+      "description": "Buffer میں پوسٹس، آئیڈیاز، چینلز اور اعداد و شمار: ڈھونڈنا، پڑھنا، پوسٹ کا ڈرافٹ بنانا۔ آپ اپنے Buffer اکاؤنٹ سے سائن ان کرتے ہیں، اور فری پلان بھی چلتا ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Buffer",
+      "description": "Bài đăng, ý tưởng, kênh và số liệu thống kê trong Buffer: tìm, đọc, soạn nháp bài đăng. Bạn đăng nhập bằng tài khoản Buffer của mình, và gói miễn phí cũng dùng được. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "buffer",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://mcp.buffer.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "get_account",
+        "list_channels",
+        "get_channel",
+        "list_posts",
+        "get_post",
+        "get_aggregated_post_metrics",
+        "list_ideas",
+        "list_idea_groups",
+        "list_assets",
+        "list_post_templates",
+        "get_post_template"
+      ]
+    },
+    "outside": true,
+    "note": "Пост можно опубликовать сразу, и его увидят подписчики. Перед публикацией покажи человеку текст и канал.",
+    "scopes": [
+      "offline_access",
+      "posts:read",
+      "posts:write",
+      "ideas:read",
+      "ideas:write",
+      "account:read",
+      "insights:read",
+      "snippets:read",
+      "notes:read",
+      "assets:read",
+      "assets:write"
+    ],
+    "locales": {
+      "en": {
+        "note": "A post can go out at once, and followers will see it. Before publishing, show the person the text and the channel."
+      },
+      "de": {
+        "note": "Ein Beitrag kann sofort veröffentlicht werden, und die Follower sehen ihn. Zeig der Person vor dem Veröffentlichen den Text und den Kanal."
+      },
+      "es": {
+        "note": "Una publicación puede salir al momento, y la verán los seguidores. Antes de publicar, muéstrale a la persona el texto y el canal."
+      },
+      "fr": {
+        "note": "Une publication peut partir tout de suite, et les abonnés la verront. Avant de publier, montre à la personne le texte et le canal."
+      },
+      "pt": {
+        "note": "Um post pode sair na hora, e os seguidores vão vê-lo. Antes de publicar, mostre à pessoa o texto e o canal."
+      },
+      "uk": {
+        "note": "Пост може вийти одразу, і його побачать підписники. Перед публікацією покажи людині текст і канал."
+      },
+      "tr": {
+        "note": "Bir gönderi hemen yayınlanabilir ve takipçiler onu görür. Yayınlamadan önce kişiye metni ve kanalı göster."
+      },
+      "bn": {
+        "note": "পোস্ট সঙ্গে সঙ্গে পাবলিশ হয়ে যেতে পারে, আর ফলোয়াররা সেটা দেখবে। পাবলিশ করার আগে মানুষটিকে লেখা আর চ্যানেল দেখাও।"
+      },
+      "hi": {
+        "note": "पोस्ट तुरंत पब्लिश हो सकती है, और फ़ॉलोअर उसे देखेंगे। पब्लिश करने से पहले व्यक्ति को टेक्स्ट और चैनल दिखाओ।"
+      },
+      "id": {
+        "note": "Postingan bisa langsung terbit, dan pengikut akan melihatnya. Sebelum menerbitkan, tunjukkan teks dan kanalnya kepada orang itu."
+      },
+      "tl": {
+        "note": "Puwedeng ma-publish agad ang isang post, at makikita ito ng mga follower. Bago mag-publish, ipakita sa tao ang text at ang channel."
+      },
+      "ur": {
+        "note": "پوسٹ فوراً پبلش ہو سکتی ہے، اور فالوورز اسے دیکھیں گے۔ پبلش کرنے سے پہلے اس شخص کو متن اور چینل دکھاؤ۔"
+      },
+      "vi": {
+        "note": "Bài đăng có thể được đăng ngay, và người theo dõi sẽ thấy nó. Trước khi đăng, hãy cho người dùng xem nội dung và kênh."
+      }
+    },
+    "icon": {
+      "path": "M1.371 5.476L11.943 0l10.686 5.476-10.686 5.495zm3.36 4.81l7.212 3.547 7.288-3.547 3.398 1.655-10.686 5.202L1.371 11.94zm0 6.171l7.212 3.911 7.288-3.91 3.398 1.815L11.943 24 1.371 18.273z",
+      "light": "#231F20",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

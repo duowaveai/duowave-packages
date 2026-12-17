@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-6f3fb33ebc30",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Ramp",
+  "description": "Расходы, карты, счета поставщиков, возмещения, бюджеты и отчёты в Ramp. Вход вашим аккаунтом Ramp, нужна роль с правом подключать ИИ-инструменты. Через 30 дней Ramp попросит войти снова. Агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Ramp",
+      "description": "Spending, cards, bills, reimbursements, budgets and reports in Ramp. You sign in with your Ramp account, with a role that may connect AI tools. After 30 days Ramp asks you to sign in again. The agent can only read."
+    },
+    "de": {
+      "title": "Ramp",
+      "description": "Ausgaben, Karten, Lieferantenrechnungen, Erstattungen, Budgets und Berichte in Ramp. Sie melden sich mit Ihrem Ramp-Konto an, mit einer Rolle, die KI-Tools verbinden darf. Nach 30 Tagen bittet Ramp Sie, sich erneut anzumelden. Der Agent kann nur lesen."
+    },
+    "es": {
+      "title": "Ramp",
+      "description": "Gastos, tarjetas, facturas de proveedores, reembolsos, presupuestos e informes en Ramp. Inicias sesión con tu cuenta de Ramp, con un rol que pueda conectar herramientas de IA. Pasados 30 días, Ramp te pide que vuelvas a iniciar sesión. El agente solo puede leer."
+    },
+    "fr": {
+      "title": "Ramp",
+      "description": "Dépenses, cartes, factures fournisseurs, remboursements, budgets et rapports dans Ramp. Vous vous connectez avec votre compte Ramp, avec un rôle qui peut connecter des outils d’IA. Au bout de 30 jours, Ramp vous demande de vous reconnecter. L’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Ramp",
+      "description": "Gastos, cartões, contas a pagar, reembolsos, orçamentos e relatórios no Ramp. Você entra com sua conta do Ramp, com uma função que tenha permissão para conectar ferramentas de IA. Depois de 30 dias, o Ramp pede que você entre de novo. O agente só pode ler."
+    },
+    "uk": {
+      "title": "Ramp",
+      "description": "Витрати, картки, рахунки постачальників, відшкодування, бюджети й звіти в Ramp. Ви входите через свій акаунт Ramp з роллю, якій дозволено підключати ШІ-інструменти. Через 30 днів Ramp попросить увійти знову. Агент може лише читати."
+    },
+    "tr": {
+      "title": "Ramp",
+      "description": "Ramp'taki harcamalar, kartlar, tedarikçi faturaları, masraf iadeleri, bütçeler ve raporlar. Ramp hesabınızla, yapay zekâ araçlarını bağlama izni olan bir rolle giriş yaparsınız. 30 gün sonra Ramp yeniden giriş yapmanızı ister. Ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Ramp",
+      "description": "Ramp-এর খরচ, কার্ড, বিল, রিইমবার্সমেন্ট, বাজেট ও রিপোর্ট। আপনি নিজের Ramp অ্যাকাউন্ট দিয়ে সাইন ইন করেন, এমন রোলে যার AI টুল যুক্ত করার অনুমতি আছে। ৩০ দিন পর Ramp আবার সাইন ইন করতে বলে। এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Ramp",
+      "description": "Ramp में ख़र्च, कार्ड, बिल, रीइम्बर्समेंट, बजट और रिपोर्ट। आप अपने Ramp अकाउंट से साइन इन करते हैं, ऐसे रोल के साथ जिसे AI टूल जोड़ने की अनुमति हो। 30 दिन बाद Ramp आपसे फिर से साइन इन करने को कहता है। एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Ramp",
+      "description": "Pengeluaran, kartu, tagihan, penggantian biaya, anggaran, dan laporan di Ramp. Anda masuk dengan akun Ramp Anda, dengan peran yang boleh menghubungkan alat AI. Setelah 30 hari, Ramp meminta Anda masuk lagi. Agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Ramp",
+      "description": "Mga gastos, card, bill, reimbursement, budget at report sa Ramp. Magsa-sign in ka gamit ang iyong Ramp account na may role na puwedeng magkonekta ng mga AI tool. Pagkalipas ng 30 araw, hihilingin ng Ramp na mag-sign in ka ulit. Pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Ramp",
+      "description": "Ramp میں خرچ، کارڈز، بلز، ری امبرسمنٹس، بجٹ اور رپورٹس۔ آپ اپنے Ramp اکاؤنٹ سے سائن ان کرتے ہیں، ایسے رول کے ساتھ جسے AI ٹولز جوڑنے کی اجازت ہو۔ 30 دن بعد Ramp آپ سے دوبارہ سائن ان کرنے کو کہتا ہے۔ ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Ramp",
+      "description": "Chi tiêu, thẻ, hóa đơn, hoàn trả chi phí, ngân sách và báo cáo trong Ramp. Bạn đăng nhập bằng tài khoản Ramp của mình, với vai trò được phép kết nối công cụ AI. Sau 30 ngày, Ramp sẽ yêu cầu bạn đăng nhập lại. Agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "ramp",
+    "category": "other",
+    "transport": "http",
+    "url": "https://mcp.ramp.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "ramp_get_more_tools",
+        "ramp_get_attention_feed",
+        "ramp_get_transactions",
+        "ramp_get_full_transaction_metadata",
+        "ramp_get_transaction_missing_items",
+        "ramp_get_receipt_details",
+        "ramp_search_receipts",
+        "ramp_list_unmatched_receipts",
+        "ramp_merchant_list",
+        "ramp_merchant_categories",
+        "ramp_search_merchants",
+        "ramp_get_decline_explanation",
+        "ramp_list_cards",
+        "ramp_get_card_statement_balance",
+        "ramp_get_funds",
+        "ramp_list_budgets",
+        "ramp_get_remaining_budget_amount",
+        "ramp_explain_spend_not_on_budget",
+        "ramp_team_spend",
+        "ramp_list_bills",
+        "ramp_search_bills",
+        "ramp_get_bill_details",
+        "ramp_get_bill_status",
+        "ramp_get_bill_amount_summary",
+        "ramp_get_bills_for_approval",
+        "ramp_search_vendors",
+        "ramp_get_vendor_details",
+        "ramp_list_vendor_agreements",
+        "ramp_get_vendor_agreement",
+        "ramp_get_reimbursements",
+        "ramp_search_reimbursements",
+        "ramp_get_reimbursements_for_approval",
+        "ramp_get_outstanding_reimbursements_by_currency",
+        "ramp_get_requests_to_review",
+        "ramp_search_unified_requests",
+        "ramp_get_unified_request_details",
+        "ramp_search_purchase_orders",
+        "ramp_get_purchase_order_details",
+        "ramp_list_policies",
+        "ramp_get_policy_details",
+        "ramp_answer_policy_question",
+        "ramp_statements_list",
+        "ramp_list_users",
+        "ramp_search_user",
+        "ramp_get_simplified_user_detail",
+        "ramp_departments",
+        "ramp_get_org_chart",
+        "ramp_locations",
+        "ramp_list_business_entities",
+        "ramp_roles",
+        "ramp_get_user_trips",
+        "ramp_get_bookings",
+        "ramp_get_booking_details",
+        "ramp_get_rewards_summary",
+        "ramp_reporting_get_skill",
+        "ramp_reporting_list_datasets",
+        "ramp_reporting_describe_dataset",
+        "ramp_reporting_list_dataset_fields",
+        "ramp_reporting_get_field_details",
+        "ramp_reporting_get_filter_values",
+        "ramp_reporting_search_catalog",
+        "ramp_reporting_query",
+        "ramp_list_treasury_accounts",
+        "ramp_get_treasury_balance_history"
+      ]
+    },
+    "outside": true,
+    "note": "Для итогов и трендов начни с ramp_reporting_get_skill и бери инструменты ramp_reporting. Реквизиты счетов не повторяй без нужды.",
+    "scopes": [
+      "transactions:read",
+      "cards:read",
+      "limits:read",
+      "budgets:read",
+      "bills:read",
+      "vendors:read",
+      "reimbursements:read",
+      "receipts:read",
+      "merchants:read",
+      "users:read",
+      "departments:read",
+      "locations:read",
+      "entities:read",
+      "statements:read",
+      "reporting:read",
+      "purchase_orders:read",
+      "unified_requests:read",
+      "spend_requests:read",
+      "trips:read",
+      "treasury:read"
+    ],
+    "locales": {
+      "en": {
+        "note": "For totals and trends, start with ramp_reporting_get_skill and use the ramp_reporting tools. Do not repeat account details without need."
+      },
+      "de": {
+        "note": "Für Summen und Trends beginne mit ramp_reporting_get_skill und nutze die Tools ramp_reporting. Wiederhole Kontodaten nicht ohne Grund."
+      },
+      "es": {
+        "note": "Para totales y tendencias, empieza con ramp_reporting_get_skill y usa las herramientas ramp_reporting. No repitas sin necesidad los datos de cuentas."
+      },
+      "fr": {
+        "note": "Pour les totaux et les tendances, commence par ramp_reporting_get_skill et utilise les outils ramp_reporting. Ne répète pas sans nécessité les coordonnées des comptes."
+      },
+      "pt": {
+        "note": "Para totais e tendências, comece com ramp_reporting_get_skill e use as ferramentas ramp_reporting. Não repita dados de contas sem necessidade."
+      },
+      "uk": {
+        "note": "Для підсумків і трендів почни з ramp_reporting_get_skill і користуйся інструментами ramp_reporting. Не повторюй реквізити рахунків без потреби."
+      },
+      "tr": {
+        "note": "Toplamlar ve eğilimler için ramp_reporting_get_skill ile başla ve ramp_reporting araçlarını kullan. Hesap bilgilerini gerekmedikçe tekrarlama."
+      },
+      "bn": {
+        "note": "মোট হিসাব আর ট্রেন্ডের জন্য ramp_reporting_get_skill দিয়ে শুরু করো এবং ramp_reporting টুলগুলো ব্যবহার করো। দরকার না হলে অ্যাকাউন্টের বিবরণ আবার বোলো না।"
+      },
+      "hi": {
+        "note": "कुल रक़म और ट्रेंड के लिए ramp_reporting_get_skill से शुरू करो और ramp_reporting टूल इस्तेमाल करो। खातों की डिटेल बिना ज़रूरत के मत दोहराओ।"
+      },
+      "id": {
+        "note": "Untuk total dan tren, mulai dengan ramp_reporting_get_skill dan pakai alat ramp_reporting. Jangan ulangi detail rekening jika tidak perlu."
+      },
+      "tl": {
+        "note": "Para sa mga total at trend, magsimula sa ramp_reporting_get_skill at gamitin ang mga ramp_reporting tool. Huwag ulitin ang mga detalye ng account kung hindi kailangan."
+      },
+      "ur": {
+        "note": "کل رقم اور رجحانات کے لیے ramp_reporting_get_skill سے شروع کرو اور ramp_reporting ٹولز استعمال کرو۔ اکاؤنٹس کی تفصیلات بلا ضرورت نہ دہراؤ۔"
+      },
+      "vi": {
+        "note": "Để xem tổng số và xu hướng, hãy bắt đầu với ramp_reporting_get_skill và dùng các công cụ ramp_reporting. Đừng nhắc lại thông tin tài khoản khi không cần."
+      }
+    },
+    "icon": {
+      "path": "M69.5 58.7v.3H31.6v-.3c5.5-3.1 9.2-6.2 12.6-9.5h15.6zM60.2 9.4L50.6 0h-.3s.2 17.5-16 33.5C18.5 49.1 0 49.2 0 49.2v.3L9.8 59s18.3.2 34.4-15.7c16.1-15.7 16-33.9 16-33.9",
+      "viewBox": "0 0 69.5 59",
+      "light": "#1F1F1F",
+      "source": "@iconify-json/thesvg-color@1.2.38"
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-24a5e02956b0",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Attio",
+  "description": "Записи, списки, заметки, задачи, письма и звонки в CRM Attio: найти, прочитать, построить отчёт. Вход вашим аккаунтом Attio. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Attio",
+      "description": "Records, lists, notes, tasks, emails and calls in the Attio CRM: find, read, build a report. You sign in with your Attio account. At first the agent can only read."
+    },
+    "de": {
+      "title": "Attio",
+      "description": "Datensätze, Listen, Notizen, Aufgaben, E-Mails und Anrufe im CRM Attio: finden, lesen, einen Bericht erstellen. Sie melden sich mit Ihrem Attio-Konto an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Attio",
+      "description": "Registros, listas, notas, tareas, correos y llamadas en el CRM Attio: encontrar, leer, crear un informe. Inicias sesión con tu cuenta de Attio. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Attio",
+      "description": "Enregistrements, listes, notes, tâches, e-mails et appels dans le CRM Attio : trouver, lire, créer un rapport. Vous vous connectez avec votre compte Attio. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Attio",
+      "description": "Registros, listas, notas, tarefas, e-mails e chamadas no CRM Attio: encontrar, ler, montar um relatório. Você entra com sua conta do Attio. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Attio",
+      "description": "Записи, списки, нотатки, завдання, листи й дзвінки в CRM Attio: знайти, прочитати, скласти звіт. Ви входите через свій акаунт Attio. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Attio",
+      "description": "Attio CRM'deki kayıtlar, listeler, notlar, görevler, e-postalar ve aramalar: bulma, okuma, rapor oluşturma. Attio hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Attio",
+      "description": "Attio CRM-এর রেকর্ড, লিস্ট, নোট, টাস্ক, ইমেল ও কল: খুঁজে বের করা, পড়া, রিপোর্ট তৈরি করা। আপনি নিজের Attio অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Attio",
+      "description": "Attio CRM में रिकॉर्ड, लिस्ट, नोट्स, टास्क, ईमेल और कॉल: ढूँढना, पढ़ना, रिपोर्ट बनाना। आप अपने Attio अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Attio",
+      "description": "Record, daftar, catatan, tugas, email, dan panggilan di CRM Attio: mencari, membaca, membuat laporan. Anda masuk dengan akun Attio Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Attio",
+      "description": "Mga record, listahan, note, gawain, email at tawag sa Attio CRM: hanapin, basahin, gumawa ng report. Magsa-sign in ka gamit ang iyong Attio account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Attio",
+      "description": "Attio CRM میں ریکارڈز، لسٹیں، نوٹس، ٹاسکس، ای میلز اور کالز: ڈھونڈنا، پڑھنا، رپورٹ بنانا۔ آپ اپنے Attio اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Attio",
+      "description": "Bản ghi, danh sách, ghi chú, công việc, email và cuộc gọi trong CRM Attio: tìm, đọc, lập báo cáo. Bạn đăng nhập bằng tài khoản Attio của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "attio",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://mcp.attio.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "get-call-recording",
+        "get-email-content",
+        "get-note-body",
+        "get-records-by-ids",
+        "get-view",
+        "list-activities",
+        "list-activity-attribute-definitions",
+        "list-activity-records",
+        "list-attribute-definitions",
+        "list-comment-replies",
+        "list-comments",
+        "list-list-attribute-definitions",
+        "list-lists",
+        "list-objects",
+        "list-records",
+        "list-records-in-list",
+        "list-tasks",
+        "list-views",
+        "list-workspace-members",
+        "list-workspace-teams",
+        "whoami",
+        "search-call-recordings-by-metadata",
+        "search-emails-by-metadata",
+        "search-meetings",
+        "search-notes-by-metadata",
+        "search-records",
+        "semantic-search-call-recordings",
+        "semantic-search-emails",
+        "semantic-search-notes",
+        "run-basic-report",
+        "query-particle-sql"
+      ]
+    },
+    "outside": true,
+    "note": "Изменение модели данных и слияние записей затрагивают всё пространство Attio, слияние не отменить. Перед ними спроси человека.",
+    "locales": {
+      "en": {
+        "note": "Changing the data model and merging records affect the whole Attio workspace, and a merge cannot be undone. Ask the person before them."
+      },
+      "de": {
+        "note": "Änderungen am Datenmodell und das Zusammenführen von Datensätzen betreffen den ganzen Attio-Workspace, und eine Zusammenführung lässt sich nicht rückgängig machen. Frag vorher die Person."
+      },
+      "es": {
+        "note": "Cambiar el modelo de datos y fusionar registros afectan a todo el espacio de trabajo de Attio, y una fusión no se puede deshacer. Pregunta antes a la persona."
+      },
+      "fr": {
+        "note": "Modifier le modèle de données et fusionner des enregistrements touchent tout l’espace de travail Attio, et une fusion ne peut pas être annulée. Demande d’abord à la personne."
+      },
+      "pt": {
+        "note": "Alterar o modelo de dados e mesclar registros afeta todo o workspace do Attio, e uma mesclagem não pode ser desfeita. Pergunte antes à pessoa."
+      },
+      "uk": {
+        "note": "Зміна моделі даних і злиття записів зачіпають увесь робочий простір Attio, а злиття не можна скасувати. Перед цим спитай людину."
+      },
+      "tr": {
+        "note": "Veri modelini değiştirmek ve kayıtları birleştirmek tüm Attio çalışma alanını etkiler, birleştirme de geri alınamaz. Bunlardan önce kişiye sor."
+      },
+      "bn": {
+        "note": "ডেটা মডেল বদলানো আর রেকর্ড মার্জ করার প্রভাব পড়ে পুরো Attio ওয়ার্কস্পেসে, আর মার্জ ফেরানো যায় না। এগুলোর আগে মানুষটিকে জিজ্ঞেস করো।"
+      },
+      "hi": {
+        "note": "डेटा मॉडल बदलने और रिकॉर्ड मर्ज करने का असर पूरे Attio वर्कस्पेस पर पड़ता है, और मर्ज को पलटा नहीं जा सकता। इनसे पहले व्यक्ति से पूछो।"
+      },
+      "id": {
+        "note": "Mengubah model data dan menggabungkan record berdampak pada seluruh workspace Attio, dan penggabungan tidak bisa dibatalkan. Tanyakan dulu kepada orang itu sebelum melakukannya."
+      },
+      "tl": {
+        "note": "Nakaaapekto sa buong Attio workspace ang pagbabago ng data model at ang pag-merge ng mga record, at hindi na mababawi ang pag-merge. Tanungin muna ang tao bago gawin ang mga ito."
+      },
+      "ur": {
+        "note": "ڈیٹا ماڈل بدلنے اور ریکارڈز مرج کرنے کا اثر پورے Attio ورک اسپیس پر پڑتا ہے، اور مرج واپس نہیں ہو سکتا۔ ان سے پہلے اس شخص سے پوچھو۔"
+      },
+      "vi": {
+        "note": "Thay đổi mô hình dữ liệu và gộp bản ghi ảnh hưởng đến toàn bộ không gian làm việc Attio, và việc gộp không thể hoàn tác. Hãy hỏi người dùng trước khi làm."
+      }
+    },
+    "icon": {
+      "path": "M67.486 39.028L61.79 29.91s-.021-.038-.034-.055l-.45-.716a4.6 4.6 0 0 0-3.916-2.179l-9.176-.03l-.64 1.026l-10.966 17.548l-.606.97l4.595 7.342a4.59 4.59 0 0 0 3.929 2.178h12.86a4.67 4.67 0 0 0 3.925-2.174l.453-.725s.017-.02.021-.03l5.706-9.13a4.64 4.64 0 0 0 0-4.907zm-1.737 3.819l-5.706 9.13c-.025.042-.055.076-.08.11a.773.773 0 0 1-1.233-.114l-5.706-9.13a3 3 0 0 1-.17-.323a2.4 2.4 0 0 1-.122-.335a2.64 2.64 0 0 1 0-1.407c.063-.225.16-.45.288-.653l5.697-9.121l.012-.021a.72.72 0 0 1 .454-.327c.06-.017.11-.02.153-.03h.063c.132 0 .458.043.661.374l5.697 9.117a2.58 2.58 0 0 1 0 2.73zM50.63 16.967a4.66 4.66 0 0 0 0-4.908l-5.697-9.117l-.475-.768A4.61 4.61 0 0 0 40.53 0H27.67a4.61 4.61 0 0 0-3.929 2.179L.712 39.033A4.63 4.63 0 0 0 0 41.487c0 .865.246 1.717.708 2.45l6.175 9.889A4.6 4.6 0 0 0 10.808 56h12.86a4.59 4.59 0 0 0 3.93-2.179l.47-.746v-.008s.008-.013.008-.017l4.59-7.341l13.607-21.774l4.348-6.964zm-1.344-2.454c0 .47-.131.945-.398 1.365L26.33 51.982a.77.77 0 0 1-.661.364a.78.78 0 0 1-.661-.364l-5.701-9.134a2.59 2.59 0 0 1 0-2.726L41.864 4.027a.77.77 0 0 1 .662-.37c.131 0 .457.039.665.374l5.697 9.117c.267.42.398.894.398 1.365",
+      "viewBox": "0 0 69 56",
+      "source": "@iconify-json/thesvg-color@1.2.38"
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-04e4ed04ea53",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Mixpanel (Индия)",
+  "description": "Отчёты, дашборды, события, когорты, эксперименты и флаги в Mixpanel: спросить о данных, найти отчёт. Вход вашим аккаунтом Mixpanel. Если MCP в организации выключен, его включает администратор в настройках Mixpanel, «AI Settings». Эта карточка для проектов в Индии. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Mixpanel (India)",
+      "description": "Reports, dashboards, events, cohorts, experiments and flags in Mixpanel: ask about the data, find a report. You sign in with your Mixpanel account. If MCP is off in the organization, an admin turns it on in Mixpanel settings, AI Settings. This card is for projects in India. At first the agent can only read."
+    },
+    "de": {
+      "title": "Mixpanel (Indien)",
+      "description": "Berichte, Dashboards, Events, Kohorten, Experimente und Flags in Mixpanel: Fragen zu den Daten stellen, einen Bericht finden. Sie melden sich mit Ihrem Mixpanel-Konto an. Wenn MCP in der Organisation ausgeschaltet ist, schaltet ein Administrator es in den Mixpanel-Einstellungen unter AI Settings ein. Diese Karte ist für Projekte in Indien. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Mixpanel (India)",
+      "description": "Informes, paneles, eventos, cohortes, experimentos y flags en Mixpanel: preguntar por los datos, encontrar un informe. Inicias sesión con tu cuenta de Mixpanel. Si MCP está desactivado en la organización, un administrador lo activa en la configuración de Mixpanel, en AI Settings. Esta tarjeta es para proyectos en India. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Mixpanel (Inde)",
+      "description": "Rapports, tableaux de bord, événements, cohortes, expériences et flags dans Mixpanel : poser des questions sur les données, trouver un rapport. Vous vous connectez avec votre compte Mixpanel. Si MCP est désactivé dans l’organisation, un administrateur l’active dans les paramètres de Mixpanel, dans AI Settings. Cette carte est pour les projets en Inde. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Mixpanel (Índia)",
+      "description": "Relatórios, painéis, eventos, coortes, experimentos e flags no Mixpanel: perguntar sobre os dados, encontrar um relatório. Você entra com sua conta do Mixpanel. Se o MCP estiver desativado na organização, um administrador o ativa nas configurações do Mixpanel, em AI Settings. Este cartão é para projetos na Índia. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Mixpanel (Індія)",
+      "description": "Звіти, дашборди, події, когорти, експерименти й прапорці в Mixpanel: спитати про дані, знайти звіт. Ви входите через свій акаунт Mixpanel. Якщо MCP в організації вимкнено, його вмикає адміністратор у налаштуваннях Mixpanel, AI Settings. Ця картка для проєктів в Індії. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Mixpanel (Hindistan)",
+      "description": "Mixpanel'deki raporlar, panolar, olaylar, kohortlar, deneyler ve özellik bayrakları: veriler hakkında soru sorma, bir rapor bulma. Mixpanel hesabınızla giriş yaparsınız. Kuruluşta MCP kapalıysa bir yönetici onu Mixpanel ayarlarında, AI Settings bölümünde açar. Bu kart Hindistan'daki projeler içindir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Mixpanel (ভারত)",
+      "description": "Mixpanel-এর রিপোর্ট, ড্যাশবোর্ড, ইভেন্ট, কোহর্ট, এক্সপেরিমেন্ট ও ফ্ল্যাগ: ডেটা নিয়ে প্রশ্ন করা, কোনো রিপোর্ট খুঁজে বের করা। আপনি নিজের Mixpanel অ্যাকাউন্ট দিয়ে সাইন ইন করেন। প্রতিষ্ঠানে MCP বন্ধ থাকলে অ্যাডমিন Mixpanel-এর সেটিংসে, AI Settings অংশে সেটা চালু করেন। এই কার্ড ভারতের প্রজেক্টগুলোর জন্য। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Mixpanel (भारत)",
+      "description": "Mixpanel में रिपोर्ट, डैशबोर्ड, इवेंट, कोहॉर्ट, एक्सपेरिमेंट और फ़्लैग: डेटा के बारे में पूछना, कोई रिपोर्ट ढूँढना। आप अपने Mixpanel अकाउंट से साइन इन करते हैं। अगर संगठन में MCP बंद है, तो एडमिन उसे Mixpanel की सेटिंग्स में, AI Settings में चालू करता है। यह कार्ड भारत के प्रोजेक्ट के लिए है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Mixpanel (India)",
+      "description": "Laporan, dasbor, event, kohort, eksperimen, dan flag di Mixpanel: bertanya tentang data, mencari laporan. Anda masuk dengan akun Mixpanel Anda. Jika MCP nonaktif di organisasi, admin mengaktifkannya di pengaturan Mixpanel, AI Settings. Kartu ini untuk proyek di India. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Mixpanel (India)",
+      "description": "Mga report, dashboard, event, cohort, experiment at flag sa Mixpanel: magtanong tungkol sa data, maghanap ng report. Magsa-sign in ka gamit ang iyong Mixpanel account. Kung naka-off ang MCP sa organisasyon, ia-on ito ng isang admin sa Mixpanel settings, AI Settings. Para sa mga project sa India ang card na ito. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Mixpanel (بھارت)",
+      "description": "Mixpanel میں رپورٹس، ڈیش بورڈز، ایونٹس، کوہورٹس، تجربات اور فلیگز: ڈیٹا کے بارے میں پوچھنا، کوئی رپورٹ ڈھونڈنا۔ آپ اپنے Mixpanel اکاؤنٹ سے سائن ان کرتے ہیں۔ اگر تنظیم میں MCP بند ہے تو ایڈمن اسے Mixpanel کی سیٹنگز میں، AI Settings میں آن کرتا ہے۔ یہ کارڈ بھارت کے پروجیکٹس کے لیے ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Mixpanel (Ấn Độ)",
+      "description": "Báo cáo, bảng điều khiển, sự kiện, nhóm người dùng, thử nghiệm và cờ tính năng trong Mixpanel: hỏi về dữ liệu, tìm báo cáo. Bạn đăng nhập bằng tài khoản Mixpanel của mình. Nếu MCP đang tắt trong tổ chức, quản trị viên sẽ bật nó trong phần cài đặt Mixpanel, AI Settings. Thẻ này dành cho dự án ở Ấn Độ. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "mixpanel",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp-in.mixpanel.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "Run-Query",
+        "Get-Query-Schema",
+        "Get-Report",
+        "Display-Query",
+        "List-Dashboards",
+        "Get-Dashboard",
+        "Get-Business-Context",
+        "Get-Projects",
+        "List-Organizations",
+        "Get-Events",
+        "List-Properties",
+        "Get-Property-Values",
+        "Search-Entities",
+        "Get-Issues",
+        "Get-Lexicon-URL",
+        "Find-Duplicate-Groups",
+        "Get-Tracking-Plan",
+        "List-Tracking-Plans",
+        "Get-Custom-Property",
+        "Get-Cohort",
+        "List-Cohorts",
+        "Describe-Cohort-Schema",
+        "Get-Lookup-Table",
+        "Get-Metric",
+        "List-Metrics",
+        "Get-User-Replays-Data",
+        "List-Experiments",
+        "Get-Experiment",
+        "Get-Experiment-Setup-Guidance",
+        "Get-Experiment-Results-Interpretation-Guidance",
+        "Explain-Experiment-Health-Check",
+        "Run-Experiment-Pre-Launch-Checks",
+        "Search-Prior-Experiments",
+        "List-Feature-Flags",
+        "Get-Feature-Flag",
+        "Get-Feature-Flag-Setup-Guidance",
+        "Get-Feature-Flag-Lifecycle-Guidance",
+        "List-Agent-Intelligence-Usage-Reports",
+        "Run-Agent-Intelligence-Usage-Report",
+        "List-Agent-Intelligence-Conversations",
+        "Get-Agent-Intelligence-Conversation",
+        "Get-Audit-Log"
+      ]
+    },
+    "outside": true,
+    "note": "Не больше 600 запросов в час на человека. Удаление дашборда, когорты или плана событий не отменить. Флаги и эксперименты влияют на живых пользователей. Перед такими изменениями спроси человека.",
+    "locales": {
+      "en": {
+        "note": "No more than 600 requests an hour per person. Deleting a dashboard, cohort or tracking plan cannot be undone. Flags and experiments affect live users. Ask the person before such changes."
+      },
+      "de": {
+        "note": "Höchstens 600 Anfragen pro Stunde und Person. Das Löschen eines Dashboards, einer Kohorte oder eines Tracking-Plans lässt sich nicht rückgängig machen. Flags und Experimente wirken auf echte Nutzer. Frag die Person vor solchen Änderungen."
+      },
+      "es": {
+        "note": "Como máximo 600 solicitudes por hora y persona. Borrar un panel, una cohorte o un plan de seguimiento no se puede deshacer. Los flags y los experimentos afectan a usuarios reales. Pregunta a la persona antes de hacer cambios así."
+      },
+      "fr": {
+        "note": "Pas plus de 600 requêtes par heure et par personne. La suppression d’un tableau de bord, d’une cohorte ou d’un plan de suivi ne peut pas être annulée. Les flags et les expériences touchent de vrais utilisateurs. Demande à la personne avant de tels changements."
+      },
+      "pt": {
+        "note": "No máximo 600 requisições por hora por pessoa. A exclusão de um painel, de uma coorte ou de um plano de rastreamento não pode ser desfeita. Flags e experimentos afetam usuários reais. Pergunte à pessoa antes dessas alterações."
+      },
+      "uk": {
+        "note": "Не більше 600 запитів на годину на людину. Видалення дашборда, когорти чи плану відстеження не можна скасувати. Прапорці й експерименти впливають на живих користувачів. Перед такими змінами спитай людину."
+      },
+      "tr": {
+        "note": "Kişi başına saatte en fazla 600 istek gönderilebilir. Bir panoyu, kohortu ya da izleme planını silmek geri alınamaz. Özellik bayrakları ve deneyler gerçek kullanıcıları etkiler. Bu tür değişikliklerden önce kişiye sor."
+      },
+      "bn": {
+        "note": "প্রত্যেক মানুষের জন্য ঘণ্টায় সর্বোচ্চ ৬০০টি রিকোয়েস্ট। ড্যাশবোর্ড, কোহর্ট বা ট্র্যাকিং প্ল্যান মুছে ফেললে ফেরানো যায় না। ফ্ল্যাগ আর এক্সপেরিমেন্ট আসল ব্যবহারকারীদের ওপর প্রভাব ফেলে। এমন পরিবর্তনের আগে মানুষটিকে জিজ্ঞেস করো।"
+      },
+      "hi": {
+        "note": "हर व्यक्ति के लिए एक घंटे में ज़्यादा से ज़्यादा 600 रिक्वेस्ट। डैशबोर्ड, कोहॉर्ट या ट्रैकिंग प्लान डिलीट करना पलटा नहीं जा सकता। फ़्लैग और एक्सपेरिमेंट असली यूज़र पर असर डालते हैं। ऐसे बदलावों से पहले व्यक्ति से पूछो।"
+      },
+      "id": {
+        "note": "Maksimal 600 permintaan per jam untuk setiap orang. Menghapus dasbor, kohort, atau rencana pelacakan tidak bisa dibatalkan. Flag dan eksperimen memengaruhi pengguna sungguhan. Tanyakan dulu kepada orang itu sebelum melakukan perubahan seperti ini."
+      },
+      "tl": {
+        "note": "Hindi hihigit sa 600 request kada oras para sa bawat tao. Hindi na mababawi ang pagbura ng dashboard, cohort o tracking plan. Nakaaapekto ang mga flag at experiment sa totoong mga user. Tanungin muna ang tao bago ang ganitong mga pagbabago."
+      },
+      "ur": {
+        "note": "ہر شخص کے لیے ایک گھنٹے میں زیادہ سے زیادہ 600 ریکویسٹس۔ ڈیش بورڈ، کوہورٹ یا ٹریکنگ پلان ڈیلیٹ کرنا واپس نہیں ہو سکتا۔ فلیگز اور تجربات اصلی صارفین پر اثر ڈالتے ہیں۔ ایسی تبدیلیوں سے پہلے اس شخص سے پوچھو۔"
+      },
+      "vi": {
+        "note": "Không quá 600 yêu cầu mỗi giờ cho mỗi người. Xóa bảng điều khiển, nhóm người dùng hoặc kế hoạch theo dõi sự kiện thì không thể hoàn tác. Cờ tính năng và thử nghiệm tác động đến người dùng thật của sản phẩm. Hãy hỏi người dùng trước những thay đổi như vậy."
+      }
+    },
+    "icon": {
+      "path": "M6.967 9.996h3.053c-.763-.477-1.048-1.145-1.431-2.384L7.443 3.366C6.919 1.458 6.49.551 4.39.551H.004v1.145h.621c1.286 0 1.431.477 1.814 1.908L3.44 7.326c.524 1.814 1.337 2.67 3.53 2.67h-.003Zm7.06 0h3.053c2.194 0 2.956-.86 3.484-2.67l1.001-3.722c.382-1.431.57-1.908 1.814-1.908H24V.551h-4.34c-2.146 0-2.576.86-3.053 2.815l-1.145 4.246c-.384 1.286-.673 1.907-1.435 2.384Zm-4.007 4.008h4.007V9.996H10.02v4.008ZM0 23.449h4.39c2.1 0 2.529-.907 3.053-2.815l1.146-4.246c.383-1.239.668-1.907 1.431-2.384H6.967c-2.194 0-3.007.86-3.531 2.67l-1.001 3.722c-.383 1.431-.524 1.907-1.814 1.907H0v1.146Zm19.65 0h4.343v-1.146h-.622c-1.239 0-1.431-.476-1.814-1.907l-1.001-3.722c-.524-1.814-1.286-2.67-3.483-2.67h-3.046c.762.477 1.041 1.098 1.424 2.384l1.145 4.246c.477 1.955.907 2.815 3.054 2.815Z",
+      "light": "#7856FF",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-c415f8b92b94",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Sanity",
+  "description": "Документы, схемы, наборы данных, выпуски и медиатека в Sanity: найти, прочитать, проверить. Вход вашим аккаунтом Sanity, подходит и бесплатный план. Раз в 7 дней Sanity просит войти снова. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Sanity",
+      "description": "Documents, schemas, datasets, releases and the media library in Sanity: find, read, check. You sign in with your Sanity account, and the free plan works too. Every 7 days Sanity asks you to sign in again. At first the agent can only read."
+    },
+    "de": {
+      "title": "Sanity",
+      "description": "Dokumente, Schemas, Datasets, Releases und die Mediathek in Sanity: finden, lesen, prüfen. Sie melden sich mit Ihrem Sanity-Konto an, und auch der kostenlose Tarif reicht. Alle 7 Tage bittet Sanity Sie, sich erneut anzumelden. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Sanity",
+      "description": "Documentos, esquemas, conjuntos de datos, lanzamientos y la biblioteca de medios en Sanity: encontrar, leer, revisar. Inicias sesión con tu cuenta de Sanity, y también sirve el plan gratuito. Cada 7 días, Sanity te pide que vuelvas a iniciar sesión. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Sanity",
+      "description": "Documents, schémas, jeux de données, releases et médiathèque dans Sanity : trouver, lire, vérifier. Vous vous connectez avec votre compte Sanity, et le forfait gratuit convient aussi. Tous les 7 jours, Sanity vous demande de vous reconnecter. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Sanity",
+      "description": "Documentos, esquemas, conjuntos de dados, lançamentos e a biblioteca de mídia no Sanity: encontrar, ler, verificar. Você entra com sua conta do Sanity, e o plano gratuito também serve. A cada 7 dias, o Sanity pede que você entre de novo. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Sanity",
+      "description": "Документи, схеми, набори даних, релізи й медіатека в Sanity: знайти, прочитати, перевірити. Ви входите через свій акаунт Sanity, підходить і безкоштовний тариф. Раз на 7 днів Sanity просить увійти знову. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Sanity",
+      "description": "Sanity'deki belgeler, şemalar, veri kümeleri, sürümler ve medya kütüphanesi: bulma, okuma, kontrol etme. Sanity hesabınızla giriş yaparsınız, ücretsiz planla da çalışır. Sanity her 7 günde bir yeniden giriş yapmanızı ister. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Sanity",
+      "description": "Sanity-র ডকুমেন্ট, স্কিমা, ডেটাসেট, রিলিজ আর মিডিয়া লাইব্রেরি: খুঁজে বের করা, পড়া, যাচাই করা। আপনি নিজের Sanity অ্যাকাউন্ট দিয়ে সাইন ইন করেন, আর ফ্রি প্ল্যানেও চলে। প্রতি ৭ দিনে Sanity আবার সাইন ইন করতে বলে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Sanity",
+      "description": "Sanity में डॉक्यूमेंट, स्कीमा, डेटासेट, रिलीज़ और मीडिया लाइब्रेरी: ढूँढना, पढ़ना, जाँचना। आप अपने Sanity अकाउंट से साइन इन करते हैं, और फ़्री प्लान भी चलता है। हर 7 दिन में Sanity आपसे फिर से साइन इन करने को कहता है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Sanity",
+      "description": "Dokumen, skema, dataset, rilis, dan pustaka media di Sanity: mencari, membaca, memeriksa. Anda masuk dengan akun Sanity Anda, dan paket gratis juga bisa. Setiap 7 hari, Sanity meminta Anda masuk lagi. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Sanity",
+      "description": "Mga dokumento, schema, dataset, release at media library sa Sanity: hanapin, basahin, suriin. Magsa-sign in ka gamit ang iyong Sanity account, at puwede rin ang libreng plan. Tuwing 7 araw, hihilingin ng Sanity na mag-sign in ka ulit. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Sanity",
+      "description": "Sanity میں دستاویزات، اسکیماز، ڈیٹا سیٹس، ریلیزز اور میڈیا لائبریری: ڈھونڈنا، پڑھنا، جانچنا۔ آپ اپنے Sanity اکاؤنٹ سے سائن ان کرتے ہیں، اور فری پلان بھی چلتا ہے۔ ہر 7 دن بعد Sanity آپ سے دوبارہ سائن ان کرنے کو کہتا ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Sanity",
+      "description": "Tài liệu, lược đồ, tập dữ liệu, bản phát hành và thư viện phương tiện trong Sanity: tìm, đọc, kiểm tra. Bạn đăng nhập bằng tài khoản Sanity của mình, và gói miễn phí cũng dùng được. Cứ mỗi 7 ngày, Sanity sẽ yêu cầu bạn đăng nhập lại. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "sanity",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.sanity.io",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "get_schema",
+        "list_workspace_schemas",
+        "schema_type_get",
+        "query_documents",
+        "get_document",
+        "documents_validate",
+        "list_organizations",
+        "list_projects",
+        "get_project_studios",
+        "cors_origins_list",
+        "whoami",
+        "list_datasets",
+        "list_releases",
+        "list_embeddings_indices",
+        "semantic_search",
+        "media_library_list",
+        "media_library_get_schema",
+        "media_library_query_documents",
+        "media_library_get_document",
+        "media_library_list_asset_references",
+        "usage_snapshot_get",
+        "usage_history_get",
+        "subscriptions_get",
+        "search_docs",
+        "read_docs",
+        "list_sanity_rules",
+        "get_sanity_rules",
+        "assets_upload_status"
+      ]
+    },
+    "paid": [
+      "generate_image",
+      "transform_image"
+    ],
+    "outside": true,
+    "note": "Публикация документов сразу выкладывает их на сайт. Перед ней спроси человека.",
+    "locales": {
+      "en": {
+        "note": "Publishing documents puts them live on the site at once. Ask the person before it."
+      },
+      "de": {
+        "note": "Das Veröffentlichen von Dokumenten stellt sie sofort live auf die Website. Frag vorher die Person."
+      },
+      "es": {
+        "note": "Publicar documentos los pone en vivo en el sitio al instante. Pregunta antes a la persona."
+      },
+      "fr": {
+        "note": "Publier des documents les met en ligne sur le site tout de suite. Demande d’abord à la personne."
+      },
+      "pt": {
+        "note": "Publicar documentos já os coloca no ar no site. Pergunte antes à pessoa."
+      },
+      "uk": {
+        "note": "Публікація документів одразу викладає їх на сайт. Перед цим спитай людину."
+      },
+      "tr": {
+        "note": "Belgeleri yayımlamak onları hemen sitede canlıya alır. Bundan önce kişiye sor."
+      },
+      "bn": {
+        "note": "ডকুমেন্ট পাবলিশ করলে সেগুলো সঙ্গে সঙ্গে সাইটে লাইভ হয়ে যায়। তার আগে মানুষটিকে জিজ্ঞেস করো।"
+      },
+      "hi": {
+        "note": "डॉक्यूमेंट पब्लिश करने से वे तुरंत साइट पर लाइव हो जाते हैं। इससे पहले व्यक्ति से पूछो।"
+      },
+      "id": {
+        "note": "Menerbitkan dokumen langsung menayangkannya di situs. Tanyakan dulu kepada orang itu sebelum melakukannya."
+      },
+      "tl": {
+        "note": "Agad na lumalabas sa live na site ang mga dokumentong pinu-publish. Tanungin muna ang tao bago ito gawin."
+      },
+      "ur": {
+        "note": "دستاویزات پبلش کرنے سے وہ فوراً سائٹ پر لائیو ہو جاتی ہیں۔ اس سے پہلے اس شخص سے پوچھو۔"
+      },
+      "vi": {
+        "note": "Xuất bản tài liệu sẽ đưa chúng lên trang web ngay lập tức. Hãy hỏi người dùng trước khi làm."
+      }
+    },
+    "icon": {
+      "path": "m23.327 15.205-.893-1.555-4.321 2.632 4.799-6.11.726-.426-.179-.27.33-.421-1.515-1.261-.693.883-13.992 8.186 5.173-6.221 9.636-5.282-.915-1.769-5.248 2.876 2.584-3.106-1.481-1.305-5.816 6.994-5.777 3.168 4.423-5.847 2.771-1.442-.88-1.789-8.075 4.203L6.186 4.43 4.648 3.198 0 9.349l.072.058.868 1.768 5.153-2.683-4.696 6.207.77.617.458.885 5.425-2.974-5.974 7.185 1.481 1.304.297-.358 14.411-8.459-4.785 6.094.078.065-.007.005.992 1.726 6.364-3.877-2.451 3.954 1.642 1.077L24 15.648z",
+      "light": "#0D0E12",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

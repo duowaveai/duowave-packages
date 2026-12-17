@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-d3d36f640378",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "DigitalOcean Databases",
+  "description": "Управляемые базы DigitalOcean: кластеры, резервные копии, настройки и правила доступа. Вход вашим аккаунтом DigitalOcean. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "DigitalOcean Databases",
+      "description": "Managed databases in DigitalOcean: clusters, backups, settings and access rules. You sign in with your DigitalOcean account. At first the agent can only read."
+    },
+    "de": {
+      "title": "DigitalOcean Databases",
+      "description": "Verwaltete Datenbanken in DigitalOcean: Cluster, Backups, Einstellungen und Zugriffsregeln. Sie melden sich mit Ihrem DigitalOcean-Konto an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "DigitalOcean Databases",
+      "description": "Bases de datos gestionadas en DigitalOcean: clústeres, copias de seguridad, ajustes y reglas de acceso. Inicias sesión con tu cuenta de DigitalOcean. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "DigitalOcean Databases",
+      "description": "Bases de données gérées dans DigitalOcean : clusters, sauvegardes, paramètres et règles d’accès. Vous vous connectez avec votre compte DigitalOcean. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "DigitalOcean Databases",
+      "description": "Bancos de dados gerenciados na DigitalOcean: clusters, backups, configurações e regras de acesso. Você entra com sua conta da DigitalOcean. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "DigitalOcean Databases",
+      "description": "Керовані бази даних у DigitalOcean: кластери, резервні копії, налаштування й правила доступу. Ви входите через свій акаунт DigitalOcean. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "DigitalOcean Databases",
+      "description": "DigitalOcean'daki yönetilen veritabanları: kümeler, yedekler, ayarlar ve erişim kuralları. DigitalOcean hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "DigitalOcean Databases",
+      "description": "DigitalOcean-এর ম্যানেজড ডেটাবেস: ক্লাস্টার, ব্যাকআপ, সেটিংস আর অ্যাক্সেসের নিয়ম। আপনি নিজের DigitalOcean অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "DigitalOcean Databases",
+      "description": "DigitalOcean में मैनेज्ड डेटाबेस: क्लस्टर, बैकअप, सेटिंग्स और एक्सेस के नियम। आप अपने DigitalOcean अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "DigitalOcean Databases",
+      "description": "Database terkelola di DigitalOcean: cluster, cadangan, pengaturan, dan aturan akses. Anda masuk dengan akun DigitalOcean Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "DigitalOcean Databases",
+      "description": "Mga managed database sa DigitalOcean: mga cluster, backup, setting at patakaran sa access. Magsa-sign in ka gamit ang iyong DigitalOcean account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "DigitalOcean Databases",
+      "description": "DigitalOcean میں مینیجڈ ڈیٹا بیسز: کلسٹرز، بیک اپس، سیٹنگز اور رسائی کے قواعد۔ آپ اپنے DigitalOcean اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "DigitalOcean Databases",
+      "description": "Cơ sở dữ liệu được quản lý trong DigitalOcean: cụm, bản sao lưu, cài đặt và quy tắc truy cập. Bạn đăng nhập bằng tài khoản DigitalOcean của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "digitalocean",
+    "category": "code",
+    "transport": "http",
+    "url": "https://databases.mcp.digitalocean.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "db-cluster-list",
+        "db-cluster-get",
+        "db-cluster-list-backups",
+        "db-cluster-list-options",
+        "db-cluster-get-migration",
+        "db-cluster-get-firewall-rules",
+        "db-cluster-list-topics",
+        "db-cluster-get-topic",
+        "db-cluster-get-kafka-config",
+        "db-cluster-get-mongodb-config",
+        "db-cluster-get-mysql-config",
+        "db-cluster-get-sql-mode",
+        "db-cluster-get-opensearch-config",
+        "db-cluster-get-postgresql-config",
+        "db-cluster-get-redis-config",
+        "db-cluster-list-users"
+      ]
+    },
+    "paid": [
+      "db-cluster-create",
+      "db-cluster-resize"
+    ],
+    "outside": true,
+    "note": "Новая база и смена размера меняют счёт, удаление базы не отменить. Пароли пользователей базы не повторяй в ответе.",
+    "locales": {
+      "en": {
+        "note": "A new database and a resize change the bill, and deleting a database cannot be undone. Never repeat database user passwords in your answer."
+      },
+      "de": {
+        "note": "Eine neue Datenbank und eine Größenänderung ändern die Rechnung, und das Löschen einer Datenbank lässt sich nicht rückgängig machen. Wiederhole in deiner Antwort nie die Passwörter von Datenbanknutzern."
+      },
+      "es": {
+        "note": "Una base de datos nueva y un cambio de tamaño cambian la factura, y borrar una base de datos no se puede deshacer. Nunca repitas en tu respuesta las contraseñas de los usuarios de la base de datos."
+      },
+      "fr": {
+        "note": "Une nouvelle base de données et un changement de taille modifient la facture, et la suppression d’une base de données ne peut pas être annulée. Ne répète jamais dans ta réponse les mots de passe des utilisateurs de la base de données."
+      },
+      "pt": {
+        "note": "Um novo banco de dados e uma mudança de tamanho alteram a fatura, e a exclusão de um banco de dados não pode ser desfeita. Nunca repita senhas de usuários do banco de dados na sua resposta."
+      },
+      "uk": {
+        "note": "Нова база даних і зміна розміру змінюють рахунок, а видалення бази даних не можна скасувати. Ніколи не повторюй у відповіді паролі користувачів бази даних."
+      },
+      "tr": {
+        "note": "Yeni bir veritabanı ve boyut değişikliği faturayı değiştirir, bir veritabanını silmek de geri alınamaz. Veritabanı kullanıcı parolalarını yanıtında asla tekrarlama."
+      },
+      "bn": {
+        "note": "নতুন ডেটাবেস তৈরি করলে বা সাইজ বদলালে বিল বদলে যায়, আর ডেটাবেস মুছে ফেললে ফেরানো যায় না। উত্তরে কখনও ডেটাবেস ইউজারদের পাসওয়ার্ড আবার লিখো না।"
+      },
+      "hi": {
+        "note": "नया डेटाबेस बनाने और साइज़ बदलने से बिल बदल जाता है, और डेटाबेस डिलीट करना पलटा नहीं जा सकता। अपने जवाब में डेटाबेस यूज़र के पासवर्ड कभी मत दोहराओ।"
+      },
+      "id": {
+        "note": "Database baru dan perubahan ukuran mengubah tagihan, dan menghapus database tidak bisa dibatalkan. Jangan pernah mengulang kata sandi pengguna database di jawabanmu."
+      },
+      "tl": {
+        "note": "Nagbabago ang bill kapag may bagong database o binago ang laki nito, at hindi na mababawi ang pagbura ng database. Huwag kailanman ulitin sa sagot mo ang mga password ng mga user ng database."
+      },
+      "ur": {
+        "note": "نیا ڈیٹا بیس بنانے اور سائز بدلنے سے بل بدل جاتا ہے، اور ڈیٹا بیس ڈیلیٹ کرنا واپس نہیں ہو سکتا۔ اپنے جواب میں ڈیٹا بیس یوزرز کے پاس ورڈز کبھی نہ دہراؤ۔"
+      },
+      "vi": {
+        "note": "Cơ sở dữ liệu mới và thay đổi kích cỡ sẽ làm thay đổi hóa đơn, và xóa cơ sở dữ liệu không thể hoàn tác. Không bao giờ nhắc lại mật khẩu của người dùng cơ sở dữ liệu trong câu trả lời của bạn."
+      }
+    },
+    "icon": {
+      "path": "M12.04 0C5.408-.02.005 5.37.005 11.992h4.638c0-4.923 4.882-8.731 10.064-6.855a6.95 6.95 0 014.147 4.148c1.889 5.177-1.924 10.055-6.84 10.064v-4.61H7.391v4.623h4.61V24c7.86 0 13.967-7.588 11.397-15.83-1.115-3.59-3.985-6.446-7.575-7.575A12.8 12.8 0 0012.039 0zM7.39 19.362H3.828v3.564H7.39zm-3.563 0v-2.978H.85v2.978z",
+      "dark": "#0080FF",
+      "light": "#0080FF",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

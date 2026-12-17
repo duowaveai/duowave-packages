@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-c70bfc3238dd",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "DeepWiki",
+  "description": "Вики по открытым репозиториям GitHub от DeepWiki: структура, страницы и ответы на вопросы о коде. Только открытые репозитории. Работает без входа.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "DeepWiki",
+      "description": "Wikis of public GitHub repositories from DeepWiki: the structure, pages and answers about the code. Public repositories only. Works without signing in."
+    },
+    "de": {
+      "title": "DeepWiki",
+      "description": "Wikis von DeepWiki zu öffentlichen GitHub-Repositorys: die Struktur, Seiten und Antworten zum Code. Nur öffentliche Repositorys. Funktioniert ohne Anmeldung."
+    },
+    "es": {
+      "title": "DeepWiki",
+      "description": "Wikis de DeepWiki sobre repositorios públicos de GitHub: la estructura, las páginas y respuestas sobre el código. Solo repositorios públicos. Funciona sin iniciar sesión."
+    },
+    "fr": {
+      "title": "DeepWiki",
+      "description": "Wikis de DeepWiki sur les dépôts GitHub publics : la structure, les pages et des réponses sur le code. Dépôts publics uniquement. Fonctionne sans se connecter."
+    },
+    "pt": {
+      "title": "DeepWiki",
+      "description": "Wikis do DeepWiki para repositórios públicos do GitHub: a estrutura, as páginas e respostas sobre o código. Só repositórios públicos. Funciona sem precisar entrar."
+    },
+    "uk": {
+      "title": "DeepWiki",
+      "description": "Вікі публічних репозиторіїв GitHub від DeepWiki: структура, сторінки й відповіді на питання про код. Лише публічні репозиторії. Працює без входу."
+    },
+    "tr": {
+      "title": "DeepWiki",
+      "description": "DeepWiki'den herkese açık GitHub depolarının wikileri: yapı, sayfalar ve kodla ilgili sorulara yanıtlar. Yalnızca herkese açık depolar. Giriş yapmadan çalışır."
+    },
+    "bn": {
+      "title": "DeepWiki",
+      "description": "DeepWiki থেকে পাবলিক GitHub রিপোজিটরির উইকি: কাঠামো, পেজ আর কোড নিয়ে উত্তর। শুধু পাবলিক রিপোজিটরি। সাইন ইন ছাড়াই কাজ করে।"
+    },
+    "hi": {
+      "title": "DeepWiki",
+      "description": "DeepWiki से पब्लिक GitHub रिपॉज़िटरी की विकी: स्ट्रक्चर, पेज और कोड के बारे में जवाब। सिर्फ़ पब्लिक रिपॉज़िटरी। बिना साइन इन के काम करता है।"
+    },
+    "id": {
+      "title": "DeepWiki",
+      "description": "Wiki untuk repositori GitHub publik dari DeepWiki: struktur, halaman, dan jawaban tentang kode. Hanya repositori publik. Bisa dipakai tanpa masuk."
+    },
+    "tl": {
+      "title": "DeepWiki",
+      "description": "Mga wiki ng mga public na GitHub repository mula sa DeepWiki: ang istruktura, mga pahina at mga sagot tungkol sa code. Mga public repository lang. Gumagana kahit hindi nagsa-sign in."
+    },
+    "ur": {
+      "title": "DeepWiki",
+      "description": "DeepWiki سے پبلک GitHub ریپوزٹریز کی وکی: ڈھانچہ، صفحات اور کوڈ کے بارے میں جوابات۔ صرف پبلک ریپوزٹریز۔ سائن ان کے بغیر کام کرتا ہے۔"
+    },
+    "vi": {
+      "title": "DeepWiki",
+      "description": "Wiki của các kho GitHub công khai từ DeepWiki: cấu trúc, các trang và câu trả lời về mã nguồn. Chỉ kho công khai. Dùng được mà không cần đăng nhập."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "deepwiki",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.deepwiki.com/mcp",
+    "auth": "none",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "read_wiki_structure",
+        "read_wiki_contents",
+        "ask_wiki_question"
+      ]
+    },
+    "outside": true,
+    "note": "Вопросы попадают на открытые страницы DeepWiki. Не спрашивай ничего личного или закрытого.",
+    "locales": {
+      "en": {
+        "note": "Questions end up on public DeepWiki pages. Do not ask anything personal or private."
+      },
+      "de": {
+        "note": "Fragen landen auf öffentlichen Seiten von DeepWiki. Frag nichts Persönliches oder Privates."
+      },
+      "es": {
+        "note": "Las preguntas acaban en páginas públicas de DeepWiki. No preguntes nada personal ni privado."
+      },
+      "fr": {
+        "note": "Les questions finissent sur des pages publiques de DeepWiki. Ne demande rien de personnel ni de privé."
+      },
+      "pt": {
+        "note": "As perguntas acabam em páginas públicas do DeepWiki. Não pergunte nada pessoal ou privado."
+      },
+      "uk": {
+        "note": "Запитання потрапляють на публічні сторінки DeepWiki. Не питай нічого особистого чи приватного."
+      },
+      "tr": {
+        "note": "Sorular herkese açık DeepWiki sayfalarında yer alır. Kişisel ya da gizli hiçbir şey sorma."
+      },
+      "bn": {
+        "note": "প্রশ্নগুলো DeepWiki-র পাবলিক পেজে চলে যায়। ব্যক্তিগত বা গোপন কিছু জিজ্ঞেস কোরো না।"
+      },
+      "hi": {
+        "note": "सवाल DeepWiki के पब्लिक पेजों पर पहुँच जाते हैं। कुछ भी निजी या गोपनीय मत पूछो।"
+      },
+      "id": {
+        "note": "Pertanyaan akan muncul di halaman DeepWiki yang publik. Jangan tanyakan hal pribadi atau rahasia."
+      },
+      "tl": {
+        "note": "Napupunta sa mga public na pahina ng DeepWiki ang mga tanong. Huwag magtanong ng anumang personal o pribado."
+      },
+      "ur": {
+        "note": "سوالات DeepWiki کے پبلک صفحات پر پہنچ جاتے ہیں۔ کوئی ذاتی یا خفیہ بات نہ پوچھو۔"
+      },
+      "vi": {
+        "note": "Câu hỏi sẽ xuất hiện trên các trang DeepWiki công khai. Đừng hỏi điều gì riêng tư hoặc bí mật."
+      }
+    },
+    "icon": {
+      "path": "M0 98.574v-60.74a7.47 7.47 0 0 1 3.736-6.47L56.324 1a7.47 7.47 0 0 1 7.473 0l52.588 30.362a7.47 7.47 0 0 1 3.736 6.47v31.021c.23 10.309 5.678 20.25 15.26 25.783c9.582 5.531 20.916 5.278 29.959.324l26.864-15.51a7.47 7.47 0 0 1 7.472 0l52.589 30.362a7.47 7.47 0 0 1 3.735 6.47v60.725a7.47 7.47 0 0 1-3.735 6.471l-52.59 30.362a7.47 7.47 0 0 1-7.47 0l-26.648-15.385c-9.077-5.069-20.515-5.372-30.173.204c-9.582 5.532-15.03 15.474-15.26 25.782v31.011a7.47 7.47 0 0 1-3.737 6.471L63.8 292.286a7.47 7.47 0 0 1-7.472 0L3.739 261.924A7.48 7.48 0 0 1 0 255.454V194.73a7.48 7.48 0 0 1 3.739-6.471l52.588-30.362a7.47 7.47 0 0 1 7.472 0l26.926 15.545c9.031 4.92 20.333 5.159 29.892-.36c9.658-5.576 15.114-15.633 15.262-26.029c-.23-10.308-5.678-21.315-15.26-26.847s-20.916-5.28-29.958-.325l-26.988 15.67a7.47 7.47 0 0 1-7.509-.004l-52.45-30.514A7.47 7.47 0 0 1 0 98.574",
+      "viewBox": "0 0 256 294",
+      "dark": "#0294DE",
+      "light": "#0294DE",
+      "source": "@iconify-json/logos@1.2.21"
+    }
+  }
+}

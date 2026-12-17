@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-874668d3acd5",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Guru",
+  "description": "Карточки знаний, коллекции, папки и черновики в Guru, ответы агентов знаний Guru. Вход вашим аккаунтом Guru. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Guru",
+      "description": "Knowledge cards, collections, folders and drafts in Guru, and answers from Guru's knowledge agents. You sign in with your Guru account. At first the agent can only read."
+    },
+    "de": {
+      "title": "Guru",
+      "description": "Wissenskarten, Sammlungen, Ordner und Entwürfe in Guru sowie Antworten der Wissensagenten von Guru. Sie melden sich mit Ihrem Guru-Konto an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Guru",
+      "description": "Tarjetas de conocimiento, colecciones, carpetas y borradores en Guru, y respuestas de los agentes de conocimiento de Guru. Inicias sesión con tu cuenta de Guru. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Guru",
+      "description": "Cartes de connaissances, collections, dossiers et brouillons dans Guru, et réponses des agents de connaissances de Guru. Vous vous connectez avec votre compte Guru. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Guru",
+      "description": "Cartões de conhecimento, coleções, pastas e rascunhos no Guru, e respostas dos agentes de conhecimento do Guru. Você entra com sua conta do Guru. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Guru",
+      "description": "Картки знань, колекції, папки й чернетки в Guru, а також відповіді агентів знань Guru. Ви входите через свій акаунт Guru. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Guru",
+      "description": "Guru'daki bilgi kartları, koleksiyonlar, klasörler ve taslaklar, ayrıca Guru'nun bilgi ajanlarından gelen yanıtlar. Guru hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Guru",
+      "description": "Guru-র নলেজ কার্ড, কালেকশন, ফোল্ডার ও খসড়া, আর Guru-র নলেজ এজেন্টদের উত্তর। আপনি নিজের Guru অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Guru",
+      "description": "Guru में नॉलेज कार्ड, कलेक्शन, फ़ोल्डर और ड्राफ़्ट, साथ ही Guru के नॉलेज एजेंट के जवाब। आप अपने Guru अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Guru",
+      "description": "Kartu pengetahuan, koleksi, folder, dan draf di Guru, serta jawaban dari agen pengetahuan Guru. Anda masuk dengan akun Guru Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Guru",
+      "description": "Mga knowledge card, collection, folder at draft sa Guru, at mga sagot mula sa knowledge agents ng Guru. Magsa-sign in ka gamit ang iyong Guru account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Guru",
+      "description": "Guru میں نالج کارڈز، کلیکشنز، فولڈرز اور ڈرافٹس، ساتھ ہی Guru کے نالج ایجنٹس کے جوابات۔ آپ اپنے Guru اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Guru",
+      "description": "Thẻ kiến thức, bộ sưu tập, thư mục và bản nháp trong Guru, cùng câu trả lời từ các agent kiến thức của Guru. Bạn đăng nhập bằng tài khoản Guru của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "guru",
+    "category": "notes",
+    "transport": "http",
+    "url": "https://mcp.api.getguru.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "guru_list_knowledge_agents",
+        "guru_answer_generation",
+        "guru_get_pending_answer",
+        "guru_search_documents",
+        "guru_get_card_by_id",
+        "guru_bulk_get_cards",
+        "guru_get_document",
+        "guru_bulk_get_card_comments",
+        "guru_list_collections",
+        "guru_list_folders",
+        "guru_list_folder_items",
+        "guru_list_groups",
+        "guru_list_datasets",
+        "guru_get_dataset",
+        "guru_query_dataset",
+        "guru_get_draft",
+        "guru_read_draft_for_edit",
+        "guru_list_drafts"
+      ]
+    },
+    "outside": true,
+    "note": "Если ответ ещё не готов, забери его через guru_get_pending_answer. Правка и архивация карточки меняют опубликованную карточку сразу, без черновика. Перед ними спроси человека.",
+    "locales": {
+      "en": {
+        "note": "If an answer is not ready yet, fetch it with guru_get_pending_answer. Updating or archiving a card changes the published card at once, with no draft. Ask the person before them."
+      },
+      "de": {
+        "note": "Wenn eine Antwort noch nicht fertig ist, hol sie mit guru_get_pending_answer ab. Das Bearbeiten oder Archivieren einer Karte ändert die veröffentlichte Karte sofort, ohne Entwurf. Frag vorher die Person."
+      },
+      "es": {
+        "note": "Si una respuesta aún no está lista, recógela con guru_get_pending_answer. Editar o archivar una tarjeta cambia la tarjeta publicada al momento, sin borrador. Pregunta antes a la persona."
+      },
+      "fr": {
+        "note": "Si une réponse n’est pas encore prête, récupère-la avec guru_get_pending_answer. Modifier ou archiver une carte change la carte publiée tout de suite, sans brouillon. Demande d’abord à la personne."
+      },
+      "pt": {
+        "note": "Se uma resposta ainda não estiver pronta, busque-a com guru_get_pending_answer. Atualizar ou arquivar um cartão muda o cartão publicado na hora, sem rascunho. Pergunte antes à pessoa."
+      },
+      "uk": {
+        "note": "Якщо відповідь ще не готова, забери її через guru_get_pending_answer. Оновлення чи архівування картки одразу змінює опубліковану картку, без чернетки. Перед цим спитай людину."
+      },
+      "tr": {
+        "note": "Bir yanıt henüz hazır değilse onu guru_get_pending_answer ile al. Bir kartı güncellemek ya da arşivlemek, yayımlanmış kartı taslak olmadan hemen değiştirir. Bunlardan önce kişiye sor."
+      },
+      "bn": {
+        "note": "উত্তর এখনও তৈরি না হলে guru_get_pending_answer দিয়ে সেটা নিয়ে নাও। কার্ড আপডেট বা আর্কাইভ করলে পাবলিশ করা কার্ড সঙ্গে সঙ্গে বদলে যায়, কোনো খসড়া ছাড়াই। এগুলোর আগে মানুষটিকে জিজ্ঞেস করো।"
+      },
+      "hi": {
+        "note": "अगर जवाब अभी तैयार नहीं है, तो उसे guru_get_pending_answer से ले लो। कार्ड को अपडेट या आर्काइव करने से पब्लिश हुआ कार्ड तुरंत बदल जाता है, बिना ड्राफ़्ट के। इनसे पहले व्यक्ति से पूछो।"
+      },
+      "id": {
+        "note": "Jika jawaban belum siap, ambil dengan guru_get_pending_answer. Memperbarui atau mengarsipkan kartu langsung mengubah kartu yang sudah terbit, tanpa draf. Tanyakan dulu kepada orang itu sebelum melakukannya."
+      },
+      "tl": {
+        "note": "Kung hindi pa handa ang sagot, kunin ito gamit ang guru_get_pending_answer. Kapag in-update o in-archive ang isang card, agad na nababago ang na-publish na card, nang walang draft. Tanungin muna ang tao bago gawin ang mga ito."
+      },
+      "ur": {
+        "note": "اگر جواب ابھی تیار نہیں تو اسے guru_get_pending_answer سے لے لو۔ کارڈ کو اپڈیٹ یا آرکائیو کرنے سے پبلش شدہ کارڈ فوراً بدل جاتا ہے، ڈرافٹ کے بغیر۔ ان سے پہلے اس شخص سے پوچھو۔"
+      },
+      "vi": {
+        "note": "Nếu câu trả lời chưa sẵn sàng, hãy lấy nó bằng guru_get_pending_answer. Cập nhật hoặc lưu trữ một thẻ sẽ thay đổi ngay thẻ đã xuất bản, không qua bản nháp. Hãy hỏi người dùng trước khi làm."
+      }
+    },
+    "icon": {
+      "path": "M46.7949 56.8235 C98.8321 24.9968 155.521 7.34663 216.952 9.39476 C250.247 10.5224 275.943 27.7587 293.442 55.6272 C323.26 103.08 337.168 155.687 341.358 211.102 C342.556 253.468 324.181 285.157 288.031 305.478 C237.882 333.668 184.095 350.605 125.887 348.741 C93.0757 347.683 66.8503 331.942 49.6504 304.533 C16.7243 252.041 -1.00553 194.487 1.13574 132.168 C2.24096 99.444 19.1645 73.7149 46.7949 56.8235 Z M170.464 91.9875 C148.705 91.8725 126.854 100.755 110.713 116.726 C94.5031 132.743 85.5928 154.49 85.5928 177.987 C85.5929 215.958 113.039 250.891 150.847 261.039 C157.225 262.765 163.948 263.617 170.764 263.617 C180.595 263.617 190.634 261.845 200.213 258.347 H200.189 C225.103 249.257 249.418 225.3 248.543 197.639 C243.063 201.643 237.076 205.325 230.768 208.8 C225.909 223.988 210.597 237.291 194.641 243.136 C181.516 247.923 167.448 248.751 155.037 245.414 C124.183 237.13 101.779 208.778 101.779 177.987 C101.779 153.455 112.832 137.392 122.088 128.233 C134.844 115.645 152.55 108.165 169.635 108.165 H170.28 C202.821 108.533 223.447 133.086 223.652 133.341 C226.484 136.816 231.573 137.345 235.05 134.515 C238.527 131.684 239.056 126.599 236.225 123.124 C235.212 121.882 210.781 92.4248 170.464 91.9875 Z M267.263 158.403 C263.993 155.388 258.859 155.572 255.819 158.863 C255.681 159.001 248.704 166.457 238.297 173.959 C227.475 163.419 210.229 158.403 197.772 158.403 C187.549 158.403 179.743 161.072 174.539 166.342 C170.464 170.484 168.345 175.892 168.438 182.036 C168.622 193.013 176.52 204.957 198.141 205.417 C210.206 205.716 221.995 201.804 232.311 196.534 C239.494 192.898 244.674 189.239 247 187.582 C259.088 179.068 267.054 170.531 267.723 169.817 V169.84 C270.762 166.549 270.555 161.44 267.263 158.403 Z M197.749 174.558 C205.693 174.558 216.261 177.595 223.606 182.842 C215.732 186.708 207.236 189.424 198.463 189.239 C192.2 189.101 184.717 187.698 184.625 181.783 C184.602 179.183 185.707 178.055 186.075 177.687 C187.204 176.513 190.266 174.558 197.749 174.558 Z",
+      "viewBox": "0.97 8.84 340.43 340.43",
+      "light": "#000000",
+      "source": "getguru.com, the mark of the logo in the page header"
+    }
+  }
+}

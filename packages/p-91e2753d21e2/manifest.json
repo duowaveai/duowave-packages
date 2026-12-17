@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-91e2753d21e2",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Bright Data",
+  "description": "Поиск в Google, Bing и других, чтение страниц и готовые сборщики данных с сайтов от Bright Data. Вход вашим аккаунтом Bright Data. Бесплатно 5000 запросов в месяц, дальше оплата с баланса. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Bright Data",
+      "description": "Search in Google, Bing and others, page reading and ready-made site scrapers from Bright Data. You sign in with your Bright Data account. 5,000 requests a month are free, then it is paid from your balance. At first the agent can only read."
+    },
+    "de": {
+      "title": "Bright Data",
+      "description": "Suche in Google, Bing und anderen, Lesen von Seiten und fertige Scraper für Websites von Bright Data. Sie melden sich mit Ihrem Konto bei Bright Data an. 5000 Anfragen im Monat sind kostenlos, danach wird von Ihrem Guthaben bezahlt. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Bright Data",
+      "description": "Búsqueda en Google, Bing y otros, lectura de páginas y extractores listos para sitios web de Bright Data. Inicias sesión con tu cuenta de Bright Data. 5000 solicitudes al mes son gratis, después se paga con tu saldo. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Bright Data",
+      "description": "Recherche dans Google, Bing et d’autres, lecture de pages et scrapers de sites prêts à l’emploi par Bright Data. Vous vous connectez avec votre compte Bright Data. 5000 requêtes par mois sont gratuites, ensuite, c’est débité de votre solde. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Bright Data",
+      "description": "Busca no Google, no Bing e em outros buscadores, leitura de páginas e coletores de dados de sites já prontos, da Bright Data. Você entra com sua conta da Bright Data. 5.000 requisições por mês são gratuitas, depois o pagamento sai do seu saldo. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Bright Data",
+      "description": "Пошук у Google, Bing та інших, читання сторінок і готові збирачі даних із сайтів від Bright Data. Ви входите через свій акаунт Bright Data. Безкоштовно 5000 запитів на місяць, далі оплата з вашого балансу. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Bright Data",
+      "description": "Bright Data'dan Google, Bing ve diğerlerinde arama, sayfa okuma ve sitelerden veri toplayan hazır araçlar. Bright Data hesabınızla giriş yaparsınız. Ayda 5.000 istek ücretsizdir, sonrası bakiyenizden ödenir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Bright Data",
+      "description": "Bright Data থেকে Google, Bing আর অন্যান্য সার্চ ইঞ্জিনে সার্চ, পেজ পড়া আর সাইট থেকে ডেটা তোলার তৈরি স্ক্র্যাপার। আপনি নিজের Bright Data অ্যাকাউন্ট দিয়ে সাইন ইন করেন। প্রতি মাসে ৫,০০০ রিকোয়েস্ট বিনামূল্যে, তারপর টাকা কাটা হয় আপনার ব্যালান্স থেকে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Bright Data",
+      "description": "Bright Data से Google, Bing और दूसरे सर्च इंजन में सर्च, पेज पढ़ना और साइटों से डेटा निकालने वाले तैयार स्क्रेपर। आप अपने Bright Data अकाउंट से साइन इन करते हैं। हर महीने 5,000 रिक्वेस्ट मुफ़्त हैं, उसके बाद पैसे आपके बैलेंस से कटते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Bright Data",
+      "description": "Pencarian di Google, Bing, dan lainnya, membaca halaman, dan scraper situs siap pakai dari Bright Data. Anda masuk dengan akun Bright Data Anda. 5.000 permintaan per bulan gratis, setelah itu dibayar dari saldo Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Bright Data",
+      "description": "Paghahanap sa Google, Bing at iba pa, pagbasa ng mga page at mga handang scraper ng site mula sa Bright Data. Magsa-sign in ka gamit ang iyong Bright Data account. Libre ang 5,000 request kada buwan, at pagkatapos nito, babayaran na mula sa iyong balance. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Bright Data",
+      "description": "Bright Data سے Google، Bing اور دوسرے سرچ انجنز میں سرچ، صفحات پڑھنا اور سائٹس سے ڈیٹا نکالنے کے تیار اسکریپرز۔ آپ اپنے Bright Data اکاؤنٹ سے سائن ان کرتے ہیں۔ ہر مہینے 5,000 ریکویسٹس مفت ہیں، اس کے بعد پیسے آپ کے بیلنس سے کٹتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Bright Data",
+      "description": "Tìm kiếm trên Google, Bing và các công cụ khác, đọc trang và các trình thu thập dữ liệu trang web có sẵn từ Bright Data. Bạn đăng nhập bằng tài khoản Bright Data của mình. Mỗi tháng có 5.000 yêu cầu miễn phí, sau đó sẽ trừ tiền từ số dư của bạn. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "brightdata",
+    "category": "search",
+    "transport": "http",
+    "url": "https://mcp.brightdata.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "search_engine",
+        "search_engine_batch",
+        "web_fetch",
+        "scrape_batch",
+        "ask_brightdata_assistant",
+        "search_scrapers",
+        "get_scraper_details",
+        "get_scraper_progress",
+        "get_scraper_results",
+        "list_marketplace_datasets",
+        "list_dataset_fields",
+        "search_dataset"
+      ]
+    },
+    "paid": [
+      "run_scraper",
+      "query_dataset",
+      "collect_dataset",
+      "business_search",
+      "scraping_browser_*"
+    ],
+    "outside": true,
+    "webSearch": true,
+    "note": "Ищи, когда нужен свежий факт или новость. Называй источник словами, без ссылок. Сборщики и наборы данных платят за каждую запись, запускай их, только когда человек просит собрать данные.",
+    "locales": {
+      "en": {
+        "note": "Search when you need a fresh fact or news. Name the source in words, without links. Scrapers and datasets bill for each record, so run them only when the person asks to collect data."
+      },
+      "de": {
+        "note": "Suche, wenn du einen aktuellen Fakt oder Neuigkeiten brauchst. Nenne die Quelle in Worten, ohne Links. Scraper und Datasets werden pro Datensatz berechnet. Starte sie deshalb nur, wenn die Person darum bittet, Daten zu sammeln."
+      },
+      "es": {
+        "note": "Busca cuando necesites un dato reciente o una noticia. Nombra la fuente con palabras, sin enlaces. Los extractores y los conjuntos de datos cobran por cada registro, así que ejecútalos solo cuando la persona pida recopilar datos."
+      },
+      "fr": {
+        "note": "Cherche quand tu as besoin d’un fait récent ou d’une actualité. Nomme la source avec des mots, sans liens. Les scrapers et les jeux de données sont facturés à chaque enregistrement, alors lance-les seulement quand la personne demande de collecter des données."
+      },
+      "pt": {
+        "note": "Pesquise quando precisar de um fato recente ou de uma notícia. Diga a fonte com palavras, sem links. Os coletores e os conjuntos de dados cobram por registro, então execute-os só quando a pessoa pedir para coletar dados."
+      },
+      "uk": {
+        "note": "Шукай, коли потрібен свіжий факт або новина. Називай джерело словами, без посилань. Збирачі й набори даних беруть плату за кожен запис, тож запускай їх, лише коли людина просить зібрати дані."
+      },
+      "tr": {
+        "note": "Güncel bir bilgiye ya da habere ihtiyacın olduğunda ara. Kaynağı bağlantı vermeden, kelimelerle söyle. Veri toplayıcılar ve veri kümeleri her kayıt için ücret alır, bu yüzden onları yalnızca kişi veri toplamanı istediğinde çalıştır."
+      },
+      "bn": {
+        "note": "নতুন কোনো তথ্য বা খবর দরকার হলে সার্চ করো। উৎসের নাম কথায় বলো, লিংক ছাড়া। স্ক্র্যাপার আর ডেটাসেট প্রতিটি রেকর্ডের জন্য টাকা নেয়, তাই মানুষটি ডেটা জোগাড় করতে বললে তবেই এগুলো চালাও।"
+      },
+      "hi": {
+        "note": "जब कोई ताज़ा जानकारी या ख़बर चाहिए, तब सर्च करो। स्रोत का नाम शब्दों में बताओ, लिंक के बिना। स्क्रेपर और डेटासेट हर रिकॉर्ड के पैसे लेते हैं, इसलिए उन्हें तभी चलाओ जब व्यक्ति डेटा इकट्ठा करने को कहे।"
+      },
+      "id": {
+        "note": "Cari saat kamu perlu fakta atau berita terbaru. Sebut sumbernya dengan kata-kata, tanpa tautan. Scraper dan dataset ditagih per record, jadi jalankan hanya jika orang itu meminta untuk mengumpulkan data."
+      },
+      "tl": {
+        "note": "Maghanap kapag kailangan mo ng bagong impormasyon o balita. Banggitin ang pinagmulan sa salita, walang link. Sinisingil ang mga scraper at dataset sa bawat record, kaya patakbuhin lang ang mga ito kapag hiniling ng tao na mangolekta ng data."
+      },
+      "ur": {
+        "note": "جب تازہ معلومات یا کوئی خبر چاہیے ہو تو سرچ کرو۔ ذریعے کا نام الفاظ میں بتاؤ، لنک کے بغیر۔ اسکریپرز اور ڈیٹا سیٹس ہر ریکارڈ کے پیسے لیتے ہیں، اس لیے انہیں صرف تب چلاؤ جب وہ شخص ڈیٹا جمع کرنے کو کہے۔"
+      },
+      "vi": {
+        "note": "Hãy tìm kiếm khi bạn cần một thông tin mới hoặc tin tức. Nêu nguồn bằng lời, không kèm liên kết. Trình thu thập dữ liệu và bộ dữ liệu tính phí theo từng bản ghi, nên chỉ chạy chúng khi người dùng yêu cầu thu thập dữ liệu."
+      }
+    },
+    "icon": {
+      "path": "M13.773 7.242 c.31 .592 .155 1.09 -.063 1.618 c-.342 .872 -.249 1.712 .374 2.428 c.622 .746 1.493 .84 2.396 .653 c1.244 -.28 1.96 -1.463 1.773 -2.77 c-.093 -.622 -.466 -1.244 -.124 -1.929 c-.311 .156 -.311 .156 -.684 .778 c-.343 -.404 -.654 -.84 -1.027 -1.276 c-.312 -.342 -.623 -.653 -.436 -1.213 a1.33 1.33 0 0 0 -.685 .747 c-.093 .31 -.155 .622 -.217 .933 c-.063 .311 -.218 .591 -.53 .778 c-.186 -.342 -.373 -.591 -.777 -.747 M13.037 26.414 v-1.522 l1.649 -.215 v-8.702 l-1.52 -.493 v-1.694 l4.154 -.557 l.878 -.087 v11.512 l1.627 .236 v1.522 z",
+      "viewBox": "5.99 5.53 20.88 20.88",
+      "dark": "#3D7FFC",
+      "light": "#3D7FFC",
+      "source": "brightdata.com, docs.brightdata.com favicon.svg"
+    }
+  }
+}

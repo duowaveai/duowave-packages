@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-cf5f5e40700e",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "PlanetScale",
+  "description": "Базы, ветки, схемы, запросы на развёртывание, резервные копии и подсказки Insights в PlanetScale. Вход вашим аккаунтом PlanetScale, при входе вы выбираете доступ к базам. Бесплатного плана у PlanetScale нет. Агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "PlanetScale",
+      "description": "Databases, branches, schemas, deploy requests, backups and Insights hints in PlanetScale. You sign in with your PlanetScale account and pick the access to databases. PlanetScale has no free plan. The agent can only read."
+    },
+    "de": {
+      "title": "PlanetScale",
+      "description": "Datenbanken, Branches, Schemas, Deploy-Requests, Backups und Hinweise aus Insights in PlanetScale. Sie melden sich mit Ihrem PlanetScale-Konto an und wählen den Zugriff auf die Datenbanken. PlanetScale hat keinen kostenlosen Tarif. Der Agent kann nur lesen."
+    },
+    "es": {
+      "title": "PlanetScale",
+      "description": "Bases de datos, ramas, esquemas, solicitudes de despliegue, copias de seguridad y consejos de Insights en PlanetScale. Inicias sesión con tu cuenta de PlanetScale y eliges el acceso a las bases de datos. PlanetScale no tiene plan gratuito. El agente solo puede leer."
+    },
+    "fr": {
+      "title": "PlanetScale",
+      "description": "Bases de données, branches, schémas, demandes de déploiement, sauvegardes et conseils d’Insights dans PlanetScale. Vous vous connectez avec votre compte PlanetScale et choisissez l’accès aux bases de données. PlanetScale n’a pas de forfait gratuit. L’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "PlanetScale",
+      "description": "Bancos de dados, branches, esquemas, solicitações de deploy, backups e dicas do Insights no PlanetScale. Você entra com sua conta do PlanetScale e escolhe o acesso aos bancos de dados. O PlanetScale não tem plano gratuito. O agente só pode ler."
+    },
+    "uk": {
+      "title": "PlanetScale",
+      "description": "Бази даних, гілки, схеми, запити на розгортання, резервні копії й підказки Insights у PlanetScale. Ви входите через свій акаунт PlanetScale і вибираєте доступ до баз даних. Безкоштовного тарифу в PlanetScale немає. Агент може лише читати."
+    },
+    "tr": {
+      "title": "PlanetScale",
+      "description": "PlanetScale'deki veritabanları, dallar, şemalar, dağıtım talepleri, yedekler ve Insights önerileri. PlanetScale hesabınızla giriş yapar, hangi veritabanlarına erişim verileceğini seçersiniz. PlanetScale'in ücretsiz planı yoktur. Ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "PlanetScale",
+      "description": "PlanetScale-এর ডেটাবেস, ব্রাঞ্চ, স্কিমা, ডিপ্লয় রিকোয়েস্ট, ব্যাকআপ আর Insights-এর পরামর্শ। আপনি নিজের PlanetScale অ্যাকাউন্ট দিয়ে সাইন ইন করেন এবং ডেটাবেসের অ্যাক্সেস বেছে নেন। PlanetScale-এর কোনো ফ্রি প্ল্যান নেই। এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "PlanetScale",
+      "description": "PlanetScale में डेटाबेस, ब्रांच, स्कीमा, डिप्लॉय रिक्वेस्ट, बैकअप और Insights के सुझाव। आप अपने PlanetScale अकाउंट से साइन इन करते हैं और डेटाबेस का एक्सेस चुनते हैं। PlanetScale का कोई फ़्री प्लान नहीं है। एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "PlanetScale",
+      "description": "Database, branch, skema, permintaan deploy, cadangan, dan saran Insights di PlanetScale. Anda masuk dengan akun PlanetScale Anda dan memilih akses ke database. PlanetScale tidak punya paket gratis. Agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "PlanetScale",
+      "description": "Mga database, branch, schema, deploy request, backup at mga mungkahi ng Insights sa PlanetScale. Magsa-sign in ka gamit ang iyong PlanetScale account at pipiliin mo ang access sa mga database. Walang libreng plan ang PlanetScale. Pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "PlanetScale",
+      "description": "PlanetScale میں ڈیٹا بیسز، برانچز، اسکیماز، ڈیپلائے ریکویسٹس، بیک اپس اور Insights کے مشورے۔ آپ اپنے PlanetScale اکاؤنٹ سے سائن ان کرتے ہیں اور ڈیٹا بیسز تک رسائی چنتے ہیں۔ PlanetScale کا کوئی فری پلان نہیں۔ ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "PlanetScale",
+      "description": "Cơ sở dữ liệu, nhánh, lược đồ, yêu cầu triển khai, bản sao lưu và gợi ý của Insights trong PlanetScale. Bạn đăng nhập bằng tài khoản PlanetScale của mình và chọn quyền truy cập vào các cơ sở dữ liệu. PlanetScale không có gói miễn phí. Agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "planetscale",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.pscale.dev/mcp/planetscale",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "list_organizations",
+        "list_databases",
+        "list_branches",
+        "get_organization",
+        "get_database",
+        "get_branch",
+        "list_dedicated_read_replicas",
+        "get_dedicated_read_replica",
+        "list_dedicated_read_replica_changes",
+        "get_branch_schema",
+        "list_deploy_requests",
+        "get_deploy_request",
+        "list_deploy_operations",
+        "execute_read_query",
+        "get_branch_insights",
+        "list_organization_regions",
+        "list_organization_cluster_sizes",
+        "search_documentation",
+        "list_schema_recommendations",
+        "list_query_error_patterns",
+        "list_query_error_executions",
+        "get_postgres_logs",
+        "list_query_tags",
+        "get_query_tag",
+        "list_query_tag_summaries",
+        "get_branch_metrics",
+        "list_insights_agent_runs",
+        "get_insights_agent_run",
+        "list_insights_agent_schedules",
+        "list_branch_live_connections",
+        "list_branch_backups"
+      ]
+    },
+    "paid": [
+      "start_insights_agent_run",
+      "update_insights_agent_schedule"
+    ],
+    "outside": true,
+    "note": "execute_read_query только читает. Пароли баз не повторяй в ответе.",
+    "scopes": [
+      "openid",
+      "profile",
+      "email",
+      "read_user",
+      "read_organization",
+      "read_organizations",
+      "read_databases",
+      "organization:read_organization",
+      "organization:read_databases",
+      "organization:read_branches",
+      "organization:read_insights",
+      "organization:read_deploy_requests",
+      "organization:read_backups",
+      "organization:read_live_connections",
+      "organization:manage_read_only_passwords",
+      "organization:manage_production_read_only_passwords"
+    ],
+    "locales": {
+      "en": {
+        "note": "execute_read_query only reads. Never repeat database passwords in your answer."
+      },
+      "de": {
+        "note": "execute_read_query liest nur. Wiederhole in deiner Antwort nie Passwörter von Datenbanken."
+      },
+      "es": {
+        "note": "execute_read_query solo lee. Nunca repitas en tu respuesta contraseñas de bases de datos."
+      },
+      "fr": {
+        "note": "execute_read_query ne fait que lire. Ne répète jamais de mots de passe de bases de données dans ta réponse."
+      },
+      "pt": {
+        "note": "execute_read_query só lê. Nunca repita senhas de bancos de dados na sua resposta."
+      },
+      "uk": {
+        "note": "execute_read_query лише читає. Ніколи не повторюй паролі баз даних у відповіді."
+      },
+      "tr": {
+        "note": "execute_read_query yalnızca okur. Veritabanı parolalarını yanıtında asla tekrarlama."
+      },
+      "bn": {
+        "note": "execute_read_query শুধু পড়ে। উত্তরে কখনও ডেটাবেসের পাসওয়ার্ড আবার লিখো না।"
+      },
+      "hi": {
+        "note": "execute_read_query सिर्फ़ पढ़ता है। अपने जवाब में डेटाबेस के पासवर्ड कभी मत दोहराओ।"
+      },
+      "id": {
+        "note": "execute_read_query hanya membaca. Jangan pernah mengulang kata sandi database di jawabanmu."
+      },
+      "tl": {
+        "note": "Nagbabasa lang ang execute_read_query. Huwag kailanman ulitin sa sagot mo ang mga password ng database."
+      },
+      "ur": {
+        "note": "execute_read_query صرف پڑھتا ہے۔ اپنے جواب میں ڈیٹا بیس کے پاس ورڈز کبھی نہ دہراؤ۔"
+      },
+      "vi": {
+        "note": "execute_read_query chỉ đọc. Không bao giờ nhắc lại mật khẩu cơ sở dữ liệu trong câu trả lời của bạn."
+      }
+    },
+    "icon": {
+      "path": "M0 12C0 5.373 5.373 0 12 0c4.873 0 9.067 2.904 10.947 7.077l-15.87 15.87a11.981 11.981 0 0 1-1.935-1.099L14.99 12H12l-8.485 8.485A11.962 11.962 0 0 1 0 12Zm12.004 12L24 12.004C23.998 18.628 18.628 23.998 12.004 24Z",
+      "light": "#000000",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

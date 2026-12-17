@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-a54a6a7d893c",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Поиск Parallel",
+  "description": "Поиск в интернете, чтение страниц и поиск картинок от Parallel. Работает без входа и бесплатно, но с ограничением частоты.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Parallel search",
+      "description": "Web search, page reading and image search from Parallel. Works without signing in and free, but rate limited."
+    },
+    "de": {
+      "title": "Parallel-Suche",
+      "description": "Websuche, Lesen von Seiten und Bildersuche von Parallel. Funktioniert ohne Anmeldung und kostenlos, aber die Zahl der Anfragen ist begrenzt."
+    },
+    "es": {
+      "title": "Búsqueda Parallel",
+      "description": "Búsqueda web, lectura de páginas y búsqueda de imágenes de Parallel. Funciona sin iniciar sesión y gratis, pero la frecuencia de las solicitudes está limitada."
+    },
+    "fr": {
+      "title": "Recherche Parallel",
+      "description": "Recherche sur le web, lecture de pages et recherche d’images par Parallel. Fonctionne sans se connecter et gratuitement, mais la fréquence des requêtes est limitée."
+    },
+    "pt": {
+      "title": "Busca Parallel",
+      "description": "Busca na web, leitura de páginas e busca de imagens do Parallel. Funciona sem precisar entrar e é gratuito, mas tem limite de frequência."
+    },
+    "uk": {
+      "title": "Пошук Parallel",
+      "description": "Пошук в інтернеті, читання сторінок і пошук зображень від Parallel. Працює без входу й безкоштовно, але з обмеженням частоти запитів."
+    },
+    "tr": {
+      "title": "Parallel araması",
+      "description": "Parallel'den web araması, sayfa okuma ve görsel arama. Giriş yapmadan ve ücretsiz çalışır, ama istek sıklığı sınırlıdır."
+    },
+    "bn": {
+      "title": "Parallel সার্চ",
+      "description": "Parallel থেকে ওয়েব সার্চ, পেজ পড়া আর ছবির সার্চ। সাইন ইন ছাড়াই আর বিনামূল্যে কাজ করে, তবে রেট লিমিট আছে।"
+    },
+    "hi": {
+      "title": "Parallel सर्च",
+      "description": "Parallel से वेब सर्च, पेज पढ़ना और तस्वीरों की सर्च। बिना साइन इन के और मुफ़्त काम करता है, लेकिन रेट लिमिट लागू है।"
+    },
+    "id": {
+      "title": "Pencarian Parallel",
+      "description": "Pencarian web, membaca halaman, dan pencarian gambar dari Parallel. Bisa dipakai tanpa masuk dan gratis, tetapi jumlah permintaannya dibatasi."
+    },
+    "tl": {
+      "title": "Paghahanap sa Parallel",
+      "description": "Paghahanap sa web, pagbasa ng mga page at paghahanap ng larawan mula sa Parallel. Gumagana kahit hindi nagsa-sign in at libre, pero may limitasyon sa dami ng request."
+    },
+    "ur": {
+      "title": "Parallel سرچ",
+      "description": "Parallel سے ویب سرچ، صفحات پڑھنا اور تصویروں کی سرچ۔ سائن ان کے بغیر اور مفت کام کرتا ہے، لیکن ریٹ لمٹ لاگو ہے۔"
+    },
+    "vi": {
+      "title": "Tìm kiếm Parallel",
+      "description": "Tìm kiếm web, đọc trang và tìm kiếm hình ảnh từ Parallel. Dùng được mà không cần đăng nhập và miễn phí, nhưng có giới hạn tần suất."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "parallel",
+    "category": "search",
+    "transport": "http",
+    "url": "https://mcp.parallel.ai/mcp",
+    "auth": "none",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "web_search",
+        "web_fetch",
+        "web_decisions",
+        "find_verticals",
+        "search_vertical",
+        "image_search"
+      ]
+    },
+    "outside": true,
+    "webSearch": true,
+    "note": "Ищи, когда нужен свежий факт или новость. Называй источник словами, без ссылок.",
+    "locales": {
+      "en": {
+        "note": "Search when you need a fresh fact or news. Name the source in words, without links."
+      },
+      "de": {
+        "note": "Suche, wenn du einen aktuellen Fakt oder Neuigkeiten brauchst. Nenne die Quelle in Worten, ohne Links."
+      },
+      "es": {
+        "note": "Busca cuando necesites un dato reciente o una noticia. Nombra la fuente con palabras, sin enlaces."
+      },
+      "fr": {
+        "note": "Cherche quand tu as besoin d’un fait récent ou d’une actualité. Nomme la source avec des mots, sans liens."
+      },
+      "pt": {
+        "note": "Pesquise quando precisar de um fato recente ou de uma notícia. Diga a fonte com palavras, sem links."
+      },
+      "uk": {
+        "note": "Шукай, коли потрібен свіжий факт або новина. Називай джерело словами, без посилань."
+      },
+      "tr": {
+        "note": "Güncel bir bilgiye ya da habere ihtiyacın olduğunda ara. Kaynağı bağlantı vermeden, kelimelerle söyle."
+      },
+      "bn": {
+        "note": "নতুন কোনো তথ্য বা খবর দরকার হলে সার্চ করো। উৎসের নাম কথায় বলো, লিংক ছাড়া।"
+      },
+      "hi": {
+        "note": "जब कोई ताज़ा जानकारी या ख़बर चाहिए, तब सर्च करो। स्रोत का नाम शब्दों में बताओ, लिंक के बिना।"
+      },
+      "id": {
+        "note": "Cari saat kamu perlu fakta atau berita terbaru. Sebut sumbernya dengan kata-kata, tanpa tautan."
+      },
+      "tl": {
+        "note": "Maghanap kapag kailangan mo ng bagong impormasyon o balita. Banggitin ang pinagmulan sa salita, walang link."
+      },
+      "ur": {
+        "note": "جب تازہ معلومات یا کوئی خبر چاہیے ہو تو سرچ کرو۔ ذریعے کا نام الفاظ میں بتاؤ، لنک کے بغیر۔"
+      },
+      "vi": {
+        "note": "Hãy tìm kiếm khi bạn cần một thông tin mới hoặc tin tức. Nêu nguồn bằng lời, không kèm liên kết."
+      }
+    },
+    "icon": {
+      "path": "M67.271 26.6083 H48.6399 C48.6897 26.9014 48.7305 27.1991 48.7712 27.4967 H19.1336 C19.0793 27.8891 19.0249 28.286 18.9797 28.6783 H0.235433 C0.144881 29.2646 0.0633863 29.8554 0 30.4552 H18.8076 C18.7759 30.8476 18.7533 31.2445 18.7307 31.6368 H49.1742 C49.1878 31.93 49.2014 32.2276 49.2104 32.5253 H67.9954 V31.5782 C67.8732 29.8825 67.6332 28.2228 67.271 26.6083 Z M49.1742 36.3677 H18.7307 C18.7488 36.7646 18.7759 37.1569 18.8076 37.5493 H0 C0.0633863 38.1446 0.140354 38.7354 0.235433 39.3262 H18.9797 C19.0249 39.723 19.0748 40.1154 19.1336 40.5078 H48.7712 C48.7305 40.8054 48.6852 41.0986 48.6399 41.3962 H67.271 C67.6332 39.7817 67.8732 38.122 67.9954 36.4263 V35.4792 H49.2104 C49.2014 35.7769 49.1878 36.07 49.1742 36.3677 Z M47.8341 45.2431 H20.0618 C20.1614 45.64 20.2701 46.0323 20.3788 46.4247 H2.16877 C2.40421 47.0245 2.65775 47.6153 2.92488 48.2016 H20.9175 C21.0488 48.5985 21.1801 48.9908 21.3205 49.3832 H46.5664 C46.4577 49.6808 46.349 49.974 46.2358 50.2716 H63.9252 C64.9529 48.4 65.8041 46.4202 66.4651 44.3547 H48.0424 C47.9744 44.6523 47.902 44.9455 47.8296 45.2431 H47.8341 Z M44.5696 54.1186 H23.3307 C23.5254 54.5154 23.7291 54.9123 23.9374 55.3002 H7.34827 C7.84178 55.909 8.3534 56.4998 8.88313 57.0771 H24.9244 C25.1598 57.4739 25.3998 57.8708 25.6443 58.2586 H42.2606 C42.0749 58.5563 41.8848 58.8539 41.6901 59.1471 H56.9345 C58.8768 57.3837 60.6109 55.3949 62.105 53.2301 H44.9952 C44.8549 53.5278 44.719 53.8254 44.5742 54.1186 H44.5696 Z M38.8468 62.9895 H29.0536 C29.3841 63.3909 29.7191 63.7833 30.0632 64.1711 H18.2145 C22.8961 66.5974 28.2115 67.9865 33.8483 68 C33.8845 68 33.9162 68 33.9479 68 C33.9796 68 34.0158 68 34.0475 68 C41.1377 67.9775 47.7209 65.8037 53.1675 62.0966 H39.5531 C39.3176 62.3942 39.0822 62.6919 38.8422 62.985 L38.8468 62.9895 Z M29.0537 5.015 H38.8469 C39.0868 5.30813 39.3223 5.60578 39.5577 5.90343 H53.1722 C47.721 2.19631 41.1424 0.0225494 34.0521 0 C34.0159 0 33.9842 0 33.9525 0 C33.9208 0 33.8846 0 33.8529 0 C28.2116 0.0180395 22.9007 1.40257 18.2192 3.82889 H30.0679 C29.7238 4.21674 29.3887 4.61361 29.0582 5.01048 L29.0537 5.01499 Z M23.3308 13.8904 H44.5697 C44.7146 14.1836 44.855 14.4812 44.9908 14.7789 H62.1006 C60.6065 12.6141 58.8724 10.6253 56.9301 8.86193 H41.6856 C41.8803 9.15507 42.0705 9.45272 42.2561 9.75037 H25.6399 C25.3954 10.1427 25.1554 10.5351 24.92 10.932 H8.8787 C8.34444 11.5047 7.83283 12.0955 7.34385 12.7089 H23.9329 C23.7247 13.1012 23.5255 13.4936 23.3263 13.8904 H23.3308 Z M20.0663 22.7613 H47.8386 C47.911 23.0545 47.9835 23.3521 48.0514 23.6498 H66.4741 C65.8131 21.5843 64.9619 19.6044 63.9342 17.7328 H46.2449 C46.358 18.026 46.4667 18.3236 46.5754 18.6213 H21.3295 C21.1892 19.0136 21.0533 19.406 20.9266 19.8029 H2.9339 C2.66677 20.3846 2.41323 20.9754 2.17779 21.5798 H20.3878 C20.2791 21.9721 20.1704 22.3645 20.0708 22.7613 H20.0663 Z",
+      "viewBox": "-0 0 68 68",
+      "light": "#181818",
+      "source": "parallel.ai, parallel.ai/icon.svg"
+    }
+  }
+}

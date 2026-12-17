@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-9397efef50d8",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "DigitalOcean Kubernetes",
+  "description": "Кластеры Kubernetes в DigitalOcean: состояние, пулы узлов и настройки. Вход вашим аккаунтом DigitalOcean. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "DigitalOcean Kubernetes",
+      "description": "Kubernetes clusters in DigitalOcean: status, node pools and settings. You sign in with your DigitalOcean account. At first the agent can only read."
+    },
+    "de": {
+      "title": "DigitalOcean Kubernetes",
+      "description": "Kubernetes-Cluster in DigitalOcean: Status, Node-Pools und Einstellungen. Sie melden sich mit Ihrem DigitalOcean-Konto an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "DigitalOcean Kubernetes",
+      "description": "Clústeres de Kubernetes en DigitalOcean: estado, grupos de nodos y ajustes. Inicias sesión con tu cuenta de DigitalOcean. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "DigitalOcean Kubernetes",
+      "description": "Clusters Kubernetes dans DigitalOcean : état, pools de nœuds et paramètres. Vous vous connectez avec votre compte DigitalOcean. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "DigitalOcean Kubernetes",
+      "description": "Clusters Kubernetes na DigitalOcean: status, pools de nós e configurações. Você entra com sua conta da DigitalOcean. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "DigitalOcean Kubernetes",
+      "description": "Кластери Kubernetes у DigitalOcean: стан, пули вузлів і налаштування. Ви входите через свій акаунт DigitalOcean. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "DigitalOcean Kubernetes",
+      "description": "DigitalOcean'daki Kubernetes kümeleri: durum, düğüm havuzları ve ayarlar. DigitalOcean hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "DigitalOcean Kubernetes",
+      "description": "DigitalOcean-এর Kubernetes ক্লাস্টার: অবস্থা, নোড পুল আর সেটিংস। আপনি নিজের DigitalOcean অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "DigitalOcean Kubernetes",
+      "description": "DigitalOcean में Kubernetes क्लस्टर: स्टेटस, नोड पूल और सेटिंग्स। आप अपने DigitalOcean अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "DigitalOcean Kubernetes",
+      "description": "Cluster Kubernetes di DigitalOcean: status, node pool, dan pengaturan. Anda masuk dengan akun DigitalOcean Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "DigitalOcean Kubernetes",
+      "description": "Mga Kubernetes cluster sa DigitalOcean: status, mga node pool at setting. Magsa-sign in ka gamit ang iyong DigitalOcean account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "DigitalOcean Kubernetes",
+      "description": "DigitalOcean میں Kubernetes کلسٹرز: اسٹیٹس، نوڈ پولز اور سیٹنگز۔ آپ اپنے DigitalOcean اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "DigitalOcean Kubernetes",
+      "description": "Cụm Kubernetes trong DigitalOcean: trạng thái, nhóm node và cài đặt. Bạn đăng nhập bằng tài khoản DigitalOcean của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "digitalocean",
+    "category": "code",
+    "transport": "http",
+    "url": "https://doks.mcp.digitalocean.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "note": "Новый кластер и узлы оплачиваются, удаление кластера не отменить. Перед ними спроси человека.",
+    "locales": {
+      "en": {
+        "note": "A new cluster and nodes are billed, and deleting a cluster cannot be undone. Ask the person before them."
+      },
+      "de": {
+        "note": "Ein neuer Cluster und Nodes werden berechnet, und das Löschen eines Clusters lässt sich nicht rückgängig machen. Frag vorher die Person."
+      },
+      "es": {
+        "note": "Un clúster nuevo y los nodos se cobran, y borrar un clúster no se puede deshacer. Pregunta antes a la persona."
+      },
+      "fr": {
+        "note": "Un nouveau cluster et les nœuds sont facturés, et la suppression d’un cluster ne peut pas être annulée. Demande d’abord à la personne."
+      },
+      "pt": {
+        "note": "Um novo cluster e os nós são cobrados, e a exclusão de um cluster não pode ser desfeita. Pergunte antes à pessoa."
+      },
+      "uk": {
+        "note": "Новий кластер і вузли оплачуються, а видалення кластера не можна скасувати. Перед цим спитай людину."
+      },
+      "tr": {
+        "note": "Yeni bir küme ve düğümler ücretlendirilir, bir kümeyi silmek de geri alınamaz. Bunlardan önce kişiye sor."
+      },
+      "bn": {
+        "note": "নতুন ক্লাস্টার আর নোডের জন্য টাকা লাগে, আর ক্লাস্টার মুছে ফেললে ফেরানো যায় না। এগুলোর আগে মানুষটিকে জিজ্ঞেস করো।"
+      },
+      "hi": {
+        "note": "नए क्लस्टर और नोड के पैसे लगते हैं, और क्लस्टर डिलीट करना पलटा नहीं जा सकता। इनसे पहले व्यक्ति से पूछो।"
+      },
+      "id": {
+        "note": "Cluster baru dan node ditagih, dan menghapus cluster tidak bisa dibatalkan. Tanyakan dulu kepada orang itu sebelum melakukannya."
+      },
+      "tl": {
+        "note": "May bayad ang bagong cluster at mga node, at hindi na mababawi ang pagbura ng cluster. Tanungin muna ang tao bago gawin ang mga ito."
+      },
+      "ur": {
+        "note": "نئے کلسٹر اور نوڈز کے پیسے لگتے ہیں، اور کلسٹر ڈیلیٹ کرنا واپس نہیں ہو سکتا۔ ان سے پہلے اس شخص سے پوچھو۔"
+      },
+      "vi": {
+        "note": "Cụm mới và các node đều bị tính phí, và xóa cụm không thể hoàn tác. Hãy hỏi người dùng trước khi làm."
+      }
+    },
+    "icon": {
+      "path": "M12.04 0C5.408-.02.005 5.37.005 11.992h4.638c0-4.923 4.882-8.731 10.064-6.855a6.95 6.95 0 014.147 4.148c1.889 5.177-1.924 10.055-6.84 10.064v-4.61H7.391v4.623h4.61V24c7.86 0 13.967-7.588 11.397-15.83-1.115-3.59-3.985-6.446-7.575-7.575A12.8 12.8 0 0012.039 0zM7.39 19.362H3.828v3.564H7.39zm-3.563 0v-2.978H.85v2.978z",
+      "dark": "#0080FF",
+      "light": "#0080FF",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

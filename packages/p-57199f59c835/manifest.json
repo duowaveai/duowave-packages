@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-57199f59c835",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Ahrefs",
+  "description": "SEO в Ahrefs: обзор сайта, ключевые слова, ссылки, конкуренты, выдача и позиции. Нужна платная подписка Ahrefs от Lite, каждый запрос тратит единицы API. Вход вашим аккаунтом Ahrefs, при входе вы выбираете рабочее пространство. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Ahrefs",
+      "description": "SEO in Ahrefs: site overview, keywords, backlinks, competitors, search results and rankings. Needs a paid Ahrefs plan from Lite up, and each request uses API units. You sign in with your Ahrefs account and pick a workspace. At first the agent can only read."
+    },
+    "de": {
+      "title": "Ahrefs",
+      "description": "SEO in Ahrefs: Überblick über eine Website, Keywords, Backlinks, Konkurrenten, Suchergebnisse und Rankings. Nötig ist ein bezahlter Ahrefs-Tarif ab Lite, und jede Anfrage verbraucht API-Einheiten. Sie melden sich mit Ihrem Ahrefs-Konto an und wählen einen Workspace. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Ahrefs",
+      "description": "SEO en Ahrefs: resumen de un sitio, palabras clave, backlinks, competidores, resultados de búsqueda y posiciones. Hace falta un plan de pago de Ahrefs desde Lite, y cada solicitud consume unidades de API. Inicias sesión con tu cuenta de Ahrefs y eliges un espacio de trabajo. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Ahrefs",
+      "description": "SEO dans Ahrefs : aperçu d’un site, mots-clés, backlinks, concurrents, résultats de recherche et positions. Il faut un forfait Ahrefs payant à partir de Lite, et chaque requête consomme des unités d’API. Vous vous connectez avec votre compte Ahrefs et choisissez un espace de travail. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Ahrefs",
+      "description": "SEO no Ahrefs: visão geral do site, palavras-chave, backlinks, concorrentes, resultados de busca e posições. Precisa de um plano pago do Ahrefs a partir do Lite, e cada requisição consome unidades de API. Você entra com sua conta do Ahrefs e escolhe um workspace. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Ahrefs",
+      "description": "SEO в Ahrefs: огляд сайту, ключові слова, зворотні посилання, конкуренти, пошукова видача й позиції. Потрібен платний тариф Ahrefs від Lite і вище, а кожен запит витрачає одиниці API. Ви входите через свій акаунт Ahrefs і вибираєте робочий простір. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Ahrefs",
+      "description": "Ahrefs'te SEO: site özeti, anahtar kelimeler, geri bağlantılar, rakipler, arama sonuçları ve sıralamalar. Lite ya da daha üst bir ücretli Ahrefs planı gerekir, her istek de API birimi harcar. Ahrefs hesabınızla giriş yapar, bir çalışma alanı seçersiniz. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Ahrefs",
+      "description": "Ahrefs-এ SEO: সাইটের ওভারভিউ, কিওয়ার্ড, ব্যাকলিংক, প্রতিযোগী, সার্চের ফলাফল আর র‍্যাঙ্কিং। Lite বা তার ওপরের পেইড Ahrefs প্ল্যান লাগবে, আর প্রতিটি রিকোয়েস্টে API ইউনিট খরচ হয়। আপনি নিজের Ahrefs অ্যাকাউন্ট দিয়ে সাইন ইন করেন এবং একটি ওয়ার্কস্পেস বেছে নেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Ahrefs",
+      "description": "Ahrefs में SEO: साइट का ओवरव्यू, कीवर्ड, बैकलिंक, प्रतियोगी, सर्च के नतीजे और रैंकिंग। Lite या उससे ऊपर का पेड Ahrefs प्लान चाहिए, और हर रिक्वेस्ट पर API यूनिट ख़र्च होती हैं। आप अपने Ahrefs अकाउंट से साइन इन करते हैं और एक वर्कस्पेस चुनते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Ahrefs",
+      "description": "SEO di Ahrefs: ringkasan situs, kata kunci, backlink, pesaing, hasil pencarian, dan peringkat. Perlu paket Ahrefs berbayar mulai dari Lite, dan setiap permintaan memakai unit API. Anda masuk dengan akun Ahrefs Anda dan memilih workspace. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Ahrefs",
+      "description": "SEO sa Ahrefs: overview ng site, mga keyword, backlink, kakumpitensya, search result at ranking. Kailangan ng bayad na Ahrefs plan mula Lite pataas, at gumagamit ng API units ang bawat request. Magsa-sign in ka gamit ang iyong Ahrefs account at pipili ka ng workspace. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Ahrefs",
+      "description": "Ahrefs میں SEO: سائٹ کا جائزہ، کی ورڈز، بیک لنکس، حریف، سرچ کے نتائج اور رینکنگز۔ Lite یا اس سے اوپر کا پیڈ Ahrefs پلان چاہیے، اور ہر ریکویسٹ پر API یونٹس خرچ ہوتے ہیں۔ آپ اپنے Ahrefs اکاؤنٹ سے سائن ان کرتے ہیں اور ایک ورک اسپیس چنتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Ahrefs",
+      "description": "SEO trong Ahrefs: tổng quan trang web, từ khóa, backlink, đối thủ, kết quả tìm kiếm và thứ hạng. Cần gói Ahrefs trả phí từ Lite trở lên, và mỗi yêu cầu tốn đơn vị API. Bạn đăng nhập bằng tài khoản Ahrefs của mình và chọn một không gian làm việc. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "ahrefs",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://api.ahrefs.com/mcp/mcp?tools=essentials",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "note": "Каждый запрос стоит не меньше 50 единиц API из месячного объёма. Проси только нужные строки и поля.",
+    "locales": {
+      "en": {
+        "note": "Each request costs at least 50 API units from the monthly allowance. Ask only for the rows and fields you need."
+      },
+      "de": {
+        "note": "Jede Anfrage kostet mindestens 50 API-Einheiten aus dem Monatskontingent. Frag nur die Zeilen und Felder ab, die du brauchst."
+      },
+      "es": {
+        "note": "Cada solicitud cuesta al menos 50 unidades de API de la cuota mensual. Pide solo las filas y los campos que necesites."
+      },
+      "fr": {
+        "note": "Chaque requête coûte au moins 50 unités d’API du quota mensuel. Demande seulement les lignes et les champs dont tu as besoin."
+      },
+      "pt": {
+        "note": "Cada requisição custa pelo menos 50 unidades de API da cota mensal. Peça só as linhas e os campos de que você precisa."
+      },
+      "uk": {
+        "note": "Кожен запит коштує щонайменше 50 одиниць API з місячного обсягу. Проси лише потрібні рядки й поля."
+      },
+      "tr": {
+        "note": "Her istek aylık kotadan en az 50 API birimi harcar. Yalnızca ihtiyacın olan satırları ve alanları iste."
+      },
+      "bn": {
+        "note": "প্রতিটি রিকোয়েস্টে মাসিক বরাদ্দ থেকে অন্তত ৫০ API ইউনিট খরচ হয়। শুধু যে সারি আর ফিল্ড দরকার, সেগুলোই চাও।"
+      },
+      "hi": {
+        "note": "हर रिक्वेस्ट पर महीने की सीमा में से कम से कम 50 API यूनिट ख़र्च होती हैं। सिर्फ़ वही पंक्तियाँ और फ़ील्ड माँगो जो तुम्हें चाहिए।"
+      },
+      "id": {
+        "note": "Setiap permintaan memakai minimal 50 unit API dari jatah bulanan. Minta hanya baris dan kolom yang kamu perlukan."
+      },
+      "tl": {
+        "note": "Hindi bababa sa 50 API unit mula sa buwanang allowance ang nagagamit ng bawat request. Hingin lang ang mga row at field na kailangan mo."
+      },
+      "ur": {
+        "note": "ہر ریکویسٹ پر مہینے کی حد میں سے کم از کم 50 API یونٹس خرچ ہوتے ہیں۔ صرف وہی قطاریں اور فیلڈز مانگو جو تمہیں چاہییں۔"
+      },
+      "vi": {
+        "note": "Mỗi yêu cầu tốn ít nhất 50 đơn vị API từ hạn mức hằng tháng. Chỉ yêu cầu những hàng và trường bạn cần."
+      }
+    },
+    "icon": {
+      "path": "M24 8v24h64v16l-26.104.456C26.8 51.712 16 60.08 16 84.96v6.512C16 110.536 30.328 120 48 120c7.984 0 16.32-1.56 25.04-5.976L88 108v12h24V8zm64 76l-18.112 7.472c-6.296 3.488-12.832 5.344-17.92 5.344C45.68 96.816 40 95.68 40 88v-5.12c.48-8.136 7.376-11.176 26.256-13.032L88 68z",
+      "viewBox": "0 0 128 128",
+      "dark": "#FF8800",
+      "source": "@iconify-json/thesvg-color@1.2.38"
+    }
+  }
+}

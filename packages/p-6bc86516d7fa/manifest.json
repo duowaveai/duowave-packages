@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-6bc86516d7fa",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Semgrep",
+  "description": "Находки, сканы, проекты, правила и зависимости в Semgrep: найти уязвимость, понять, где она, посмотреть исправления. Вход вашим аккаунтом Semgrep, при входе вы выбираете организацию. Нужен план Teams или Enterprise, подходит и пробный. Карточка подключает сервер только для чтения.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Semgrep",
+      "description": "Findings, scans, projects, rules and dependencies in Semgrep: find a vulnerability, see where it is, look at fixes. You sign in with your Semgrep account and pick an organization. It needs a Teams or Enterprise plan, a trial works too. The card connects the read-only server."
+    },
+    "de": {
+      "title": "Semgrep",
+      "description": "Befunde, Scans, Projekte, Regeln und Abhängigkeiten in Semgrep: eine Schwachstelle finden, sehen, wo sie steckt, Korrekturen ansehen. Sie melden sich mit Ihrem Semgrep-Konto an und wählen eine Organisation. Nötig ist der Tarif Teams oder Enterprise, auch eine Testversion reicht. Die Karte verbindet den Server, der nur lesen kann."
+    },
+    "es": {
+      "title": "Semgrep",
+      "description": "Hallazgos, escaneos, proyectos, reglas y dependencias en Semgrep: encontrar una vulnerabilidad, ver dónde está, revisar las correcciones. Inicias sesión con tu cuenta de Semgrep y eliges una organización. Hace falta un plan Teams o Enterprise, también sirve una prueba. La tarjeta conecta el servidor de solo lectura."
+    },
+    "fr": {
+      "title": "Semgrep",
+      "description": "Résultats, analyses, projets, règles et dépendances dans Semgrep : trouver une vulnérabilité, voir où elle se trouve, regarder les corrections. Vous vous connectez avec votre compte Semgrep et choisissez une organisation. Il faut un forfait Teams ou Enterprise, un essai convient aussi. La carte connecte le serveur en lecture seule."
+    },
+    "pt": {
+      "title": "Semgrep",
+      "description": "Achados, varreduras, projetos, regras e dependências no Semgrep: encontrar uma vulnerabilidade, ver onde ela está, olhar as correções. Você entra com sua conta do Semgrep e escolhe uma organização. É preciso um plano Teams ou Enterprise, e um período de teste também serve. O cartão conecta o servidor somente leitura."
+    },
+    "uk": {
+      "title": "Semgrep",
+      "description": "Знахідки, сканування, проєкти, правила й залежності в Semgrep: знайти вразливість, побачити, де вона, переглянути виправлення. Ви входите через свій акаунт Semgrep і вибираєте організацію. Потрібен тариф Teams або Enterprise, підходить і пробний період. Картка підключає сервер лише для читання."
+    },
+    "tr": {
+      "title": "Semgrep",
+      "description": "Semgrep'teki bulgular, taramalar, projeler, kurallar ve bağımlılıklar: bir güvenlik açığını bulma, nerede olduğunu görme, düzeltmelere bakma. Semgrep hesabınızla giriş yapar, bir kuruluş seçersiniz. Teams ya da Enterprise planı gerekir, deneme sürümüyle de çalışır. Kart, salt okunur sunucuya bağlanır."
+    },
+    "bn": {
+      "title": "Semgrep",
+      "description": "Semgrep-এ খুঁজে পাওয়া সমস্যা, স্ক্যান, প্রজেক্ট, নিয়ম ও ডিপেনডেন্সি: নিরাপত্তার দুর্বলতা খুঁজে বের করা, সেটা কোথায় তা দেখা, সমাধান দেখা। আপনি নিজের Semgrep অ্যাকাউন্ট দিয়ে সাইন ইন করেন এবং একটি প্রতিষ্ঠান বেছে নেন। এর জন্য Teams বা Enterprise প্ল্যান লাগবে, ট্রায়ালেও চলে। এই কার্ড শুধু পড়ার সার্ভার যুক্ত করে।"
+    },
+    "hi": {
+      "title": "Semgrep",
+      "description": "Semgrep में मिली हुई समस्याएँ, स्कैन, प्रोजेक्ट, नियम और डिपेंडेंसी: कोई सुरक्षा कमज़ोरी ढूँढना, देखना कि वह कहाँ है, उसके फ़िक्स देखना। आप अपने Semgrep अकाउंट से साइन इन करते हैं और एक संगठन चुनते हैं। इसके लिए Teams या Enterprise प्लान चाहिए, ट्रायल भी चलता है। यह कार्ड सिर्फ़ पढ़ने वाला सर्वर जोड़ता है।"
+    },
+    "id": {
+      "title": "Semgrep",
+      "description": "Temuan, pemindaian, proyek, aturan, dan dependensi di Semgrep: mencari kerentanan, melihat letaknya, melihat perbaikannya. Anda masuk dengan akun Semgrep Anda dan memilih organisasi. Perlu paket Teams atau Enterprise, uji coba juga bisa. Kartu ini menghubungkan server yang hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Semgrep",
+      "description": "Mga finding, scan, project, rule at dependency sa Semgrep: maghanap ng vulnerability, alamin kung nasaan ito, tingnan ang mga fix. Magsa-sign in ka gamit ang iyong Semgrep account at pipili ka ng organisasyon. Kailangan ng Teams o Enterprise plan, at puwede rin ang trial. Ikinokonekta ng card na ito ang read-only na server."
+    },
+    "ur": {
+      "title": "Semgrep",
+      "description": "Semgrep میں ملنے والے مسائل، اسکینز، پروجیکٹس، قواعد اور ڈیپینڈنسیز: کوئی سیکیورٹی خامی ڈھونڈنا، دیکھنا کہ وہ کہاں ہے، اس کے حل دیکھنا۔ آپ اپنے Semgrep اکاؤنٹ سے سائن ان کرتے ہیں اور ایک تنظیم چنتے ہیں۔ اس کے لیے Teams یا Enterprise پلان چاہیے، ٹرائل بھی چلتا ہے۔ یہ کارڈ صرف پڑھنے والا سرور جوڑتا ہے۔"
+    },
+    "vi": {
+      "title": "Semgrep",
+      "description": "Phát hiện, lượt quét, dự án, quy tắc và thư viện phụ thuộc trong Semgrep: tìm lỗ hổng, xem nó nằm ở đâu, xem cách sửa. Bạn đăng nhập bằng tài khoản Semgrep của mình và chọn một tổ chức. Cần gói Teams hoặc Enterprise, bản dùng thử cũng được. Thẻ này kết nối máy chủ chỉ đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "semgrep",
+    "category": "code",
+    "transport": "http",
+    "url": "https://semgrep.dev/api/mcp/read-only",
+    "auth": "oauth",
+    "enable": {
+      "all": true
+    },
+    "outside": true,
+    "note": "Начинай с discover: он подскажет нужный инструмент.",
+    "locales": {
+      "en": {
+        "note": "Start with discover: it points to the right tool."
+      },
+      "de": {
+        "note": "Beginne mit discover: Es zeigt dir das passende Tool."
+      },
+      "es": {
+        "note": "Empieza con discover: te indica la herramienta adecuada."
+      },
+      "fr": {
+        "note": "Commence par discover : il t’indique le bon outil."
+      },
+      "pt": {
+        "note": "Comece com discover: ele indica a ferramenta certa."
+      },
+      "uk": {
+        "note": "Почни з discover: він підкаже потрібний інструмент."
+      },
+      "tr": {
+        "note": "discover ile başla: sana doğru aracı gösterir."
+      },
+      "bn": {
+        "note": "discover দিয়ে শুরু করো: সেটা ঠিক টুলটা দেখিয়ে দেয়।"
+      },
+      "hi": {
+        "note": "discover से शुरू करो: वह सही टूल बताता है।"
+      },
+      "id": {
+        "note": "Mulai dengan discover: ia akan menunjukkan alat yang tepat."
+      },
+      "tl": {
+        "note": "Magsimula sa discover: ituturo nito ang tamang tool."
+      },
+      "ur": {
+        "note": "discover سے شروع کرو: وہ صحیح ٹول بتاتا ہے۔"
+      },
+      "vi": {
+        "note": "Hãy bắt đầu với discover: nó sẽ chỉ ra công cụ phù hợp."
+      }
+    },
+    "icon": {
+      "path": "M412 151.864 C467.228 151.864 512 198.487 512 256 C512 313.512 467.228 360.136 412 360.136 C356.772 360.136 312 313.512 312 256 C312.001 232.304 319.763 209.316 334.004 190.834 C339.799 197.771 341.895 201.879 348 212.263 H351.5 C348.408 204.311 343.861 196.575 337.736 186.27 C356.697 164.37 383.684 151.867 412 151.864 Z M412 197.684 C381.072 197.684 356 223.793 356 256 C356 288.207 381.072 314.316 412 314.316 C442.928 314.316 468 288.207 468 256 C468 223.793 442.928 197.684 412 197.684 Z M256 151.864 C200.772 151.864 156 198.488 156 256 C156.008 279.683 163.768 302.655 178 321.127 C178.042 321.073 178.07 321.031 178.111 320.977 C178.124 320.993 178.136 321.01 178.148 321.026 C179.109 319.769 180.032 318.482 180.936 317.18 C185.133 311.457 188.036 306.658 190.863 299.395 C191.117 298.816 191.375 298.239 191.619 297.654 H195 C194.276 300.765 193.26 303.815 192.006 306.906 C189.211 313.149 185.736 319.797 182.205 325.765 C182.148 325.861 182.104 325.945 182.047 326.041 C200.988 347.743 227.839 360.122 256 360.136 C284.161 360.122 311.012 347.743 329.953 326.041 C329.896 325.945 329.852 325.861 329.795 325.765 C326.264 319.797 322.789 313.149 319.994 306.906 C318.74 303.815 317.724 300.765 317 297.654 H320.381 C320.625 298.239 320.883 298.816 321.137 299.395 C323.964 306.658 326.867 311.457 331.064 317.18 C331.968 318.482 332.891 319.769 333.852 321.026 C333.864 321.01 333.876 320.993 333.889 320.977 C333.93 321.031 333.958 321.073 334 321.127 C348.232 302.655 355.992 279.683 356 256 C356 198.488 311.228 151.864 256 151.864 Z M256 197.684 C286.928 197.684 312 223.793 312 256 C312 288.207 286.928 314.316 256 314.316 C225.072 314.316 200 288.207 200 256 C200 254.994 200.024 253.994 200.072 253 C201.572 222.188 226.039 197.684 256 197.684 Z M100 151.864 C44.7715 151.864 0 198.487 0 256 C0 313.512 44.7715 360.136 100 360.136 C155.228 360.136 200 313.512 200 256 C199.999 232.304 192.237 209.316 177.996 190.834 C172.201 197.771 170.105 201.879 164 212.263 H160.5 C163.592 204.311 168.139 196.575 174.264 186.27 C155.303 164.37 128.316 151.867 100 151.864 Z M100 197.684 C130.928 197.684 156 223.793 156 256 C156 288.207 130.928 314.316 100 314.316 C69.0721 314.316 44 288.207 44 256 C44 223.793 69.0721 197.684 100 197.684 Z",
+      "viewBox": "0 0 512 512",
+      "dark": "#13BF95",
+      "source": "semgrep.dev, semgrep.dev/build/assets/favicon-CIx-xpG_.svg"
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-86984b22da46",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Square",
+  "description": "Платежи, заказы, клиенты, товары, счета и записи в Square. Вход вашим аккаунтом продавца Square, при входе вы выбираете уровень доступа. Это боевые данные, песочницы здесь нет. Данные читает и меняет один инструмент, make_api_request. Сначала он выключен, включите его на странице подключения.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Square",
+      "description": "Payments, orders, customers, items, invoices and bookings in Square. You sign in with your Square seller account and pick an access level. This is live data, there is no sandbox here. One tool, make_api_request, both reads and changes the data. It starts off, so turn it on on the connection page."
+    },
+    "de": {
+      "title": "Square",
+      "description": "Zahlungen, Bestellungen, Kunden, Artikel, Rechnungen und Buchungen in Square. Sie melden sich mit Ihrem Square-Verkäuferkonto an und wählen eine Zugriffsstufe. Das sind Live-Daten, eine Sandbox gibt es hier nicht. Ein einziges Tool, make_api_request, liest die Daten und ändert sie auch. Es ist anfangs ausgeschaltet. Schalten Sie es auf der Verbindungsseite ein."
+    },
+    "es": {
+      "title": "Square",
+      "description": "Pagos, pedidos, clientes, artículos, facturas y reservas en Square. Inicias sesión con tu cuenta de vendedor de Square y eliges un nivel de acceso. Son datos reales, aquí no hay entorno de prueba. Una sola herramienta, make_api_request, lee los datos y también los cambia. Empieza desactivada, así que actívala en la página de conexión."
+    },
+    "fr": {
+      "title": "Square",
+      "description": "Paiements, commandes, clients, articles, factures et réservations dans Square. Vous vous connectez avec votre compte vendeur Square et choisissez un niveau d’accès. Ce sont des données réelles, il n’y a pas d’environnement de test ici. Un seul outil, make_api_request, lit les données et les modifie aussi. Il est désactivé au départ, alors activez-le sur la page de connexion."
+    },
+    "pt": {
+      "title": "Square",
+      "description": "Pagamentos, pedidos, clientes, itens, faturas e agendamentos no Square. Você entra com sua conta de vendedor do Square e escolhe um nível de acesso. São dados reais, aqui não há ambiente de teste. Uma única ferramenta, make_api_request, lê e altera os dados. No início ela fica desativada, então ative-a na página de conexão."
+    },
+    "uk": {
+      "title": "Square",
+      "description": "Платежі, замовлення, клієнти, товари, рахунки й бронювання в Square. Ви входите через свій акаунт продавця Square і вибираєте рівень доступу. Це живі дані, пісочниці тут немає. Один інструмент, make_api_request, і читає, і змінює дані. Спочатку він вимкнений, тож увімкніть його на сторінці підключення."
+    },
+    "tr": {
+      "title": "Square",
+      "description": "Square'deki ödemeler, siparişler, müşteriler, ürünler, faturalar ve rezervasyonlar. Square satıcı hesabınızla giriş yapar, bir erişim düzeyi seçersiniz. Bunlar canlı verilerdir, burada test ortamı (sandbox) yoktur. Tek bir araç, make_api_request, verileri hem okur hem değiştirir. Başta kapalıdır, bu yüzden onu bağlantı sayfasında açın."
+    },
+    "bn": {
+      "title": "Square",
+      "description": "Square-এর পেমেন্ট, অর্ডার, গ্রাহক, আইটেম, ইনভয়েস ও বুকিং। আপনি নিজের Square সেলার অ্যাকাউন্ট দিয়ে সাইন ইন করেন এবং অ্যাক্সেসের লেভেল বেছে নেন। এটা লাইভ ডেটা, এখানে কোনো স্যান্ডবক্স নেই। একটিই টুল, make_api_request, ডেটা পড়েও, বদলায়ও। শুরুতে এটা বন্ধ থাকে, তাই সংযোগের পাতায় এটা চালু করুন।"
+    },
+    "hi": {
+      "title": "Square",
+      "description": "Square में पेमेंट, ऑर्डर, ग्राहक, आइटम, इनवॉइस और बुकिंग। आप अपने Square सेलर अकाउंट से साइन इन करते हैं और एक्सेस लेवल चुनते हैं। यह लाइव डेटा है, यहाँ कोई सैंडबॉक्स नहीं है। एक ही टूल, make_api_request, डेटा पढ़ता भी है और बदलता भी है। शुरू में यह बंद रहता है, इसलिए इसे कनेक्शन पेज पर चालू करें।"
+    },
+    "id": {
+      "title": "Square",
+      "description": "Pembayaran, pesanan, pelanggan, item, faktur, dan janji temu di Square. Anda masuk dengan akun penjual Square Anda dan memilih tingkat akses. Ini data sungguhan, tidak ada sandbox di sini. Satu alat, make_api_request, bisa membaca sekaligus mengubah data. Alat ini awalnya nonaktif, jadi aktifkan di halaman koneksi."
+    },
+    "tl": {
+      "title": "Square",
+      "description": "Mga bayad, order, customer, item, invoice at booking sa Square. Magsa-sign in ka gamit ang iyong Square seller account at pipili ka ng antas ng access. Live na data ito, walang sandbox dito. Iisang tool, ang make_api_request, ang nagbabasa at nagbabago ng data. Naka-off ito sa simula, kaya i-on ito sa pahina ng koneksyon."
+    },
+    "ur": {
+      "title": "Square",
+      "description": "Square میں ادائیگیاں، آرڈرز، کسٹمرز، آئٹمز، انوائسز اور بکنگز۔ آپ اپنے Square سیلر اکاؤنٹ سے سائن ان کرتے ہیں اور رسائی کا لیول چنتے ہیں۔ یہ لائیو ڈیٹا ہے، یہاں کوئی سینڈ باکس نہیں۔ ایک ہی ٹول، make_api_request، ڈیٹا پڑھتا بھی ہے اور بدلتا بھی ہے۔ شروع میں یہ بند رہتا ہے، اس لیے اسے کنکشن کے صفحے پر آن کریں۔"
+    },
+    "vi": {
+      "title": "Square",
+      "description": "Thanh toán, đơn hàng, khách hàng, mặt hàng, hóa đơn và lịch hẹn trong Square. Bạn đăng nhập bằng tài khoản người bán Square của mình và chọn mức quyền truy cập. Đây là dữ liệu thật, ở đây không có sandbox. Một công cụ duy nhất, make_api_request, vừa đọc vừa thay đổi dữ liệu. Ban đầu công cụ này tắt, nên hãy bật nó trên trang kết nối."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "square",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://mcp.squareup.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "get_service_info",
+        "get_type_info"
+      ]
+    },
+    "outside": true,
+    "note": "make_api_request вызывает любой метод API Square на боевых данных: платежи, возвраты, заказы, счета клиентам. Сначала найди метод через get_service_info и get_type_info. Перед любым изменением назови человеку, что именно сделаешь, и дождись его согласия. Платёж и возврат не отменить.",
+    "locales": {
+      "en": {
+        "note": "make_api_request calls any Square API method on live data: payments, refunds, orders, customer invoices. First look the method up with get_service_info and get_type_info. Before any change, tell the person exactly what you will do and wait for their approval. A payment or a refund cannot be undone."
+      },
+      "de": {
+        "note": "make_api_request ruft jede Methode der Square API mit Live-Daten auf: Zahlungen, Rückerstattungen, Bestellungen, Rechnungen an Kunden. Schlag die Methode zuerst mit get_service_info und get_type_info nach. Sag der Person vor jeder Änderung genau, was du tun wirst, und warte, bis sie zustimmt. Eine Zahlung oder eine Rückerstattung lässt sich nicht rückgängig machen."
+      },
+      "es": {
+        "note": "make_api_request llama a cualquier método de la API de Square sobre datos reales: pagos, reembolsos, pedidos, facturas a clientes. Primero busca el método con get_service_info y get_type_info. Antes de cualquier cambio, dile a la persona exactamente qué vas a hacer y espera a que lo apruebe. Un pago o un reembolso no se puede deshacer."
+      },
+      "fr": {
+        "note": "make_api_request appelle n’importe quelle méthode de l’API Square sur des données réelles : paiements, remboursements, commandes, factures clients. Cherche d’abord la méthode avec get_service_info et get_type_info. Avant toute modification, dis exactement à la personne ce que tu vas faire et attends son accord. Un paiement ou un remboursement ne peut pas être annulé."
+      },
+      "pt": {
+        "note": "make_api_request chama qualquer método da API do Square com dados reais: pagamentos, reembolsos, pedidos, faturas para clientes. Primeiro procure o método com get_service_info e get_type_info. Antes de qualquer alteração, diga à pessoa exatamente o que você vai fazer e espere a aprovação dela. Um pagamento ou um reembolso não pode ser desfeito."
+      },
+      "uk": {
+        "note": "make_api_request викликає будь-який метод API Square на живих даних: платежі, повернення коштів, замовлення, рахунки клієнтам. Спершу знайди метод через get_service_info і get_type_info. Перед будь-якою зміною скажи людині, що саме зробиш, і дочекайся її згоди. Платіж чи повернення коштів не можна скасувати."
+      },
+      "tr": {
+        "note": "make_api_request canlı veriler üzerinde herhangi bir Square API yöntemini çağırır: ödemeler, iadeler, siparişler, müşteri faturaları. Önce yöntemi get_service_info ve get_type_info ile bul. Herhangi bir değişiklikten önce kişiye tam olarak ne yapacağını söyle ve onayını bekle. Bir ödeme ya da iade geri alınamaz."
+      },
+      "bn": {
+        "note": "make_api_request লাইভ ডেটায় Square API-র যেকোনো মেথড চালায়: পেমেন্ট, রিফান্ড, অর্ডার, গ্রাহকদের ইনভয়েস। আগে get_service_info আর get_type_info দিয়ে মেথডটা দেখে নাও। যেকোনো পরিবর্তনের আগে মানুষটিকে ঠিক কী করবে তা বলো, এবং তার অনুমোদনের জন্য অপেক্ষা করো। পেমেন্ট বা রিফান্ড ফেরানো যায় না।"
+      },
+      "hi": {
+        "note": "make_api_request लाइव डेटा पर Square API का कोई भी मेथड चलाता है: पेमेंट, रिफ़ंड, ऑर्डर, ग्राहकों के इनवॉइस। पहले get_service_info और get_type_info से मेथड देख लो। किसी भी बदलाव से पहले व्यक्ति को ठीक-ठीक बताओ कि तुम क्या करोगे, और उसकी मंज़ूरी का इंतज़ार करो। पेमेंट या रिफ़ंड को पलटा नहीं जा सकता।"
+      },
+      "id": {
+        "note": "make_api_request memanggil metode API Square apa pun pada data sungguhan: pembayaran, pengembalian dana, pesanan, faktur pelanggan. Cari dulu metodenya dengan get_service_info dan get_type_info. Sebelum perubahan apa pun, beri tahu orang itu apa tepatnya yang akan kamu lakukan dan tunggu persetujuannya. Pembayaran atau pengembalian dana tidak bisa dibatalkan."
+      },
+      "tl": {
+        "note": "Tumatawag ang make_api_request ng kahit anong Square API method sa live na data: mga bayad, refund, order, invoice sa mga customer. Hanapin muna ang method gamit ang get_service_info at get_type_info. Bago ang anumang pagbabago, sabihin sa tao kung ano mismo ang gagawin mo at hintayin ang kanyang pag-apruba. Hindi na mababawi ang bayad o refund."
+      },
+      "ur": {
+        "note": "make_api_request لائیو ڈیٹا پر Square API کا کوئی بھی میتھڈ چلاتا ہے: ادائیگیاں، ریفنڈز، آرڈرز، کسٹمرز کے انوائسز۔ پہلے get_service_info اور get_type_info سے میتھڈ دیکھ لو۔ کسی بھی تبدیلی سے پہلے اس شخص کو ٹھیک ٹھیک بتاؤ کہ تم کیا کرو گے، اور اس کی منظوری کا انتظار کرو۔ ادائیگی یا ریفنڈ واپس نہیں ہو سکتا۔"
+      },
+      "vi": {
+        "note": "make_api_request gọi bất kỳ phương thức API nào của Square trên dữ liệu thật: thanh toán, hoàn tiền, đơn hàng, hóa đơn gửi khách hàng. Trước tiên hãy tra phương thức bằng get_service_info và get_type_info. Trước mọi thay đổi, hãy nói rõ với người dùng bạn sẽ làm gì và chờ họ đồng ý. Thanh toán hoặc hoàn tiền không thể hoàn tác."
+      }
+    },
+    "icon": {
+      "path": "M4.01 0A4.01 4.01 0 000 4.01v15.98c0 2.21 1.8 4 4.01 4.01h15.98C22.2 24 24 22.2 24 19.99V4A4.01 4.01 0 0019.99 0H4zm1.62 4.36h12.74c.7 0 1.26.57 1.26 1.27v12.74c0 .7-.56 1.27-1.26 1.27H5.63c-.7 0-1.26-.57-1.26-1.27V5.63a1.27 1.27 0 011.26-1.27zm3.83 4.35a.73.73 0 00-.73.73v5.09c0 .4.32.72.72.72h5.1a.73.73 0 00.73-.72V9.44a.73.73 0 00-.73-.73h-5.1Z",
+      "light": "#3E4348",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

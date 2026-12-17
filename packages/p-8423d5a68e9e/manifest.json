@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-8423d5a68e9e",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "DigitalOcean Droplets",
+  "description": "Дроплеты, образы и снимки в DigitalOcean: список, состояние, размеры. Вход вашим аккаунтом DigitalOcean. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "DigitalOcean Droplets",
+      "description": "Droplets, images and snapshots in DigitalOcean: the list, status, sizes. You sign in with your DigitalOcean account. At first the agent can only read."
+    },
+    "de": {
+      "title": "DigitalOcean Droplets",
+      "description": "Droplets, Images und Snapshots in DigitalOcean: die Liste, der Status, die Größen. Sie melden sich mit Ihrem DigitalOcean-Konto an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "DigitalOcean Droplets",
+      "description": "Droplets, imágenes e instantáneas en DigitalOcean: la lista, el estado, los tamaños. Inicias sesión con tu cuenta de DigitalOcean. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "DigitalOcean Droplets",
+      "description": "Droplets, images et instantanés dans DigitalOcean : la liste, l’état, les tailles. Vous vous connectez avec votre compte DigitalOcean. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "DigitalOcean Droplets",
+      "description": "Droplets, imagens e snapshots na DigitalOcean: a lista, o status, os tamanhos. Você entra com sua conta da DigitalOcean. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "DigitalOcean Droplets",
+      "description": "Droplets, образи й знімки в DigitalOcean: список, стан, розміри. Ви входите через свій акаунт DigitalOcean. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "DigitalOcean Droplets",
+      "description": "DigitalOcean'daki Droplet'ler, imajlar ve anlık görüntüler: liste, durum, boyutlar. DigitalOcean hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "DigitalOcean Droplets",
+      "description": "DigitalOcean-এর Droplets, ইমেজ ও স্ন্যাপশট: তালিকা, অবস্থা, সাইজ। আপনি নিজের DigitalOcean অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "DigitalOcean Droplets",
+      "description": "DigitalOcean में Droplets, इमेज और स्नैपशॉट: लिस्ट, स्टेटस, साइज़। आप अपने DigitalOcean अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "DigitalOcean Droplets",
+      "description": "Droplet, image, dan snapshot di DigitalOcean: daftar, status, ukuran. Anda masuk dengan akun DigitalOcean Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "DigitalOcean Droplets",
+      "description": "Mga Droplet, image at snapshot sa DigitalOcean: ang listahan, status, laki. Magsa-sign in ka gamit ang iyong DigitalOcean account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "DigitalOcean Droplets",
+      "description": "DigitalOcean میں Droplets، امیجز اور اسنیپ شاٹس: لسٹ، اسٹیٹس، سائز۔ آپ اپنے DigitalOcean اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "DigitalOcean Droplets",
+      "description": "Droplet, image và snapshot trong DigitalOcean: danh sách, trạng thái, kích cỡ. Bạn đăng nhập bằng tài khoản DigitalOcean của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "digitalocean",
+    "category": "code",
+    "transport": "http",
+    "url": "https://droplets.mcp.digitalocean.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "droplet-list",
+        "droplet-get",
+        "droplet-kernels",
+        "droplet-backup-policy",
+        "droplet-action",
+        "image-list",
+        "image-get",
+        "image-action-get",
+        "size-list"
+      ]
+    },
+    "paid": [
+      "droplet-create",
+      "resize-droplet",
+      "snapshot-droplet",
+      "snapshot-droplets-tag",
+      "enable-backups-droplet",
+      "enable-backups-droplets-tag",
+      "image-create"
+    ],
+    "outside": true,
+    "note": "Новый дроплет, снимок и резервные копии оплачиваются, выключенный дроплет тоже стоит денег. Удаление, пересборка и восстановление стирают данные. Перед ними спроси человека.",
+    "locales": {
+      "en": {
+        "note": "A new Droplet, a snapshot and backups are billed, and a powered-off Droplet costs money too. Deleting, rebuilding and restoring wipe data. Ask the person before them."
+      },
+      "de": {
+        "note": "Ein neues Droplet, ein Snapshot und Backups werden berechnet, und auch ein ausgeschaltetes Droplet kostet Geld. Beim Löschen, Neuaufbauen und Wiederherstellen gehen Daten verloren. Frag vorher die Person."
+      },
+      "es": {
+        "note": "Un Droplet nuevo, una instantánea y las copias de seguridad se cobran, y un Droplet apagado también cuesta dinero. Al borrar, reconstruir o restaurar se pierden datos. Pregunta antes a la persona."
+      },
+      "fr": {
+        "note": "Un nouveau Droplet, un instantané et les sauvegardes sont facturés, et un Droplet éteint coûte aussi de l’argent. La suppression, la reconstruction et la restauration effacent les données. Demande d’abord à la personne."
+      },
+      "pt": {
+        "note": "Um novo Droplet, um snapshot e os backups são cobrados, e um Droplet desligado também custa dinheiro. Excluir, reconstruir e restaurar apagam dados. Pergunte antes à pessoa."
+      },
+      "uk": {
+        "note": "Новий Droplet, знімок і резервні копії оплачуються, а вимкнений Droplet теж коштує грошей. Видалення, перебудова й відновлення стирають дані. Перед цим спитай людину."
+      },
+      "tr": {
+        "note": "Yeni bir Droplet, anlık görüntü ve yedekler ücretlendirilir, kapalı bir Droplet de ücretlidir. Silme, yeniden kurma ve geri yükleme verileri siler. Bunlardan önce kişiye sor."
+      },
+      "bn": {
+        "note": "নতুন Droplet, স্ন্যাপশট আর ব্যাকআপের জন্য টাকা লাগে, আর বন্ধ করে রাখা Droplet-এর জন্যও টাকা লাগে। মুছে ফেললে, রিবিল্ড বা রিস্টোর করলে ডেটা মুছে যায়। এগুলোর আগে মানুষটিকে জিজ্ঞেস করো।"
+      },
+      "hi": {
+        "note": "नए Droplet, स्नैपशॉट और बैकअप के पैसे लगते हैं, और बंद किया हुआ Droplet भी पैसे लेता है। डिलीट, रीबिल्ड और रीस्टोर करने से डेटा मिट जाता है। इनसे पहले व्यक्ति से पूछो।"
+      },
+      "id": {
+        "note": "Droplet baru, snapshot, dan cadangan ditagih, dan Droplet yang dimatikan juga tetap berbayar. Menghapus, membangun ulang, dan memulihkan akan menghilangkan data. Tanyakan dulu kepada orang itu sebelum melakukannya."
+      },
+      "tl": {
+        "note": "May bayad ang bagong Droplet, snapshot at mga backup, at may bayad din kahit naka-off ang Droplet. Nabubura ang data kapag nag-delete, nag-rebuild o nag-restore. Tanungin muna ang tao bago gawin ang mga ito."
+      },
+      "ur": {
+        "note": "نئے Droplet، اسنیپ شاٹ اور بیک اپس کے پیسے لگتے ہیں، اور بند کیا ہوا Droplet بھی پیسے لیتا ہے۔ ڈیلیٹ، ری بلڈ اور ری اسٹور کرنے سے ڈیٹا مٹ جاتا ہے۔ ان سے پہلے اس شخص سے پوچھو۔"
+      },
+      "vi": {
+        "note": "Droplet mới, snapshot và bản sao lưu đều bị tính phí, và Droplet đã tắt nguồn vẫn tốn tiền. Xóa, dựng lại và khôi phục sẽ xóa sạch dữ liệu. Hãy hỏi người dùng trước khi làm."
+      }
+    },
+    "icon": {
+      "path": "M12.04 0C5.408-.02.005 5.37.005 11.992h4.638c0-4.923 4.882-8.731 10.064-6.855a6.95 6.95 0 014.147 4.148c1.889 5.177-1.924 10.055-6.84 10.064v-4.61H7.391v4.623h4.61V24c7.86 0 13.967-7.588 11.397-15.83-1.115-3.59-3.985-6.446-7.575-7.575A12.8 12.8 0 0012.039 0zM7.39 19.362H3.828v3.564H7.39zm-3.563 0v-2.978H.85v2.978z",
+      "dark": "#0080FF",
+      "light": "#0080FF",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

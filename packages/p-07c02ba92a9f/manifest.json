@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-07c02ba92a9f",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Plane",
+  "description": "Задачи, циклы, модули, проекты, страницы и заявки в Plane Cloud. Вход вашим аккаунтом Plane, одно подключение работает с одним пространством. Сначала агенту доступны только история задач и участники: остальные инструменты и читают, и пишут.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Plane",
+      "description": "Work items, cycles, modules, projects, pages and intake in Plane Cloud. You sign in with your Plane account, and one connection works with one workspace. At first the agent has only the work item history and the members: the other tools both read and write."
+    },
+    "de": {
+      "title": "Plane",
+      "description": "Aufgaben, Zyklen, Module, Projekte, Seiten und eingehende Anfragen in Plane Cloud. Sie melden sich mit Ihrem Plane-Konto an, und eine Verbindung arbeitet mit einem einzigen Workspace. Anfangs hat der Agent nur den Verlauf der Aufgaben und die Mitglieder: Die anderen Tools lesen und schreiben zugleich."
+    },
+    "es": {
+      "title": "Plane",
+      "description": "Tareas, ciclos, módulos, proyectos, páginas y solicitudes entrantes en Plane Cloud. Inicias sesión con tu cuenta de Plane, y una conexión funciona con un solo espacio de trabajo. Al principio el agente solo tiene el historial de tareas y los miembros: las demás herramientas leen y escriben a la vez."
+    },
+    "fr": {
+      "title": "Plane",
+      "description": "Tâches, cycles, modules, projets, pages et demandes entrantes dans Plane Cloud. Vous vous connectez avec votre compte Plane, et une connexion fonctionne avec un seul espace de travail. Au début, l’agent n’a que l’historique des tâches et les membres : les autres outils lisent et écrivent à la fois."
+    },
+    "pt": {
+      "title": "Plane",
+      "description": "Itens de trabalho, ciclos, módulos, projetos, páginas e solicitações recebidas no Plane Cloud. Você entra com sua conta do Plane, e cada conexão funciona com um único workspace. No início, o agente tem acesso só ao histórico dos itens de trabalho e aos membros: as outras ferramentas leem e também escrevem."
+    },
+    "uk": {
+      "title": "Plane",
+      "description": "Завдання, цикли, модулі, проєкти, сторінки й вхідні заявки в Plane Cloud. Ви входите через свій акаунт Plane, і одне підключення працює з одним робочим простором. Спершу агентові доступні лише історія завдань і учасники: інші інструменти і читають, і записують."
+    },
+    "tr": {
+      "title": "Plane",
+      "description": "Plane Cloud'daki iş öğeleri, döngüler, modüller, projeler, sayfalar ve gelen talepler. Plane hesabınızla giriş yaparsınız, bir bağlantı tek bir çalışma alanıyla çalışır. Başlangıçta ajan yalnızca iş öğesi geçmişine ve üyelere erişebilir: diğer araçlar hem okur hem yazar."
+    },
+    "bn": {
+      "title": "Plane",
+      "description": "Plane Cloud-এর ওয়ার্ক আইটেম, সাইকেল, মডিউল, প্রজেক্ট, পেজ আর নতুন আসা অনুরোধ। আপনি নিজের Plane অ্যাকাউন্ট দিয়ে সাইন ইন করেন, আর একটি সংযোগ একটিই ওয়ার্কস্পেসের সঙ্গে কাজ করে। শুরুতে এজেন্ট শুধু ওয়ার্ক আইটেমের ইতিহাস আর সদস্যদের দেখতে পায়: বাকি টুলগুলো পড়েও, লেখেও।"
+    },
+    "hi": {
+      "title": "Plane",
+      "description": "Plane Cloud में वर्क आइटम, साइकिल, मॉड्यूल, प्रोजेक्ट, पेज और आने वाली रिक्वेस्ट। आप अपने Plane अकाउंट से साइन इन करते हैं, और एक कनेक्शन एक ही वर्कस्पेस के साथ काम करता है। शुरू में एजेंट सिर्फ़ वर्क आइटम की हिस्ट्री और सदस्यों को देख सकता है: बाक़ी टूल पढ़ते भी हैं और लिखते भी हैं।"
+    },
+    "id": {
+      "title": "Plane",
+      "description": "Tugas, siklus, modul, proyek, halaman, dan permintaan masuk di Plane Cloud. Anda masuk dengan akun Plane Anda, dan satu koneksi bekerja dengan satu workspace. Awalnya agen hanya bisa melihat riwayat tugas dan anggota: alat lainnya bisa membaca sekaligus menulis."
+    },
+    "tl": {
+      "title": "Plane",
+      "description": "Mga gawain, cycle, module, project, page at mga papasok na request sa Plane Cloud. Magsa-sign in ka gamit ang iyong Plane account, at isang workspace lang ang kaya ng bawat koneksyon. Sa simula, ang history ng mga gawain at ang mga miyembro lang ang nakikita ng agent: ang ibang tool ay parehong nagbabasa at nagsusulat."
+    },
+    "ur": {
+      "title": "Plane",
+      "description": "Plane Cloud میں ورک آئٹمز، سائیکلز، ماڈیولز، پروجیکٹس، صفحات اور آنے والی درخواستیں۔ آپ اپنے Plane اکاؤنٹ سے سائن ان کرتے ہیں، اور ایک کنکشن ایک ہی ورک اسپیس کے ساتھ کام کرتا ہے۔ شروع میں ایجنٹ صرف ورک آئٹمز کی ہسٹری اور ممبرز کو دیکھ سکتا ہے: باقی ٹولز پڑھتے بھی ہیں اور لکھتے بھی ہیں۔"
+    },
+    "vi": {
+      "title": "Plane",
+      "description": "Công việc, chu kỳ, mô-đun, dự án, trang và yêu cầu gửi đến trong Plane Cloud. Bạn đăng nhập bằng tài khoản Plane của mình, và mỗi kết nối chỉ dùng cho một không gian làm việc. Lúc đầu agent chỉ có lịch sử công việc và danh sách thành viên: các công cụ khác vừa đọc vừa ghi."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "plane",
+    "category": "tasks",
+    "transport": "http",
+    "url": "https://mcp.plane.so/http/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "workitem_activity",
+        "member",
+        "get_pql_reference"
+      ]
+    },
+    "outside": true,
+    "note": "Каждый инструмент Plane и читает, и меняет, смотря что попросить. Удаление задач и проектов не отменить, перед ним спроси человека.",
+    "locales": {
+      "en": {
+        "note": "Each Plane tool both reads and changes, depending on what you ask. Deleting work items and projects cannot be undone, so ask the person before it."
+      },
+      "de": {
+        "note": "Jedes Plane-Tool liest und ändert, je nachdem, worum du bittest. Das Löschen von Aufgaben und Projekten lässt sich nicht rückgängig machen. Frag deshalb vorher die Person."
+      },
+      "es": {
+        "note": "Cada herramienta de Plane lee y también cambia, según lo que pidas. Borrar tareas y proyectos no se puede deshacer, así que pregunta antes a la persona."
+      },
+      "fr": {
+        "note": "Chaque outil Plane lit ou modifie, selon ce que tu demandes. La suppression de tâches et de projets ne peut pas être annulée, alors demande d’abord à la personne."
+      },
+      "pt": {
+        "note": "Cada ferramenta do Plane lê e também altera, dependendo do que você pedir. A exclusão de itens de trabalho e de projetos não pode ser desfeita, então pergunte antes à pessoa."
+      },
+      "uk": {
+        "note": "Кожен інструмент Plane і читає, і змінює, залежно від того, що попросиш. Видалення завдань і проєктів не можна скасувати, тож перед цим спитай людину."
+      },
+      "tr": {
+        "note": "Her Plane aracı, ne istediğine bağlı olarak hem okur hem değiştirir. İş öğelerini ve projeleri silmek geri alınamaz, bu yüzden bundan önce kişiye sor."
+      },
+      "bn": {
+        "note": "Plane-এর প্রতিটি টুল পড়েও, বদলায়ও, তুমি কী চাইছ তার ওপর নির্ভর করে। ওয়ার্ক আইটেম আর প্রজেক্ট মুছে ফেললে ফেরানো যায় না, তাই তার আগে মানুষটিকে জিজ্ঞেস করো।"
+      },
+      "hi": {
+        "note": "Plane का हर टूल पढ़ता भी है और बदलता भी है, यह इस पर निर्भर है कि तुम क्या माँगते हो। वर्क आइटम और प्रोजेक्ट डिलीट करना पलटा नहीं जा सकता, इसलिए उससे पहले व्यक्ति से पूछो।"
+      },
+      "id": {
+        "note": "Setiap alat Plane bisa membaca sekaligus mengubah, tergantung apa yang kamu minta. Menghapus tugas dan proyek tidak bisa dibatalkan, jadi tanyakan dulu kepada orang itu sebelum melakukannya."
+      },
+      "tl": {
+        "note": "Parehong nagbabasa at nagbabago ang bawat tool ng Plane, depende sa hinihingi mo. Hindi na mababawi ang pagbura ng mga gawain at project, kaya tanungin muna ang tao bago ito gawin."
+      },
+      "ur": {
+        "note": "Plane کا ہر ٹول پڑھتا بھی ہے اور بدلتا بھی ہے، اس پر منحصر ہے کہ تم کیا مانگتے ہو۔ ورک آئٹمز اور پروجیکٹس ڈیلیٹ کرنا واپس نہیں ہو سکتا، اس لیے اس سے پہلے اس شخص سے پوچھو۔"
+      },
+      "vi": {
+        "note": "Mỗi công cụ của Plane vừa đọc vừa thay đổi, tùy vào điều bạn yêu cầu. Xóa công việc và dự án không thể hoàn tác, nên hãy hỏi người dùng trước khi làm."
+      }
+    },
+    "icon": {
+      "path": "M0 5.358a.854.854 0 0 1 1.235-.767L6.134 7.05v5.768c0 .81.456 1.553 1.179 1.915l4.42 2.218v1.692a.853.853 0 0 1-1.235.766L1.18 14.732A2.14 2.14 0 0 1 0 12.817zm6.134 0a.853.853 0 0 1 1.235-.766l4.898 2.458v5.768c0 .81.457 1.552 1.18 1.915l4.42 2.218v1.692a.853.853 0 0 1-1.235.765l-4.899-2.457v-5.769a2.14 2.14 0 0 0-1.179-1.914L6.134 7.05zm6.133 0a.853.853 0 0 1 1.235-.766l9.319 4.676A2.14 2.14 0 0 1 24 11.182v7.46a.853.853 0 0 1-1.235.766l-4.899-2.457v-5.769a2.14 2.14 0 0 0-1.179-1.914l-4.42-2.218z",
+      "light": "#121212",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

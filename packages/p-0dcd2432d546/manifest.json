@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-0dcd2432d546",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Mapbox",
+  "description": "Поиск мест и адресов, маршруты, время в пути, зоны доступности и карты от Mapbox. Вход вашим аккаунтом Mapbox, его можно завести при входе. Бесплатного объёма в месяц с запасом хватает для себя, запросы сверх него оплачиваются с аккаунта. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Mapbox",
+      "description": "Place and address search, routes, travel times, reachable areas and maps from Mapbox. You sign in with your Mapbox account, and you can make one while signing in. The free monthly allowance is plenty for personal use, and requests beyond it are billed to the account. At first the agent can only read."
+    },
+    "de": {
+      "title": "Mapbox",
+      "description": "Suche nach Orten und Adressen, Routen, Reisezeiten, erreichbare Gebiete und Karten von Mapbox. Sie melden sich mit Ihrem Mapbox-Konto an und können es auch beim Anmelden anlegen. Das kostenlose Monatskontingent reicht für den privaten Gebrauch gut aus, und Anfragen darüber hinaus werden dem Konto berechnet. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Mapbox",
+      "description": "Búsqueda de lugares y direcciones, rutas, tiempos de viaje, zonas alcanzables y mapas de Mapbox. Inicias sesión con tu cuenta de Mapbox, y puedes crearla al iniciar sesión. La cuota gratuita mensual sobra para uso personal, y las solicitudes que la superan se cobran a la cuenta. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Mapbox",
+      "description": "Recherche de lieux et d’adresses, itinéraires, temps de trajet, zones accessibles et cartes de Mapbox. Vous vous connectez avec votre compte Mapbox, et vous pouvez en créer un pendant la connexion. Le quota mensuel gratuit suffit largement pour un usage personnel, et les requêtes au-delà sont facturées au compte. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Mapbox",
+      "description": "Busca de lugares e endereços, rotas, tempos de viagem, áreas alcançáveis e mapas do Mapbox. Você entra com sua conta do Mapbox e pode criar uma ao entrar. A cota mensal gratuita é mais que suficiente para uso pessoal, e as requisições além dela são cobradas na conta. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Mapbox",
+      "description": "Пошук місць і адрес, маршрути, час у дорозі, зони досяжності й карти від Mapbox. Ви входите через свій акаунт Mapbox, його можна створити під час входу. Безкоштовного місячного обсягу з запасом вистачає для особистого користування, а запити понад нього оплачуються з акаунта. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Mapbox",
+      "description": "Mapbox'tan yer ve adres arama, rotalar, yolculuk süreleri, ulaşılabilir alanlar ve haritalar. Mapbox hesabınızla giriş yaparsınız, giriş sırasında yeni hesap da açabilirsiniz. Ücretsiz aylık kota kişisel kullanım için fazlasıyla yeter, kotayı aşan istekler hesaba faturalandırılır. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Mapbox",
+      "description": "Mapbox থেকে জায়গা আর ঠিকানা সার্চ, রুট, যাতায়াতের সময়, পৌঁছানো যায় এমন এলাকা আর ম্যাপ। আপনি নিজের Mapbox অ্যাকাউন্ট দিয়ে সাইন ইন করেন, আর সাইন ইন করার সময় নতুন অ্যাকাউন্টও খুলতে পারেন। মাসিক ফ্রি সীমা ব্যক্তিগত কাজের জন্য যথেষ্টর চেয়েও বেশি, আর তার বেশি রিকোয়েস্টের বিল অ্যাকাউন্টে যোগ হয়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Mapbox",
+      "description": "Mapbox से जगहों और पतों की सर्च, रास्ते, सफ़र का समय, पहुँच वाले इलाक़े और नक़्शे। आप अपने Mapbox अकाउंट से साइन इन करते हैं, और साइन इन करते समय नया अकाउंट भी बना सकते हैं। हर महीने की फ़्री सीमा निजी इस्तेमाल के लिए काफ़ी से ज़्यादा है, और उससे ज़्यादा रिक्वेस्ट का बिल अकाउंट पर आता है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Mapbox",
+      "description": "Pencarian tempat dan alamat, rute, waktu tempuh, area yang bisa dijangkau, dan peta dari Mapbox. Anda masuk dengan akun Mapbox Anda, dan Anda bisa membuat akun saat masuk. Jatah gratis bulanan sudah lebih dari cukup untuk pemakaian pribadi, dan permintaan di luar jatah itu ditagihkan ke akun. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Mapbox",
+      "description": "Paghahanap ng lugar at address, mga ruta, oras ng biyahe, mga lugar na kayang marating at mga mapa mula sa Mapbox. Magsa-sign in ka gamit ang iyong Mapbox account, at puwede kang gumawa nito habang nagsa-sign in. Higit pa sa sapat ang libreng buwanang allowance para sa personal na gamit, at sisingilin sa account ang mga request na lampas dito. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Mapbox",
+      "description": "Mapbox سے جگہوں اور پتوں کی سرچ، راستے، سفر کا وقت، پہنچ والے علاقے اور نقشے۔ آپ اپنے Mapbox اکاؤنٹ سے سائن ان کرتے ہیں، اور سائن ان کرتے وقت نیا اکاؤنٹ بھی بنا سکتے ہیں۔ ہر مہینے کی فری حد ذاتی استعمال کے لیے کافی سے زیادہ ہے، اور اس سے زیادہ ریکویسٹس کا بل اکاؤنٹ پر آتا ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Mapbox",
+      "description": "Tìm địa điểm và địa chỉ, chỉ đường, thời gian di chuyển, vùng có thể đến được và bản đồ từ Mapbox. Bạn đăng nhập bằng tài khoản Mapbox của mình, và có thể tạo tài khoản ngay khi đăng nhập. Hạn mức miễn phí hằng tháng thừa đủ cho nhu cầu cá nhân, còn các yêu cầu vượt hạn mức sẽ được tính phí vào tài khoản. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "mapbox",
+    "category": "other",
+    "transport": "http",
+    "url": "https://mcp.mapbox.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "distance_tool",
+        "bearing_tool",
+        "midpoint_tool",
+        "centroid_tool",
+        "area_tool",
+        "bounding_box_tool",
+        "buffer_tool",
+        "simplify_tool",
+        "destination_tool",
+        "length_tool",
+        "convex_tool",
+        "union_tool",
+        "intersect_tool",
+        "difference_tool",
+        "nearest_point_tool",
+        "nearest_point_on_line_tool",
+        "points_within_polygon_tool",
+        "search_and_geocode_tool",
+        "category_search_tool",
+        "reverse_geocode_tool",
+        "ground_location_tool",
+        "place_details_tool",
+        "directions_tool",
+        "matrix_tool",
+        "isochrone_tool",
+        "optimization_tool",
+        "map_matching_tool",
+        "static_map_image_tool",
+        "render_map_tool",
+        "list_datasources_tool",
+        "get_datasource_tool",
+        "query_datasource_tool",
+        "version_tool",
+        "resource_reader_tool",
+        "category_list_tool"
+      ]
+    },
+    "outside": true,
+    "note": "Найденные адреса не сохраняй как постоянную базу: это запрещают условия Mapbox. report_tool отправляет отзыв команде Mapbox, его не отозвать.",
+    "locales": {
+      "en": {
+        "note": "Do not save found addresses as a lasting dataset: Mapbox's terms forbid it. report_tool sends feedback to the Mapbox team, and it cannot be withdrawn."
+      },
+      "de": {
+        "note": "Speichere gefundene Adressen nicht als dauerhafte Datensammlung: Das verbieten die Bedingungen von Mapbox. report_tool schickt eine Rückmeldung an das Mapbox-Team, und sie lässt sich nicht zurückziehen."
+      },
+      "es": {
+        "note": "No guardes las direcciones encontradas como un conjunto de datos permanente: los términos de Mapbox lo prohíben. report_tool envía comentarios al equipo de Mapbox, y no se pueden retirar."
+      },
+      "fr": {
+        "note": "N’enregistre pas les adresses trouvées comme un jeu de données durable : les conditions de Mapbox l’interdisent. report_tool envoie un retour à l’équipe Mapbox, et il ne peut pas être retiré."
+      },
+      "pt": {
+        "note": "Não salve os endereços encontrados como uma base de dados permanente: os termos do Mapbox proíbem isso. report_tool envia um feedback para a equipe do Mapbox, e esse feedback não pode ser retirado."
+      },
+      "uk": {
+        "note": "Не зберігай знайдені адреси як постійну базу даних: умови Mapbox це забороняють. report_tool надсилає відгук команді Mapbox, і його не можна відкликати."
+      },
+      "tr": {
+        "note": "Bulunan adresleri kalıcı bir veri kümesi olarak kaydetme: Mapbox'un koşulları bunu yasaklar. report_tool Mapbox ekibine geri bildirim gönderir ve bu geri bildirim geri alınamaz."
+      },
+      "bn": {
+        "note": "খুঁজে পাওয়া ঠিকানাগুলো স্থায়ী ডেটাসেট হিসেবে সেভ কোরো না: Mapbox-এর শর্তে এটা নিষেধ। report_tool Mapbox টিমের কাছে ফিডব্যাক পাঠায়, আর সেটা ফিরিয়ে নেওয়া যায় না।"
+      },
+      "hi": {
+        "note": "मिले हुए पतों को स्थायी डेटासेट की तरह सेव मत करो: Mapbox की शर्तें इसकी इजाज़त नहीं देतीं। report_tool Mapbox टीम को फ़ीडबैक भेजता है, और उसे वापस नहीं लिया जा सकता।"
+      },
+      "id": {
+        "note": "Jangan simpan alamat yang ditemukan sebagai kumpulan data permanen: ketentuan Mapbox melarangnya. report_tool mengirim masukan ke tim Mapbox, dan masukan itu tidak bisa ditarik kembali."
+      },
+      "tl": {
+        "note": "Huwag i-save ang mga nahanap na address bilang permanenteng dataset: bawal ito sa terms ng Mapbox. Nagpapadala ang report_tool ng feedback sa Mapbox team, at hindi na ito mababawi."
+      },
+      "ur": {
+        "note": "ملنے والے پتوں کو مستقل ڈیٹا سیٹ کی طرح محفوظ نہ کرو: Mapbox کی شرائط اس کی اجازت نہیں دیتیں۔ report_tool Mapbox ٹیم کو فیڈبیک بھیجتا ہے، اور اسے واپس نہیں لیا جا سکتا۔"
+      },
+      "vi": {
+        "note": "Đừng lưu các địa chỉ tìm được thành một bộ dữ liệu lâu dài: điều khoản của Mapbox cấm việc này. report_tool gửi phản hồi đến đội ngũ Mapbox, và phản hồi đã gửi thì không thể rút lại."
+      }
+    },
+    "icon": {
+      "path": "M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm5.696 14.943c-4.103 4.103-11.433 2.794-11.433 2.794S4.94 10.421 9.057 6.304c2.281-2.281 6.061-2.187 8.45.189s2.471 6.168.189 8.45zm-4.319-7.91l-1.174 2.416-2.416 1.174 2.416 1.174 1.174 2.416 1.174-2.416 2.416-1.174-2.416-1.174-1.174-2.416z",
+      "light": "#000000",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

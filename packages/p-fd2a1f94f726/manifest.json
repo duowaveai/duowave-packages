@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-fd2a1f94f726",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Cal.com",
+  "description": "Встречи, типы встреч, расписания, занятое время и подключённые календари в Cal.com. Вход вашим аккаунтом Cal.com. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Cal.com",
+      "description": "Bookings, event types, schedules, busy times and connected calendars in Cal.com. You sign in with your Cal.com account. At first the agent can only read."
+    },
+    "de": {
+      "title": "Cal.com",
+      "description": "Buchungen, Ereignistypen, Zeitpläne, belegte Zeiten und verbundene Kalender in Cal.com. Sie melden sich mit Ihrem Cal.com-Konto an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Cal.com",
+      "description": "Reservas, tipos de evento, horarios, horas ocupadas y calendarios conectados en Cal.com. Inicias sesión con tu cuenta de Cal.com. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Cal.com",
+      "description": "Réservations, types d’événements, horaires, créneaux occupés et calendriers connectés dans Cal.com. Vous vous connectez avec votre compte Cal.com. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Cal.com",
+      "description": "Reservas, tipos de evento, disponibilidade, horários ocupados e calendários conectados no Cal.com. Você entra com sua conta do Cal.com. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Cal.com",
+      "description": "Бронювання, типи подій, розклади, зайнятий час і підключені календарі в Cal.com. Ви входите через свій акаунт Cal.com. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Cal.com",
+      "description": "Cal.com'daki rezervasyonlar, etkinlik türleri, müsaitlik saatleri, dolu zamanlar ve bağlı takvimler. Cal.com hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Cal.com",
+      "description": "Cal.com-এর বুকিং, ইভেন্ট টাইপ, শিডিউল, ব্যস্ত সময় ও যুক্ত করা ক্যালেন্ডার। আপনি নিজের Cal.com অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Cal.com",
+      "description": "Cal.com में बुकिंग, इवेंट टाइप, शेड्यूल, व्यस्त समय और जुड़े हुए कैलेंडर। आप अपने Cal.com अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Cal.com",
+      "description": "Pemesanan, jenis acara, jadwal, waktu sibuk, dan kalender yang terhubung di Cal.com. Anda masuk dengan akun Cal.com Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Cal.com",
+      "description": "Mga booking, uri ng event, iskedyul, oras na abala at mga nakakonektang calendar sa Cal.com. Magsa-sign in ka gamit ang iyong Cal.com account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Cal.com",
+      "description": "Cal.com میں بکنگز، ایونٹ ٹائپس، شیڈولز، مصروف اوقات اور جڑے ہوئے کیلنڈرز۔ آپ اپنے Cal.com اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Cal.com",
+      "description": "Lịch hẹn, loại sự kiện, lịch trình, thời gian bận và lịch đã kết nối trong Cal.com. Bạn đăng nhập bằng tài khoản Cal.com của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "caldotcom",
+    "category": "calendar",
+    "transport": "http",
+    "url": "https://mcp.cal.com/mcp?toolsets=profile,event-types,bookings,availability,schedules,calendars",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "get_app_link",
+        "search_docs",
+        "get_me",
+        "get_event_types",
+        "get_event_type",
+        "get_event_type_settings",
+        "get_event_type_history",
+        "get_scheduling_config",
+        "get_bookings",
+        "get_booking",
+        "get_booking_reassignment_options",
+        "get_booking_attendees",
+        "get_booking_attendee",
+        "get_booking_routing_trace",
+        "get_schedules",
+        "get_schedule",
+        "get_default_schedule",
+        "get_availability",
+        "get_busy_times",
+        "get_connected_calendars",
+        "get_conferencing_apps"
+      ]
+    },
+    "outside": true,
+    "note": "Запись, перенос и отмена встречи присылают письмо участникам. Перед ними назови человеку время и участников.",
+    "locales": {
+      "en": {
+        "note": "Booking, moving and cancelling a meeting email the attendees. Before them, tell the person the time and who attends."
+      },
+      "de": {
+        "note": "Das Buchen, Verschieben und Absagen eines Termins schickt den Teilnehmern eine E-Mail. Nenne der Person vorher die Uhrzeit und die Teilnehmer."
+      },
+      "es": {
+        "note": "Reservar, mover y cancelar una reunión envía un correo a los asistentes. Antes, dile a la persona la hora y quién asiste."
+      },
+      "fr": {
+        "note": "Réserver, déplacer et annuler une réunion envoie un e-mail aux participants. Avant, indique à la personne l’heure et qui participe."
+      },
+      "pt": {
+        "note": "Marcar, remarcar e cancelar uma reunião envia um e-mail aos participantes. Antes, diga à pessoa o horário e quem vai participar."
+      },
+      "uk": {
+        "note": "Коли бронюєш, переносиш чи скасовуєш зустріч, учасники отримують лист. Перед цим назви людині час і учасників."
+      },
+      "tr": {
+        "note": "Bir toplantıyı ayarlamak, taşımak ve iptal etmek katılımcılara e-posta gönderir. Bunlardan önce kişiye saati ve kimlerin katılacağını söyle."
+      },
+      "bn": {
+        "note": "মিটিং বুক করলে, সরালে বা বাতিল করলে অংশগ্রহণকারীদের কাছে ইমেল যায়। এগুলোর আগে মানুষটিকে সময় আর কারা থাকবে, তা বলো।"
+      },
+      "hi": {
+        "note": "मीटिंग बुक करने, उसका समय बदलने और उसे रद्द करने पर शामिल लोगों को ईमेल जाता है। इनसे पहले व्यक्ति को समय बताओ और यह भी कि कौन-कौन शामिल होगा।"
+      },
+      "id": {
+        "note": "Menjadwalkan, memindahkan, dan membatalkan rapat akan mengirim email ke peserta. Sebelum melakukannya, beri tahu orang itu waktunya dan siapa pesertanya."
+      },
+      "tl": {
+        "note": "Nagpapadala ng email sa mga dadalo ang pag-book, paglipat at pagkansela ng meeting. Bago gawin ang mga ito, sabihin sa tao ang oras at kung sino ang dadalo."
+      },
+      "ur": {
+        "note": "میٹنگ بک کرنے، اس کا وقت بدلنے اور اسے منسوخ کرنے پر شرکاء کو ای میل جاتی ہے۔ ان سے پہلے اس شخص کو وقت بتاؤ اور یہ بھی کہ کون کون شامل ہوگا۔"
+      },
+      "vi": {
+        "note": "Đặt, dời và hủy cuộc họp đều gửi email cho người tham dự. Trước khi làm, hãy cho người dùng biết thời gian và ai sẽ tham dự."
+      }
+    },
+    "icon": {
+      "path": "M10.058 20.817 C4.321 20.817 0 16.277 0 10.67 C0 5.046 4.1 .468 10.058 .468 c3.163 0 5.351 .971 7.061 3.195 l-2.758 2.299 c-1.158 -1.234 -2.556 -1.85 -4.303 -1.85 c-3.88 0 -6.013 2.97 -6.013 6.558 s2.336 6.503 6.013 6.503 c1.729 0 3.2 -.616 4.358 -1.85 l2.721 2.392 c-1.636 2.13 -3.88 3.102 -7.079 3.102 M29.016 5.886 h3.714 v14.575 h-3.714 v-2.13 c-.772 1.514 -2.06 2.523 -4.523 2.523 c-3.935 0 -7.08 -3.42 -7.08 -7.624 c0 -4.205 3.145 -7.624 7.08 -7.624 c2.445 0 3.75 1.009 4.523 2.522 z M29.126 13.23 c0 -2.28 -1.563 -4.167 -4.027 -4.167 c-2.372 0 -3.916 1.906 -3.916 4.167 c0 2.205 1.544 4.167 3.916 4.167 c2.446 0 4.027 -1.906 4.027 -4.167 M35.36 0 h3.714 v20.443 H35.36 z",
+      "viewBox": "0 -9.11 39.07 39.07",
+      "light": "#292929",
+      "source": "cal.com, the word Cal of the Cal.com logo, as on its app icon (theSVG caldotcom-light)"
+    }
+  }
+}

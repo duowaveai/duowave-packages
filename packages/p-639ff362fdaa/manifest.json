@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-639ff362fdaa",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "DigitalOcean Docs",
+  "description": "Поиск по документации DigitalOcean: руководства, быстрый старт и разбор ошибок. Работает без входа.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "DigitalOcean Docs",
+      "description": "A search of DigitalOcean's docs: guides, quickstarts and troubleshooting. Works without signing in."
+    },
+    "de": {
+      "title": "DigitalOcean Docs",
+      "description": "Eine Suche in der DigitalOcean-Dokumentation: Anleitungen, Schnellstarts und Fehlerbehebung. Funktioniert ohne Anmeldung."
+    },
+    "es": {
+      "title": "DigitalOcean Docs",
+      "description": "Una búsqueda en la documentación de DigitalOcean: guías, inicios rápidos y solución de problemas. Funciona sin iniciar sesión."
+    },
+    "fr": {
+      "title": "DigitalOcean Docs",
+      "description": "Une recherche dans la documentation DigitalOcean : guides, démarrages rapides et dépannage. Fonctionne sans se connecter."
+    },
+    "pt": {
+      "title": "DigitalOcean Docs",
+      "description": "Uma busca na documentação da DigitalOcean: guias, primeiros passos e solução de problemas. Funciona sem precisar entrar."
+    },
+    "uk": {
+      "title": "DigitalOcean Docs",
+      "description": "Пошук у документації DigitalOcean: посібники, швидкий старт і розв’язання проблем. Працює без входу."
+    },
+    "tr": {
+      "title": "DigitalOcean Docs",
+      "description": "DigitalOcean belgelerinde arama: kılavuzlar, hızlı başlangıç rehberleri ve sorun giderme. Giriş yapmadan çalışır."
+    },
+    "bn": {
+      "title": "DigitalOcean Docs",
+      "description": "DigitalOcean-এর ডকসে সার্চ: গাইড, কুইকস্টার্ট আর সমস্যার সমাধান। সাইন ইন ছাড়াই কাজ করে।"
+    },
+    "hi": {
+      "title": "DigitalOcean Docs",
+      "description": "DigitalOcean के डॉक्स में सर्च: गाइड, क्विकस्टार्ट और समस्याओं का हल। बिना साइन इन के काम करता है।"
+    },
+    "id": {
+      "title": "DigitalOcean Docs",
+      "description": "Pencarian di dokumentasi DigitalOcean: panduan, quickstart, dan pemecahan masalah. Bisa dipakai tanpa masuk."
+    },
+    "tl": {
+      "title": "DigitalOcean Docs",
+      "description": "Paghahanap sa dokumentasyon ng DigitalOcean: mga gabay, quickstart at troubleshooting. Gumagana kahit hindi nagsa-sign in."
+    },
+    "ur": {
+      "title": "DigitalOcean Docs",
+      "description": "DigitalOcean کے ڈاکس میں سرچ: گائیڈز، کوئک اسٹارٹس اور مسائل کا حل۔ سائن ان کے بغیر کام کرتا ہے۔"
+    },
+    "vi": {
+      "title": "DigitalOcean Docs",
+      "description": "Tìm kiếm trong tài liệu của DigitalOcean: hướng dẫn, bài bắt đầu nhanh và khắc phục sự cố. Dùng được mà không cần đăng nhập."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "digitalocean",
+    "category": "code",
+    "transport": "http",
+    "url": "https://docs.mcp.digitalocean.com/mcp",
+    "auth": "none",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "docs-find-for-service",
+        "docs-get-page",
+        "docs-get-quickstart",
+        "docs-get-related",
+        "docs-search",
+        "docs-troubleshoot",
+        "region-list"
+      ]
+    },
+    "outside": true,
+    "icon": {
+      "path": "M12.04 0C5.408-.02.005 5.37.005 11.992h4.638c0-4.923 4.882-8.731 10.064-6.855a6.95 6.95 0 014.147 4.148c1.889 5.177-1.924 10.055-6.84 10.064v-4.61H7.391v4.623h4.61V24c7.86 0 13.967-7.588 11.397-15.83-1.115-3.59-3.985-6.446-7.575-7.575A12.8 12.8 0 0012.039 0zM7.39 19.362H3.828v3.564H7.39zm-3.563 0v-2.978H.85v2.978z",
+      "dark": "#0080FF",
+      "light": "#0080FF",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

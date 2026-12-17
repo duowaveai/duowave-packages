@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-2a0d8dec2a1a",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Klaviyo",
+  "description": "Рассылки, сценарии, списки, сегменты, профили и отчёты в Klaviyo. Вход вашим аккаунтом Klaviyo с ролью владельца, администратора или менеджера. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Klaviyo",
+      "description": "Campaigns, flows, lists, segments, profiles and reports in Klaviyo. You sign in with your Klaviyo account as an owner, admin or manager. At first the agent can only read."
+    },
+    "de": {
+      "title": "Klaviyo",
+      "description": "Kampagnen, Flows, Listen, Segmente, Profile und Berichte in Klaviyo. Sie melden sich mit Ihrem Klaviyo-Konto als Inhaber, Administrator oder Manager an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Klaviyo",
+      "description": "Campañas, flujos, listas, segmentos, perfiles e informes en Klaviyo. Inicias sesión con tu cuenta de Klaviyo como propietario, administrador o gestor. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Klaviyo",
+      "description": "Campagnes, flux, listes, segments, profils et rapports dans Klaviyo. Vous vous connectez avec votre compte Klaviyo en tant que propriétaire, administrateur ou manager. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Klaviyo",
+      "description": "Campanhas, fluxos, listas, segmentos, perfis e relatórios no Klaviyo. Você entra com sua conta do Klaviyo como proprietário, administrador ou gerente. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Klaviyo",
+      "description": "Кампанії, сценарії, списки, сегменти, профілі й звіти в Klaviyo. Ви входите через свій акаунт Klaviyo з роллю власника, адміністратора або менеджера. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Klaviyo",
+      "description": "Klaviyo'daki kampanyalar, akışlar, listeler, segmentler, profiller ve raporlar. Klaviyo hesabınızla sahip, yönetici ya da müdür rolüyle giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Klaviyo",
+      "description": "Klaviyo-র ক্যাম্পেইন, ফ্লো, লিস্ট, সেগমেন্ট, প্রোফাইল ও রিপোর্ট। আপনি নিজের Klaviyo অ্যাকাউন্ট দিয়ে মালিক, অ্যাডমিন বা ম্যানেজার হিসেবে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Klaviyo",
+      "description": "Klaviyo में कैंपेन, फ़्लो, लिस्ट, सेगमेंट, प्रोफ़ाइल और रिपोर्ट। आप अपने Klaviyo अकाउंट से मालिक, एडमिन या मैनेजर के रूप में साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Klaviyo",
+      "description": "Kampanye, alur, daftar, segmen, profil, dan laporan di Klaviyo. Anda masuk dengan akun Klaviyo Anda sebagai pemilik, admin, atau manajer. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Klaviyo",
+      "description": "Mga campaign, flow, listahan, segment, profile at report sa Klaviyo. Magsa-sign in ka gamit ang iyong Klaviyo account bilang owner, admin o manager. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Klaviyo",
+      "description": "Klaviyo میں کیمپینز، فلوز، لسٹیں، سیگمنٹس، پروفائلز اور رپورٹس۔ آپ اپنے Klaviyo اکاؤنٹ سے مالک، ایڈمن یا مینیجر کے طور پر سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Klaviyo",
+      "description": "Chiến dịch, luồng tự động, danh sách, phân khúc, hồ sơ và báo cáo trong Klaviyo. Bạn đăng nhập bằng tài khoản Klaviyo của mình với vai trò chủ sở hữu, quản trị viên hoặc quản lý. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "klaviyo",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://mcp.klaviyo.com/mcp?core-tools-only=true",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "get_account_details",
+        "get_authorized_user",
+        "get_campaigns",
+        "get_campaign",
+        "get_campaign_message",
+        "get_campaign_messages",
+        "get_campaign_report",
+        "get_campaign_recipient_estimation",
+        "get_audience_for_campaign_message",
+        "get_flows",
+        "get_flow",
+        "get_flow_message",
+        "get_flow_action",
+        "get_flow_report",
+        "get_lists",
+        "get_list",
+        "get_segments",
+        "get_segment",
+        "get_profiles_for_list",
+        "get_profiles_for_segment",
+        "get_profiles",
+        "get_profile",
+        "get_events",
+        "get_event",
+        "get_metrics",
+        "get_metric",
+        "query_metric_aggregates",
+        "get_email_template",
+        "list_email_templates",
+        "render_email_template",
+        "get_catalog_items",
+        "get_catalog_item",
+        "get_catalog_categories",
+        "get_catalog_variants",
+        "get_coupons",
+        "get_coupon_codes",
+        "get_tags",
+        "get_tag_groups",
+        "get_forms",
+        "get_form",
+        "query_form_values",
+        "query_form_series",
+        "query_segment_values",
+        "query_segment_series",
+        "get_reviews",
+        "get_review",
+        "get_images",
+        "get_all_universal_content",
+        "get_brand_voice",
+        "list_billing_usage"
+      ]
+    },
+    "paid": [
+      "send_campaign",
+      "schedule_campaign_message",
+      "update_campaign_message_schedule"
+    ],
+    "outside": true,
+    "note": "Отправка и расписание рассылки доходят до настоящих подписчиков, запрос на удаление профиля не отменить. Перед ними назови человеку, кому и что уйдёт.",
+    "locales": {
+      "en": {
+        "note": "Sending and scheduling a campaign reach real subscribers, and a profile deletion request cannot be undone. Before them, tell the person who gets what."
+      },
+      "de": {
+        "note": "Das Senden und Planen einer Kampagne erreicht echte Abonnenten, und eine Anfrage zum Löschen eines Profils lässt sich nicht rückgängig machen. Sag der Person vorher, wer was bekommt."
+      },
+      "es": {
+        "note": "Al enviar o programar una campaña, esta llega a suscriptores reales, y una solicitud para borrar un perfil no se puede deshacer. Antes, dile a la persona quién recibe qué."
+      },
+      "fr": {
+        "note": "Envoyer ou programmer une campagne touche de vrais abonnés, et une demande de suppression de profil ne peut pas être annulée. Avant, dis à la personne qui reçoit quoi."
+      },
+      "pt": {
+        "note": "O envio e o agendamento de uma campanha chegam a assinantes reais, e um pedido de exclusão de perfil não pode ser desfeito. Antes, diga à pessoa quem vai receber o quê."
+      },
+      "uk": {
+        "note": "Надсилання й планування кампанії доходять до справжніх підписників, а запит на видалення профілю не можна скасувати. Перед цим скажи людині, хто що отримає."
+      },
+      "tr": {
+        "note": "Bir kampanyayı göndermek ve zamanlamak gerçek abonelere ulaşır, profil silme talebi de geri alınamaz. Bunlardan önce kişiye kimin neyi alacağını söyle."
+      },
+      "bn": {
+        "note": "ক্যাম্পেইন পাঠালে বা শিডিউল করলে সেটা আসল সাবস্ক্রাইবারদের কাছে পৌঁছায়, আর প্রোফাইল মোছার অনুরোধ ফেরানো যায় না। এগুলোর আগে মানুষটিকে বলো, কে কী পাবে।"
+      },
+      "hi": {
+        "note": "कैंपेन भेजने या शेड्यूल करने पर वह असली सब्सक्राइबर तक पहुँचता है, और प्रोफ़ाइल डिलीट करने की रिक्वेस्ट पलटी नहीं जा सकती। इनसे पहले व्यक्ति को बताओ कि किसे क्या मिलेगा।"
+      },
+      "id": {
+        "note": "Kampanye yang dikirim atau dijadwalkan sampai ke pelanggan sungguhan, dan permintaan penghapusan profil tidak bisa dibatalkan. Sebelum melakukannya, beri tahu orang itu siapa yang akan menerima apa."
+      },
+      "tl": {
+        "note": "Umaabot sa totoong mga subscriber ang pagpapadala at pag-iskedyul ng campaign, at hindi na mababawi ang request na burahin ang isang profile. Bago gawin ang mga ito, sabihin sa tao kung sino ang makakatanggap ng ano."
+      },
+      "ur": {
+        "note": "کیمپین بھیجنے یا شیڈول کرنے پر وہ اصلی سبسکرائبرز تک پہنچتی ہے، اور پروفائل ڈیلیٹ کرنے کی درخواست واپس نہیں ہو سکتی۔ ان سے پہلے اس شخص کو بتاؤ کہ کسے کیا ملے گا۔"
+      },
+      "vi": {
+        "note": "Gửi và lên lịch chiến dịch sẽ đến tay người đăng ký thật, và yêu cầu xóa hồ sơ không thể hoàn tác. Trước khi làm, hãy cho người dùng biết ai sẽ nhận được gì."
+      }
+    },
+    "icon": {
+      "path": "M581 45.371 h-67.818 V0 H581 l-14.236 22.686 z",
+      "viewBox": "513.18 -11.22 67.82 67.82",
+      "light": "#000000",
+      "source": "klaviyo.com, the flag of the logo in the page header"
+    }
+  }
+}
