@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-e7da6defec5c",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Neon",
+  "description": "Базы Postgres в Neon: проекты, ветки, таблицы, медленные запросы и запросы SQL. Вход вашим аккаунтом Neon, при входе можно выбрать только чтение. Neon советует подключать базы для разработки и тестов, а не рабочие. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Neon",
+      "description": "Postgres databases in Neon: projects, branches, tables, slow queries and SQL queries. You sign in with your Neon account and can choose read only when signing in. Neon advises connecting databases for development and tests, not production ones. At first the agent can only read."
+    },
+    "de": {
+      "title": "Neon",
+      "description": "Postgres-Datenbanken in Neon: Projekte, Branches, Tabellen, langsame Abfragen und SQL-Abfragen. Sie melden sich mit Ihrem Neon-Konto an und können dabei reinen Lesezugriff wählen. Neon rät, Datenbanken für Entwicklung und Tests zu verbinden, keine Produktionsdatenbanken. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Neon",
+      "description": "Bases de datos Postgres en Neon: proyectos, ramas, tablas, consultas lentas y consultas SQL. Inicias sesión con tu cuenta de Neon y en ese momento puedes elegir el modo de solo lectura. Neon recomienda conectar bases de datos de desarrollo y de pruebas, no las de producción. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Neon",
+      "description": "Bases de données Postgres dans Neon : projets, branches, tables, requêtes lentes et requêtes SQL. Vous vous connectez avec votre compte Neon et pouvez choisir la lecture seule à ce moment-là. Neon conseille de connecter des bases de développement et de test, pas des bases de production. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Neon",
+      "description": "Bancos de dados Postgres no Neon: projetos, branches, tabelas, consultas lentas e consultas SQL. Você entra com sua conta do Neon e, ao entrar, pode escolher somente leitura. O Neon recomenda conectar bancos de desenvolvimento e de testes, não os de produção. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Neon",
+      "description": "Бази даних Postgres у Neon: проєкти, гілки, таблиці, повільні запити й SQL-запити. Ви входите через свій акаунт Neon і під час входу можете вибрати лише читання. Neon радить підключати бази для розробки й тестів, а не робочі. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Neon",
+      "description": "Neon'daki Postgres veritabanları: projeler, dallar, tablolar, yavaş sorgular ve SQL sorguları. Neon hesabınızla giriş yaparsınız ve giriş sırasında salt okumayı seçebilirsiniz. Neon, canlı veritabanlarını değil, geliştirme ve test veritabanlarını bağlamayı önerir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Neon",
+      "description": "Neon-এর Postgres ডেটাবেস: প্রজেক্ট, ব্রাঞ্চ, টেবিল, ধীর কোয়েরি ও SQL কোয়েরি। আপনি নিজের Neon অ্যাকাউন্ট দিয়ে সাইন ইন করেন এবং সাইন ইন করার সময় শুধু পড়ার অনুমতি বেছে নিতে পারেন। Neon ডেভেলপমেন্ট ও টেস্টের ডেটাবেস যুক্ত করার পরামর্শ দেয়, প্রোডাকশনের ডেটাবেস নয়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Neon",
+      "description": "Neon में Postgres डेटाबेस: प्रोजेक्ट, ब्रांच, टेबल, धीमी क्वेरी और SQL क्वेरी। आप अपने Neon अकाउंट से साइन इन करते हैं और साइन इन करते समय सिर्फ़ पढ़ने का विकल्प चुन सकते हैं। Neon सलाह देता है कि डेवलपमेंट और टेस्ट के डेटाबेस जोड़ें, प्रोडक्शन वाले नहीं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Neon",
+      "description": "Database Postgres di Neon: proyek, branch, tabel, kueri lambat, dan kueri SQL. Anda masuk dengan akun Neon Anda dan bisa memilih akses baca saja saat masuk. Neon menyarankan menghubungkan database untuk pengembangan dan pengujian, bukan database produksi. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Neon",
+      "description": "Mga Postgres database sa Neon: mga project, branch, table, mabagal na query at SQL query. Magsa-sign in ka gamit ang iyong Neon account at puwede mong piliin ang pagbasa lang habang nagsa-sign in. Payo ng Neon na ikonekta ang mga database para sa development at test, hindi ang mga production database. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Neon",
+      "description": "Neon میں Postgres ڈیٹابیس: پروجیکٹس، برانچز، ٹیبلز، سست کوئریز اور SQL کوئریز۔ آپ اپنے Neon اکاؤنٹ سے سائن ان کرتے ہیں اور سائن ان کرتے وقت صرف پڑھنے کا انتخاب کر سکتے ہیں۔ Neon مشورہ دیتا ہے کہ ڈیولپمنٹ اور ٹیسٹ کے ڈیٹابیس جوڑیں، پروڈکشن والے نہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Neon",
+      "description": "Cơ sở dữ liệu Postgres trong Neon: dự án, nhánh, bảng, truy vấn chậm và truy vấn SQL. Bạn đăng nhập bằng tài khoản Neon của mình và có thể chọn chỉ đọc khi đăng nhập. Neon khuyên nên kết nối cơ sở dữ liệu dùng để phát triển và thử nghiệm, không phải cơ sở dữ liệu production. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "neon",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.neon.tech/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "list_projects",
+        "describe_project",
+        "list_branches",
+        "get_database_tables",
+        "describe_table_schema",
+        "explain_sql_statement",
+        "list_slow_queries",
+        "compare_database_schema",
+        "inspect_database",
+        "query_logs",
+        "search_docs",
+        "search_api",
+        "list_incidents"
+      ]
+    },
+    "outside": true,
+    "note": "Не трогай рабочие базы и базы с личными данными. Перед run_sql, который меняет данные, покажи человеку запрос. get_connection_string отдаёт пароль базы: не произноси его вслух.",
+    "locales": {
+      "en": {
+        "note": "Leave production databases and databases with personal data alone. Before a run_sql that changes data, show the person the query. get_connection_string returns the database password: never say it aloud."
+      },
+      "de": {
+        "note": "Lass Produktionsdatenbanken und Datenbanken mit personenbezogenen Daten in Ruhe. Zeig der Person vor einem run_sql, das Daten ändert, die Abfrage. get_connection_string gibt das Passwort der Datenbank zurück: Sprich es nie laut aus."
+      },
+      "es": {
+        "note": "No toques las bases de datos de producción ni las que tienen datos personales. Antes de un run_sql que cambie datos, muéstrale la consulta a la persona. get_connection_string devuelve la contraseña de la base de datos: nunca la digas en voz alta."
+      },
+      "fr": {
+        "note": "Ne touche pas aux bases de production ni aux bases qui contiennent des données personnelles. Avant un run_sql qui modifie des données, montre la requête à la personne. get_connection_string renvoie le mot de passe de la base : ne le dis jamais à voix haute."
+      },
+      "pt": {
+        "note": "Não mexa em bancos de produção nem em bancos com dados pessoais. Antes de um run_sql que altere dados, mostre a consulta à pessoa. get_connection_string devolve a senha do banco: nunca a diga em voz alta."
+      },
+      "uk": {
+        "note": "Не чіпай робочі бази й бази з особистими даними. Перед run_sql, який змінює дані, покажи людині запит. get_connection_string повертає пароль бази: ніколи не вимовляй його вголос."
+      },
+      "tr": {
+        "note": "Canlı veritabanlarına ve kişisel veri içeren veritabanlarına dokunma. Verileri değiştiren bir run_sql çağrısından önce kişiye sorguyu göster. get_connection_string veritabanı parolasını döndürür: onu asla sesli söyleme."
+      },
+      "bn": {
+        "note": "প্রোডাকশনের ডেটাবেস আর ব্যক্তিগত ডেটা থাকা ডেটাবেসে হাত দিয়ো না। ডেটা বদলায় এমন run_sql-এর আগে মানুষটিকে কোয়েরিটা দেখাও। get_connection_string ডেটাবেসের পাসওয়ার্ড ফেরত দেয়: সেটা কখনো জোরে বলো না।"
+      },
+      "hi": {
+        "note": "प्रोडक्शन डेटाबेस और निजी डेटा वाले डेटाबेस को मत छुओ। डेटा बदलने वाले run_sql से पहले व्यक्ति को क्वेरी दिखाओ। get_connection_string डेटाबेस का पासवर्ड देता है: उसे कभी ज़ोर से मत बोलो।"
+      },
+      "id": {
+        "note": "Jangan sentuh database produksi dan database yang berisi data pribadi. Sebelum run_sql yang mengubah data, tunjukkan kuerinya kepada orang itu. get_connection_string mengembalikan kata sandi database: jangan pernah membacakannya."
+      },
+      "tl": {
+        "note": "Huwag galawin ang mga production database at mga database na may personal na data. Bago ang run_sql na nagbabago ng data, ipakita sa tao ang query. Ibinabalik ng get_connection_string ang password ng database: huwag na huwag itong sabihin nang malakas."
+      },
+      "ur": {
+        "note": "پروڈکشن ڈیٹابیس اور ذاتی ڈیٹا والے ڈیٹابیس کو ہاتھ نہ لگاؤ۔ ڈیٹا بدلنے والے run_sql سے پہلے اس شخص کو کوئری دکھاؤ۔ get_connection_string ڈیٹابیس کا پاس ورڈ دیتا ہے: اسے کبھی بلند آواز میں نہ بولو۔"
+      },
+      "vi": {
+        "note": "Đừng động vào cơ sở dữ liệu production và cơ sở dữ liệu có dữ liệu cá nhân. Trước một run_sql làm thay đổi dữ liệu, hãy cho người dùng xem câu truy vấn. get_connection_string trả về mật khẩu của cơ sở dữ liệu: đừng bao giờ đọc to mật khẩu đó."
+      }
+    },
+    "icon": {
+      "path": "M24 0V24l-9.365-8.045V24H0V0ZM2.942 21.087h8.751V9.563l9.365 8.204V2.919L2.942 2.914Z",
+      "dark": "#34D59A",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

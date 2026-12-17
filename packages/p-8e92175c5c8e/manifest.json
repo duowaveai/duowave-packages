@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-8e92175c5c8e",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Cloudflare",
+  "description": "Сайты, домены, DNS, Workers и хранилища в Cloudflare: найти нужный запрос к API Cloudflare и выполнить его, а ещё поиск по документации. Вход вашим аккаунтом Cloudflare. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Cloudflare",
+      "description": "Sites, domains, DNS, Workers and storage in Cloudflare: find the request you need in Cloudflare's API and run it, and a search of Cloudflare's docs. You sign in with your Cloudflare account. At first the agent can only read."
+    },
+    "de": {
+      "title": "Cloudflare",
+      "description": "Websites, Domains, DNS, Workers und Speicher in Cloudflare: die passende Anfrage in der Cloudflare-API finden und ausführen, dazu eine Suche in der Cloudflare-Dokumentation. Sie melden sich mit Ihrem Cloudflare-Konto an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Cloudflare",
+      "description": "Sitios, dominios, DNS, Workers y almacenamiento en Cloudflare: encontrar la solicitud que necesitas en la API de Cloudflare y ejecutarla, y una búsqueda en la documentación de Cloudflare. Inicias sesión con tu cuenta de Cloudflare. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Cloudflare",
+      "description": "Sites, domaines, DNS, Workers et stockage dans Cloudflare : trouver la requête voulue dans l’API Cloudflare et l’exécuter, ainsi qu’une recherche dans la documentation Cloudflare. Vous vous connectez avec votre compte Cloudflare. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Cloudflare",
+      "description": "Sites, domínios, DNS, Workers e armazenamento na Cloudflare: encontrar a requisição de que você precisa na API da Cloudflare e executá-la, além de uma busca na documentação da Cloudflare. Você entra com sua conta da Cloudflare. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Cloudflare",
+      "description": "Сайти, домени, DNS, Workers і сховища в Cloudflare: знайти потрібний запит до API Cloudflare й виконати його, а ще пошук у документації Cloudflare. Ви входите через свій акаунт Cloudflare. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Cloudflare",
+      "description": "Cloudflare'deki siteler, alan adları, DNS, Workers ve depolama: Cloudflare API'sinde ihtiyacınız olan isteği bulma ve çalıştırma, ayrıca Cloudflare belgelerinde arama. Cloudflare hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Cloudflare",
+      "description": "Cloudflare-এর সাইট, ডোমেন, DNS, Workers ও স্টোরেজ: Cloudflare-এর API-তে দরকারি রিকোয়েস্ট খুঁজে বের করে চালানো, আর Cloudflare-এর ডকসে সার্চ। আপনি নিজের Cloudflare অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Cloudflare",
+      "description": "Cloudflare में साइटें, डोमेन, DNS, Workers और स्टोरेज: Cloudflare के API में ज़रूरी रिक्वेस्ट ढूँढना और उसे चलाना, साथ ही Cloudflare के डॉक्स में सर्च। आप अपने Cloudflare अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Cloudflare",
+      "description": "Situs, domain, DNS, Workers, dan penyimpanan di Cloudflare: mencari permintaan yang Anda perlukan di API Cloudflare lalu menjalankannya, serta pencarian di dokumentasi Cloudflare. Anda masuk dengan akun Cloudflare Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Cloudflare",
+      "description": "Mga site, domain, DNS, Workers at storage sa Cloudflare: hanapin ang kailangang request sa API ng Cloudflare at patakbuhin ito, at paghahanap sa dokumentasyon ng Cloudflare. Magsa-sign in ka gamit ang iyong Cloudflare account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Cloudflare",
+      "description": "Cloudflare میں سائٹس، ڈومینز، DNS، Workers اور اسٹوریج: Cloudflare کے API میں مطلوبہ ریکویسٹ ڈھونڈنا اور اسے چلانا، ساتھ ہی Cloudflare کے ڈاکس میں سرچ۔ آپ اپنے Cloudflare اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Cloudflare",
+      "description": "Trang web, tên miền, DNS, Workers và kho lưu trữ trong Cloudflare: tìm yêu cầu cần dùng trong API của Cloudflare và chạy nó, cùng tìm kiếm trong tài liệu của Cloudflare. Bạn đăng nhập bằng tài khoản Cloudflare của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "cloudflare",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.cloudflare.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "search",
+        "docs",
+        "whoami"
+      ]
+    },
+    "outside": true,
+    "note": "execute выполняет любой запрос к API Cloudflare в пределах выданных прав, в том числе платный или необратимый. Сначала найди запрос через search, а перед execute скажи человеку, что поменяется.",
+    "locales": {
+      "en": {
+        "note": "execute runs any request to Cloudflare's API within the granted permissions, a paid or irreversible one too. First find the request with search, and before execute tell the person what will change."
+      },
+      "de": {
+        "note": "execute führt jede Anfrage an die Cloudflare-API im Rahmen der erteilten Rechte aus, auch eine kostenpflichtige oder unumkehrbare. Finde die Anfrage zuerst mit search und sag der Person vor execute, was sich ändert."
+      },
+      "es": {
+        "note": "execute lanza cualquier solicitud a la API de Cloudflare dentro de los permisos concedidos, también una de pago o irreversible. Primero encuentra la solicitud con search, y antes de execute dile a la persona qué va a cambiar."
+      },
+      "fr": {
+        "note": "execute lance n’importe quelle requête à l’API Cloudflare dans la limite des droits accordés, même une requête payante ou irréversible. Trouve d’abord la requête avec search, et avant execute, dis à la personne ce qui va changer."
+      },
+      "pt": {
+        "note": "execute roda qualquer requisição à API da Cloudflare dentro das permissões concedidas, inclusive uma paga ou irreversível. Primeiro encontre a requisição com search, e antes de execute diga à pessoa o que vai mudar."
+      },
+      "uk": {
+        "note": "execute виконує будь-який запит до API Cloudflare в межах наданих прав, зокрема платний чи незворотний. Спершу знайди запит через search, а перед execute скажи людині, що зміниться."
+      },
+      "tr": {
+        "note": "execute, verilen izinler dahilinde Cloudflare API'sine her türlü isteği çalıştırır, ücretli ya da geri alınamaz olanları da. Önce isteği search ile bul ve execute çağrısından önce kişiye neyin değişeceğini söyle."
+      },
+      "bn": {
+        "note": "execute দেওয়া অনুমতির মধ্যে Cloudflare-এর API-তে যেকোনো রিকোয়েস্ট চালায়, পেইড রিকোয়েস্টও, আর এমন রিকোয়েস্টও যা ফেরানো যায় না। আগে search দিয়ে রিকোয়েস্ট খুঁজে বের করো, আর execute-এর আগে মানুষটিকে বলো, কী বদলাবে।"
+      },
+      "hi": {
+        "note": "execute दी गई अनुमतियों के अंदर Cloudflare के API की कोई भी रिक्वेस्ट चलाता है, पेड रिक्वेस्ट भी और ऐसी भी जिसे पलटा नहीं जा सकता। पहले search से रिक्वेस्ट ढूँढो, और execute से पहले व्यक्ति को बताओ कि क्या बदलेगा।"
+      },
+      "id": {
+        "note": "execute menjalankan permintaan apa pun ke API Cloudflare dalam batas izin yang diberikan, termasuk yang berbayar atau tidak bisa dibatalkan. Cari dulu permintaannya dengan search, dan sebelum execute, beri tahu orang itu apa yang akan berubah."
+      },
+      "tl": {
+        "note": "Pinapatakbo ng execute ang anumang request sa API ng Cloudflare sa loob ng mga ibinigay na pahintulot, kasama ang may bayad o hindi na mababawi. Hanapin muna ang request gamit ang search, at bago ang execute, sabihin sa tao kung ano ang magbabago."
+      },
+      "ur": {
+        "note": "execute دی گئی اجازتوں کے اندر Cloudflare کے API کی کوئی بھی ریکویسٹ چلاتا ہے، پیڈ ریکویسٹ بھی اور ایسی بھی جسے واپس نہیں کیا جا سکتا۔ پہلے search سے ریکویسٹ ڈھونڈو، اور execute سے پہلے اس شخص کو بتاؤ کہ کیا بدلے گا۔"
+      },
+      "vi": {
+        "note": "execute chạy bất kỳ yêu cầu nào tới API của Cloudflare trong phạm vi quyền đã cấp, kể cả yêu cầu có phí hoặc không thể hoàn tác. Trước hết hãy tìm yêu cầu bằng search, và trước khi gọi execute, hãy nói với người dùng điều gì sẽ thay đổi."
+      }
+    },
+    "icon": {
+      "path": "M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727",
+      "dark": "#F38020",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

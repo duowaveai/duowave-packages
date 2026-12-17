@@ -1,0 +1,288 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-90831df93485",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Box",
+  "description": "Файлы и папки в Box: найти, прочитать, спросить Box AI о документе. Для входа администратор Box делает для DuoWave ключ в консоли администратора, шаги покажет страница подключения. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Box",
+      "description": "Files and folders in Box: find, read, ask Box AI about a document. To sign in, a Box admin makes a key for DuoWave in the Admin Console, and the connection page shows the steps. At first the agent can only read."
+    },
+    "de": {
+      "title": "Box",
+      "description": "Dateien und Ordner in Box: finden, lesen, Box AI zu einem Dokument fragen. Zum Anmelden erstellt ein Box-Administrator in der Admin Console einen Schlüssel für DuoWave, und die Verbindungsseite zeigt die Schritte. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Box",
+      "description": "Archivos y carpetas en Box: encontrar, leer, preguntar a Box AI sobre un documento. Para iniciar sesión, un administrador de Box crea una clave para DuoWave en la Admin Console, y la página de conexión muestra los pasos. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Box",
+      "description": "Fichiers et dossiers dans Box : trouver, lire, interroger Box AI sur un document. Pour vous connecter, un administrateur Box crée une clé pour DuoWave dans l’Admin Console, et la page de connexion montre les étapes. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Box",
+      "description": "Arquivos e pastas no Box: encontrar, ler, perguntar ao Box AI sobre um documento. Para entrar, um administrador do Box cria uma chave para o DuoWave no Admin Console, e a página de conexão mostra os passos. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Box",
+      "description": "Файли й папки в Box: знайти, прочитати, запитати Box AI про документ. Щоб увійти, адміністратор Box створює ключ для DuoWave в Admin Console, а кроки покаже сторінка підключення. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Box",
+      "description": "Box'taki dosyalar ve klasörler: bulma, okuma, Box AI ile bir belge hakkında soru sorma. Giriş için bir Box yöneticisi Admin Console'da DuoWave için bir anahtar oluşturur. Adımlar bağlantı sayfasında gösterilir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Box",
+      "description": "Box-এর ফাইল ও ফোল্ডার: খুঁজে বের করা, পড়া, কোনো ডকুমেন্ট নিয়ে Box AI-কে জিজ্ঞেস করা। সাইন ইন করতে Box-এর অ্যাডমিন Admin Console-এ DuoWave-এর জন্য একটি কী তৈরি করেন, আর সংযোগের পাতায় ধাপগুলো দেখানো আছে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Box",
+      "description": "Box में फ़ाइलें और फ़ोल्डर: ढूँढना, पढ़ना, किसी डॉक्यूमेंट के बारे में Box AI से पूछना। साइन इन के लिए Box का एडमिन Admin Console में DuoWave के लिए एक कुंजी बनाता है, और कनेक्शन पेज पर सारे कदम दिए गए हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Box",
+      "description": "File dan folder di Box: mencari, membaca, bertanya kepada Box AI tentang dokumen. Untuk masuk, admin Box membuat kunci untuk DuoWave di Admin Console, dan langkah-langkahnya ada di halaman koneksi. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Box",
+      "description": "Mga file at folder sa Box: hanapin, basahin, magtanong sa Box AI tungkol sa isang dokumento. Para makapag-sign in, gagawa ang isang Box admin ng key para sa DuoWave sa Admin Console, at nasa pahina ng koneksyon ang mga hakbang. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Box",
+      "description": "Box میں فائلیں اور فولڈرز: ڈھونڈنا، پڑھنا، کسی دستاویز کے بارے میں Box AI سے پوچھنا۔ سائن ان کے لیے Box کا ایڈمن Admin Console میں DuoWave کے لیے ایک کلید بناتا ہے، اور کنکشن کے صفحے پر سارے مراحل دکھائے گئے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Box",
+      "description": "Tệp và thư mục trong Box: tìm, đọc, hỏi Box AI về một tài liệu. Để đăng nhập, quản trị viên Box tạo một khóa cho DuoWave trong Admin Console, và trang kết nối có hướng dẫn từng bước. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "box",
+    "category": "files",
+    "transport": "http",
+    "url": "https://mcp.box.com",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "who_am_i",
+        "search_files_keyword",
+        "search_files_metadata",
+        "search_folders_by_name",
+        "get_file_content",
+        "get_file_details",
+        "get_file_preview",
+        "get_folder_details",
+        "list_folder_content_by_folder_id",
+        "list_file_comments",
+        "list_item_collaborations",
+        "list_tasks",
+        "get_metadata_template_schema",
+        "list_metadata_templates",
+        "list_hubs",
+        "get_hub_details",
+        "get_hub_items",
+        "list_custom_agents",
+        "list_docgen_templates",
+        "get_docgen_template_by_id"
+      ]
+    },
+    "paid": [
+      "ai_*",
+      "ask_box_agent",
+      "ask_custom_agent",
+      "create_docgen_batch"
+    ],
+    "outside": true,
+    "note": "Каждый вызов Box считает вызовом своего API по тарифу, а инструменты Box AI тратят единицы ИИ. Зови Box AI, только когда человек просит.",
+    "register": false,
+    "ownKey": {
+      "url": "https://app.box.com/master",
+      "steps": [
+        "Откройте консоль администратора Box, раздел «Integrations», и найдите там «Box MCP server».",
+        "Наведите на плитку и нажмите «Configure». Если сервер выключен, включите его.",
+        "В «Additional Configuration» нажмите «+ Add Integration Credentials», дайте имя, например DuoWave, и нажмите «Save».",
+        "Раскройте новую запись. В «Redirect URI» впишите адрес возврата этого хаба, он показан рядом с полями.",
+        "В «Access Scopes» отметьте root_readwrite и ai.readwrite и нажмите «Save».",
+        "Скопируйте Client ID и Client Secret и вставьте их в поля рядом."
+      ],
+      "secret": true
+    },
+    "locales": {
+      "en": {
+        "note": "Box counts each call as a call to its API under the plan, and the Box AI tools use AI units. Call Box AI only when the person asks.",
+        "steps": [
+          "Open the Box Admin Console, go to Integrations and find Box MCP server there.",
+          "Hover over the tile and click Configure. If the server is off, turn it on.",
+          "Under Additional Configuration, click + Add Integration Credentials, give it a name such as DuoWave, and click Save.",
+          "Expand the new entry. In Redirect URI, enter this hub's return address, shown beside the fields.",
+          "Under Access Scopes, tick root_readwrite and ai.readwrite and click Save.",
+          "Copy the Client ID and Client Secret and paste them into the fields beside."
+        ]
+      },
+      "de": {
+        "note": "Box zählt jeden Aufruf als Aufruf seiner API im Rahmen des Tarifs, und die Tools von Box AI verbrauchen KI-Einheiten. Ruf Box AI nur auf, wenn die Person darum bittet.",
+        "steps": [
+          "Öffnen Sie die Box Admin Console, gehen Sie zu Integrations und suchen Sie dort Box MCP server.",
+          "Fahren Sie mit der Maus über die Kachel und klicken Sie auf Configure. Wenn der Server ausgeschaltet ist, schalten Sie ihn ein.",
+          "Klicken Sie unter Additional Configuration auf + Add Integration Credentials, geben Sie einen Namen ein, zum Beispiel DuoWave, und klicken Sie auf Save.",
+          "Klappen Sie den neuen Eintrag auf. Tragen Sie unter Redirect URI die Rückgabeadresse dieses Hubs ein. Sie steht neben den Feldern.",
+          "Haken Sie unter Access Scopes root_readwrite und ai.readwrite an und klicken Sie auf Save.",
+          "Kopieren Sie Client ID und Client Secret und fügen Sie beide in die Felder daneben ein."
+        ]
+      },
+      "es": {
+        "note": "Box cuenta cada llamada como una llamada a su API dentro del plan, y las herramientas de Box AI consumen unidades de IA. Llama a Box AI solo cuando la persona lo pida.",
+        "steps": [
+          "Abre la Box Admin Console, ve a Integrations y busca ahí Box MCP server.",
+          "Pasa el cursor sobre el recuadro y haz clic en Configure. Si el servidor está desactivado, actívalo.",
+          "En Additional Configuration, haz clic en + Add Integration Credentials, ponle un nombre, por ejemplo DuoWave, y haz clic en Save.",
+          "Despliega la nueva entrada. En Redirect URI, escribe la dirección de retorno de este hub, que aparece junto a los campos.",
+          "En Access Scopes, marca root_readwrite y ai.readwrite y haz clic en Save.",
+          "Copia el Client ID y el Client Secret y pégalos en los campos de al lado."
+        ]
+      },
+      "fr": {
+        "note": "Box compte chaque appel comme un appel à son API dans le cadre du forfait, et les outils Box AI consomment des unités IA. Appelle Box AI seulement quand la personne le demande.",
+        "steps": [
+          "Ouvrez la Box Admin Console, allez dans Integrations et trouvez-y Box MCP server.",
+          "Survolez la vignette et cliquez sur Configure. Si le serveur est désactivé, activez-le.",
+          "Dans Additional Configuration, cliquez sur + Add Integration Credentials, donnez un nom, par exemple DuoWave, et cliquez sur Save.",
+          "Dépliez la nouvelle entrée. Dans Redirect URI, saisissez l’adresse de retour de ce hub, affichée à côté des champs.",
+          "Dans Access Scopes, cochez root_readwrite et ai.readwrite et cliquez sur Save.",
+          "Copiez le Client ID et le Client Secret, puis collez-les dans les champs à côté."
+        ]
+      },
+      "pt": {
+        "note": "O Box conta cada chamada como uma chamada à API dele dentro do plano, e as ferramentas do Box AI consomem unidades de IA. Chame o Box AI só quando a pessoa pedir.",
+        "steps": [
+          "Abra o Box Admin Console, vá em Integrations e encontre lá o Box MCP server.",
+          "Passe o mouse sobre o bloco e clique em Configure. Se o servidor estiver desativado, ative-o.",
+          "Em Additional Configuration, clique em + Add Integration Credentials, dê um nome, por exemplo DuoWave, e clique em Save.",
+          "Expanda a nova entrada. Em Redirect URI, digite o endereço de retorno deste hub, que aparece ao lado dos campos.",
+          "Em Access Scopes, marque root_readwrite e ai.readwrite e clique em Save.",
+          "Copie o Client ID e o Client Secret e cole nos campos ao lado."
+        ]
+      },
+      "uk": {
+        "note": "Box рахує кожен виклик як виклик свого API за тарифом, а інструменти Box AI витрачають одиниці ШІ. Викликай Box AI, лише коли людина просить.",
+        "steps": [
+          "Відкрийте Box Admin Console, перейдіть до розділу Integrations і знайдіть там Box MCP server.",
+          "Наведіть курсор на плитку й натисніть Configure. Якщо сервер вимкнено, увімкніть його.",
+          "У розділі Additional Configuration натисніть + Add Integration Credentials, дайте назву, наприклад DuoWave, і натисніть Save.",
+          "Розгорніть новий запис. У полі Redirect URI введіть адресу повернення цього хаба, вона показана біля полів.",
+          "У розділі Access Scopes позначте root_readwrite та ai.readwrite і натисніть Save.",
+          "Скопіюйте Client ID та Client Secret і вставте їх у поля поруч."
+        ]
+      },
+      "tr": {
+        "note": "Box her çağrıyı plana göre kendi API'sine yapılmış bir çağrı olarak sayar, Box AI araçları da yapay zekâ birimi harcar. Box AI araçlarını yalnızca kişi istediğinde çağır.",
+        "steps": [
+          "Box Admin Console'u açın, Integrations bölümüne gidin ve orada Box MCP server'ı bulun.",
+          "Fareyle kutucuğun üzerine gelin ve Configure düğmesine tıklayın. Sunucu kapalıysa açın.",
+          "Additional Configuration bölümünde + Add Integration Credentials düğmesine tıklayın, DuoWave gibi bir ad verin ve Save düğmesine tıklayın.",
+          "Yeni kaydı genişletin. Redirect URI alanına bu hub'ın dönüş adresini girin. Adres, alanların yanında gösterilir.",
+          "Access Scopes bölümünde root_readwrite ve ai.readwrite kapsamlarını işaretleyin ve Save düğmesine tıklayın.",
+          "Client ID ve Client Secret değerlerini kopyalayıp yandaki alanlara yapıştırın."
+        ]
+      },
+      "bn": {
+        "note": "Box প্রতিটি কলকে প্ল্যান অনুযায়ী তার API-এর কল হিসেবে গোনে, আর Box AI-এর টুলগুলোতে AI ইউনিট খরচ হয়। মানুষটি বললে তবেই Box AI কল করো।",
+        "steps": [
+          "Box-এর Admin Console খুলুন, Integrations-এ যান এবং সেখানে Box MCP server খুঁজে বের করুন।",
+          "টাইলের ওপর মাউস রাখুন এবং Configure-এ ক্লিক করুন। সার্ভার বন্ধ থাকলে চালু করুন।",
+          "Additional Configuration অংশে + Add Integration Credentials-এ ক্লিক করুন, একটি নাম দিন, যেমন DuoWave, তারপর Save-এ ক্লিক করুন।",
+          "নতুন এন্ট্রিটি খুলুন। Redirect URI অংশে এই হাবের ফেরার ঠিকানা লিখুন, যেটা ফিল্ডগুলোর পাশে দেখানো আছে।",
+          "Access Scopes অংশে root_readwrite ও ai.readwrite টিক দিয়ে Save-এ ক্লিক করুন।",
+          "Client ID এবং Client Secret কপি করে পাশের ফিল্ডগুলোতে পেস্ট করুন।"
+        ]
+      },
+      "hi": {
+        "note": "Box हर कॉल को प्लान के तहत अपने API की कॉल गिनता है, और Box AI के टूल AI यूनिट ख़र्च करते हैं। Box AI को तभी कॉल करो जब व्यक्ति कहे।",
+        "steps": [
+          "Box का Admin Console खोलें, Integrations में जाएँ और वहाँ Box MCP server ढूँढें।",
+          "टाइल पर माउस ले जाएँ और Configure पर क्लिक करें। अगर सर्वर बंद है, तो उसे चालू करें।",
+          "Additional Configuration में + Add Integration Credentials पर क्लिक करें, कोई नाम दें, जैसे DuoWave, और Save पर क्लिक करें।",
+          "नई एंट्री खोलें। Redirect URI में इस हब का वापसी पता डालें, जो फ़ील्ड के पास दिखाया गया है।",
+          "Access Scopes में root_readwrite और ai.readwrite पर टिक लगाएँ और Save पर क्लिक करें।",
+          "Client ID और Client Secret कॉपी करें और पास वाले फ़ील्ड में पेस्ट करें।"
+        ]
+      },
+      "id": {
+        "note": "Box menghitung setiap panggilan sebagai panggilan ke API-nya sesuai paket, dan alat Box AI memakai unit AI. Panggil Box AI hanya jika orang itu memintanya.",
+        "steps": [
+          "Buka Box Admin Console, pergi ke Integrations, lalu cari Box MCP server di sana.",
+          "Arahkan kursor ke kotaknya dan klik Configure. Jika server nonaktif, aktifkan.",
+          "Di Additional Configuration, klik + Add Integration Credentials, beri nama, misalnya DuoWave, lalu klik Save.",
+          "Buka entri baru itu. Di Redirect URI, masukkan alamat kembali hub ini, yang ditampilkan di samping kolom isian.",
+          "Di Access Scopes, centang root_readwrite dan ai.readwrite, lalu klik Save.",
+          "Salin Client ID dan Client Secret, lalu tempelkan ke kolom di sampingnya."
+        ]
+      },
+      "tl": {
+        "note": "Binibilang ng Box ang bawat tawag bilang tawag sa API nito ayon sa plan, at gumagamit ng AI units ang mga tool ng Box AI. Tawagin lang ang Box AI kapag hiniling ng tao.",
+        "steps": [
+          "Buksan ang Box Admin Console, pumunta sa Integrations at hanapin doon ang Box MCP server.",
+          "I-hover ang tile at i-click ang Configure. Kung naka-off ang server, i-on ito.",
+          "Sa Additional Configuration, i-click ang + Add Integration Credentials, bigyan ito ng pangalan, halimbawa DuoWave, at i-click ang Save.",
+          "I-expand ang bagong entry. Sa Redirect URI, ilagay ang return address ng hub na ito, na nakikita sa tabi ng mga field.",
+          "Sa Access Scopes, lagyan ng tsek ang root_readwrite at ai.readwrite at i-click ang Save.",
+          "Kopyahin ang Client ID at Client Secret at i-paste sa mga field sa tabi."
+        ]
+      },
+      "ur": {
+        "note": "Box ہر کال کو پلان کے تحت اپنے API کی کال گنتا ہے، اور Box AI کے ٹولز AI یونٹس خرچ کرتے ہیں۔ Box AI کو صرف تب کال کرو جب وہ شخص کہے۔",
+        "steps": [
+          "Box کا Admin Console کھولیں، Integrations میں جائیں اور وہاں Box MCP server ڈھونڈیں۔",
+          "ٹائل پر ماؤس لے جائیں اور Configure پر کلک کریں۔ اگر سرور بند ہے تو اسے آن کریں۔",
+          "Additional Configuration میں + Add Integration Credentials پر کلک کریں، کوئی نام دیں، مثلاً DuoWave، اور Save پر کلک کریں۔",
+          "نئی انٹری کھولیں۔ Redirect URI میں اس ہب کا واپسی کا پتہ لکھیں، جو خانوں کے ساتھ دکھایا گیا ہے۔",
+          "Access Scopes میں root_readwrite اور ai.readwrite پر ٹک لگائیں اور Save پر کلک کریں۔",
+          "Client ID اور Client Secret کاپی کریں اور ساتھ والے خانوں میں پیسٹ کریں۔"
+        ]
+      },
+      "vi": {
+        "note": "Box tính mỗi lần gọi là một lần gọi API của Box theo gói, và các công cụ Box AI tốn đơn vị AI. Chỉ gọi Box AI khi người dùng yêu cầu.",
+        "steps": [
+          "Mở Box Admin Console, vào Integrations và tìm Box MCP server ở đó.",
+          "Di chuột lên ô đó và bấm Configure. Nếu máy chủ đang tắt, hãy bật lên.",
+          "Trong Additional Configuration, bấm + Add Integration Credentials, đặt tên, ví dụ DuoWave, rồi bấm Save.",
+          "Mở rộng mục mới. Trong Redirect URI, nhập địa chỉ quay về của hub này, được hiện bên cạnh các ô nhập.",
+          "Trong Access Scopes, đánh dấu root_readwrite và ai.readwrite rồi bấm Save.",
+          "Sao chép Client ID và Client Secret rồi dán vào các ô bên cạnh."
+        ]
+      }
+    },
+    "icon": {
+      "path": "M.959 5.523c-.54 0-.959.42-.959.899v7.549a4.59 4.59 0 004.613 4.494 4.717 4.717 0 004.135-2.457c.779 1.438 2.337 2.457 4.074 2.457 2.577 0 4.674-2.037 4.674-4.613.06-2.457-2.037-4.495-4.613-4.495-1.738 0-3.295.959-4.074 2.397-.78-1.438-2.338-2.397-4.135-2.397-1.079 0-2.038.36-2.817.899V6.422a.92.92 0 00-.898-.899zM17.602 9.26a.95.95 0 00-.704.158c-.36.3-.479.899-.18 1.318l2.397 3.116-2.396 3.115c-.3.42-.24.96.18 1.26.419.3 1.016.298 1.316-.122l2.039-2.636 2.096 2.697c.3.36.899.419 1.318.12.36-.3.42-.84.121-1.259l-2.338-3.115 2.338-3.057c.3-.419.298-1.018-.121-1.318-.48-.3-1.019-.24-1.318.18l-2.096 2.576-2.04-2.695c-.149-.18-.373-.3-.612-.338zM4.613 11.154c1.558 0 2.817 1.26 2.817 2.758 0 1.558-1.259 2.756-2.817 2.756-1.558 0-2.816-1.198-2.816-2.756 0-1.498 1.258-2.758 2.816-2.758zm8.27 0c1.558 0 2.816 1.26 2.816 2.758-.06 1.558-1.318 2.756-2.816 2.756-1.558 0-2.817-1.198-2.817-2.756 0-1.498 1.259-2.758 2.817-2.758Z",
+      "light": "#0061D5",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

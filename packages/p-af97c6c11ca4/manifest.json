@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-af97c6c11ca4",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Semrush",
+  "description": "SEO и маркетинг в Semrush: домены, ключевые слова, конкуренты, ссылки, трафик и аудит сайта. Нужна платная подписка Semrush, каждый отчёт тратит единицы API. Вход вашим аккаунтом Semrush. Агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Semrush",
+      "description": "SEO and marketing in Semrush: domains, keywords, competitors, backlinks, traffic and site audits. Needs a paid Semrush subscription, and each report uses API units. You sign in with your Semrush account. The agent can only read."
+    },
+    "de": {
+      "title": "Semrush",
+      "description": "SEO und Marketing in Semrush: Domains, Keywords, Wettbewerber, Backlinks, Traffic und Website-Audits. Benötigt ein kostenpflichtiges Semrush-Abo, und jeder Bericht verbraucht API-Units. Sie melden sich mit Ihrem Semrush-Konto an. Der Agent kann nur lesen."
+    },
+    "es": {
+      "title": "Semrush",
+      "description": "SEO y marketing en Semrush: dominios, palabras clave, competidores, backlinks, tráfico y auditorías de sitios. Necesita una suscripción de pago a Semrush, y cada informe consume unidades de API. Inicias sesión con tu cuenta de Semrush. El agente solo puede leer."
+    },
+    "fr": {
+      "title": "Semrush",
+      "description": "SEO et marketing dans Semrush : domaines, mots-clés, concurrents, backlinks, trafic et audits de site. Nécessite un abonnement Semrush payant, et chaque rapport consomme des unités API. Vous vous connectez avec votre compte Semrush. L’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Semrush",
+      "description": "SEO e marketing no Semrush: domínios, palavras-chave, concorrentes, backlinks, tráfego e auditorias de sites. Precisa de uma assinatura paga do Semrush, e cada relatório consome unidades de API. Você entra com sua conta do Semrush. O agente só pode ler."
+    },
+    "uk": {
+      "title": "Semrush",
+      "description": "SEO й маркетинг у Semrush: домени, ключові слова, конкуренти, зворотні посилання, трафік і аудит сайтів. Потрібна платна підписка Semrush, і кожен звіт витрачає одиниці API. Ви входите через свій акаунт Semrush. Агент може лише читати."
+    },
+    "tr": {
+      "title": "Semrush",
+      "description": "Semrush'ta SEO ve pazarlama: alan adları, anahtar kelimeler, rakipler, geri bağlantılar, trafik ve site denetimleri. Ücretli bir Semrush aboneliği gerekir ve her rapor API birimi harcar. Semrush hesabınızla giriş yaparsınız. Ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Semrush",
+      "description": "Semrush-এ SEO ও মার্কেটিং: ডোমেন, কিওয়ার্ড, প্রতিযোগী, ব্যাকলিংক, ট্রাফিক ও সাইট অডিট। Semrush-এর পেইড সাবস্ক্রিপশন লাগবে, আর প্রতিটি রিপোর্টে API ইউনিট খরচ হয়। আপনি নিজের Semrush অ্যাকাউন্ট দিয়ে সাইন ইন করেন। এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Semrush",
+      "description": "Semrush में SEO और मार्केटिंग: डोमेन, कीवर्ड, प्रतिस्पर्धी, बैकलिंक, ट्रैफ़िक और साइट ऑडिट। Semrush का पेड सब्सक्रिप्शन चाहिए, और हर रिपोर्ट पर API यूनिट ख़र्च होती हैं। आप अपने Semrush अकाउंट से साइन इन करते हैं। एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Semrush",
+      "description": "SEO dan pemasaran di Semrush: domain, kata kunci, pesaing, backlink, trafik, dan audit situs. Perlu langganan Semrush berbayar, dan setiap laporan memakai unit API. Anda masuk dengan akun Semrush Anda. Agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Semrush",
+      "description": "SEO at marketing sa Semrush: mga domain, keyword, kakumpitensya, backlink, traffic at site audit. Kailangan ng bayad na Semrush subscription, at bawat report ay gumagamit ng API units. Magsa-sign in ka gamit ang iyong Semrush account. Pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Semrush",
+      "description": "Semrush میں SEO اور مارکیٹنگ: ڈومینز، کی ورڈز، حریف، بیک لنکس، ٹریفک اور سائٹ آڈٹ۔ Semrush کی پیڈ سبسکرپشن چاہیے، اور ہر رپورٹ پر API یونٹس خرچ ہوتے ہیں۔ آپ اپنے Semrush اکاؤنٹ سے سائن ان کرتے ہیں۔ ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Semrush",
+      "description": "SEO và marketing trong Semrush: tên miền, từ khóa, đối thủ, backlink, lưu lượng truy cập và kiểm tra trang web. Cần gói đăng ký Semrush trả phí, và mỗi báo cáo đều tốn đơn vị API. Bạn đăng nhập bằng tài khoản Semrush của mình. Agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "semrush",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://mcp.semrush.com/v2/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "domain_overview",
+        "organic_research",
+        "keyword_research",
+        "competitors_research",
+        "backlinks_research",
+        "audience_research",
+        "traffic_overview",
+        "paid_search_research",
+        "shopping_research",
+        "position_tracking",
+        "site_audit",
+        "projects",
+        "get_report_schema"
+      ]
+    },
+    "paid": [
+      "execute_report"
+    ],
+    "outside": true,
+    "note": "Сначала найди нужный отчёт и его поля через get_report_schema, потом запускай execute_report с узкими условиями: база, число строк, фильтры. Так тратится меньше единиц API.",
+    "locales": {
+      "en": {
+        "note": "First find the report you need and its fields with get_report_schema, then run execute_report with narrow terms: database, row limit, filters. That uses fewer API units."
+      },
+      "de": {
+        "note": "Finde zuerst den passenden Bericht und seine Felder mit get_report_schema und starte dann execute_report mit engen Vorgaben: Datenbank, Zeilenlimit, Filter. So werden weniger API-Units verbraucht."
+      },
+      "es": {
+        "note": "Primero encuentra el informe que necesitas y sus campos con get_report_schema, y luego ejecuta execute_report con condiciones acotadas: base de datos, límite de filas, filtros. Así se consumen menos unidades de API."
+      },
+      "fr": {
+        "note": "Trouve d’abord le rapport voulu et ses champs avec get_report_schema, puis lance execute_report avec des critères précis : base de données, nombre de lignes maximum, filtres. Cela consomme moins d’unités API."
+      },
+      "pt": {
+        "note": "Primeiro encontre o relatório de que precisa e os campos dele com get_report_schema, depois rode execute_report com condições restritas: banco de dados, limite de linhas, filtros. Assim se gastam menos unidades de API."
+      },
+      "uk": {
+        "note": "Спершу знайди потрібний звіт і його поля через get_report_schema, потім запускай execute_report із вузькими умовами: база, ліміт рядків, фільтри. Так витрачається менше одиниць API."
+      },
+      "tr": {
+        "note": "Önce get_report_schema ile ihtiyacın olan raporu ve alanlarını bul, sonra execute_report aracını dar koşullarla çalıştır: veritabanı, satır sınırı, filtreler. Böylece daha az API birimi harcanır."
+      },
+      "bn": {
+        "note": "আগে get_report_schema দিয়ে দরকারি রিপোর্ট আর তার ফিল্ডগুলো খুঁজে বের করো, তারপর সীমিত শর্তে execute_report চালাও: ডেটাবেস, সারির সীমা, ফিল্টার। এতে কম API ইউনিট খরচ হয়।"
+      },
+      "hi": {
+        "note": "पहले get_report_schema से ज़रूरी रिपोर्ट और उसके फ़ील्ड ढूँढो, फिर execute_report को सीमित शर्तों के साथ चलाओ: डेटाबेस, पंक्तियों की सीमा, फ़िल्टर। इससे कम API यूनिट ख़र्च होती हैं।"
+      },
+      "id": {
+        "note": "Pertama, cari laporan yang dibutuhkan beserta kolomnya dengan get_report_schema, lalu jalankan execute_report dengan syarat yang sempit: database, batas baris, filter. Cara ini memakai lebih sedikit unit API."
+      },
+      "tl": {
+        "note": "Hanapin muna ang kailangang report at ang mga field nito gamit ang get_report_schema, saka patakbuhin ang execute_report na may makitid na saklaw: database, limit ng row, mga filter. Mas kaunting API units ang nagagamit sa ganitong paraan."
+      },
+      "ur": {
+        "note": "پہلے get_report_schema سے مطلوبہ رپورٹ اور اس کے فیلڈز ڈھونڈو، پھر execute_report کو محدود شرائط کے ساتھ چلاؤ: ڈیٹابیس، قطاروں کی حد، فلٹرز۔ اس طرح کم API یونٹس خرچ ہوتے ہیں۔"
+      },
+      "vi": {
+        "note": "Trước hết hãy tìm báo cáo cần dùng và các trường của nó bằng get_report_schema, sau đó chạy execute_report với điều kiện hẹp: cơ sở dữ liệu, giới hạn số dòng, bộ lọc. Như vậy sẽ tốn ít đơn vị API hơn."
+      }
+    },
+    "icon": {
+      "path": "M20.698 11.911c0 .444-.226.516-.79.516-.596 0-.706-.1-.77-.554-.118-1.152-.896-2.13-2.201-2.24-.418-.034-.518-.19-.518-.706 0-.48.074-.708.446-.708 2.265.01 3.833 1.832 3.833 3.69v.002zm3.3 0c0-3.456-2.338-7.11-7.74-7.11H5.52c-.218 0-.354.11-.354.31 0 .109.082.209.156.26.388.31.97.654 1.73 1.036.743.372 1.323.616 1.903.852.246.1.336.208.336.344 0 .19-.136.308-.4.308H.372c-.254 0-.372.164-.372.326 0 .136.044.254.162.372.69.726 1.796 1.596 3.4 2.604 1.466.91 2.98 1.74 4.533 2.492.236.11.308.236.308.372-.008.154-.126.28-.4.28H4.1c-.216 0-.344.12-.344.3 0 .1.08.226.19.326.888.808 2.311 1.688 4.207 2.494 2.53 1.08 5.094 1.721 7.98 1.721 5.465 0 7.867-4.087 7.867-7.289l-.002.002zm-7.133 5.104c-2.794 0-5.132-2.276-5.132-5.114 0-2.794 2.33-5.04 5.132-5.04 2.863 0 5.111 2.24 5.111 5.04a5.086 5.086 0 0 1-5.111 5.114z",
+      "dark": "#FF642D",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-bb25a3a9965d",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Render",
+  "description": "Сервисы Render: выкладки, журналы, метрики, базы Postgres и хранилища ключей. Нужен ключ Render API из настроек аккаунта, безопаснее ключ только на чтение. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Render",
+      "description": "Render services: deploys, logs, metrics, Postgres databases and key value stores. Needs a Render API key from your account settings, and a read-only key is safer. At first the agent can only read."
+    },
+    "de": {
+      "title": "Render",
+      "description": "Render-Dienste: Deployments, Logs, Metriken, Postgres-Datenbanken und Key-Value-Speicher. Benötigt einen Render-API-Schlüssel aus Ihren Kontoeinstellungen, und ein Schlüssel nur zum Lesen ist sicherer. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Render",
+      "description": "Servicios de Render: despliegues, registros, métricas, bases de datos Postgres y almacenes clave-valor. Necesita una clave de API de Render de la configuración de tu cuenta, y una clave de solo lectura es más segura. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Render",
+      "description": "Services Render : déploiements, journaux, métriques, bases de données Postgres et stockages clé-valeur. Nécessite une clé API Render prise dans les paramètres de votre compte, et une clé en lecture seule est plus sûre. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Render",
+      "description": "Serviços do Render: deploys, logs, métricas, bancos de dados Postgres e armazenamentos de chave-valor. Precisa de uma chave de API do Render das configurações da sua conta, e uma chave só de leitura é mais segura. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Render",
+      "description": "Сервіси Render: розгортання, журнали, метрики, бази даних Postgres і сховища ключ-значення. Потрібен API-ключ Render з налаштувань акаунта, а ключ лише для читання безпечніший. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Render",
+      "description": "Render hizmetleri: dağıtımlar, günlükler, metrikler, Postgres veritabanları ve anahtar-değer depoları. Hesap ayarlarınızdan alınan bir Render API anahtarı gerekir, salt okunur bir anahtar daha güvenlidir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Render",
+      "description": "Render-এর সার্ভিস: ডিপ্লয়, লগ, মেট্রিক্স, Postgres ডেটাবেস ও কী-ভ্যালু স্টোর। আপনার অ্যাকাউন্ট সেটিংস থেকে Render API কী লাগবে, আর শুধু পড়ার কী বেশি নিরাপদ। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Render",
+      "description": "Render की सेवाएँ: डिप्लॉय, लॉग, मेट्रिक्स, Postgres डेटाबेस और की-वैल्यू स्टोर। आपकी अकाउंट सेटिंग्स से Render API कुंजी चाहिए, और सिर्फ़ पढ़ने वाली कुंजी ज़्यादा सुरक्षित है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Render",
+      "description": "Layanan Render: deployment, log, metrik, database Postgres, dan key value store. Perlu kunci Render API dari pengaturan akun Anda, dan kunci yang hanya untuk membaca lebih aman. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Render",
+      "description": "Mga serbisyo sa Render: mga deployment, log, metric, Postgres database at key value store. Kailangan ng Render API key mula sa iyong account settings, at mas ligtas ang read-only na key. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Render",
+      "description": "Render کی سروسز: ڈیپلائز، لاگز، میٹرکس، Postgres ڈیٹابیس اور کی ویلیو اسٹورز۔ آپ کی اکاؤنٹ سیٹنگز سے Render API کلید چاہیے، اور صرف پڑھنے والی کلید زیادہ محفوظ ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Render",
+      "description": "Dịch vụ Render: bản triển khai, nhật ký, số liệu, cơ sở dữ liệu Postgres và kho key-value. Cần một khóa Render API từ phần cài đặt tài khoản của bạn, và khóa chỉ đọc thì an toàn hơn. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "render",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.render.com/mcp",
+    "auth": "token",
+    "fields": [
+      {
+        "name": "token",
+        "title": "Ключ Render API",
+        "secret": true,
+        "placeholder": "rnd_…",
+        "url": "https://dashboard.render.com/u/settings?add-api-key"
+      }
+    ],
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "list_workspaces",
+        "get_selected_workspace",
+        "list_projects",
+        "list_services",
+        "get_service",
+        "list_deploys",
+        "get_deploy",
+        "list_events",
+        "list_logs",
+        "list_log_label_values",
+        "get_metrics",
+        "query_render_postgres",
+        "list_postgres_instances",
+        "get_postgres",
+        "list_key_value",
+        "get_key_value",
+        "list_blueprints",
+        "get_blueprint",
+        "plan_blueprint",
+        "list_workflows",
+        "get_workflow",
+        "list_workflow_runs",
+        "get_workflow_run",
+        "get_workflow_run_results",
+        "list_flows",
+        "get_flow",
+        "list_flow_runs",
+        "get_flow_run",
+        "get_flow_run_results"
+      ]
+    },
+    "paid": [
+      "create_web_service",
+      "create_cron_job",
+      "create_postgres",
+      "create_key_value",
+      "approve_blueprint"
+    ],
+    "outside": true,
+    "note": "Сначала узнай рабочее пространство через list_workspaces и передавай его workspaceId в каждом вызове. Смена переменных окружения сразу запускает выкладку.",
+    "locales": {
+      "en": {
+        "note": "First find the workspace with list_workspaces and pass its workspaceId in every call. Changing environment variables starts a deploy at once.",
+        "fields": {
+          "token": "Render API key"
+        }
+      },
+      "de": {
+        "note": "Finde zuerst den Workspace mit list_workspaces und gib seine workspaceId bei jedem Aufruf mit. Eine Änderung von Umgebungsvariablen startet sofort ein Deployment.",
+        "fields": {
+          "token": "Render-API-Schlüssel"
+        }
+      },
+      "es": {
+        "note": "Primero encuentra el espacio de trabajo con list_workspaces y pasa su workspaceId en cada llamada. Cambiar las variables de entorno lanza un despliegue al instante.",
+        "fields": {
+          "token": "Clave de Render API"
+        }
+      },
+      "fr": {
+        "note": "Trouve d’abord l’espace de travail avec list_workspaces et passe son workspaceId à chaque appel. Modifier des variables d’environnement lance tout de suite un déploiement.",
+        "fields": {
+          "token": "Clé Render API"
+        }
+      },
+      "pt": {
+        "note": "Primeiro encontre o workspace com list_workspaces e passe o workspaceId dele em toda chamada. Alterar variáveis de ambiente inicia um deploy na hora.",
+        "fields": {
+          "token": "Chave da Render API"
+        }
+      },
+      "uk": {
+        "note": "Спершу знайди робочий простір через list_workspaces і передавай його workspaceId у кожному виклику. Зміна змінних середовища одразу запускає розгортання.",
+        "fields": {
+          "token": "API-ключ Render"
+        }
+      },
+      "tr": {
+        "note": "Önce list_workspaces ile çalışma alanını bul ve her çağrıda onun workspaceId değerini gönder. Ortam değişkenlerini değiştirmek hemen bir dağıtım başlatır.",
+        "fields": {
+          "token": "Render API anahtarı"
+        }
+      },
+      "bn": {
+        "note": "আগে list_workspaces দিয়ে ওয়ার্কস্পেস খুঁজে বের করো এবং প্রতিটি কলে তার workspaceId দাও। এনভায়রনমেন্ট ভেরিয়েবল বদলালে সঙ্গে সঙ্গে ডিপ্লয় শুরু হয়।",
+        "fields": {
+          "token": "Render API কী"
+        }
+      },
+      "hi": {
+        "note": "पहले list_workspaces से वर्कस्पेस ढूँढो और हर कॉल में उसका workspaceId दो। एनवायरनमेंट वेरिएबल बदलने से तुरंत डिप्लॉय शुरू हो जाता है।",
+        "fields": {
+          "token": "Render API कुंजी"
+        }
+      },
+      "id": {
+        "note": "Pertama, cari workspace dengan list_workspaces, lalu sertakan workspaceId dari workspace itu di setiap panggilan. Mengubah variabel lingkungan langsung memulai deployment.",
+        "fields": {
+          "token": "Kunci Render API"
+        }
+      },
+      "tl": {
+        "note": "Hanapin muna ang workspace gamit ang list_workspaces at ipasa ang workspaceId nito sa bawat tawag. Agad na nagsisimula ng deploy ang pagbabago ng mga environment variable.",
+        "fields": {
+          "token": "Render API key"
+        }
+      },
+      "ur": {
+        "note": "پہلے list_workspaces سے ورک اسپیس ڈھونڈو اور ہر کال میں اس کا workspaceId دو۔ انوائرنمنٹ ویری ایبلز بدلنے سے فوراً ڈیپلائے شروع ہو جاتا ہے۔",
+        "fields": {
+          "token": "Render API کلید"
+        }
+      },
+      "vi": {
+        "note": "Trước hết hãy tìm không gian làm việc bằng list_workspaces và truyền workspaceId của nó trong mọi lần gọi. Thay đổi biến môi trường sẽ bắt đầu triển khai ngay lập tức.",
+        "fields": {
+          "token": "Khóa Render API"
+        }
+      }
+    },
+    "icon": {
+      "path": "M18.263.007c-3.121-.147-5.744 2.109-6.192 5.082-.018.138-.045.272-.067.405-.696 3.703-3.936 6.507-7.827 6.507-1.388 0-2.691-.356-3.825-.979a.2024.2024 0 0 0-.302.178V24H12v-8.999c0-1.656 1.338-3 2.987-3h2.988c3.382 0 6.103-2.817 5.97-6.244-.12-3.084-2.61-5.603-5.682-5.75",
+      "light": "#000000",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

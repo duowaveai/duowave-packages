@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-e833f7c1b3fc",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Lucid",
+  "description": "Схемы и доски Lucidchart и Lucidspark: найти документ, прочитать его, нарисовать схему по описанию. Вход вашим аккаунтом Lucid. На тарифах Team и Enterprise его сначала включает администратор. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Lucid",
+      "description": "Lucidchart and Lucidspark diagrams and boards: find a document, read it, draw a diagram from a description. You sign in with your Lucid account. On Team and Enterprise plans an admin turns it on first. At first the agent can only read."
+    },
+    "de": {
+      "title": "Lucid",
+      "description": "Diagramme und Boards in Lucidchart und Lucidspark: ein Dokument finden, lesen, ein Diagramm nach einer Beschreibung zeichnen. Sie melden sich mit Ihrem Lucid-Konto an. In den Tarifen Team und Enterprise schaltet zuerst ein Administrator den Zugang frei. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Lucid",
+      "description": "Diagramas y tableros de Lucidchart y Lucidspark: encontrar un documento, leerlo, dibujar un diagrama a partir de una descripción. Inicias sesión con tu cuenta de Lucid. En los planes Team y Enterprise, primero lo activa un administrador. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Lucid",
+      "description": "Diagrammes et tableaux Lucidchart et Lucidspark : trouver un document, le lire, dessiner un diagramme à partir d’une description. Vous vous connectez avec votre compte Lucid. Avec les forfaits Team et Enterprise, un administrateur active d’abord cet accès. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Lucid",
+      "description": "Diagramas e quadros do Lucidchart e do Lucidspark: encontrar um documento, ler, desenhar um diagrama a partir de uma descrição. Você entra com sua conta da Lucid. Nos planos Team e Enterprise, um administrador ativa isso primeiro. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Lucid",
+      "description": "Схеми й дошки Lucidchart і Lucidspark: знайти документ, прочитати його, намалювати схему за описом. Ви входите через свій акаунт Lucid. На тарифах Team і Enterprise підключення спочатку вмикає адміністратор. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Lucid",
+      "description": "Lucidchart ve Lucidspark diyagramları ve panoları: bir belgeyi bulma, okuma, açıklamaya göre diyagram çizme. Lucid hesabınızla giriş yaparsınız. Team ve Enterprise planlarında bunu önce bir yönetici açar. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Lucid",
+      "description": "Lucidchart ও Lucidspark-এর ডায়াগ্রাম ও বোর্ড: ডকুমেন্ট খুঁজে বের করা, সেটা পড়া, বর্ণনা থেকে ডায়াগ্রাম আঁকা। আপনি নিজের Lucid অ্যাকাউন্ট দিয়ে সাইন ইন করেন। Team ও Enterprise প্ল্যানে প্রথমে অ্যাডমিন এটা চালু করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Lucid",
+      "description": "Lucidchart और Lucidspark के डायग्राम और बोर्ड: डॉक्यूमेंट ढूँढना, उसे पढ़ना, विवरण से डायग्राम बनाना। आप अपने Lucid अकाउंट से साइन इन करते हैं। Team और Enterprise प्लान पर पहले एडमिन इसे चालू करता है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Lucid",
+      "description": "Diagram dan papan Lucidchart serta Lucidspark: mencari dokumen, membacanya, menggambar diagram dari deskripsi. Anda masuk dengan akun Lucid Anda. Di paket Team dan Enterprise, admin perlu mengaktifkannya dulu. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Lucid",
+      "description": "Mga diagram at board sa Lucidchart at Lucidspark: hanapin ang isang dokumento, basahin ito, gumuhit ng diagram mula sa paglalarawan. Magsa-sign in ka gamit ang iyong Lucid account. Sa Team at Enterprise plan, kailangan muna itong i-on ng admin. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Lucid",
+      "description": "Lucidchart اور Lucidspark کے ڈایاگرامز اور بورڈز: دستاویز ڈھونڈنا، اسے پڑھنا، تفصیل کے مطابق ڈایاگرام بنانا۔ آپ اپنے Lucid اکاؤنٹ سے سائن ان کرتے ہیں۔ Team اور Enterprise پلانز پر پہلے ایڈمن اسے آن کرتا ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Lucid",
+      "description": "Sơ đồ và bảng trong Lucidchart và Lucidspark: tìm tài liệu, đọc nó, vẽ sơ đồ theo mô tả. Bạn đăng nhập bằng tài khoản Lucid của mình. Với gói Team và Enterprise, quản trị viên cần bật tính năng này trước. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "lucid",
+    "category": "design",
+    "transport": "http",
+    "url": "https://mcp.lucid.app/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": true,
+    "icon": {
+      "path": "M12 0 3.694 4.8V24L12 19.2Zm0 19.2v4.502h8.305V14.4Z",
+      "light": "#282C33",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

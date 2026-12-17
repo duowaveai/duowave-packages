@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-6199fb51b88c",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Intercom",
+  "description": "Разговоры с клиентами, контакты, компании и статьи справки в Intercom. Вход вашим аккаунтом Intercom. Эта карточка для пространств в США, для Европы есть «Intercom (Европа)». Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Intercom",
+      "description": "Customer conversations, contacts, companies and help articles in Intercom. You sign in with your Intercom account. This card is for workspaces in the US, for Europe there is Intercom (Europe). At first the agent can only read."
+    },
+    "de": {
+      "title": "Intercom",
+      "description": "Konversationen mit Kunden, Kontakte, Unternehmen und Hilfeartikel in Intercom. Sie melden sich mit Ihrem Intercom-Konto an. Diese Karte ist für Workspaces in den USA, für Europa gibt es Intercom (Europa). Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Intercom",
+      "description": "Conversaciones con clientes, contactos, empresas y artículos de ayuda en Intercom. Inicias sesión con tu cuenta de Intercom. Esta tarjeta es para espacios de trabajo en Estados Unidos, para Europa está Intercom (Europa). Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Intercom",
+      "description": "Conversations avec les clients, contacts, entreprises et articles d’aide dans Intercom. Vous vous connectez avec votre compte Intercom. Cette carte est pour les espaces de travail aux États-Unis. Pour l’Europe, il y a Intercom (Europe). Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Intercom",
+      "description": "Conversas com clientes, contatos, empresas e artigos de ajuda no Intercom. Você entra com sua conta do Intercom. Este cartão é para workspaces nos Estados Unidos, para a Europa existe o Intercom (Europa). No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Intercom",
+      "description": "Розмови з клієнтами, контакти, компанії й довідкові статті в Intercom. Ви входите через свій акаунт Intercom. Ця картка для робочих просторів у США, а для Європи є Intercom (Європа). Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Intercom",
+      "description": "Intercom'daki müşteri konuşmaları, kişiler, şirketler ve yardım makaleleri. Intercom hesabınızla giriş yaparsınız. Bu kart ABD'deki çalışma alanları içindir, Avrupa için Intercom (Avrupa) kartı var. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Intercom",
+      "description": "Intercom-এর গ্রাহকদের সঙ্গে কথোপকথন, কন্টাক্ট, কোম্পানি ও সহায়তা আর্টিকেল। আপনি নিজের Intercom অ্যাকাউন্ট দিয়ে সাইন ইন করেন। এই কার্ড আমেরিকার ওয়ার্কস্পেসের জন্য, ইউরোপের জন্য আছে Intercom (ইউরোপ)। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Intercom",
+      "description": "Intercom में ग्राहकों से बातचीत, कॉन्टैक्ट, कंपनियाँ और हेल्प आर्टिकल। आप अपने Intercom अकाउंट से साइन इन करते हैं। यह कार्ड अमेरिका के वर्कस्पेस के लिए है, यूरोप के लिए Intercom (यूरोप) है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Intercom",
+      "description": "Percakapan dengan pelanggan, kontak, perusahaan, dan artikel bantuan di Intercom. Anda masuk dengan akun Intercom Anda. Kartu ini untuk workspace di AS, untuk Eropa ada Intercom (Eropa). Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Intercom",
+      "description": "Mga pag-uusap sa mga customer, contact, kumpanya at help article sa Intercom. Magsa-sign in ka gamit ang iyong Intercom account. Para sa mga workspace sa US ang card na ito, at para sa Europa, may Intercom (Europa). Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Intercom",
+      "description": "Intercom میں کسٹمرز سے گفتگو، کانٹیکٹس، کمپنیاں اور ہیلپ آرٹیکلز۔ آپ اپنے Intercom اکاؤنٹ سے سائن ان کرتے ہیں۔ یہ کارڈ امریکہ کے ورک اسپیسز کے لیے ہے، یورپ کے لیے Intercom (یورپ) ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Intercom",
+      "description": "Cuộc trò chuyện với khách hàng, liên hệ, công ty và bài viết trợ giúp trong Intercom. Bạn đăng nhập bằng tài khoản Intercom của mình. Thẻ này dành cho không gian làm việc ở Mỹ, còn với châu Âu đã có Intercom (Châu Âu). Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "intercom",
+    "category": "chat",
+    "transport": "http",
+    "url": "https://mcp.intercom.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "search",
+        "fetch",
+        "search_conversations",
+        "get_conversation",
+        "search_contacts",
+        "get_contact",
+        "list_companies",
+        "get_company",
+        "list_articles",
+        "search_articles",
+        "get_article",
+        "list_audiences",
+        "list_admins",
+        "list_teams"
+      ]
+    },
+    "paid": [
+      "send_operator_message"
+    ],
+    "outside": true,
+    "note": "Ответить клиенту отсюда нельзя. Можно оставить внутреннюю заметку, закрыть, отложить или назначить разговор, написать черновик статьи. Всё это пишется от имени человека, который подключил Intercom.",
+    "locales": {
+      "en": {
+        "note": "You cannot reply to a customer from here. You can leave an internal note, close, snooze or assign a conversation, and draft an article. All of it is written in the name of the person who connected Intercom."
+      },
+      "de": {
+        "note": "Von hier aus kannst du einem Kunden nicht antworten. Du kannst eine interne Notiz hinterlassen, eine Konversation schließen, zurückstellen oder zuweisen und einen Artikel entwerfen. All das wird im Namen der Person geschrieben, die Intercom verbunden hat."
+      },
+      "es": {
+        "note": "Desde aquí no puedes responder a un cliente. Puedes dejar una nota interna, cerrar, posponer o asignar una conversación y escribir el borrador de un artículo. Todo se escribe en nombre de la persona que conectó Intercom."
+      },
+      "fr": {
+        "note": "Tu ne peux pas répondre à un client d’ici. Tu peux laisser une note interne, fermer, reporter ou attribuer une conversation, et rédiger le brouillon d’un article. Tout cela est écrit au nom de la personne qui a connecté Intercom."
+      },
+      "pt": {
+        "note": "Daqui não dá para responder a um cliente. Você pode deixar uma nota interna, fechar, adiar ou atribuir uma conversa e escrever o rascunho de um artigo. Tudo isso é escrito em nome da pessoa que conectou o Intercom."
+      },
+      "uk": {
+        "note": "Відповісти клієнту звідси не можна. Можна залишити внутрішню нотатку, закрити, відкласти чи призначити розмову, а також написати чернетку статті. Усе це пишеться від імені людини, яка підключила Intercom."
+      },
+      "tr": {
+        "note": "Buradan müşteriye yanıt veremezsin. Dahili not bırakabilir, bir konuşmayı kapatabilir, erteleyebilir ya da birine atayabilir ve makale taslağı yazabilirsin. Bunların hepsi Intercom'u bağlayan kişinin adına yazılır."
+      },
+      "bn": {
+        "note": "এখান থেকে গ্রাহককে উত্তর দেওয়া যায় না। তুমি অভ্যন্তরীণ নোট রাখতে, কথোপকথন বন্ধ করতে, পিছিয়ে রাখতে বা কারও দায়িত্বে দিতে পারো, আর আর্টিকেলের খসড়া লিখতে পারো। এসবই লেখা হয় সেই মানুষের নামে, যিনি Intercom যুক্ত করেছেন।"
+      },
+      "hi": {
+        "note": "यहाँ से ग्राहक को जवाब नहीं दिया जा सकता। तुम अंदरूनी नोट छोड़ सकते हो, बातचीत बंद कर सकते हो, उसे कुछ देर के लिए टाल सकते हो या किसी को सौंप सकते हो, और आर्टिकल का ड्राफ़्ट लिख सकते हो। यह सब उस व्यक्ति के नाम से लिखा जाता है जिसने Intercom जोड़ा है।"
+      },
+      "id": {
+        "note": "Dari sini kamu tidak bisa membalas pelanggan. Kamu bisa meninggalkan catatan internal, menutup, menunda, atau menugaskan percakapan, dan membuat draf artikel. Semua itu ditulis atas nama orang yang menghubungkan Intercom."
+      },
+      "tl": {
+        "note": "Hindi ka makakasagot sa customer mula rito. Puwede kang mag-iwan ng internal note, magsara, mag-snooze o mag-assign ng usapan, at gumawa ng draft ng article. Lahat ng ito ay isinusulat sa pangalan ng taong nagkonekta ng Intercom."
+      },
+      "ur": {
+        "note": "یہاں سے کسٹمر کو جواب نہیں دیا جا سکتا۔ تم اندرونی نوٹ چھوڑ سکتے ہو، گفتگو بند کر سکتے ہو، اسے کچھ دیر کے لیے ٹال سکتے ہو یا کسی کو سونپ سکتے ہو، اور آرٹیکل کا ڈرافٹ لکھ سکتے ہو۔ یہ سب اس شخص کے نام سے لکھا جاتا ہے جس نے Intercom جوڑا ہے۔"
+      },
+      "vi": {
+        "note": "Từ đây không thể trả lời khách hàng. Bạn có thể để lại ghi chú nội bộ, đóng, tạm hoãn hoặc giao một cuộc trò chuyện cho người khác, và soạn nháp một bài viết. Tất cả đều được ghi dưới tên của người đã kết nối Intercom."
+      }
+    },
+    "icon": {
+      "path": "M21 0H3C1.343 0 0 1.343 0 3v18c0 1.658 1.343 3 3 3h18c1.658 0 3-1.342 3-3V3c0-1.657-1.342-3-3-3zm-5.801 4.399c0-.44.36-.8.802-.8.44 0 .8.36.8.8v10.688c0 .442-.36.801-.8.801-.443 0-.802-.359-.802-.801V4.399zM11.2 3.994c0-.44.357-.799.8-.799s.8.359.8.799v11.602c0 .44-.357.8-.8.8s-.8-.36-.8-.8V3.994zm-4 .405c0-.44.359-.8.799-.8.443 0 .802.36.802.8v10.688c0 .442-.36.801-.802.801-.44 0-.799-.359-.799-.801V4.399zM3.199 6c0-.442.36-.8.802-.8.44 0 .799.358.799.8v7.195c0 .441-.359.8-.799.8-.443 0-.802-.36-.802-.8V6zM20.52 18.202c-.123.105-3.086 2.593-8.52 2.593-5.433 0-8.397-2.486-8.521-2.593-.335-.288-.375-.792-.086-1.128.285-.334.79-.375 1.125-.09.047.041 2.693 2.211 7.481 2.211 4.848 0 7.456-2.186 7.479-2.207.334-.289.839-.25 1.128.086.289.336.25.84-.086 1.128zm.281-5.007c0 .441-.36.8-.801.8-.441 0-.801-.36-.801-.8V6c0-.442.361-.8.801-.8.441 0 .801.357.801.8v7.195z",
+      "dark": "#6AFDEF",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-eb256c9ec52c",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "DocuSign",
+  "description": "Конверты, шаблоны и договоры в DocuSign: найти, прочитать, напомнить подписать. Для входа нужен свой ключ интеграции DocuSign, переведённый в рабочий режим и одобренный для MCP, шаги покажет страница подключения. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "DocuSign",
+      "description": "Envelopes, templates and agreements in DocuSign: find, read, remind someone to sign. To sign in you need your own DocuSign integration key, taken live and approved for MCP, and the connection page shows the steps. At first the agent can only read."
+    },
+    "de": {
+      "title": "DocuSign",
+      "description": "Umschläge, Vorlagen und Verträge in DocuSign: finden, lesen, jemanden ans Unterschreiben erinnern. Zum Anmelden brauchen Sie einen eigenen DocuSign-Integrationsschlüssel, der live geschaltet und für MCP freigegeben ist, und die Verbindungsseite zeigt die Schritte. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "DocuSign",
+      "description": "Sobres, plantillas y contratos en DocuSign: encontrar, leer, recordar a alguien que firme. Para iniciar sesión necesitas tu propia clave de integración de DocuSign, pasada a producción y aprobada para MCP, y la página de conexión muestra los pasos. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "DocuSign",
+      "description": "Enveloppes, modèles et contrats dans DocuSign : trouver, lire, rappeler à quelqu’un de signer. Pour vous connecter, il vous faut votre propre clé d’intégration DocuSign, passée en production et approuvée pour MCP, et la page de connexion montre les étapes. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "DocuSign",
+      "description": "Envelopes, modelos e contratos no DocuSign: encontrar, ler, lembrar alguém de assinar. Para entrar, você precisa de uma chave de integração própria do DocuSign, colocada em produção e aprovada para MCP, e a página de conexão mostra os passos. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "DocuSign",
+      "description": "Конверти, шаблони й угоди в DocuSign: знайти, прочитати, нагадати комусь підписати. Щоб увійти, потрібен власний ключ інтеграції DocuSign, переведений у робочий режим і схвалений для MCP, а кроки покаже сторінка підключення. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "DocuSign",
+      "description": "DocuSign'daki zarflar, şablonlar ve sözleşmeler: bulma, okuma, birine imzalamasını hatırlatma. Giriş yapmak için canlıya alınmış ve MCP için onaylanmış kendi DocuSign entegrasyon anahtarınız gerekir. Adımlar bağlantı sayfasında gösterilir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "DocuSign",
+      "description": "DocuSign-এর এনভেলপ, টেমপ্লেট ও চুক্তি: খুঁজে বের করা, পড়া, কাউকে সই করার কথা মনে করিয়ে দেওয়া। সাইন ইন করতে আপনার নিজের একটি DocuSign ইন্টিগ্রেশন কী লাগবে, যেটা লাইভ করা এবং MCP-র জন্য অনুমোদিত, আর সংযোগের পাতায় ধাপগুলো দেখানো আছে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "DocuSign",
+      "description": "DocuSign में एनवेलप, टेम्पलेट और एग्रीमेंट: ढूँढना, पढ़ना, किसी को साइन करने की याद दिलाना। साइन इन के लिए आपकी अपनी DocuSign इंटीग्रेशन कुंजी चाहिए, जो लाइव की गई हो और MCP के लिए मंज़ूर हो, और कनेक्शन पेज पर सारे कदम दिए गए हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "DocuSign",
+      "description": "Amplop, templat, dan perjanjian di DocuSign: mencari, membaca, mengingatkan seseorang untuk menandatangani. Untuk masuk, Anda perlu kunci integrasi DocuSign sendiri yang sudah dijadikan live dan disetujui untuk MCP, dan langkah-langkahnya ada di halaman koneksi. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "DocuSign",
+      "description": "Mga envelope, template at kasunduan sa DocuSign: hanapin, basahin, paalalahanan ang isang tao na pumirma. Para makapag-sign in, kailangan mo ng sarili mong DocuSign integration key na naka-live na at aprubado para sa MCP, at nasa pahina ng koneksyon ang mga hakbang. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "DocuSign",
+      "description": "DocuSign میں لفافے، ٹیمپلیٹس اور معاہدے: ڈھونڈنا، پڑھنا، کسی کو دستخط کرنے کی یاد دہانی کرانا۔ سائن ان کے لیے آپ کی اپنی DocuSign انٹیگریشن کلید چاہیے، جو لائیو کی گئی ہو اور MCP کے لیے منظور شدہ ہو، اور کنکشن کے صفحے پر سارے مراحل دکھائے گئے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "DocuSign",
+      "description": "Phong bì, mẫu và thỏa thuận trong DocuSign: tìm, đọc, nhắc ai đó ký. Để đăng nhập, bạn cần khóa tích hợp DocuSign của riêng mình, đã chuyển sang chế độ chạy thật và được duyệt cho MCP, và trang kết nối có hướng dẫn từng bước. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "docusign",
+    "category": "files",
+    "transport": "http",
+    "url": "https://mcp.docusign.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "getAllAgreements",
+        "getAgreementDetails",
+        "getClmWorkflowDefinitions",
+        "listClmWorkflowInstances",
+        "getClmWorkflowInstance",
+        "getClmWorkflowActivities",
+        "getClmWorkflowActivityDetails",
+        "getAllClmTasks",
+        "getClmTaskDetails",
+        "resolveEnvelopeSendMethod",
+        "getAccount",
+        "getEnvelope",
+        "getEnvelopes",
+        "getTemplates",
+        "getUser",
+        "getUserInfo",
+        "getUsers",
+        "listRecipients",
+        "getWorkflowInstance",
+        "getWorkflowInstancesList",
+        "getWorkflowsList",
+        "getWorkflowTriggerRequirements",
+        "getAgreementsAggregationAnswers",
+        "getAgreementFilterSkill",
+        "getEnvelopeVsAgreementSkill"
+      ]
+    },
+    "paid": [
+      "createEnvelope*"
+    ],
+    "outside": true,
+    "note": "Отправка конверта и напоминание пишут настоящим людям, а конверты тратят лимит тарифа DocuSign. Перед ними спроси человека.",
+    "register": false,
+    "ownKey": {
+      "url": "https://apps-d.docusign.com/admin/apps-and-keys",
+      "steps": [
+        "В аккаунте разработчика DocuSign откройте «Apps and Keys», нажмите «Add App and Integration Key», дайте имя и скопируйте Integration Key.",
+        "В «Authentication» ответьте, что приложение хранит секрет, нажмите «Add Secret Key» и сразу скопируйте ключ: его показывают один раз.",
+        "В «Redirect URIs» нажмите «Add URI», впишите адрес возврата этого хаба, он показан рядом с полями, и нажмите «Save».",
+        "Переведите ключ в рабочий режим через Go-Live. Для этого нужен платный аккаунт DocuSign с правами администратора, проверка занимает до двух дней.",
+        "В рабочем аккаунте снова добавьте секретный ключ и адрес возврата: при Go-Live они не переносятся.",
+        "Попросите администратора DocuSign отправить форму одобрения MCP для этого Integration Key.",
+        "Вставьте Integration Key и секретный ключ в поля рядом."
+      ],
+      "secret": true
+    },
+    "locales": {
+      "en": {
+        "note": "Sending an envelope and a reminder email real people, and envelopes use the DocuSign plan's allowance. Ask the person before them.",
+        "steps": [
+          "In your DocuSign developer account, open Apps and Keys, click Add App and Integration Key, give it a name and copy the Integration Key.",
+          "Under Authentication, answer that the app keeps a secret, click Add Secret Key and copy the key at once: it is shown only once.",
+          "Under Redirect URIs, click Add URI, enter this hub's return address, shown beside the fields, and click Save.",
+          "Take the key live with Go-Live. This needs a paid DocuSign account with admin rights, and the review takes up to two days.",
+          "In the live account, add the secret key and the return address again: Go-Live does not copy them.",
+          "Ask your DocuSign administrator to send the MCP approval form for this Integration Key.",
+          "Paste the Integration Key and the secret key into the fields beside."
+        ]
+      },
+      "de": {
+        "note": "Umschläge und Erinnerungen gehen per E-Mail an echte Menschen, und Umschläge verbrauchen das Kontingent des DocuSign-Tarifs. Frag vorher die Person.",
+        "steps": [
+          "Öffnen Sie in Ihrem DocuSign-Entwicklerkonto Apps and Keys, klicken Sie auf Add App and Integration Key, geben Sie einen Namen ein und kopieren Sie den Integration Key.",
+          "Geben Sie unter Authentication an, dass die App ein Secret speichert, klicken Sie auf Add Secret Key und kopieren Sie den Schlüssel sofort: Er wird nur einmal angezeigt.",
+          "Klicken Sie unter Redirect URIs auf Add URI, tragen Sie die Rückgabeadresse dieses Hubs ein, die neben den Feldern steht, und klicken Sie auf Save.",
+          "Schalten Sie den Schlüssel über Go-Live in den Live-Betrieb. Dafür brauchen Sie ein kostenpflichtiges DocuSign-Konto mit Administratorrechten, und die Prüfung dauert bis zu zwei Tage.",
+          "Fügen Sie im Live-Konto den geheimen Schlüssel und die Rückgabeadresse noch einmal hinzu: Go-Live übernimmt sie nicht.",
+          "Bitten Sie Ihren DocuSign-Administrator, das MCP-Freigabeformular für diesen Integration Key zu senden.",
+          "Fügen Sie den Integration Key und den geheimen Schlüssel in die Felder daneben ein."
+        ]
+      },
+      "es": {
+        "note": "Enviar un sobre y un recordatorio manda correos a personas reales, y los sobres consumen el cupo del plan de DocuSign. Pregunta antes a la persona.",
+        "steps": [
+          "En tu cuenta de desarrollador de DocuSign, abre Apps and Keys, haz clic en Add App and Integration Key, ponle un nombre y copia la Integration Key.",
+          "En Authentication, responde que la app guarda un secreto, haz clic en Add Secret Key y copia la clave enseguida: solo se muestra una vez.",
+          "En Redirect URIs, haz clic en Add URI, escribe la dirección de retorno de este hub, que aparece junto a los campos, y haz clic en Save.",
+          "Pasa la clave a producción con Go-Live. Para eso necesitas una cuenta de pago de DocuSign con permisos de administrador, y la revisión tarda hasta dos días.",
+          "En la cuenta de producción, vuelve a añadir la clave secreta y la dirección de retorno: Go-Live no las copia.",
+          "Pide a tu administrador de DocuSign que envíe el formulario de aprobación de MCP para esta Integration Key.",
+          "Pega la Integration Key y la clave secreta en los campos de al lado."
+        ]
+      },
+      "fr": {
+        "note": "Envoyer une enveloppe et un rappel, c’est écrire par e-mail à de vraies personnes, et les enveloppes consomment le quota du forfait DocuSign. Demande d’abord à la personne.",
+        "steps": [
+          "Dans votre compte développeur DocuSign, ouvrez Apps and Keys, cliquez sur Add App and Integration Key, donnez un nom et copiez l’Integration Key.",
+          "Dans Authentication, répondez que l’application garde un secret, cliquez sur Add Secret Key et copiez la clé tout de suite : elle n’est affichée qu’une fois.",
+          "Dans Redirect URIs, cliquez sur Add URI, saisissez l’adresse de retour de ce hub, affichée à côté des champs, et cliquez sur Save.",
+          "Passez la clé en production avec Go-Live. Il faut pour cela un compte DocuSign payant avec des droits d’administrateur, et la vérification prend jusqu’à deux jours.",
+          "Dans le compte de production, ajoutez à nouveau la clé secrète et l’adresse de retour : Go-Live ne les copie pas.",
+          "Demandez à votre administrateur DocuSign d’envoyer le formulaire d’approbation MCP pour cette Integration Key.",
+          "Collez l’Integration Key et la clé secrète dans les champs à côté."
+        ]
+      },
+      "pt": {
+        "note": "Enviar um envelope e um lembrete manda e-mails para pessoas reais, e os envelopes consomem a cota do plano do DocuSign. Pergunte antes à pessoa.",
+        "steps": [
+          "Na sua conta de desenvolvedor do DocuSign, abra Apps and Keys, clique em Add App and Integration Key, dê um nome e copie a Integration Key.",
+          "Em Authentication, responda que o app guarda um segredo, clique em Add Secret Key e copie a chave na hora: ela aparece uma única vez.",
+          "Em Redirect URIs, clique em Add URI, digite o endereço de retorno deste hub, que aparece ao lado dos campos, e clique em Save.",
+          "Coloque a chave em produção com Go-Live. Para isso, é preciso uma conta paga do DocuSign com direitos de administrador, e a revisão leva até dois dias.",
+          "Na conta de produção, adicione de novo a chave secreta e o endereço de retorno: o Go-Live não copia esses dados.",
+          "Peça ao seu administrador do DocuSign que envie o formulário de aprovação de MCP para esta Integration Key.",
+          "Cole a Integration Key e a chave secreta nos campos ao lado."
+        ]
+      },
+      "uk": {
+        "note": "Коли надсилаєш конверт чи нагадування, справжні люди отримують листи, а конверти витрачають ліміт тарифу DocuSign. Перед цим спитай людину.",
+        "steps": [
+          "У своєму акаунті розробника DocuSign відкрийте Apps and Keys, натисніть Add App and Integration Key, дайте назву й скопіюйте Integration Key.",
+          "У розділі Authentication вкажіть, що застосунок зберігає секрет, натисніть Add Secret Key і одразу скопіюйте ключ: його показують лише один раз.",
+          "У розділі Redirect URIs натисніть Add URI, введіть адресу повернення цього хаба, вона показана біля полів, і натисніть Save.",
+          "Переведіть ключ у робочий режим через Go-Live. Для цього потрібен платний акаунт DocuSign із правами адміністратора, а перевірка триває до двох днів.",
+          "У робочому акаунті знову додайте секретний ключ і адресу повернення: Go-Live їх не переносить.",
+          "Попросіть адміністратора DocuSign надіслати форму схвалення MCP для цього Integration Key.",
+          "Вставте Integration Key і секретний ключ у поля поруч."
+        ]
+      },
+      "tr": {
+        "note": "Zarf ve hatırlatma gönderdiğinde gerçek insanlara e-posta gider, zarflar da DocuSign planının kotasından düşer. Bunlardan önce kişiye sor.",
+        "steps": [
+          "DocuSign geliştirici hesabınızda Apps and Keys sayfasını açın, Add App and Integration Key düğmesine tıklayın, bir ad verin ve Integration Key değerini kopyalayın.",
+          "Authentication bölümünde uygulamanın gizli anahtar sakladığını belirtin, Add Secret Key düğmesine tıklayın ve anahtarı hemen kopyalayın: yalnızca bir kez gösterilir.",
+          "Redirect URIs bölümünde Add URI düğmesine tıklayın, bu hub'ın dönüş adresini girin ve Save düğmesine tıklayın. Adres, alanların yanında gösterilir.",
+          "Go-Live ile anahtarı canlıya alın. Bunun için yönetici yetkileri olan ücretli bir DocuSign hesabı gerekir ve inceleme iki güne kadar sürer.",
+          "Canlı hesapta gizli anahtarı ve dönüş adresini yeniden ekleyin: Go-Live bunları kopyalamaz.",
+          "DocuSign yöneticinizden bu Integration Key için MCP onay formunu göndermesini isteyin.",
+          "Integration Key ve gizli anahtarı yandaki alanlara yapıştırın."
+        ]
+      },
+      "bn": {
+        "note": "এনভেলপ আর রিমাইন্ডার পাঠালে আসল মানুষের কাছে ইমেল যায়, আর এনভেলপে DocuSign প্ল্যানের বরাদ্দ খরচ হয়। এগুলোর আগে মানুষটিকে জিজ্ঞেস করো।",
+        "steps": [
+          "আপনার DocuSign ডেভেলপার অ্যাকাউন্টে Apps and Keys খুলুন, Add App and Integration Key-এ ক্লিক করুন, একটি নাম দিন এবং Integration Key কপি করুন।",
+          "Authentication অংশে উত্তর দিন যে অ্যাপটি সিক্রেট গোপন রাখে, Add Secret Key-এ ক্লিক করুন এবং কী-টি সঙ্গে সঙ্গে কপি করুন: এটা শুধু একবারই দেখানো হয়।",
+          "Redirect URIs অংশে Add URI-এ ক্লিক করুন, এই হাবের ফেরার ঠিকানা লিখুন, যেটা ফিল্ডগুলোর পাশে দেখানো আছে, তারপর Save-এ ক্লিক করুন।",
+          "Go-Live দিয়ে কী-টি লাইভ করুন। এর জন্য অ্যাডমিন অধিকারসহ একটি পেইড DocuSign অ্যাকাউন্ট লাগবে, আর যাচাইয়ে দুই দিন পর্যন্ত লাগে।",
+          "লাইভ অ্যাকাউন্টে সিক্রেট কী আর ফেরার ঠিকানা আবার যোগ করুন: Go-Live এগুলো কপি করে না।",
+          "আপনার DocuSign অ্যাডমিনকে এই Integration Key-এর জন্য MCP অনুমোদনের ফর্ম পাঠাতে বলুন।",
+          "Integration Key আর সিক্রেট কী পাশের ফিল্ডগুলোতে পেস্ট করুন।"
+        ]
+      },
+      "hi": {
+        "note": "एनवेलप और रिमाइंडर भेजने पर असली लोगों को ईमेल जाता है, और एनवेलप DocuSign प्लान की सीमा में से ख़र्च होते हैं। इनसे पहले व्यक्ति से पूछो।",
+        "steps": [
+          "अपने DocuSign डेवलपर अकाउंट में Apps and Keys खोलें, Add App and Integration Key पर क्लिक करें, नाम दें और Integration Key कॉपी करें।",
+          "Authentication में जवाब दें कि ऐप सीक्रेट सुरक्षित रखता है, Add Secret Key पर क्लिक करें और कुंजी तुरंत कॉपी करें: यह सिर्फ़ एक बार दिखाई जाती है।",
+          "Redirect URIs में Add URI पर क्लिक करें, इस हब का वापसी पता डालें, जो फ़ील्ड के पास दिखाया गया है, और Save पर क्लिक करें।",
+          "Go-Live से कुंजी को लाइव करें। इसके लिए एडमिन अधिकारों वाला पेड DocuSign अकाउंट चाहिए, और जाँच में दो दिन तक लगते हैं।",
+          "लाइव अकाउंट में सीक्रेट कुंजी और वापसी पता फिर से जोड़ें: Go-Live उन्हें कॉपी नहीं करता।",
+          "अपने DocuSign एडमिन से कहें कि वे इस Integration Key के लिए MCP मंज़ूरी फ़ॉर्म भेजें।",
+          "Integration Key और सीक्रेट कुंजी को पास वाले फ़ील्ड में पेस्ट करें।"
+        ]
+      },
+      "id": {
+        "note": "Mengirim amplop dan pengingat berarti mengirim email ke orang sungguhan, dan amplop memakai jatah paket DocuSign. Tanyakan dulu kepada orang itu sebelum melakukannya.",
+        "steps": [
+          "Di akun developer DocuSign Anda, buka Apps and Keys, klik Add App and Integration Key, beri nama, lalu salin Integration Key.",
+          "Di Authentication, jawab bahwa aplikasi menyimpan rahasia, klik Add Secret Key, lalu langsung salin kuncinya: kunci ini hanya ditampilkan sekali.",
+          "Di Redirect URIs, klik Add URI, masukkan alamat kembali hub ini, yang ditampilkan di samping kolom isian, lalu klik Save.",
+          "Jadikan kunci live lewat Go-Live. Untuk ini, Anda perlu akun DocuSign berbayar dengan hak admin, dan peninjauannya bisa memakan waktu hingga dua hari.",
+          "Di akun live, tambahkan lagi kunci rahasia dan alamat kembali: Go-Live tidak menyalinnya.",
+          "Minta administrator DocuSign Anda mengirim formulir persetujuan MCP untuk Integration Key ini.",
+          "Tempelkan Integration Key dan kunci rahasia ke kolom di sampingnya."
+        ]
+      },
+      "tl": {
+        "note": "Nagpapadala ng email sa totoong mga tao ang pagpapadala ng envelope at ng paalala, at gumagamit ang mga envelope ng allowance ng DocuSign plan. Tanungin muna ang tao bago gawin ang mga ito.",
+        "steps": [
+          "Sa iyong DocuSign developer account, buksan ang Apps and Keys, i-click ang Add App and Integration Key, bigyan ito ng pangalan at kopyahin ang Integration Key.",
+          "Sa Authentication, sagutin na nag-iimbak ng secret ang app, i-click ang Add Secret Key at kopyahin agad ang key: isang beses lang ito ipinapakita.",
+          "Sa Redirect URIs, i-click ang Add URI, ilagay ang return address ng hub na ito, na nakikita sa tabi ng mga field, at i-click ang Save.",
+          "Gawing live ang key gamit ang Go-Live. Kailangan dito ng bayad na DocuSign account na may admin rights, at umaabot nang hanggang dalawang araw ang review.",
+          "Sa live account, idagdag ulit ang secret key at ang return address: hindi kinokopya ng Go-Live ang mga ito.",
+          "Hilingin sa iyong DocuSign administrator na ipadala ang MCP approval form para sa Integration Key na ito.",
+          "I-paste ang Integration Key at ang secret key sa mga field sa tabi."
+        ]
+      },
+      "ur": {
+        "note": "لفافہ اور یاد دہانی بھیجنے پر اصلی لوگوں کو ای میل جاتی ہے، اور لفافوں پر DocuSign پلان کی حد خرچ ہوتی ہے۔ ان سے پہلے اس شخص سے پوچھو۔",
+        "steps": [
+          "اپنے DocuSign ڈیولپر اکاؤنٹ میں Apps and Keys کھولیں، Add App and Integration Key پر کلک کریں، نام دیں اور Integration Key کاپی کریں۔",
+          "Authentication میں جواب دیں کہ ایپ سیکرٹ محفوظ رکھتی ہے، Add Secret Key پر کلک کریں اور کلید فوراً کاپی کریں: یہ صرف ایک بار دکھائی جاتی ہے۔",
+          "Redirect URIs میں Add URI پر کلک کریں، اس ہب کا واپسی کا پتہ لکھیں، جو خانوں کے ساتھ دکھایا گیا ہے، اور Save پر کلک کریں۔",
+          "Go-Live سے کلید کو لائیو کریں۔ اس کے لیے ایڈمن حقوق والا پیڈ DocuSign اکاؤنٹ چاہیے، اور جانچ میں دو دن تک لگتے ہیں۔",
+          "لائیو اکاؤنٹ میں سیکرٹ کلید اور واپسی کا پتہ دوبارہ شامل کریں: Go-Live انہیں کاپی نہیں کرتا۔",
+          "اپنے DocuSign ایڈمن سے کہیں کہ وہ اس Integration Key کے لیے MCP منظوری کا فارم بھیجیں۔",
+          "Integration Key اور سیکرٹ کلید ساتھ والے خانوں میں پیسٹ کریں۔"
+        ]
+      },
+      "vi": {
+        "note": "Gửi phong bì và gửi lời nhắc đều gửi email đến người thật, và phong bì tốn hạn mức của gói DocuSign. Hãy hỏi người dùng trước khi làm.",
+        "steps": [
+          "Trong tài khoản nhà phát triển DocuSign của bạn, mở Apps and Keys, bấm Add App and Integration Key, đặt tên và sao chép Integration Key.",
+          "Trong Authentication, trả lời rằng ứng dụng có giữ mã bí mật, bấm Add Secret Key và sao chép khóa ngay: khóa chỉ hiện một lần.",
+          "Trong Redirect URIs, bấm Add URI, nhập địa chỉ quay về của hub này, được hiện bên cạnh các ô nhập, rồi bấm Save.",
+          "Chuyển khóa sang chế độ chạy thật bằng Go-Live. Việc này cần tài khoản DocuSign trả phí có quyền quản trị, và việc xét duyệt mất tối đa hai ngày.",
+          "Trong tài khoản chạy thật, thêm lại khóa bí mật và địa chỉ quay về: Go-Live không sao chép chúng.",
+          "Nhờ quản trị viên DocuSign của bạn gửi biểu mẫu phê duyệt MCP cho Integration Key này.",
+          "Dán Integration Key và khóa bí mật vào các ô bên cạnh."
+        ]
+      }
+    },
+    "icon": {
+      "path": "M12.688 4.411h6.625v8.828h4.411L16 22.067l-7.724-8.828h4.411zM0 25.38h32v2.203H0z",
+      "viewBox": "0 0 32 32",
+      "dark": "#FFCC22",
+      "source": "@iconify-json/cib@1.2.3"
+    }
+  }
+}

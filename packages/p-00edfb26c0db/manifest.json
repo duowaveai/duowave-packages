@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-00edfb26c0db",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Wix",
+  "description": "Сайты Wix: список сайтов, их данные и настройки, а ещё поиск по документации Wix. Вход вашим аккаунтом Wix. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Wix",
+      "description": "Wix sites: the list of sites, their data and settings, and a search of Wix's docs. You sign in with your Wix account. At first the agent can only read."
+    },
+    "de": {
+      "title": "Wix",
+      "description": "Wix-Websites: die Liste der Websites, ihre Daten und Einstellungen sowie eine Suche in der Wix-Dokumentation. Sie melden sich mit Ihrem Wix-Konto an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Wix",
+      "description": "Sitios de Wix: la lista de sitios, sus datos y su configuración, y una búsqueda en la documentación de Wix. Inicias sesión con tu cuenta de Wix. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Wix",
+      "description": "Sites Wix : la liste des sites, leurs données et leurs paramètres, ainsi qu’une recherche dans la documentation Wix. Vous vous connectez avec votre compte Wix. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Wix",
+      "description": "Sites do Wix: a lista de sites, os dados e as configurações deles, além de uma busca na documentação do Wix. Você entra com sua conta do Wix. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Wix",
+      "description": "Сайти Wix: список сайтів, їхні дані й налаштування, а ще пошук у документації Wix. Ви входите через свій акаунт Wix. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Wix",
+      "description": "Wix siteleri: site listesi, sitelerin verileri ve ayarları, ayrıca Wix belgelerinde arama. Wix hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Wix",
+      "description": "Wix সাইট: সাইটের তালিকা, সেগুলোর ডেটা ও সেটিংস, আর Wix-এর ডকসে সার্চ। আপনি নিজের Wix অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Wix",
+      "description": "Wix साइटें: साइटों की सूची, उनका डेटा और सेटिंग्स, साथ ही Wix के डॉक्स में सर्च। आप अपने Wix अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Wix",
+      "description": "Situs Wix: daftar situs, data dan pengaturannya, serta pencarian di dokumentasi Wix. Anda masuk dengan akun Wix Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Wix",
+      "description": "Mga site sa Wix: listahan ng mga site, ang data at settings ng mga ito, at paghahanap sa dokumentasyon ng Wix. Magsa-sign in ka gamit ang iyong Wix account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Wix",
+      "description": "Wix سائٹس: سائٹس کی فہرست، ان کا ڈیٹا اور سیٹنگز، ساتھ ہی Wix کے ڈاکس میں سرچ۔ آپ اپنے Wix اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Wix",
+      "description": "Trang web Wix: danh sách trang web, dữ liệu và cài đặt của chúng, cùng tìm kiếm trong tài liệu của Wix. Bạn đăng nhập bằng tài khoản Wix của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "wix",
+    "category": "design",
+    "transport": "http",
+    "url": "https://mcp.wix.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "ListWixSites",
+        "SearchWixWDSDocumentation",
+        "SearchWixRESTDocumentation",
+        "SearchWixSDKDocumentation",
+        "SearchBuildAppsDocumentation",
+        "SearchWixHeadlessDocumentation",
+        "WixBusinessFlowsDocumentation",
+        "ReadFullDocsArticle",
+        "ReadFullDocsMethodSchema"
+      ]
+    },
+    "outside": true,
+    "note": "Изменения и публикация сразу меняют живой сайт человека. Перед ними скажи, что именно поменяется.",
+    "locales": {
+      "en": {
+        "note": "Changes and publishing change the person's live site at once. Before them, say what exactly will change."
+      },
+      "de": {
+        "note": "Änderungen und Veröffentlichen ändern sofort die Live-Website der Person. Sag vorher, was genau sich ändert."
+      },
+      "es": {
+        "note": "Los cambios y la publicación modifican al instante el sitio en vivo de la persona. Antes, di qué va a cambiar exactamente."
+      },
+      "fr": {
+        "note": "Les modifications et la publication changent tout de suite le site en ligne de la personne. Avant, dis ce qui va changer exactement."
+      },
+      "pt": {
+        "note": "As alterações e a publicação mudam na hora o site no ar da pessoa. Antes, diga o que exatamente vai mudar."
+      },
+      "uk": {
+        "note": "Зміни й публікація одразу змінюють живий сайт людини. Перед ними скажи, що саме зміниться."
+      },
+      "tr": {
+        "note": "Değişiklikler ve yayınlama kişinin canlı sitesini hemen değiştirir. Bunlardan önce tam olarak neyin değişeceğini söyle."
+      },
+      "bn": {
+        "note": "পরিবর্তন আর পাবলিশ করলে মানুষটির লাইভ সাইট সঙ্গে সঙ্গে বদলে যায়। এগুলোর আগে বলো, ঠিক কী বদলাবে।"
+      },
+      "hi": {
+        "note": "बदलाव और पब्लिश करने से व्यक्ति की लाइव साइट तुरंत बदल जाती है। इनसे पहले बताओ कि ठीक-ठीक क्या बदलेगा।"
+      },
+      "id": {
+        "note": "Perubahan dan publikasi langsung mengubah situs live milik orang itu. Sebelum melakukannya, katakan apa tepatnya yang akan berubah."
+      },
+      "tl": {
+        "note": "Agad na nababago ang live site ng tao kapag may binago o nag-publish ka. Bago gawin ang mga ito, sabihin kung ano mismo ang magbabago."
+      },
+      "ur": {
+        "note": "تبدیلیاں اور پبلش کرنا اس شخص کی لائیو سائٹ فوراً بدل دیتے ہیں۔ ان سے پہلے بتاؤ کہ ٹھیک ٹھیک کیا بدلے گا۔"
+      },
+      "vi": {
+        "note": "Thay đổi và xuất bản sẽ thay đổi ngay trang web đang chạy của người dùng. Trước khi làm, hãy nói rõ điều gì sẽ thay đổi."
+      }
+    },
+    "icon": {
+      "path": "m0 7.354 2.113 9.292h.801a1.54 1.54 0 0 0 1.506-1.218l1.351-6.34a.171.171 0 0 1 .167-.137c.08 0 .15.058.167.137l1.352 6.34a1.54 1.54 0 0 0 1.506 1.218h.805l2.113-9.292h-.565c-.62 0-1.159.43-1.296 1.035l-1.26 5.545-1.106-5.176a1.76 1.76 0 0 0-2.19-1.324c-.639.176-1.113.716-1.251 1.365l-1.094 5.127-1.26-5.537A1.33 1.33 0 0 0 .563 7.354H0zm13.992 0a.951.951 0 0 0-.951.95v8.342h.635a.952.952 0 0 0 .951-.95V7.353h-.635zm1.778 0 3.158 4.66-3.14 4.632h1.325c.368 0 .712-.181.918-.486l1.756-2.59a.12.12 0 0 1 .197 0l1.754 2.59c.206.305.55.486.918.486h1.326l-3.14-4.632L24 7.354h-1.326c-.368 0-.712.181-.918.486l-1.772 2.617a.12.12 0 0 1-.197 0L18.014 7.84a1.108 1.108 0 0 0-.918-.486H15.77z",
+      "light": "#0C6EFC",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

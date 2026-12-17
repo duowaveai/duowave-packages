@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-462fe2df36fa",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Stripe",
+  "description": "Платежи, клиенты, подписки и счета в Stripe, а ещё поиск по документации Stripe. Вход вашим аккаунтом Stripe, при входе вы выбираете аккаунт или песочницу. Через 14 дней Stripe попросит войти снова. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Stripe",
+      "description": "Payments, customers, subscriptions and invoices in Stripe, and a search of Stripe's docs. You sign in with your Stripe account and pick an account or a sandbox. After 14 days Stripe asks you to sign in again. At first the agent can only read."
+    },
+    "de": {
+      "title": "Stripe",
+      "description": "Zahlungen, Kunden, Abonnements und Rechnungen in Stripe sowie eine Suche in der Stripe-Dokumentation. Sie melden sich mit Ihrem Stripe-Konto an und wählen ein Konto oder eine Sandbox. Nach 14 Tagen bittet Stripe Sie, sich erneut anzumelden. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Stripe",
+      "description": "Pagos, clientes, suscripciones y facturas en Stripe, y una búsqueda en la documentación de Stripe. Inicias sesión con tu cuenta de Stripe y eliges una cuenta o un entorno de prueba. Pasados 14 días, Stripe te pide que vuelvas a iniciar sesión. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Stripe",
+      "description": "Paiements, clients, abonnements et factures dans Stripe, ainsi qu’une recherche dans la documentation Stripe. Vous vous connectez avec votre compte Stripe et choisissez un compte ou un environnement de test. Au bout de 14 jours, Stripe vous demande de vous reconnecter. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Stripe",
+      "description": "Pagamentos, clientes, assinaturas e faturas na Stripe, além de uma busca na documentação da Stripe. Você entra com sua conta da Stripe e escolhe uma conta ou um ambiente de teste. Depois de 14 dias, a Stripe pede que você entre de novo. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Stripe",
+      "description": "Платежі, клієнти, підписки й рахунки в Stripe, а ще пошук у документації Stripe. Ви входите через свій акаунт Stripe і вибираєте акаунт або пісочницю. Через 14 днів Stripe попросить увійти знову. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Stripe",
+      "description": "Stripe'taki ödemeler, müşteriler, abonelikler ve faturalar, ayrıca Stripe belgelerinde arama. Stripe hesabınızla giriş yapar, bir hesap ya da test ortamı (sandbox) seçersiniz. 14 gün sonra Stripe yeniden giriş yapmanızı ister. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Stripe",
+      "description": "Stripe-এর পেমেন্ট, গ্রাহক, সাবস্ক্রিপশন ও ইনভয়েস, আর Stripe-এর ডকসে সার্চ। আপনি নিজের Stripe অ্যাকাউন্ট দিয়ে সাইন ইন করেন এবং একটি অ্যাকাউন্ট বা স্যান্ডবক্স বেছে নেন। ১৪ দিন পর Stripe আবার সাইন ইন করতে বলে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Stripe",
+      "description": "Stripe में पेमेंट, ग्राहक, सब्सक्रिप्शन और इनवॉइस, साथ ही Stripe के डॉक्स में सर्च। आप अपने Stripe अकाउंट से साइन इन करते हैं और कोई अकाउंट या सैंडबॉक्स चुनते हैं। 14 दिन बाद Stripe आपसे फिर से साइन इन करने को कहता है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Stripe",
+      "description": "Pembayaran, pelanggan, langganan, dan faktur di Stripe, serta pencarian di dokumentasi Stripe. Anda masuk dengan akun Stripe Anda dan memilih akun atau sandbox. Setelah 14 hari, Stripe meminta Anda masuk lagi. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Stripe",
+      "description": "Mga bayad, customer, subscription at invoice sa Stripe, at paghahanap sa dokumentasyon ng Stripe. Magsa-sign in ka gamit ang iyong Stripe account at pipili ka ng account o sandbox. Pagkalipas ng 14 na araw, hihilingin ng Stripe na mag-sign in ka ulit. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Stripe",
+      "description": "Stripe میں ادائیگیاں، کسٹمرز، سبسکرپشنز اور انوائسز، ساتھ ہی Stripe کے ڈاکس میں سرچ۔ آپ اپنے Stripe اکاؤنٹ سے سائن ان کرتے ہیں اور کوئی اکاؤنٹ یا سینڈ باکس چنتے ہیں۔ 14 دن بعد Stripe آپ سے دوبارہ سائن ان کرنے کو کہتا ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Stripe",
+      "description": "Thanh toán, khách hàng, gói đăng ký và hóa đơn trong Stripe, cùng tìm kiếm trong tài liệu của Stripe. Bạn đăng nhập bằng tài khoản Stripe của mình và chọn một tài khoản hoặc một sandbox. Sau 14 ngày, Stripe sẽ yêu cầu bạn đăng nhập lại. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "stripe",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://mcp.stripe.com",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "stripe_api_search",
+        "stripe_api_details",
+        "stripe_api_read",
+        "get_stripe_account_info",
+        "get_balance_summary",
+        "stripe_directory_search",
+        "search_stripe_documentation"
+      ]
+    },
+    "outside": true,
+    "note": "В боевом аккаунте инструменты записи двигают настоящие деньги. Возвраты и переводы Stripe подтверждает сам: дай человеку ссылку на панель Stripe из ответа и дождись его подтверждения.",
+    "locales": {
+      "en": {
+        "note": "In a live account the writing tools move real money. Stripe confirms refunds and transfers itself: give the person the Stripe Dashboard link from the answer and wait for their approval."
+      },
+      "de": {
+        "note": "In einem Live-Konto bewegen die Tools mit Schreibzugriff echtes Geld. Rückerstattungen und Überweisungen bestätigt Stripe selbst: Gib der Person den Link zum Stripe-Dashboard aus der Antwort und warte, bis sie zustimmt."
+      },
+      "es": {
+        "note": "En una cuenta real, las herramientas de escritura mueven dinero de verdad. Los reembolsos y las transferencias los confirma el propio Stripe: dale a la persona el enlace al Dashboard de Stripe que viene en la respuesta y espera a que lo apruebe."
+      },
+      "fr": {
+        "note": "Sur un compte réel, les outils d’écriture déplacent du vrai argent. Stripe confirme lui-même les remboursements et les transferts : donne à la personne le lien vers le Dashboard Stripe fourni dans la réponse et attends son accord."
+      },
+      "pt": {
+        "note": "Em uma conta real, as ferramentas de escrita movimentam dinheiro de verdade. Os reembolsos e as transferências são confirmados pela própria Stripe: passe para a pessoa o link do Dashboard da Stripe que veio na resposta e espere a aprovação dela."
+      },
+      "uk": {
+        "note": "У реальному акаунті інструменти запису працюють зі справжніми грошима. Повернення й перекази Stripe підтверджує сам: дай людині посилання на Stripe Dashboard з відповіді й дочекайся її підтвердження."
+      },
+      "tr": {
+        "note": "Canlı bir hesapta değişiklik yapan araçlar gerçek parayla işlem yapar. İadeler ve transferler için onayı Stripe kendisi ister: kişiye yanıttaki Stripe Dashboard bağlantısını ver ve onaylamasını bekle."
+      },
+      "bn": {
+        "note": "লাইভ অ্যাকাউন্টে লেখার টুলগুলো আসল টাকার লেনদেন করে। রিফান্ড আর ট্রান্সফারের নিশ্চিতকরণ Stripe-এর ভেতরেই হয়: উত্তরে থাকা Stripe Dashboard-এর লিংক মানুষটিকে দাও এবং তার অনুমোদনের জন্য অপেক্ষা করো।"
+      },
+      "hi": {
+        "note": "लाइव अकाउंट में लिखने वाले टूल असली पैसे का लेन-देन करते हैं। रिफ़ंड और ट्रांसफ़र की पुष्टि Stripe में ही होती है: जवाब में आया Stripe Dashboard का लिंक व्यक्ति को दो और उसकी मंज़ूरी का इंतज़ार करो।"
+      },
+      "id": {
+        "note": "Di akun live, alat yang mengubah data memindahkan uang sungguhan. Stripe sendiri yang meminta konfirmasi untuk pengembalian dana dan transfer: berikan kepada orang itu tautan Stripe Dashboard dari jawaban, lalu tunggu persetujuannya."
+      },
+      "tl": {
+        "note": "Sa live account, totoong pera ang inililipat ng mga tool na nagbabago ng data. Ang Stripe mismo ang humihingi ng kumpirmasyon para sa mga refund at transfer: ibigay sa tao ang link ng Stripe Dashboard mula sa sagot at hintayin ang kanyang pag-apruba."
+      },
+      "ur": {
+        "note": "لائیو اکاؤنٹ میں لکھنے والے ٹولز اصلی پیسوں کا لین دین کرتے ہیں۔ ریفنڈ اور ٹرانسفر کی تصدیق Stripe میں ہی ہوتی ہے: جواب میں آیا Stripe Dashboard کا لنک اس شخص کو دو اور اس کی منظوری کا انتظار کرو۔"
+      },
+      "vi": {
+        "note": "Trong tài khoản thật, các công cụ ghi thao tác với tiền thật. Hoàn tiền và chuyển khoản được xác nhận ngay trong Stripe: hãy đưa người dùng liên kết Stripe Dashboard có trong câu trả lời và chờ họ xác nhận."
+      }
+    },
+    "icon": {
+      "path": "M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z",
+      "light": "#635BFF",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

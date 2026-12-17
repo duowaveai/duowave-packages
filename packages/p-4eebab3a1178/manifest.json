@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-4eebab3a1178",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Smartsheet (Европа)",
+  "description": "Таблицы, отчёты и панели Smartsheet: найти, прочитать, добавить и поправить строки. Нужен тариф Business или Enterprise и токен API из настроек Smartsheet. Эта карточка для smartsheet.eu, токен нужен оттуда же. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Smartsheet (Europe)",
+      "description": "Smartsheet sheets, reports and dashboards: find, read, add and edit rows. Needs a Business or Enterprise plan and an API token from your Smartsheet settings. This card is for smartsheet.eu, and the token must come from there too. At first the agent can only read."
+    },
+    "de": {
+      "title": "Smartsheet (Europa)",
+      "description": "Smartsheet-Blätter, Berichte und Dashboards: finden, lesen, Zeilen hinzufügen und bearbeiten. Benötigt den Tarif Business oder Enterprise und ein API-Token aus Ihren Smartsheet-Einstellungen. Diese Karte ist für smartsheet.eu, und auch das Token muss von dort stammen. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Smartsheet (Europa)",
+      "description": "Hojas, informes y paneles de Smartsheet: encontrar, leer, añadir y editar filas. Necesita un plan Business o Enterprise y un token de API de tu configuración de Smartsheet. Esta tarjeta es para smartsheet.eu, y el token también tiene que venir de allí. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Smartsheet (Europe)",
+      "description": "Feuilles, rapports et tableaux de bord Smartsheet : trouver, lire, ajouter et modifier des lignes. Nécessite un forfait Business ou Enterprise et un jeton API pris dans vos paramètres Smartsheet. Cette carte est pour smartsheet.eu, et le jeton doit aussi venir de là. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Smartsheet (Europa)",
+      "description": "Planilhas, relatórios e painéis do Smartsheet: encontrar, ler, adicionar e editar linhas. Precisa de um plano Business ou Enterprise e de um token de API das suas configurações do Smartsheet. Este cartão é para smartsheet.eu, e o token também precisa vir de lá. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Smartsheet (Європа)",
+      "description": "Таблиці, звіти й дашборди Smartsheet: знайти, прочитати, додати й змінити рядки. Потрібен тариф Business або Enterprise і API-токен з налаштувань Smartsheet. Ця картка для smartsheet.eu, і токен теж має бути звідти. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Smartsheet (Avrupa)",
+      "description": "Smartsheet sayfaları, raporları ve panoları: bulma, okuma, satır ekleme ve düzenleme. Business ya da Enterprise planı ve Smartsheet ayarlarınızdan alınan bir API token'ı gerekir. Bu kart smartsheet.eu içindir, token da oradan alınmalıdır. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Smartsheet (ইউরোপ)",
+      "description": "Smartsheet-এর শিট, রিপোর্ট ও ড্যাশবোর্ড: খুঁজে বের করা, পড়া, সারি যোগ ও এডিট করা। Business বা Enterprise প্ল্যান লাগবে, আর আপনার Smartsheet সেটিংস থেকে একটি API টোকেন। এই কার্ড smartsheet.eu-এর জন্য, আর টোকেনও সেখান থেকেই নিতে হবে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Smartsheet (यूरोप)",
+      "description": "Smartsheet की शीट, रिपोर्ट और डैशबोर्ड: ढूँढना, पढ़ना, पंक्तियाँ जोड़ना और बदलना। Business या Enterprise प्लान चाहिए और आपकी Smartsheet सेटिंग्स से एक API टोकन। यह कार्ड smartsheet.eu के लिए है, और टोकन भी वहीं से लेना होगा। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Smartsheet (Eropa)",
+      "description": "Sheet, laporan, dan dasbor Smartsheet: mencari, membaca, menambah dan mengedit baris. Perlu paket Business atau Enterprise dan token API dari pengaturan Smartsheet Anda. Kartu ini untuk smartsheet.eu, dan tokennya juga harus dari sana. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Smartsheet (Europa)",
+      "description": "Mga sheet, report at dashboard sa Smartsheet: hanapin, basahin, magdagdag at mag-edit ng mga row. Kailangan ng Business o Enterprise plan at ng API token mula sa iyong Smartsheet settings. Para sa smartsheet.eu ang card na ito, at doon din dapat galing ang token. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Smartsheet (یورپ)",
+      "description": "Smartsheet کی شیٹس، رپورٹس اور ڈیش بورڈز: ڈھونڈنا، پڑھنا، قطاریں شامل کرنا اور ان میں ترمیم کرنا۔ Business یا Enterprise پلان چاہیے اور آپ کی Smartsheet سیٹنگز سے ایک API ٹوکن۔ یہ کارڈ smartsheet.eu کے لیے ہے، اور ٹوکن بھی وہیں سے لینا ہوگا۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Smartsheet (Châu Âu)",
+      "description": "Trang tính, báo cáo và bảng điều khiển Smartsheet: tìm, đọc, thêm và sửa hàng. Cần gói Business hoặc Enterprise và một API token từ phần cài đặt Smartsheet của bạn. Thẻ này dành cho smartsheet.eu, và token cũng phải lấy từ đó. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "smartsheet",
+    "category": "tasks",
+    "transport": "http",
+    "url": "https://mcp.smartsheet.eu",
+    "auth": "token",
+    "fields": [
+      {
+        "name": "token",
+        "title": "Токен Smartsheet API",
+        "secret": true,
+        "url": "https://help.smartsheet.com/articles/2482389-generate-API-key"
+      }
+    ],
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "search",
+        "search_tools",
+        "list_workspaces",
+        "browse_workspace",
+        "browse_folder",
+        "get_sheet_path",
+        "get_sheet_summary",
+        "get_sheet_version",
+        "find_in_sheet",
+        "get_columns",
+        "get_cell_history",
+        "list_attachments",
+        "get_attachment",
+        "list_discussions",
+        "get_discussion",
+        "list_reports",
+        "get_report",
+        "list_dashboards",
+        "get_dashboard",
+        "get_chart_suggestions",
+        "get_chart_definition"
+      ]
+    },
+    "long": [
+      "create_workspace_assets"
+    ],
+    "outside": true,
+    "note": "Изменение и удаление строк и столбцов в Smartsheet не отменить, перед ними скажи человеку, что поменяется. Новое появляется в поиске через несколько минут. После ошибки частоты не зови get_help снова: Smartsheet закрывает его на 12 часов.",
+    "locales": {
+      "en": {
+        "note": "Changing and deleting rows and columns in Smartsheet cannot be undone, so before them tell the person what will change. New items show up in search after a few minutes. After a rate-limit error do not call get_help again: Smartsheet blocks it for 12 hours.",
+        "fields": {
+          "token": "Smartsheet API token"
+        }
+      },
+      "de": {
+        "note": "Das Ändern und Löschen von Zeilen und Spalten in Smartsheet lässt sich nicht rückgängig machen. Sag der Person deshalb vorher, was sich ändert. Neue Einträge erscheinen erst nach ein paar Minuten in der Suche. Ruf get_help nach einem Fehler wegen zu vieler Anfragen nicht noch einmal auf: Smartsheet sperrt dieses Tool für 12 Stunden.",
+        "fields": {
+          "token": "Smartsheet-API-Token"
+        }
+      },
+      "es": {
+        "note": "Los cambios y borrados de filas y columnas en Smartsheet no se pueden deshacer, así que antes dile a la persona qué va a cambiar. Lo nuevo aparece en la búsqueda al cabo de unos minutos. Después de un error por límite de frecuencia, no vuelvas a llamar a get_help: Smartsheet lo bloquea durante 12 horas.",
+        "fields": {
+          "token": "Token de Smartsheet API"
+        }
+      },
+      "fr": {
+        "note": "Dans Smartsheet, la modification et la suppression de lignes et de colonnes ne peuvent pas être annulées, alors avant, dis à la personne ce qui va changer. Les nouveaux éléments apparaissent dans la recherche au bout de quelques minutes. Après une erreur de limite de fréquence, n’appelle plus get_help : Smartsheet le bloque pendant 12 heures.",
+        "fields": {
+          "token": "Jeton Smartsheet API"
+        }
+      },
+      "pt": {
+        "note": "A alteração e a exclusão de linhas e colunas no Smartsheet não podem ser desfeitas, então antes diga à pessoa o que vai mudar. Itens novos aparecem na busca depois de alguns minutos. Depois de um erro de limite de frequência, não chame get_help de novo: o Smartsheet bloqueia essa ferramenta por 12 horas.",
+        "fields": {
+          "token": "Token da Smartsheet API"
+        }
+      },
+      "uk": {
+        "note": "Зміну й видалення рядків і стовпців у Smartsheet не можна скасувати, тож перед цим скажи людині, що зміниться. Нові елементи з’являються в пошуку за кілька хвилин. Після помилки через ліміт запитів не викликай get_help знову: Smartsheet блокує його на 12 годин.",
+        "fields": {
+          "token": "API-токен Smartsheet"
+        }
+      },
+      "tr": {
+        "note": "Smartsheet'te satır ve sütunları değiştirmek ve silmek geri alınamaz, bu yüzden bunlardan önce kişiye neyin değişeceğini söyle. Yeni öğeler aramada birkaç dakika sonra görünür. Hız sınırı hatasından sonra get_help aracını tekrar çağırma: Smartsheet onu 12 saat boyunca engeller.",
+        "fields": {
+          "token": "Smartsheet API token'ı"
+        }
+      },
+      "bn": {
+        "note": "Smartsheet-এ সারি ও কলাম বদলানো আর মোছা ফেরানো যায় না, তাই এগুলোর আগে মানুষটিকে বলো, কী বদলাবে। নতুন জিনিস কয়েক মিনিট পরে সার্চে দেখা যায়। রেট লিমিটের এরর পাওয়ার পর আবার get_help কল কোরো না: Smartsheet সেটা ১২ ঘণ্টার জন্য আটকে দেয়।",
+        "fields": {
+          "token": "Smartsheet API টোকেন"
+        }
+      },
+      "hi": {
+        "note": "Smartsheet में पंक्तियों और कॉलम को बदलना और डिलीट करना पलटा नहीं जा सकता, इसलिए इनसे पहले व्यक्ति को बताओ कि क्या बदलेगा। नई चीज़ें कुछ मिनट बाद सर्च में दिखती हैं। रेट लिमिट की एरर के बाद get_help को फिर से कॉल मत करो: Smartsheet उसे 12 घंटे के लिए ब्लॉक कर देता है।",
+        "fields": {
+          "token": "Smartsheet API टोकन"
+        }
+      },
+      "id": {
+        "note": "Mengubah dan menghapus baris dan kolom di Smartsheet tidak bisa dibatalkan, jadi sebelum melakukannya, beri tahu orang itu apa yang akan berubah. Item baru muncul di pencarian setelah beberapa menit. Setelah error batas frekuensi, jangan panggil get_help lagi: Smartsheet memblokirnya selama 12 jam.",
+        "fields": {
+          "token": "Token Smartsheet API"
+        }
+      },
+      "tl": {
+        "note": "Hindi na mababawi ang pagbabago at pagbura ng mga row at column sa Smartsheet, kaya bago gawin ang mga ito, sabihin sa tao kung ano ang magbabago. Lumalabas sa search ang mga bagong item pagkalipas ng ilang minuto. Pagkatapos ng rate-limit error, huwag nang tawagin ulit ang get_help: hinaharangan ito ng Smartsheet nang 12 oras.",
+        "fields": {
+          "token": "Smartsheet API token"
+        }
+      },
+      "ur": {
+        "note": "Smartsheet میں قطاروں اور کالموں کو بدلنا اور ڈیلیٹ کرنا واپس نہیں ہو سکتا، اس لیے ان سے پہلے اس شخص کو بتاؤ کہ کیا بدلے گا۔ نئی چیزیں چند منٹ بعد سرچ میں دکھائی دیتی ہیں۔ ریٹ لمٹ کی ایرر کے بعد get_help کو دوبارہ کال نہ کرو: Smartsheet اسے 12 گھنٹوں کے لیے بلاک کر دیتا ہے۔",
+        "fields": {
+          "token": "Smartsheet API ٹوکن"
+        }
+      },
+      "vi": {
+        "note": "Thay đổi và xóa hàng, cột trong Smartsheet không thể hoàn tác, vì vậy trước khi làm, hãy nói với người dùng điều gì sẽ thay đổi. Mục mới chỉ hiện trong tìm kiếm sau vài phút. Sau lỗi vượt giới hạn tần suất, đừng gọi lại get_help: Smartsheet sẽ chặn nó trong 12 giờ.",
+        "fields": {
+          "token": "Token Smartsheet API"
+        }
+      }
+    },
+    "icon": {
+      "path": "M9.7 37.5 c0 0 2.6 -3.7 6.1 -3.8 c5.4 -0.1 9.8 9.6 10.5 11 c6 -13.4 15.9 -24.7 23.9 -32.3 H0.9 c0 4.6 0 51.5 0 55.3 c0 2.1 -0.2 4.1 -0.6 6.2 c6.4 -1 12.8 -2.6 18.9 -4.8 C34.2 63.8 40.1 58 40.2 58 l0.4 -0.4 l0.2 0.5 c1 2.2 2.3 4.4 3.7 6.4 c2.1 2.4 3.3 2.7 3.9 2.5 c0.8 -0.3 1.4 -1.6 1.6 -3.9 s0.4 -7.3 0.4 -13.4 V16.8 C35.9 34.6 25.1 61.4 25.1 61.4 S18.1 37.4 9.7 37.5 z",
+      "viewBox": "-5.4 12.4 61.5 61.5",
+      "light": "#041C4E",
+      "source": "smartsheet.com, smartsheet.com/sites/default/files/2022-10/smartsheet-logo-horizontal.svg"
+    }
+  }
+}

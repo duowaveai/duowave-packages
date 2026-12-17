@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-47f65ae088b7",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "GitLab",
+  "description": "Проекты, задачи, запросы на слияние, код и конвейеры в GitLab. Вход вашим аккаунтом GitLab.com. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "GitLab",
+      "description": "Projects, work items, merge requests, code and pipelines in GitLab. You sign in with your GitLab.com account. At first the agent can only read."
+    },
+    "de": {
+      "title": "GitLab",
+      "description": "Projekte, Aufgaben, Merge Requests, Code und Pipelines in GitLab. Sie melden sich mit Ihrem GitLab.com-Konto an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "GitLab",
+      "description": "Proyectos, tareas, merge requests, código y pipelines en GitLab. Inicias sesión con tu cuenta de GitLab.com. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "GitLab",
+      "description": "Projets, tâches, merge requests, code et pipelines dans GitLab. Vous vous connectez avec votre compte GitLab.com. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "GitLab",
+      "description": "Projetos, tarefas, merge requests, código e pipelines no GitLab. Você entra com sua conta do GitLab.com. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "GitLab",
+      "description": "Проєкти, задачі, запити на злиття, код і конвеєри в GitLab. Ви входите через свій акаунт GitLab.com. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "GitLab",
+      "description": "GitLab'daki projeler, iş öğeleri, birleştirme istekleri, kod ve işlem hatları. GitLab.com hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "GitLab",
+      "description": "GitLab-এর প্রজেক্ট, ওয়ার্ক আইটেম, মার্জ রিকোয়েস্ট, কোড ও পাইপলাইন। আপনি নিজের GitLab.com অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "GitLab",
+      "description": "GitLab में प्रोजेक्ट, वर्क आइटम, मर्ज रिक्वेस्ट, कोड और पाइपलाइन। आप अपने GitLab.com अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "GitLab",
+      "description": "Proyek, work item, merge request, kode, dan pipeline di GitLab. Anda masuk dengan akun GitLab.com Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "GitLab",
+      "description": "Mga project, work item, merge request, code at pipeline sa GitLab. Magsa-sign in ka gamit ang iyong GitLab.com account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "GitLab",
+      "description": "GitLab میں پروجیکٹس، ورک آئٹمز، مرج ریکویسٹس، کوڈ اور پائپ لائنز۔ آپ اپنے GitLab.com اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "GitLab",
+      "description": "Dự án, work item, merge request, mã nguồn và pipeline trong GitLab. Bạn đăng nhập bằng tài khoản GitLab.com của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "gitlab",
+    "category": "code",
+    "transport": "http",
+    "url": "https://gitlab.com/api/v4/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "get_mcp_server_version",
+        "get_project",
+        "get_user",
+        "get_group",
+        "list_groups",
+        "list_projects",
+        "list_project_members",
+        "list_todos",
+        "list_user_events",
+        "list_milestones",
+        "search",
+        "search_labels",
+        "semantic_search",
+        "get_pages_content",
+        "get_merge_request",
+        "list_merge_requests",
+        "get_work_item",
+        "get_work_item_types",
+        "list_work_items",
+        "get_saved_view_work_items",
+        "list_work_item_saved_views",
+        "list_branches",
+        "get_repository_file",
+        "list_repository_tree",
+        "get_commit",
+        "list_commits",
+        "list_releases",
+        "list_tags",
+        "get_pipeline",
+        "get_job",
+        "get_artifact_file",
+        "list_pipelines",
+        "list_pipeline_schedules",
+        "list_environments",
+        "get_environment",
+        "list_deployments",
+        "get_deployment",
+        "validate_ci_file"
+      ]
+    },
+    "paid": [
+      "start_duo_session"
+    ],
+    "outside": true,
+    "icon": {
+      "path": "m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z",
+      "dark": "#FC6D26",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

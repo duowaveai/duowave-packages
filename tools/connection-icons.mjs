@@ -85,6 +85,30 @@ const MARKS = [
   // margin, and `hex` is that tile's green.
   { brand: 'granola', source: THESVG, name: 'granola-light', part: '#1e1e1e' },
   { brand: 'context7', source: THESVG, name: 'context7-light', part: '#fff', hex: '#059669', viewBox: '5 5 18 18' },
+  // The third wave (17.12). Kiwi.com, Gamma, Jotform, Smartsheet and Fireflies are in no library: their marks come from
+  // the services' own sites, laid in by hand (each card's `source` names the file).
+  { brand: 'stripe', source: SIMPLE, name: 'stripe' },
+  { brand: 'paypal', source: SIMPLE, name: 'paypal' },
+  { brand: 'intercom', source: SIMPLE, name: 'intercom' },
+  { brand: 'airtable', source: SIMPLE, name: 'airtable' },
+  { brand: 'lucid', source: SIMPLE, name: 'lucid' },
+  { brand: 'wix', source: SIMPLE, name: 'wix' },
+  { brand: 'webflow', source: SIMPLE, name: 'webflow' },
+  { brand: 'semrush', source: SIMPLE, name: 'semrush' },
+  { brand: 'sentry', source: SIMPLE, name: 'sentry' },
+  { brand: 'gitlab', source: SIMPLE, name: 'gitlab' },
+  { brand: 'huggingface', source: SIMPLE, name: 'huggingface' },
+  { brand: 'cloudflare', source: SIMPLE, name: 'cloudflare' },
+  { brand: 'posthog', source: SIMPLE, name: 'posthog' },
+  { brand: 'postman', source: SIMPLE, name: 'postman' },
+  { brand: 'neon', source: SIMPLE, name: 'neon' },
+  { brand: 'netlify', source: SIMPLE, name: 'netlify' },
+  { brand: 'box', source: SIMPLE, name: 'box' },
+  { brand: 'render', source: SIMPLE, name: 'render' },
+  // DocuSign's arrow, one colour in CoreUI Brands (theSVG has only the wordmark): `hex` is the yellow of that mark.
+  { brand: 'docusign', source: CIB, name: 'docusign', hex: '#FFCC22' },
+  // Otter's ring and bars, one colour in Logos: framed square, centred, as the panel's slot is.
+  { brand: 'otter', source: LOGOS, name: 'otter-ai', merge: true, viewBox: '0 -156.5 512 512' },
 ];
 
 /** Данные пути в SVG источника: команды, числа и пробелы. */

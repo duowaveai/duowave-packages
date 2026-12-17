@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-16fee4d2ad19",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Airtable",
+  "description": "Базы и таблицы Airtable: найти базу, прочитать записи, добавить и поправить записи, собрать автоматизацию. Вход вашим аккаунтом Airtable, при входе вы выбираете, какие базы открыть. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Airtable",
+      "description": "Airtable bases and tables: find a base, read records, add and edit records, build an automation. You sign in with your Airtable account and choose which bases to share. At first the agent can only read."
+    },
+    "de": {
+      "title": "Airtable",
+      "description": "Airtable-Bases und Tabellen: eine Base finden, Datensätze lesen, Datensätze hinzufügen und bearbeiten, eine Automatisierung erstellen. Sie melden sich mit Ihrem Airtable-Konto an und wählen, welche Bases Sie freigeben. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Airtable",
+      "description": "Bases y tablas de Airtable: encontrar una base, leer registros, añadir y editar registros, crear una automatización. Inicias sesión con tu cuenta de Airtable y eliges qué bases compartir. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Airtable",
+      "description": "Bases et tables Airtable : trouver une base, lire des enregistrements, ajouter et modifier des enregistrements, créer une automatisation. Vous vous connectez avec votre compte Airtable et choisissez les bases à partager. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Airtable",
+      "description": "Bases e tabelas do Airtable: encontrar uma base, ler registros, adicionar e editar registros, criar uma automação. Você entra com sua conta do Airtable e escolhe quais bases compartilhar. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Airtable",
+      "description": "Бази й таблиці Airtable: знайти базу, прочитати записи, додати й змінити записи, створити автоматизацію. Ви входите через свій акаунт Airtable і вибираєте, до яких баз дати доступ. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Airtable",
+      "description": "Airtable base'leri ve tabloları: bir base bulma, kayıtları okuma, kayıt ekleme ve düzenleme, otomasyon kurma. Airtable hesabınızla giriş yapar, hangi base'leri paylaşacağınızı seçersiniz. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Airtable",
+      "description": "Airtable-এর বেস ও টেবিল: বেস খুঁজে বের করা, রেকর্ড পড়া, রেকর্ড যোগ ও এডিট করা, অটোমেশন তৈরি করা। আপনি নিজের Airtable অ্যাকাউন্ট দিয়ে সাইন ইন করেন এবং কোন কোন বেস শেয়ার করবেন, তা বেছে নেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Airtable",
+      "description": "Airtable के बेस और टेबल: बेस ढूँढना, रिकॉर्ड पढ़ना, रिकॉर्ड जोड़ना और बदलना, ऑटोमेशन बनाना। आप अपने Airtable अकाउंट से साइन इन करते हैं और चुनते हैं कि कौन-से बेस शेयर करने हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Airtable",
+      "description": "Base dan tabel Airtable: mencari base, membaca record, menambah dan mengedit record, membuat otomatisasi. Anda masuk dengan akun Airtable Anda dan memilih base mana yang dibagikan. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Airtable",
+      "description": "Mga base at table sa Airtable: hanapin ang isang base, basahin ang mga record, magdagdag at mag-edit ng mga record, gumawa ng automation. Magsa-sign in ka gamit ang iyong Airtable account at pipiliin mo kung aling mga base ang ibabahagi. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Airtable",
+      "description": "Airtable کے بیسز اور ٹیبلز: بیس ڈھونڈنا، ریکارڈز پڑھنا، ریکارڈز شامل کرنا اور ان میں ترمیم کرنا، آٹومیشن بنانا۔ آپ اپنے Airtable اکاؤنٹ سے سائن ان کرتے ہیں اور چنتے ہیں کہ کون سے بیسز شیئر کرنے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Airtable",
+      "description": "Base và bảng trong Airtable: tìm base, đọc bản ghi, thêm và sửa bản ghi, tạo tự động hóa. Bạn đăng nhập bằng tài khoản Airtable của mình và chọn những base muốn chia sẻ. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "airtable",
+    "category": "tasks",
+    "transport": "http",
+    "url": "https://mcp.airtable.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "list_workspaces",
+        "list_bases",
+        "search_bases",
+        "list_permission_sets",
+        "list_tables_for_base",
+        "get_table_schema",
+        "list_views_for_table",
+        "list_records_for_table",
+        "search_records",
+        "search_candidate_linked_records",
+        "display_records_for_table",
+        "list_pages_for_base",
+        "list_records_for_page",
+        "get_record_for_page",
+        "get_page_layout",
+        "describe_page_element",
+        "describe_page_type",
+        "get_form_schema",
+        "get_custom_element_documentation",
+        "describe_custom_element",
+        "list_automations",
+        "get_automation",
+        "get_create_automation_instructions",
+        "fetch_automation_input_data",
+        "list_external_accounts"
+      ]
+    },
+    "outside": true,
+    "note": "Новые автоматизации Airtable сохраняет выключенными, включает их человек сам. За один раз добавляется не больше 10 записей.",
+    "locales": {
+      "en": {
+        "note": "Airtable saves new automations switched off, and the person turns them on. At most 10 records are added at a time."
+      },
+      "de": {
+        "note": "Airtable speichert neue Automatisierungen ausgeschaltet, und die Person schaltet sie selbst ein. Es werden höchstens 10 Datensätze auf einmal hinzugefügt."
+      },
+      "es": {
+        "note": "Airtable guarda las automatizaciones nuevas desactivadas, y la persona las activa. Se añaden como máximo 10 registros a la vez."
+      },
+      "fr": {
+        "note": "Airtable enregistre les nouvelles automatisations désactivées, et c’est la personne qui les active. Au plus 10 enregistrements sont ajoutés à la fois."
+      },
+      "pt": {
+        "note": "O Airtable salva as automações novas desativadas, e a pessoa as ativa. São adicionados no máximo 10 registros por vez."
+      },
+      "uk": {
+        "note": "Нові автоматизації Airtable зберігає вимкненими, а вмикає їх людина сама. За раз додається не більше 10 записів."
+      },
+      "tr": {
+        "note": "Airtable yeni otomasyonları kapalı olarak kaydeder, onları kişi kendisi açar. Tek seferde en fazla 10 kayıt eklenir."
+      },
+      "bn": {
+        "note": "Airtable নতুন অটোমেশন বন্ধ অবস্থায় সেভ করে, আর মানুষটি নিজে সেগুলো চালু করে। একবারে সর্বোচ্চ ১০টি রেকর্ড যোগ হয়।"
+      },
+      "hi": {
+        "note": "Airtable नए ऑटोमेशन बंद हालत में सेव करता है, और उन्हें व्यक्ति ख़ुद चालू करता है। एक बार में ज़्यादा से ज़्यादा 10 रिकॉर्ड जोड़े जाते हैं।"
+      },
+      "id": {
+        "note": "Airtable menyimpan otomatisasi baru dalam keadaan nonaktif, dan orang itu sendiri yang mengaktifkannya. Paling banyak 10 record ditambahkan sekaligus."
+      },
+      "tl": {
+        "note": "Sine-save ng Airtable nang naka-off ang mga bagong automation, at ang tao mismo ang mag-o-on sa mga ito. Hanggang 10 record lang ang naidaragdag sa isang pagkakataon."
+      },
+      "ur": {
+        "note": "Airtable نئی آٹومیشنز بند حالت میں محفوظ کرتا ہے، اور وہ شخص انہیں خود آن کرتا ہے۔ ایک بار میں زیادہ سے زیادہ 10 ریکارڈز شامل ہوتے ہیں۔"
+      },
+      "vi": {
+        "note": "Airtable lưu các tự động hóa mới ở trạng thái tắt, và người dùng tự bật chúng. Mỗi lần chỉ thêm được tối đa 10 bản ghi."
+      }
+    },
+    "icon": {
+      "path": "M11.992 1.966c-.434 0-.87.086-1.28.257L1.779 5.917c-.503.208-.49.908.012 1.116l8.982 3.558a3.266 3.266 0 0 0 2.454 0l8.982-3.558c.503-.196.503-.908.012-1.116l-8.957-3.694a3.255 3.255 0 0 0-1.272-.257zM23.4 8.056a.589.589 0 0 0-.222.045l-10.012 3.877a.612.612 0 0 0-.38.564v8.896a.6.6 0 0 0 .821.552L23.62 18.1a.583.583 0 0 0 .38-.551V8.653a.6.6 0 0 0-.6-.596zM.676 8.095a.644.644 0 0 0-.48.19C.086 8.396 0 8.53 0 8.69v8.355c0 .442.515.737.908.54l6.27-3.006.307-.147 2.969-1.436c.466-.22.43-.908-.061-1.092L.883 8.138a.57.57 0 0 0-.207-.044z",
+      "dark": "#18BFFF",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

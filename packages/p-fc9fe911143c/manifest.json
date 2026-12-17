@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-fc9fe911143c",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Jotform",
+  "description": "Формы Jotform и ответы на них: найти, прочитать, выгрузить, сделать новую форму или документ на подпись. Вход вашим аккаунтом Jotform, подходит и бесплатный. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Jotform",
+      "description": "Jotform forms and their submissions: find, read, export, make a new form or a document to sign. You sign in with your Jotform account, the free plan works too. At first the agent can only read."
+    },
+    "de": {
+      "title": "Jotform",
+      "description": "Jotform-Formulare und ihre Antworten: finden, lesen, exportieren, ein neues Formular oder ein Dokument zum Unterschreiben erstellen. Sie melden sich mit Ihrem Jotform-Konto an, auch der kostenlose Tarif reicht. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Jotform",
+      "description": "Formularios de Jotform y sus respuestas: encontrar, leer, exportar, crear un formulario nuevo o un documento para firmar. Inicias sesión con tu cuenta de Jotform, también sirve el plan gratuito. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Jotform",
+      "description": "Formulaires Jotform et leurs réponses : trouver, lire, exporter, créer un nouveau formulaire ou un document à signer. Vous vous connectez avec votre compte Jotform, le forfait gratuit convient aussi. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Jotform",
+      "description": "Formulários do Jotform e as respostas deles: encontrar, ler, exportar, criar um formulário novo ou um documento para assinar. Você entra com sua conta do Jotform, o plano gratuito também serve. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Jotform",
+      "description": "Форми Jotform і відповіді на них: знайти, прочитати, експортувати, створити нову форму або документ на підпис. Ви входите через свій акаунт Jotform, підходить і безкоштовний тариф. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Jotform",
+      "description": "Jotform formları ve gönderimleri: bulma, okuma, dışa aktarma, yeni bir form ya da imzalanacak bir belge oluşturma. Jotform hesabınızla giriş yaparsınız, ücretsiz planla da çalışır. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Jotform",
+      "description": "Jotform-এর ফর্ম ও সেগুলোতে জমা পড়া উত্তর: খুঁজে বের করা, পড়া, এক্সপোর্ট করা, নতুন ফর্ম বা সই করার ডকুমেন্ট তৈরি করা। আপনি নিজের Jotform অ্যাকাউন্ট দিয়ে সাইন ইন করেন, ফ্রি প্ল্যানেও চলে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Jotform",
+      "description": "Jotform के फ़ॉर्म और उनके जवाब: ढूँढना, पढ़ना, एक्सपोर्ट करना, नया फ़ॉर्म या साइन करने के लिए डॉक्यूमेंट बनाना। आप अपने Jotform अकाउंट से साइन इन करते हैं, फ़्री प्लान भी चलता है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Jotform",
+      "description": "Formulir Jotform dan kirimannya: mencari, membaca, mengekspor, membuat formulir baru atau dokumen untuk ditandatangani. Anda masuk dengan akun Jotform Anda, paket gratis juga bisa. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Jotform",
+      "description": "Mga form sa Jotform at ang mga submission nito: hanapin, basahin, i-export, gumawa ng bagong form o dokumentong pipirmahan. Magsa-sign in ka gamit ang iyong Jotform account, puwede rin ang libreng plan. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Jotform",
+      "description": "Jotform کے فارمز اور ان پر آئے جوابات: ڈھونڈنا، پڑھنا، ایکسپورٹ کرنا، نیا فارم یا دستخط کے لیے دستاویز بنانا۔ آپ اپنے Jotform اکاؤنٹ سے سائن ان کرتے ہیں، فری پلان بھی چلتا ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Jotform",
+      "description": "Biểu mẫu Jotform và các câu trả lời gửi về: tìm, đọc, xuất, tạo biểu mẫu mới hoặc tài liệu để ký. Bạn đăng nhập bằng tài khoản Jotform của mình, gói miễn phí cũng dùng được. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "jotform",
+    "category": "other",
+    "transport": "http",
+    "url": "https://mcp.jotform.com",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "search",
+        "fetch",
+        "list_submissions",
+        "analyze_submissions",
+        "analyze_file",
+        "export_submissions",
+        "extract_form_fields",
+        "extract_table_data",
+        "extract_text_content",
+        "get_embed_code",
+        "get_signers",
+        "get_signing_links",
+        "get_signing_status",
+        "get_teams",
+        "list_sign_submissions"
+      ]
+    },
+    "long": [
+      "create_app",
+      "edit_app",
+      "create_sign_document",
+      "edit_sign_document"
+    ],
+    "outside": true,
+    "note": "Отправка документа на подпись пишет настоящим людям по почте, перед ней спроси человека. Удалённое Jotform кладёт в корзину.",
+    "locales": {
+      "en": {
+        "note": "Sending a document for signature emails real people, so ask the person first. Jotform puts what you delete in its trash."
+      },
+      "de": {
+        "note": "Ein Dokument zur Unterschrift geht per E-Mail an echte Menschen. Frag deshalb zuerst die Person. Was du löschst, legt Jotform in seinen Papierkorb."
+      },
+      "es": {
+        "note": "Enviar un documento para firmar manda correos a personas reales, así que pregunta antes a la persona. Lo que borras, Jotform lo pone en su papelera."
+      },
+      "fr": {
+        "note": "Envoyer un document à signer, c’est écrire par e-mail à de vraies personnes, alors demande d’abord à la personne. Ce que tu supprimes, Jotform le met dans sa corbeille."
+      },
+      "pt": {
+        "note": "Enviar um documento para assinatura manda e-mails para pessoas reais, então pergunte antes à pessoa. O que você apaga, o Jotform coloca na lixeira dele."
+      },
+      "uk": {
+        "note": "Коли надсилаєш документ на підпис, справжні люди отримують листи, тож спершу спитай людину. Видалене Jotform кладе у свій кошик."
+      },
+      "tr": {
+        "note": "İmza için belge gönderdiğinde gerçek insanlara e-posta gider, bu yüzden önce kişiye sor. Sildiklerini Jotform kendi çöp kutusuna taşır."
+      },
+      "bn": {
+        "note": "সইয়ের জন্য ডকুমেন্ট পাঠালে আসল মানুষের কাছে ইমেল যায়, তাই আগে মানুষটিকে জিজ্ঞেস করো। তুমি যা মুছে ফেলো, Jotform তা নিজের ট্র্যাশে রাখে।"
+      },
+      "hi": {
+        "note": "साइन के लिए डॉक्यूमेंट भेजने पर असली लोगों को ईमेल जाता है, इसलिए पहले व्यक्ति से पूछो। तुम जो डिलीट करते हो, उसे Jotform अपने ट्रैश में रखता है।"
+      },
+      "id": {
+        "note": "Saat dokumen dikirim untuk ditandatangani, orang sungguhan akan menerima email, jadi tanyakan dulu kepada orang itu. Yang kamu hapus dipindahkan Jotform ke tempat sampahnya."
+      },
+      "tl": {
+        "note": "Kapag nagpadala ka ng dokumento para pirmahan, may email na mapupunta sa totoong mga tao, kaya tanungin muna ang tao. Ang binubura mo ay inilalagay ng Jotform sa trash nito."
+      },
+      "ur": {
+        "note": "دستخط کے لیے دستاویز بھیجنے پر اصلی لوگوں کو ای میل جاتی ہے، اس لیے پہلے اس شخص سے پوچھو۔ جو تم ڈیلیٹ کرتے ہو، Jotform اسے اپنے ٹریش میں رکھتا ہے۔"
+      },
+      "vi": {
+        "note": "Gửi tài liệu để ký sẽ gửi email đến người thật, vì vậy hãy hỏi người dùng trước. Những gì bạn xóa sẽ được Jotform chuyển vào thùng rác."
+      }
+    },
+    "icon": {
+      "path": "M16.43 62.73 c1.24 1.2 .36 3.27 -1.4 3.27 H3.95 A3.9 3.9 0 0 1 0 62.16 V51.44 c0 -1.72 2.13 -2.57 3.38 -1.36 l13.05 12.65 z M33.72 63.56 a8.3 8.3 0 0 1 0 -11.78 l11.82 -11.74 a8.42 8.42 0 0 1 11.86 0 a8.3 8.3 0 0 1 0 11.78 L45.58 63.56 a8.42 8.42 0 0 1 -11.86 0 z M2.5 34.05 a8.3 8.3 0 0 1 0 -11.78 L22.39 2.5 a8.42 8.42 0 0 1 11.86 0 a8.3 8.3 0 0 1 0 11.78 l-19.9 19.77 a8.42 8.42 0 0 1 -11.85 0 z M18.76 48.15 a8.3 8.3 0 0 1 0 -11.78 l26.87 -26.7 a8.42 8.42 0 0 1 11.86 0 a8.3 8.3 0 0 1 0 11.78 l-26.87 26.7 a8.42 8.42 0 0 1 -11.86 0 z",
+      "viewBox": "-3 0.06 65.94 65.94",
+      "dark": "#FF6100",
+      "source": "jotform.com, cdn.jotfor.ms/assets/img/logo2021/jotform-logo.svg"
+    }
+  }
+}

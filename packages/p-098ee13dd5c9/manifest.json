@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-098ee13dd5c9",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Netlify",
+  "description": "Сайты Netlify: проекты, выкладки, формы, расширения, журналы запросов и агенты Netlify. Вход вашим аккаунтом Netlify. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Netlify",
+      "description": "Netlify sites: projects, deploys, forms, extensions, request logs and Netlify agents. You sign in with your Netlify account. At first the agent can only read."
+    },
+    "de": {
+      "title": "Netlify",
+      "description": "Netlify-Websites: Projekte, Deployments, Formulare, Erweiterungen, Anfrage-Logs und Netlify-Agenten. Sie melden sich mit Ihrem Netlify-Konto an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Netlify",
+      "description": "Sitios de Netlify: proyectos, despliegues, formularios, extensiones, registros de solicitudes y agentes de Netlify. Inicias sesión con tu cuenta de Netlify. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Netlify",
+      "description": "Sites Netlify : projets, déploiements, formulaires, extensions, journaux de requêtes et agents Netlify. Vous vous connectez avec votre compte Netlify. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Netlify",
+      "description": "Sites da Netlify: projetos, deploys, formulários, extensões, logs de requisições e agentes da Netlify. Você entra com sua conta da Netlify. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Netlify",
+      "description": "Сайти Netlify: проєкти, розгортання, форми, розширення, журнали запитів і агенти Netlify. Ви входите через свій акаунт Netlify. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Netlify",
+      "description": "Netlify siteleri: projeler, dağıtımlar, formlar, uzantılar, istek günlükleri ve Netlify ajanları. Netlify hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Netlify",
+      "description": "Netlify সাইট: প্রজেক্ট, ডিপ্লয়, ফর্ম, এক্সটেনশন, রিকোয়েস্ট লগ আর Netlify এজেন্ট। আপনি নিজের Netlify অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Netlify",
+      "description": "Netlify साइटें: प्रोजेक्ट, डिप्लॉय, फ़ॉर्म, एक्सटेंशन, रिक्वेस्ट लॉग और Netlify एजेंट। आप अपने Netlify अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Netlify",
+      "description": "Situs Netlify: proyek, deployment, formulir, ekstensi, log permintaan, dan agen Netlify. Anda masuk dengan akun Netlify Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Netlify",
+      "description": "Mga site sa Netlify: mga project, deployment, form, extension, request log at mga Netlify agent. Magsa-sign in ka gamit ang iyong Netlify account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Netlify",
+      "description": "Netlify سائٹس: پروجیکٹس، ڈیپلائز، فارمز، ایکسٹینشنز، ریکویسٹ لاگز اور Netlify ایجنٹس۔ آپ اپنے Netlify اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Netlify",
+      "description": "Trang web Netlify: dự án, bản triển khai, biểu mẫu, tiện ích mở rộng, nhật ký yêu cầu và các agent của Netlify. Bạn đăng nhập bằng tài khoản Netlify của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "netlify",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.netlify.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "netlify-user-services-reader",
+        "netlify-team-services-reader",
+        "netlify-project-services-reader",
+        "netlify-deploy-services-reader",
+        "netlify-extension-services-reader",
+        "netlify-observability-services-reader",
+        "netlify-agent-runner-services-reader",
+        "netlify-open-deployments"
+      ]
+    },
+    "paid": [
+      "netlify-deploy-services-updater",
+      "netlify-agent-runner-services-updater"
+    ],
+    "outside": true,
+    "note": "Выкладка на рабочий сайт тратит кредиты тарифа Netlify, запуск агента тратит кредиты ИИ команды. Файлы сайта сервер сам не загружает: для выкладки он даёт команду, которую человек запускает в папке проекта.",
+    "scopes": [
+      "offline_access",
+      "read",
+      "write"
+    ],
+    "locales": {
+      "en": {
+        "note": "A production deploy uses Netlify plan credits, and an agent run uses the team's AI credits. The server does not upload the site's files itself: for a deploy it gives a command the person runs in the project folder."
+      },
+      "de": {
+        "note": "Ein Deployment in die Produktion verbraucht Credits des Netlify-Tarifs, und ein Agentenlauf verbraucht die KI-Credits des Teams. Der Server lädt die Dateien der Website nicht selbst hoch: Für ein Deployment gibt er einen Befehl, den die Person im Projektordner ausführt."
+      },
+      "es": {
+        "note": "Un despliegue a producción consume créditos del plan de Netlify, y una ejecución de agente consume los créditos de IA del equipo. El servidor no sube por sí mismo los archivos del sitio: para un despliegue da un comando que la persona ejecuta en la carpeta del proyecto."
+      },
+      "fr": {
+        "note": "Un déploiement en production consomme des crédits du forfait Netlify, et une exécution d’agent consomme les crédits IA de l’équipe. Le serveur n’envoie pas lui-même les fichiers du site : pour un déploiement, il donne une commande que la personne lance dans le dossier du projet."
+      },
+      "pt": {
+        "note": "Um deploy em produção consome créditos do plano da Netlify, e uma execução de agente consome os créditos de IA da equipe. O servidor não envia sozinho os arquivos do site: para um deploy, ele dá um comando que a pessoa roda na pasta do projeto."
+      },
+      "uk": {
+        "note": "Розгортання на живий сайт витрачає кредити тарифу Netlify, а запуск агента витрачає ШІ-кредити команди. Файли сайту сервер сам не завантажує: для розгортання він дає команду, яку людина запускає в папці проєкту."
+      },
+      "tr": {
+        "note": "Canlı siteye yapılan bir dağıtım Netlify plan kredisi harcar, bir ajan çalıştırmak da ekibin yapay zekâ kredilerini harcar. Sunucu sitenin dosyalarını kendisi yüklemez: dağıtım için kişinin proje klasöründe çalıştıracağı bir komut verir."
+      },
+      "bn": {
+        "note": "প্রোডাকশন ডিপ্লয়ে Netlify প্ল্যানের ক্রেডিট খরচ হয়, আর এজেন্ট চালালে টিমের AI ক্রেডিট খরচ হয়। সার্ভার নিজে সাইটের ফাইল আপলোড করে না: ডিপ্লয়ের জন্য সে একটা কমান্ড দেয়, যেটা মানুষটি প্রজেক্টের ফোল্ডারে চালায়।"
+      },
+      "hi": {
+        "note": "प्रोडक्शन डिप्लॉय पर Netlify प्लान के क्रेडिट ख़र्च होते हैं, और एजेंट चलाने पर टीम के AI क्रेडिट ख़र्च होते हैं। सर्वर साइट की फ़ाइलें ख़ुद अपलोड नहीं करता: डिप्लॉय के लिए वह एक कमांड देता है, जिसे व्यक्ति प्रोजेक्ट फ़ोल्डर में चलाता है।"
+      },
+      "id": {
+        "note": "Deployment produksi memakai kredit paket Netlify, dan menjalankan agen memakai kredit AI tim. Server tidak mengunggah file situs sendiri: untuk deployment, server memberikan perintah yang dijalankan orang itu di folder proyek."
+      },
+      "tl": {
+        "note": "Gumagamit ng credits ng Netlify plan ang isang production deploy, at gumagamit ng AI credits ng team ang pagpapatakbo ng agent. Hindi mismo ina-upload ng server ang mga file ng site: para sa deploy, nagbibigay ito ng command na patatakbuhin ng tao sa folder ng project."
+      },
+      "ur": {
+        "note": "پروڈکشن ڈیپلائے پر Netlify پلان کے کریڈٹس خرچ ہوتے ہیں، اور ایجنٹ چلانے پر ٹیم کے AI کریڈٹس خرچ ہوتے ہیں۔ سرور سائٹ کی فائلیں خود اپلوڈ نہیں کرتا: ڈیپلائے کے لیے وہ ایک کمانڈ دیتا ہے جسے وہ شخص پروجیکٹ کے فولڈر میں چلاتا ہے۔"
+      },
+      "vi": {
+        "note": "Một lần triển khai lên production tốn credit của gói Netlify, và mỗi lần chạy agent tốn credit AI của nhóm. Máy chủ không tự tải tệp của trang web lên: để triển khai, nó đưa ra một lệnh để người dùng chạy trong thư mục dự án."
+      }
+    },
+    "icon": {
+      "path": "M6.49 19.04h-.23L5.13 17.9v-.23l1.73-1.71h1.2l.15.15v1.2L6.5 19.04ZM5.13 6.31V6.1l1.13-1.13h.23L8.2 6.68v1.2l-.15.15h-1.2L5.13 6.31Zm9.96 9.09h-1.65l-.14-.13v-3.83c0-.68-.27-1.2-1.1-1.23-.42 0-.9 0-1.43.02l-.07.08v4.96l-.14.14H8.9l-.13-.14V8.73l.13-.14h3.7a2.6 2.6 0 0 1 2.61 2.6v4.08l-.13.14Zm-8.37-2.44H.14L0 12.82v-1.64l.14-.14h6.58l.14.14v1.64l-.14.14Zm17.14 0h-6.58l-.14-.14v-1.64l.14-.14h6.58l.14.14v1.64l-.14.14ZM11.05 6.55V1.64l.14-.14h1.65l.14.14v4.9l-.14.14h-1.65l-.14-.13Zm0 15.81v-4.9l.14-.14h1.65l.14.13v4.91l-.14.14h-1.65l-.14-.14Z",
+      "dark": "#00C7B7",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

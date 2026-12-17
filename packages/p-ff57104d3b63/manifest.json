@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-ff57104d3b63",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "PostHog",
+  "description": "Аналитика продукта в PostHog: графики, воронки, флаги функций, опросы и запросы SQL к своим данным. Вход вашим аккаунтом PostHog, в США или в Европе, при входе вы выбираете проекты. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "PostHog",
+      "description": "Product analytics in PostHog: charts, funnels, feature flags, surveys and SQL queries over your data. You sign in with your PostHog account, in the US or in Europe, and pick the projects when signing in. At first the agent can only read."
+    },
+    "de": {
+      "title": "PostHog",
+      "description": "Produktanalyse in PostHog: Diagramme, Funnels, Feature Flags, Umfragen und SQL-Abfragen über Ihre Daten. Sie melden sich mit Ihrem PostHog-Konto in den USA oder in Europa an und wählen dabei die Projekte. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "PostHog",
+      "description": "Analítica de producto en PostHog: gráficos, embudos, feature flags, encuestas y consultas SQL sobre tus datos. Inicias sesión con tu cuenta de PostHog, en Estados Unidos o en Europa, y eliges los proyectos al iniciar sesión. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "PostHog",
+      "description": "Analyse produit dans PostHog : graphiques, entonnoirs, feature flags, sondages et requêtes SQL sur vos données. Vous vous connectez avec votre compte PostHog, aux États-Unis ou en Europe, et choisissez les projets lors de la connexion. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "PostHog",
+      "description": "Análise de produto no PostHog: gráficos, funis, feature flags, pesquisas e consultas SQL sobre os seus dados. Você entra com sua conta do PostHog, nos Estados Unidos ou na Europa, e escolhe os projetos ao entrar. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "PostHog",
+      "description": "Продуктова аналітика в PostHog: графіки, воронки, прапорці функцій, опитування й SQL-запити до ваших даних. Ви входите через свій акаунт PostHog, у США або в Європі, і під час входу вибираєте проєкти. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "PostHog",
+      "description": "PostHog'da ürün analitiği: grafikler, huniler, özellik bayrakları, anketler ve verileriniz üzerinde SQL sorguları. PostHog hesabınızla ABD'de ya da Avrupa'da giriş yapar, giriş sırasında projeleri seçersiniz. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "PostHog",
+      "description": "PostHog-এ প্রোডাক্ট অ্যানালিটিক্স: চার্ট, ফানেল, ফিচার ফ্ল্যাগ, সার্ভে আর আপনার ডেটায় SQL কোয়েরি। আপনি নিজের PostHog অ্যাকাউন্ট দিয়ে সাইন ইন করেন, আমেরিকায় বা ইউরোপে, আর সাইন ইন করার সময় প্রজেক্ট বেছে নেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "PostHog",
+      "description": "PostHog में प्रोडक्ट एनालिटिक्स: चार्ट, फ़नल, फ़ीचर फ़्लैग, सर्वे और आपके डेटा पर SQL क्वेरी। आप अपने PostHog अकाउंट से साइन इन करते हैं, अमेरिका या यूरोप में, और साइन इन करते समय प्रोजेक्ट चुनते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "PostHog",
+      "description": "Analitik produk di PostHog: grafik, funnel, feature flag, survei, dan kueri SQL atas data Anda. Anda masuk dengan akun PostHog Anda, di AS atau di Eropa, dan memilih proyek saat masuk. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "PostHog",
+      "description": "Product analytics sa PostHog: mga chart, funnel, feature flag, survey at SQL query sa iyong data. Magsa-sign in ka gamit ang iyong PostHog account, sa US o sa Europa, at pipiliin mo ang mga project habang nagsa-sign in. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "PostHog",
+      "description": "PostHog میں پروڈکٹ اینالیٹکس: چارٹس، فنلز، فیچر فلیگز، سروے اور آپ کے ڈیٹا پر SQL کوئریز۔ آپ اپنے PostHog اکاؤنٹ سے سائن ان کرتے ہیں، امریکہ میں یا یورپ میں، اور سائن ان کرتے وقت پروجیکٹس چنتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "PostHog",
+      "description": "Phân tích sản phẩm trong PostHog: biểu đồ, phễu, feature flag, khảo sát và truy vấn SQL trên dữ liệu của bạn. Bạn đăng nhập bằng tài khoản PostHog của mình, ở Mỹ hoặc châu Âu, và chọn dự án khi đăng nhập. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "posthog",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.posthog.com/mcp?split_writes=true",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "exec-read"
+      ]
+    },
+    "outside": true,
+    "note": "Инструменты PostHog открываются командами: начни с help в exec-read, найди нужный инструмент через search и вызови его. Всё, что меняет данные, идёт через exec-write.",
+    "locales": {
+      "en": {
+        "note": "PostHog's tools open through commands: start with help in exec-read, find the tool you need with search and call it. Everything that changes data goes through exec-write."
+      },
+      "de": {
+        "note": "Die PostHog-Tools öffnen sich über Befehle: Beginne mit help in exec-read, finde das passende Tool mit search und ruf es auf. Alles, was Daten ändert, läuft über exec-write."
+      },
+      "es": {
+        "note": "Las herramientas de PostHog se abren con comandos: empieza con help en exec-read, encuentra la herramienta que necesitas con search y llámala. Todo lo que cambia datos pasa por exec-write."
+      },
+      "fr": {
+        "note": "Les outils PostHog s’ouvrent par des commandes : commence par help dans exec-read, trouve l’outil voulu avec search et appelle-le. Tout ce qui modifie des données passe par exec-write."
+      },
+      "pt": {
+        "note": "As ferramentas do PostHog se abrem por comandos: comece com help em exec-read, encontre a ferramenta de que precisa com search e chame-a. Tudo o que altera dados passa por exec-write."
+      },
+      "uk": {
+        "note": "Інструменти PostHog відкриваються через команди: почни з help в exec-read, знайди потрібний інструмент через search і виклич його. Усе, що змінює дані, іде через exec-write."
+      },
+      "tr": {
+        "note": "PostHog araçları komutlarla açılır: exec-read içinde help ile başla, ihtiyacın olan aracı search ile bul ve çağır. Verileri değiştiren her şey exec-write üzerinden gider."
+      },
+      "bn": {
+        "note": "PostHog-এর টুল খোলে কমান্ড দিয়ে: exec-read-এ help দিয়ে শুরু করো, search দিয়ে দরকারি টুল খুঁজে বের করো আর সেটা কল করো। ডেটা বদলায় এমন সবকিছু যায় exec-write দিয়ে।"
+      },
+      "hi": {
+        "note": "PostHog के टूल कमांड से खुलते हैं: exec-read में help से शुरू करो, search से ज़रूरी टूल ढूँढो और उसे कॉल करो। डेटा बदलने वाला हर काम exec-write से होता है।"
+      },
+      "id": {
+        "note": "Alat PostHog dibuka lewat perintah: mulai dengan help di exec-read, cari alat yang dibutuhkan dengan search, lalu panggil. Semua yang mengubah data berjalan lewat exec-write."
+      },
+      "tl": {
+        "note": "Bumubukas ang mga tool ng PostHog sa pamamagitan ng mga command: magsimula sa help sa exec-read, hanapin ang kailangang tool gamit ang search at tawagin ito. Lahat ng nagbabago ng data ay dumadaan sa exec-write."
+      },
+      "ur": {
+        "note": "PostHog کے ٹولز کمانڈز سے کھلتے ہیں: exec-read میں help سے شروع کرو، search سے مطلوبہ ٹول ڈھونڈو اور اسے کال کرو۔ ڈیٹا بدلنے والا ہر کام exec-write سے ہوتا ہے۔"
+      },
+      "vi": {
+        "note": "Các công cụ của PostHog được mở qua lệnh: bắt đầu bằng help trong exec-read, tìm công cụ cần dùng bằng search rồi gọi nó. Mọi thao tác thay đổi dữ liệu đều đi qua exec-write."
+      }
+    },
+    "icon": {
+      "path": "M9.854 14.5 5 9.647.854 5.5A.5.5 0 0 0 0 5.854V8.44a.5.5 0 0 0 .146.353L5 13.647l.147.146L9.854 18.5l.146.147v-.049c.065.03.134.049.207.049h2.586a.5.5 0 0 0 .353-.854L9.854 14.5zm0-5-4-4a.487.487 0 0 0-.409-.144.515.515 0 0 0-.356.21.493.493 0 0 0-.089.288V8.44a.5.5 0 0 0 .147.353l9 9a.5.5 0 0 0 .853-.354v-2.585a.5.5 0 0 0-.146-.354l-5-5zm1-4a.5.5 0 0 0-.854.354V8.44a.5.5 0 0 0 .147.353l4 4a.5.5 0 0 0 .853-.354V9.854a.5.5 0 0 0-.146-.354l-4-4zm12.647 11.515a3.863 3.863 0 0 1-2.232-1.1l-4.708-4.707a.5.5 0 0 0-.854.354v6.585a.5.5 0 0 0 .5.5H23.5a.5.5 0 0 0 .5-.5v-.6c0-.276-.225-.497-.499-.532zm-5.394.032a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6zM.854 15.5a.5.5 0 0 0-.854.354v2.293a.5.5 0 0 0 .5.5h2.293c.222 0 .39-.135.462-.309a.493.493 0 0 0-.109-.545L.854 15.501zM5 14.647.854 10.5a.5.5 0 0 0-.854.353v2.586a.5.5 0 0 0 .146.353L4.854 18.5l.146.147h2.793a.5.5 0 0 0 .353-.854L5 14.647z",
+      "light": "#000000",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

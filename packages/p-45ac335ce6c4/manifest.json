@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-45ac335ce6c4",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Otter",
+  "description": "Записи встреч Otter: найти встречу и прочитать её расшифровку. Вход вашим аккаунтом Otter. Агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Otter",
+      "description": "Otter meeting notes: find a meeting and read its transcript. You sign in with your Otter account. The agent can only read."
+    },
+    "de": {
+      "title": "Otter",
+      "description": "Meeting-Notizen aus Otter: ein Meeting finden und sein Transkript lesen. Sie melden sich mit Ihrem Otter-Konto an. Der Agent kann nur lesen."
+    },
+    "es": {
+      "title": "Otter",
+      "description": "Notas de reuniones de Otter: encontrar una reunión y leer su transcripción. Inicias sesión con tu cuenta de Otter. El agente solo puede leer."
+    },
+    "fr": {
+      "title": "Otter",
+      "description": "Notes de réunions Otter : trouver une réunion et lire sa transcription. Vous vous connectez avec votre compte Otter. L’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Otter",
+      "description": "Notas de reuniões do Otter: encontrar uma reunião e ler a transcrição dela. Você entra com sua conta do Otter. O agente só pode ler."
+    },
+    "uk": {
+      "title": "Otter",
+      "description": "Нотатки зустрічей Otter: знайти зустріч і прочитати її розшифровку. Ви входите через свій акаунт Otter. Агент може лише читати."
+    },
+    "tr": {
+      "title": "Otter",
+      "description": "Otter toplantı notları: bir toplantıyı bulma ve transkriptini okuma. Otter hesabınızla giriş yaparsınız. Ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Otter",
+      "description": "Otter-এর মিটিং নোট: মিটিং খুঁজে বের করা আর তার ট্রান্সক্রিপ্ট পড়া। আপনি নিজের Otter অ্যাকাউন্ট দিয়ে সাইন ইন করেন। এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Otter",
+      "description": "Otter के मीटिंग नोट्स: मीटिंग ढूँढना और उसका ट्रांसक्रिप्ट पढ़ना। आप अपने Otter अकाउंट से साइन इन करते हैं। एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Otter",
+      "description": "Catatan rapat Otter: mencari rapat dan membaca transkripnya. Anda masuk dengan akun Otter Anda. Agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Otter",
+      "description": "Mga note ng meeting sa Otter: hanapin ang isang meeting at basahin ang transcript nito. Magsa-sign in ka gamit ang iyong Otter account. Pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Otter",
+      "description": "Otter کے میٹنگ نوٹس: میٹنگ ڈھونڈنا اور اس کا ٹرانسکرپٹ پڑھنا۔ آپ اپنے Otter اکاؤنٹ سے سائن ان کرتے ہیں۔ ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Otter",
+      "description": "Ghi chú cuộc họp của Otter: tìm cuộc họp và đọc bản chép lời của nó. Bạn đăng nhập bằng tài khoản Otter của mình. Agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "otter",
+    "category": "meetings",
+    "transport": "http",
+    "url": "https://mcp.otter.ai/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "get_user_info",
+        "search",
+        "fetch"
+      ]
+    },
+    "outside": true,
+    "icon": {
+      "path": "M330.073 2.78c-14.008 0-25.405 11.395-25.405 25.403v142.565c0 14.008 11.397 25.404 25.405 25.404s25.405-11.396 25.405-25.404V28.183c0-14.008-11.396-25.404-25.405-25.404m-52.91 25.405c0-14.009-11.397-25.405-25.405-25.405s-25.404 11.396-25.404 25.405v142.564c0 14.008 11.396 25.404 25.404 25.404s25.404-11.396 25.404-25.404zm131.171 38.901c-14.008 0-25.404 11.396-25.404 25.404v16.784c0 14.009 11.396 25.405 25.404 25.405c14.009 0 25.404-11.396 25.404-25.405V92.49c0-14.008-11.395-25.404-25.404-25.404m78.262-27.946c-14.009 0-25.405 11.395-25.405 25.404v69.878c0 14.008 11.396 25.405 25.405 25.405c14.008 0 25.404-11.397 25.404-25.405V64.544c0-14.009-11.396-25.404-25.404-25.404M99.464 0C44.605 0 0 44.637 0 99.462s44.638 99.462 99.464 99.462c54.824 0 99.462-44.637 99.462-99.462S154.288 0 99.464 0m.097 150.467c-28.474 0-51.658-23.184-51.658-51.658S71.087 47.151 99.56 47.151s51.66 23.184 51.66 51.659s-23.184 51.658-51.658 51.658",
+      "viewBox": "0 -156.5 512 512",
+      "light": "#264EF6",
+      "source": "@iconify-json/logos@1.2.21"
+    }
+  }
+}

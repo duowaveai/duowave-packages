@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-dd905cf84452",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Webflow",
+  "description": "Сайты Webflow: страницы, коллекции CMS, файлы и публикация. Подключает владелец или администратор сайта своим аккаунтом Webflow. Почти каждый инструмент Webflow и читает, и меняет сайт, поэтому сначала включены только справка и снимки элементов, остальные вы включаете сами.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Webflow",
+      "description": "Webflow sites: pages, CMS collections, files and publishing. A site owner or admin connects it with their Webflow account. Almost every Webflow tool both reads and changes the site, so at first only the guide and element snapshots are on, and you turn on the rest yourself."
+    },
+    "de": {
+      "title": "Webflow",
+      "description": "Webflow-Websites: Seiten, CMS-Sammlungen, Dateien und Veröffentlichen. Die Verbindung stellt ein Eigentümer oder Administrator der Website mit seinem Webflow-Konto her. Fast jedes Webflow-Tool liest die Website und ändert sie auch. Deshalb sind anfangs nur die Anleitung und die Snapshots von Elementen eingeschaltet, den Rest schalten Sie selbst ein."
+    },
+    "es": {
+      "title": "Webflow",
+      "description": "Sitios de Webflow: páginas, colecciones del CMS, archivos y publicación. Lo conecta el propietario o un administrador del sitio con su cuenta de Webflow. Casi todas las herramientas de Webflow leen y también cambian el sitio, así que al principio solo están activadas la guía y las capturas de elementos, y el resto lo activas tú."
+    },
+    "fr": {
+      "title": "Webflow",
+      "description": "Sites Webflow : pages, collections CMS, fichiers et publication. C’est un propriétaire ou un administrateur du site qui fait la connexion avec son compte Webflow. Presque tous les outils Webflow lisent et modifient le site, donc au début seuls le guide et les instantanés d’éléments sont activés, et vous activez le reste vous-même."
+    },
+    "pt": {
+      "title": "Webflow",
+      "description": "Sites do Webflow: páginas, coleções do CMS, arquivos e publicação. Quem conecta é o dono ou um administrador do site, com a própria conta do Webflow. Quase toda ferramenta do Webflow lê e também altera o site, por isso no início só o guia e as capturas de elementos ficam ativados, e o resto você mesmo ativa."
+    },
+    "uk": {
+      "title": "Webflow",
+      "description": "Сайти Webflow: сторінки, колекції CMS, файли й публікація. Підключає власник або адміністратор сайту через свій акаунт Webflow. Майже кожен інструмент Webflow і читає, і змінює сайт, тому спершу ввімкнено лише довідку та знімки елементів, а решту ви вмикаєте самі."
+    },
+    "tr": {
+      "title": "Webflow",
+      "description": "Webflow siteleri: sayfalar, CMS koleksiyonları, dosyalar ve yayınlama. Bir site sahibi ya da yöneticisi bunu kendi Webflow hesabıyla bağlar. Neredeyse her Webflow aracı siteyi hem okur hem değiştirir, bu yüzden başlangıçta yalnızca rehber ve öğe anlık görüntüleri açıktır, gerisini kendiniz açarsınız."
+    },
+    "bn": {
+      "title": "Webflow",
+      "description": "Webflow সাইট: পেজ, CMS কালেকশন, ফাইল ও পাবলিশ করা। সাইটের মালিক বা অ্যাডমিন নিজের Webflow অ্যাকাউন্ট দিয়ে এটা যুক্ত করেন। Webflow-এর প্রায় প্রতিটি টুল সাইট পড়েও, বদলায়ও, তাই শুরুতে শুধু গাইড আর এলিমেন্টের স্ন্যাপশট চালু থাকে, বাকিগুলো আপনি নিজে চালু করেন।"
+    },
+    "hi": {
+      "title": "Webflow",
+      "description": "Webflow साइटें: पेज, CMS कलेक्शन, फ़ाइलें और पब्लिशिंग। साइट का मालिक या एडमिन इसे अपने Webflow अकाउंट से जोड़ता है। Webflow का लगभग हर टूल साइट को पढ़ता भी है और बदलता भी है, इसलिए शुरू में सिर्फ़ गाइड और एलिमेंट के स्नैपशॉट चालू रहते हैं, बाक़ी आप ख़ुद चालू करते हैं।"
+    },
+    "id": {
+      "title": "Webflow",
+      "description": "Situs Webflow: halaman, koleksi CMS, file, dan publikasi. Pemilik atau admin situs menghubungkannya dengan akun Webflow miliknya. Hampir setiap alat Webflow membaca sekaligus mengubah situs, jadi awalnya hanya panduan dan snapshot elemen yang aktif, dan sisanya Anda aktifkan sendiri."
+    },
+    "tl": {
+      "title": "Webflow",
+      "description": "Mga site sa Webflow: mga page, CMS collection, file at pag-publish. Ang may-ari o admin ng site ang nagkokonekta nito gamit ang kanyang Webflow account. Halos bawat tool ng Webflow ay parehong nagbabasa at nagbabago ng site, kaya sa simula, ang guide at mga snapshot ng element lang ang naka-on, at ikaw mismo ang mag-o-on sa iba."
+    },
+    "ur": {
+      "title": "Webflow",
+      "description": "Webflow سائٹس: صفحات، CMS کلیکشنز، فائلیں اور پبلشنگ۔ سائٹ کا مالک یا ایڈمن اسے اپنے Webflow اکاؤنٹ سے جوڑتا ہے۔ Webflow کا تقریباً ہر ٹول سائٹ کو پڑھتا بھی ہے اور بدلتا بھی ہے، اس لیے شروع میں صرف گائیڈ اور ایلیمنٹس کے اسنیپ شاٹس آن ہوتے ہیں، باقی آپ خود آن کرتے ہیں۔"
+    },
+    "vi": {
+      "title": "Webflow",
+      "description": "Trang web Webflow: trang, bộ sưu tập CMS, tệp và xuất bản. Chủ sở hữu hoặc quản trị viên trang web kết nối bằng tài khoản Webflow của họ. Hầu như mọi công cụ Webflow vừa đọc vừa thay đổi trang web, vì vậy lúc đầu chỉ bật phần hướng dẫn và ảnh chụp phần tử, phần còn lại bạn tự bật."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "webflow",
+    "category": "design",
+    "transport": "http",
+    "url": "https://mcp.webflow.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "webflow_guide_tool",
+        "get_more_tools",
+        "element_snapshot_tool",
+        "get_asset_preview",
+        "ask_webflow_ai"
+      ]
+    },
+    "outside": true,
+    "note": "Одно подключение видит одно рабочее пространство Webflow. Публикация меняет живой сайт, Webflow советует сначала выкладывать на тестовый домен.",
+    "locales": {
+      "en": {
+        "note": "One connection sees one Webflow workspace. Publishing changes the live site, and Webflow advises publishing to a staging domain first."
+      },
+      "de": {
+        "note": "Eine Verbindung sieht einen einzigen Webflow-Workspace. Veröffentlichen ändert die Live-Website, und Webflow rät, zuerst auf einer Testdomain zu veröffentlichen."
+      },
+      "es": {
+        "note": "Una conexión ve un solo espacio de trabajo de Webflow. Publicar cambia el sitio en vivo, y Webflow recomienda publicar primero en un dominio de pruebas."
+      },
+      "fr": {
+        "note": "Une connexion voit un seul espace de travail Webflow. La publication modifie le site en ligne, et Webflow conseille de publier d’abord sur un domaine de test."
+      },
+      "pt": {
+        "note": "Uma conexão vê um único workspace do Webflow. Publicar altera o site no ar, e o Webflow recomenda publicar primeiro em um domínio de teste."
+      },
+      "uk": {
+        "note": "Одне підключення бачить один робочий простір Webflow. Публікація змінює живий сайт, і Webflow радить спершу публікувати на тестовий домен."
+      },
+      "tr": {
+        "note": "Bir bağlantı tek bir Webflow çalışma alanını görür. Yayınlama canlı siteyi değiştirir ve Webflow önce bir test alan adına yayınlamayı önerir."
+      },
+      "bn": {
+        "note": "একটি সংযোগ একটিই Webflow ওয়ার্কস্পেস দেখে। পাবলিশ করলে লাইভ সাইট বদলে যায়, আর Webflow আগে স্টেজিং ডোমেনে পাবলিশ করার পরামর্শ দেয়।"
+      },
+      "hi": {
+        "note": "एक कनेक्शन एक ही Webflow वर्कस्पेस देखता है। पब्लिश करने से लाइव साइट बदल जाती है, और Webflow सलाह देता है कि पहले स्टेजिंग डोमेन पर पब्लिश किया जाए।"
+      },
+      "id": {
+        "note": "Satu koneksi melihat satu workspace Webflow. Publikasi mengubah situs live, dan Webflow menyarankan memublikasikan ke domain staging dulu."
+      },
+      "tl": {
+        "note": "Isang Webflow workspace lang ang nakikita ng isang koneksyon. Binabago ng pag-publish ang live site, at payo ng Webflow na mag-publish muna sa isang staging domain."
+      },
+      "ur": {
+        "note": "ایک کنکشن ایک ہی Webflow ورک اسپیس دیکھتا ہے۔ پبلش کرنے سے لائیو سائٹ بدل جاتی ہے، اور Webflow مشورہ دیتا ہے کہ پہلے اسٹیجنگ ڈومین پر پبلش کیا جائے۔"
+      },
+      "vi": {
+        "note": "Một kết nối chỉ thấy một không gian làm việc Webflow. Xuất bản sẽ thay đổi trang web đang chạy, và Webflow khuyên nên xuất bản lên tên miền staging trước."
+      }
+    },
+    "icon": {
+      "path": "m24 4.515-7.658 14.97H9.149l3.205-6.204h-.144C9.566 16.713 5.621 18.973 0 19.485v-6.118s3.596-.213 5.71-2.435H0V4.515h6.417v5.278l.144-.001 2.622-5.277h4.854v5.244h.144l2.72-5.244H24Z",
+      "light": "#146EF5",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

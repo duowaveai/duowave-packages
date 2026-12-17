@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-fc939dadbbc9",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Gamma",
+  "description": "Презентации, документы и сайты в Gamma: сделать по описанию, найти, прочитать, выгрузить. Вход вашим аккаунтом Gamma. Каждое создание тратит кредиты Gamma. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Gamma",
+      "description": "Presentations, documents and sites in Gamma: make one from a description, find, read, export. You sign in with your Gamma account. Each one made uses Gamma credits. At first the agent can only read."
+    },
+    "de": {
+      "title": "Gamma",
+      "description": "Präsentationen, Dokumente und Websites in Gamma: nach einer Beschreibung erstellen, finden, lesen, exportieren. Sie melden sich mit Ihrem Gamma-Konto an. Jede Erstellung verbraucht Gamma-Credits. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Gamma",
+      "description": "Presentaciones, documentos y sitios web en Gamma: crear uno a partir de una descripción, encontrar, leer, exportar. Inicias sesión con tu cuenta de Gamma. Cada creación consume créditos de Gamma. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Gamma",
+      "description": "Présentations, documents et sites dans Gamma : en créer un à partir d’une description, trouver, lire, exporter. Vous vous connectez avec votre compte Gamma. Chaque création consomme des crédits Gamma. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Gamma",
+      "description": "Apresentações, documentos e sites no Gamma: criar a partir de uma descrição, encontrar, ler, exportar. Você entra com sua conta do Gamma. Cada criação consome créditos do Gamma. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Gamma",
+      "description": "Презентації, документи й сайти в Gamma: створити за описом, знайти, прочитати, експортувати. Ви входите через свій акаунт Gamma. Кожне створення витрачає кредити Gamma. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Gamma",
+      "description": "Gamma'da sunumlar, belgeler ve siteler: açıklamaya göre oluşturma, bulma, okuma, dışa aktarma. Gamma hesabınızla giriş yaparsınız. Her oluşturma Gamma kredisi harcar. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Gamma",
+      "description": "Gamma-র প্রেজেন্টেশন, ডকুমেন্ট ও সাইট: বর্ণনা থেকে তৈরি করা, খুঁজে বের করা, পড়া, এক্সপোর্ট করা। আপনি নিজের Gamma অ্যাকাউন্ট দিয়ে সাইন ইন করেন। প্রতিবার কিছু তৈরি করলে Gamma ক্রেডিট খরচ হয়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Gamma",
+      "description": "Gamma में प्रेज़ेंटेशन, डॉक्यूमेंट और साइटें: विवरण से बनाना, ढूँढना, पढ़ना, एक्सपोर्ट करना। आप अपने Gamma अकाउंट से साइन इन करते हैं। हर बार कुछ बनाने पर Gamma क्रेडिट ख़र्च होते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Gamma",
+      "description": "Presentasi, dokumen, dan situs di Gamma: membuat dari deskripsi, mencari, membaca, mengekspor. Anda masuk dengan akun Gamma Anda. Setiap pembuatan memakai kredit Gamma. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Gamma",
+      "description": "Mga presentation, dokumento at site sa Gamma: gumawa mula sa paglalarawan, hanapin, basahin, i-export. Magsa-sign in ka gamit ang iyong Gamma account. Bawat paggawa ay gumagamit ng Gamma credits. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Gamma",
+      "description": "Gamma میں پریزنٹیشنز، دستاویزات اور سائٹس: تفصیل کے مطابق بنانا، ڈھونڈنا، پڑھنا، ایکسپورٹ کرنا۔ آپ اپنے Gamma اکاؤنٹ سے سائن ان کرتے ہیں۔ ہر بار کچھ بنانے پر Gamma کریڈٹس خرچ ہوتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Gamma",
+      "description": "Bài thuyết trình, tài liệu và trang web trong Gamma: tạo theo mô tả, tìm, đọc, xuất. Bạn đăng nhập bằng tài khoản Gamma của mình. Mỗi lần tạo đều tốn credit Gamma. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "gamma",
+    "category": "design",
+    "transport": "http",
+    "url": "https://mcp.gamma.app/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "get_generation_status",
+        "get_image_generation_status",
+        "get_edit_status",
+        "get_export_status",
+        "get_gammas",
+        "search_gammas",
+        "search_templates",
+        "read_gamma",
+        "get_gamma_outline",
+        "get_gamma_comments",
+        "get_gamma_analytics",
+        "get_gamma_card_analytics",
+        "get_gamma_viewer_analytics",
+        "get_gamma_viewer_detail_analytics",
+        "get_themes",
+        "get_folders"
+      ]
+    },
+    "paid": [
+      "generate*",
+      "edit_gamma"
+    ],
+    "outside": true,
+    "note": "Создание идёт в фоне: после generate спрашивай get_generation_status, пока не будет готово, это может занять несколько минут. Каждое создание и правка тратят кредиты человека.",
+    "locales": {
+      "en": {
+        "note": "Making runs in the background: after generate, ask get_generation_status until it is done, which can take a few minutes. Each making and edit uses the person's credits."
+      },
+      "de": {
+        "note": "Das Erstellen läuft im Hintergrund: Frag nach generate so lange get_generation_status ab, bis es fertig ist. Das kann ein paar Minuten dauern. Jedes Erstellen und jede Bearbeitung verbraucht Credits der Person."
+      },
+      "es": {
+        "note": "La creación se hace en segundo plano: después de generate, consulta get_generation_status hasta que esté listo, lo que puede tardar unos minutos. Cada creación y cada edición consumen créditos de la persona."
+      },
+      "fr": {
+        "note": "La création se fait en arrière-plan : après generate, interroge get_generation_status jusqu’à ce que ce soit prêt, ce qui peut prendre quelques minutes. Chaque création et chaque modification consomment des crédits de la personne."
+      },
+      "pt": {
+        "note": "A criação roda em segundo plano: depois de generate, consulte get_generation_status até ficar pronto, o que pode levar alguns minutos. Cada criação e cada edição consomem créditos da pessoa."
+      },
+      "uk": {
+        "note": "Створення йде у фоні: після generate викликай get_generation_status, доки не буде готово, це може тривати кілька хвилин. Кожне створення й редагування витрачає кредити людини."
+      },
+      "tr": {
+        "note": "Oluşturma arka planda çalışır: generate çağrısından sonra iş bitene kadar get_generation_status ile durumu sor, bu birkaç dakika sürebilir. Her oluşturma ve düzenleme kişinin kredilerini harcar."
+      },
+      "bn": {
+        "note": "তৈরির কাজ ব্যাকগ্রাউন্ডে চলে: generate-এর পর কাজ শেষ না হওয়া পর্যন্ত get_generation_status দিয়ে খোঁজ নিতে থাকো, এতে কয়েক মিনিট লাগতে পারে। প্রতিবার তৈরি আর এডিট করলে মানুষটির ক্রেডিট খরচ হয়।"
+      },
+      "hi": {
+        "note": "बनाने का काम बैकग्राउंड में चलता है: generate के बाद get_generation_status से तब तक पूछते रहो जब तक काम पूरा न हो जाए, इसमें कुछ मिनट लग सकते हैं। हर बार बनाने और बदलाव करने पर व्यक्ति के क्रेडिट ख़र्च होते हैं।"
+      },
+      "id": {
+        "note": "Pembuatan berjalan di latar belakang: setelah generate, panggil get_generation_status sampai selesai, dan ini bisa memakan waktu beberapa menit. Setiap pembuatan dan edit memakai kredit orang itu."
+      },
+      "tl": {
+        "note": "Tumatakbo sa background ang paggawa: pagkatapos ng generate, tawagin ang get_generation_status hanggang matapos ito, na maaaring tumagal nang ilang minuto. Bawat paggawa at pag-edit ay gumagamit ng credits ng tao."
+      },
+      "ur": {
+        "note": "بنانے کا کام بیک گراؤنڈ میں چلتا ہے: generate کے بعد get_generation_status سے تب تک پوچھتے رہو جب تک کام مکمل نہ ہو جائے، اس میں چند منٹ لگ سکتے ہیں۔ ہر بار بنانے اور ترمیم کرنے پر اس شخص کے کریڈٹس خرچ ہوتے ہیں۔"
+      },
+      "vi": {
+        "note": "Việc tạo chạy ở chế độ nền: sau generate, hãy hỏi get_generation_status cho đến khi xong, việc này có thể mất vài phút. Mỗi lần tạo và chỉnh sửa đều tốn credit của người dùng."
+      }
+    },
+    "icon": {
+      "path": "M54.599 49.5358 C54.599 49.5233 54.5843 49.5163 54.5744 49.524 C45.8956 56.3275 39.3699 64.8603 35.2502 74.875 C31.1267 84.8996 29.8579 95.419 31.6342 106.248 C33.4105 117.015 37.8511 126.73 45.0198 135.021 C52.1247 143.313 61.006 149.439 71.4736 153.337 C81.9408 157.236 93.0425 158.226 104.525 156.493 L150.153 149.44 C150.599 149.371 150.903 148.953 150.83 148.508 L139.228 77.0929 C139.156 76.6529 138.744 76.3531 138.303 76.4206 L85.9852 84.4657 C85.5395 84.5342 85.2352 84.9531 85.3075 85.3982 L89.1705 109.166 C89.2419 109.606 89.6547 109.906 90.095 109.838 L113.88 106.184 C114.32 106.117 114.733 106.416 114.804 106.856 L117.906 125.861 C117.978 126.305 117.675 126.724 117.229 126.794 L100.972 129.328 C94.8822 130.257 89.0457 129.638 83.4633 127.472 C77.8806 125.306 73.1228 121.903 69.3801 117.386 C65.5737 112.869 63.1631 107.547 62.2115 101.669 C61.2598 95.7281 61.8944 89.9736 64.0512 84.5281 C66.208 79.083 69.6339 74.442 74.2646 70.6673 C78.8956 66.9547 84.288 64.5412 90.3145 63.6132 L135.056 56.684 C135.501 56.6152 135.805 56.1969 135.733 55.7524 L131.615 30.2521 C131.543 29.8116 131.13 29.5111 130.689 29.5792 L85.0492 36.634 C73.5776 38.4267 63.3091 42.7518 54.6233 49.5476 C54.6134 49.5553 54.599 49.5483 54.599 49.5358 Z",
+      "viewBox": "26.98 29.57 127.74 127.74",
+      "light": "#002253",
+      "source": "gamma.app, static.gamma.app/favicons/favicon_dark.svg"
+    }
+  }
+}

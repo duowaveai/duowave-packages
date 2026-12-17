@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-65fffdcdb4dc",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "PayPal",
+  "description": "Счета, заказы, возвраты, споры, подписки и операции в PayPal. Вход вашим бизнес-аккаунтом PayPal. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "PayPal",
+      "description": "Invoices, orders, refunds, disputes, subscriptions and transactions in PayPal. You sign in with your PayPal business account. At first the agent can only read."
+    },
+    "de": {
+      "title": "PayPal",
+      "description": "Rechnungen, Bestellungen, Rückerstattungen, Konflikte, Abonnements und Transaktionen in PayPal. Sie melden sich mit Ihrem PayPal-Geschäftskonto an. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "PayPal",
+      "description": "Facturas, pedidos, reembolsos, disputas, suscripciones y transacciones en PayPal. Inicias sesión con tu cuenta empresarial de PayPal. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "PayPal",
+      "description": "Factures, commandes, remboursements, litiges, abonnements et transactions dans PayPal. Vous vous connectez avec votre compte professionnel PayPal. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "PayPal",
+      "description": "Faturas, pedidos, reembolsos, disputas, assinaturas e transações no PayPal. Você entra com sua conta empresarial do PayPal. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "PayPal",
+      "description": "Рахунки, замовлення, повернення коштів, суперечки, підписки й операції в PayPal. Ви входите через свій бізнес-акаунт PayPal. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "PayPal",
+      "description": "PayPal'daki faturalar, siparişler, iadeler, anlaşmazlıklar, abonelikler ve işlemler. PayPal işletme hesabınızla giriş yaparsınız. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "PayPal",
+      "description": "PayPal-এর ইনভয়েস, অর্ডার, রিফান্ড, বিরোধ, সাবস্ক্রিপশন ও লেনদেন। আপনি নিজের PayPal বিজনেস অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "PayPal",
+      "description": "PayPal में इनवॉइस, ऑर्डर, रिफ़ंड, विवाद, सब्सक्रिप्शन और लेन-देन। आप अपने PayPal बिज़नेस अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "PayPal",
+      "description": "Faktur, pesanan, pengembalian dana, sengketa, langganan, dan transaksi di PayPal. Anda masuk dengan akun bisnis PayPal Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "PayPal",
+      "description": "Mga invoice, order, refund, dispute, subscription at transaksyon sa PayPal. Magsa-sign in ka gamit ang iyong PayPal business account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "PayPal",
+      "description": "PayPal میں انوائسز، آرڈرز، ریفنڈز، تنازعات، سبسکرپشنز اور لین دین۔ آپ اپنے PayPal بزنس اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "PayPal",
+      "description": "Hóa đơn, đơn hàng, hoàn tiền, tranh chấp, gói đăng ký và giao dịch trong PayPal. Bạn đăng nhập bằng tài khoản PayPal doanh nghiệp của mình. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "paypal",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://mcp.paypal.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "list_invoices",
+        "get_invoice",
+        "search_invoicing",
+        "get_recurring_series",
+        "get_order",
+        "get_refund",
+        "list_disputes",
+        "get_dispute",
+        "get_shipment_tracking",
+        "list_products",
+        "list_product",
+        "show_product_details",
+        "list_subscription_plans",
+        "show_subscription_plan_details",
+        "show_subscription_details",
+        "list_transactions",
+        "list_transaction",
+        "get_merchant_insights"
+      ]
+    },
+    "outside": true,
+    "note": "Это боевой PayPal: оплата заказа, возврат и отправка счёта касаются настоящих денег и настоящих клиентов. Перед ними назови человеку сумму и получателя.",
+    "locales": {
+      "en": {
+        "note": "This is live PayPal: paying an order, a refund and sending an invoice touch real money and real customers. Before them, tell the person the amount and who gets it."
+      },
+      "de": {
+        "note": "Das ist das echte PayPal: Das Bezahlen einer Bestellung, eine Rückerstattung und das Senden einer Rechnung betreffen echtes Geld und echte Kunden. Nenne der Person vorher den Betrag und wer ihn bekommt."
+      },
+      "es": {
+        "note": "Este es el PayPal real: pagar un pedido, hacer un reembolso y enviar una factura afectan a dinero real y a clientes reales. Antes, dile a la persona el importe y quién lo recibe."
+      },
+      "fr": {
+        "note": "C’est le vrai PayPal : payer une commande, faire un remboursement et envoyer une facture touchent du vrai argent et de vrais clients. Avant, indique à la personne le montant et qui le reçoit."
+      },
+      "pt": {
+        "note": "Este é o PayPal real: pagar um pedido, fazer um reembolso e enviar uma fatura mexem com dinheiro de verdade e com clientes de verdade. Antes, diga à pessoa o valor e quem vai receber."
+      },
+      "uk": {
+        "note": "Тут справжній PayPal: оплата замовлення, повернення коштів і надсилання рахунку стосуються реальних грошей і реальних клієнтів. Перед цим назви людині суму й отримувача."
+      },
+      "tr": {
+        "note": "Bu, canlı bir PayPal hesabıdır: bir siparişi ödemek, iade yapmak ve fatura göndermek gerçek parayı ve gerçek müşterileri ilgilendirir. Bunlardan önce kişiye tutarı ve parayı kimin alacağını söyle."
+      },
+      "bn": {
+        "note": "এটা লাইভ PayPal: অর্ডারের পেমেন্ট, রিফান্ড আর ইনভয়েস পাঠানো আসল টাকা আর আসল গ্রাহকদের সঙ্গে জড়িত। এগুলোর আগে মানুষটিকে টাকার পরিমাণ আর কে টাকাটা পাবে, তা বলো।"
+      },
+      "hi": {
+        "note": "यह लाइव PayPal है: ऑर्डर का पेमेंट, रिफ़ंड और इनवॉइस भेजना असली पैसे और असली ग्राहकों से जुड़े हैं। इनसे पहले व्यक्ति को रक़म बताओ और यह भी कि पैसा किसे मिलेगा।"
+      },
+      "id": {
+        "note": "Ini PayPal live: membayar pesanan, pengembalian dana, dan mengirim faktur melibatkan uang sungguhan dan pelanggan sungguhan. Sebelum melakukannya, beri tahu orang itu jumlahnya dan siapa penerimanya."
+      },
+      "tl": {
+        "note": "Live na PayPal ito: ang pagbabayad ng order, refund at pagpapadala ng invoice ay may kinalaman sa totoong pera at totoong mga customer. Bago gawin ang mga ito, sabihin sa tao ang halaga at kung sino ang tatanggap nito."
+      },
+      "ur": {
+        "note": "یہ لائیو PayPal ہے: آرڈر کی ادائیگی، ریفنڈ اور انوائس بھیجنا اصلی پیسوں اور اصلی کسٹمرز سے جڑے ہیں۔ ان سے پہلے اس شخص کو رقم بتاؤ اور یہ بھی کہ پیسے کسے ملیں گے۔"
+      },
+      "vi": {
+        "note": "Đây là PayPal thật: thanh toán đơn hàng, hoàn tiền và gửi hóa đơn đều liên quan đến tiền thật và khách hàng thật. Trước khi làm, hãy cho người dùng biết số tiền và ai sẽ nhận."
+      }
+    },
+    "icon": {
+      "path": "M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z",
+      "light": "#002991",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

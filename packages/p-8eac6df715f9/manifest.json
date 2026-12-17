@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-8eac6df715f9",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Fireflies",
+  "description": "Записи встреч Fireflies: расшифровки, итоги, поиск по встречам и помощник Fred. Вход вашим аккаунтом Fireflies, подходит и бесплатный. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Fireflies",
+      "description": "Fireflies meeting notes: transcripts, summaries, a search of meetings and the Fred assistant. You sign in with your Fireflies account, the free plan works too. At first the agent can only read."
+    },
+    "de": {
+      "title": "Fireflies",
+      "description": "Meeting-Notizen aus Fireflies: Transkripte, Zusammenfassungen, eine Suche in den Meetings und der Assistent Fred. Sie melden sich mit Ihrem Fireflies-Konto an, auch der kostenlose Tarif reicht. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Fireflies",
+      "description": "Notas de reuniones de Fireflies: transcripciones, resúmenes, una búsqueda en las reuniones y el asistente Fred. Inicias sesión con tu cuenta de Fireflies, también sirve el plan gratuito. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Fireflies",
+      "description": "Notes de réunions Fireflies : transcriptions, résumés, une recherche dans les réunions et l’assistant Fred. Vous vous connectez avec votre compte Fireflies, le forfait gratuit convient aussi. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Fireflies",
+      "description": "Notas de reuniões do Fireflies: transcrições, resumos, uma busca nas reuniões e o assistente Fred. Você entra com sua conta do Fireflies, o plano gratuito também serve. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Fireflies",
+      "description": "Нотатки зустрічей Fireflies: розшифровки, підсумки, пошук серед зустрічей і помічник Fred. Ви входите через свій акаунт Fireflies, підходить і безкоштовний тариф. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Fireflies",
+      "description": "Fireflies toplantı notları: transkriptler, özetler, toplantılarda arama ve Fred asistanı. Fireflies hesabınızla giriş yaparsınız, ücretsiz planla da çalışır. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Fireflies",
+      "description": "Fireflies-এর মিটিং নোট: ট্রান্সক্রিপ্ট, সারাংশ, মিটিংয়ে সার্চ আর Fred সহকারী। আপনি নিজের Fireflies অ্যাকাউন্ট দিয়ে সাইন ইন করেন, ফ্রি প্ল্যানেও চলে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Fireflies",
+      "description": "Fireflies के मीटिंग नोट्स: ट्रांसक्रिप्ट, सारांश, मीटिंग्स में सर्च और Fred असिस्टेंट। आप अपने Fireflies अकाउंट से साइन इन करते हैं, फ़्री प्लान भी चलता है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Fireflies",
+      "description": "Catatan rapat Fireflies: transkrip, ringkasan, pencarian rapat, dan asisten Fred. Anda masuk dengan akun Fireflies Anda, paket gratis juga bisa. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Fireflies",
+      "description": "Mga note ng meeting sa Fireflies: mga transcript, buod, paghahanap sa mga meeting at ang Fred assistant. Magsa-sign in ka gamit ang iyong Fireflies account, puwede rin ang libreng plan. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Fireflies",
+      "description": "Fireflies کے میٹنگ نوٹس: ٹرانسکرپٹس، خلاصے، میٹنگز میں سرچ اور Fred اسسٹنٹ۔ آپ اپنے Fireflies اکاؤنٹ سے سائن ان کرتے ہیں، فری پلان بھی چلتا ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Fireflies",
+      "description": "Ghi chú cuộc họp của Fireflies: bản chép lời, tóm tắt, tìm kiếm trong các cuộc họp và trợ lý Fred. Bạn đăng nhập bằng tài khoản Fireflies của mình, gói miễn phí cũng dùng được. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "fireflies",
+    "category": "meetings",
+    "transport": "http",
+    "url": "https://api.fireflies.ai/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "fireflies_search",
+        "fireflies_fetch",
+        "fireflies_get_transcripts",
+        "fireflies_get_transcript",
+        "fireflies_get_summary",
+        "fireflies_get_active_meetings",
+        "fireflies_get_analytics",
+        "fireflies_list_channels",
+        "fireflies_get_channel",
+        "fireflies_get_soundbites",
+        "fireflies_get_transcript_parts",
+        "fireflies_get_user",
+        "fireflies_get_usergroups",
+        "fireflies_get_user_contacts",
+        "fred_session_search",
+        "fred_session_events",
+        "fred_session_gather",
+        "fred_session_attachments"
+      ]
+    },
+    "long": [
+      "fred_session_gather"
+    ],
+    "paid": [
+      "fred_session_create",
+      "fred_session_interact"
+    ],
+    "outside": true,
+    "note": "Помощник Fred тратит кредиты ИИ человека. Зови его, только когда поиска по встречам мало.",
+    "locales": {
+      "en": {
+        "note": "The Fred assistant uses the person's AI credits. Call it only when a search of meetings is not enough."
+      },
+      "de": {
+        "note": "Der Assistent Fred verbraucht die KI-Credits der Person. Ruf ihn nur auf, wenn eine Suche in den Meetings nicht reicht."
+      },
+      "es": {
+        "note": "El asistente Fred consume los créditos de IA de la persona. Llámalo solo cuando no baste con buscar en las reuniones."
+      },
+      "fr": {
+        "note": "L’assistant Fred consomme les crédits IA de la personne. Appelle-le seulement quand une recherche dans les réunions ne suffit pas."
+      },
+      "pt": {
+        "note": "O assistente Fred consome os créditos de IA da pessoa. Chame-o só quando uma busca nas reuniões não bastar."
+      },
+      "uk": {
+        "note": "Помічник Fred витрачає ШІ-кредити людини. Викликай його лише тоді, коли пошуку серед зустрічей замало."
+      },
+      "tr": {
+        "note": "Fred asistanı kişinin yapay zekâ kredilerini harcar. Onu yalnızca toplantılarda arama yetmediğinde çağır."
+      },
+      "bn": {
+        "note": "Fred সহকারী মানুষটির AI ক্রেডিট খরচ করে। মিটিংয়ে সার্চ যথেষ্ট না হলে তবেই একে ডাকো।"
+      },
+      "hi": {
+        "note": "Fred असिस्टेंट व्यक्ति के AI क्रेडिट ख़र्च करता है। इसे तभी बुलाओ जब मीटिंग्स में सर्च काफ़ी न हो।"
+      },
+      "id": {
+        "note": "Asisten Fred memakai kredit AI milik orang itu. Panggil asisten ini hanya jika pencarian rapat tidak cukup."
+      },
+      "tl": {
+        "note": "Gumagamit ang Fred assistant ng AI credits ng tao. Tawagin lang ito kapag hindi sapat ang paghahanap sa mga meeting."
+      },
+      "ur": {
+        "note": "Fred اسسٹنٹ اس شخص کے AI کریڈٹس خرچ کرتا ہے۔ اسے صرف تب بلاؤ جب میٹنگز میں سرچ کافی نہ ہو۔"
+      },
+      "vi": {
+        "note": "Trợ lý Fred tốn credit AI của người dùng. Chỉ gọi Fred khi tìm kiếm trong các cuộc họp là chưa đủ."
+      }
+    },
+    "icon": {
+      "path": "M10.5199 0 H0 V10.4427 H10.5199 V0 Z M22.9812 12.6066 H12.4613 V23.0492 H22.9812 V12.6066 Z M22.9812 0 H12.4613 V10.4426 H31.9996 V8.95045 C31.9994 6.57656 31.0492 4.30001 29.3581 2.6215 C27.667 0.942992 25.3735 -1.19843e-08 22.9821 0 H22.9812 Z M0 12.6066 V23.0492 C0.000240298 25.4231 0.950411 27.6997 2.64151 29.3782 C4.3326 31.0567 6.62612 31.9997 9.01757 31.9997 H10.5199 V12.6066 H0 Z",
+      "viewBox": "0 0 32 32",
+      "dark": "#E82A73",
+      "light": "#E82A73",
+      "source": "fireflies.ai, fireflies.ai/_next/static/media/logo.1fprk7ded93vh.svg"
+    }
+  }
+}

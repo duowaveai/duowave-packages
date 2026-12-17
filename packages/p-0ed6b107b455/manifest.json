@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-0ed6b107b455",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Sentry",
+  "description": "Ошибки, логи и трассировки в Sentry: найти задачу, понять причину, закрыть или назначить. Вход вашим аккаунтом Sentry. Разбор причины в Seer платный. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Sentry",
+      "description": "Errors, logs and traces in Sentry: find an issue, understand its cause, resolve or assign it. You sign in with your Sentry account. A root-cause analysis in Seer is paid. At first the agent can only read."
+    },
+    "de": {
+      "title": "Sentry",
+      "description": "Fehler, Logs und Traces in Sentry: ein Issue finden, seine Ursache verstehen, es als gelöst markieren oder zuweisen. Sie melden sich mit Ihrem Sentry-Konto an. Eine Ursachenanalyse in Seer ist kostenpflichtig. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Sentry",
+      "description": "Errores, registros y trazas en Sentry: encontrar un issue, entender su causa, marcarlo como resuelto o asignarlo. Inicias sesión con tu cuenta de Sentry. El análisis de la causa raíz en Seer es de pago. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Sentry",
+      "description": "Erreurs, journaux et traces dans Sentry : trouver une issue, comprendre sa cause, la marquer comme résolue ou l’attribuer. Vous vous connectez avec votre compte Sentry. Une analyse de la cause racine dans Seer est payante. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Sentry",
+      "description": "Erros, logs e traces no Sentry: encontrar uma issue, entender a causa dela, marcar como resolvida ou atribuir. Você entra com sua conta do Sentry. A análise de causa raiz no Seer é paga. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Sentry",
+      "description": "Помилки, журнали й трасування в Sentry: знайти проблему, зрозуміти її причину, позначити вирішеною або призначити комусь. Ви входите через свій акаунт Sentry. Аналіз першопричини в Seer платний. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Sentry",
+      "description": "Sentry'deki hatalar, günlükler ve izler: bir sorunu bulma, nedenini anlama, çözüldü olarak işaretleme ya da birine atama. Sentry hesabınızla giriş yaparsınız. Seer'de kök neden analizi ücretlidir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Sentry",
+      "description": "Sentry-র এরর, লগ ও ট্রেস: ইস্যু খুঁজে বের করা, তার কারণ বোঝা, সমাধান হয়েছে বলে চিহ্নিত করা বা কাউকে দায়িত্ব দেওয়া। আপনি নিজের Sentry অ্যাকাউন্ট দিয়ে সাইন ইন করেন। Seer-এ মূল কারণের বিশ্লেষণ পেইড। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Sentry",
+      "description": "Sentry में एरर, लॉग और ट्रेस: इश्यू ढूँढना, उसकी वजह समझना, उसे हल हुआ मार्क करना या किसी को सौंपना। आप अपने Sentry अकाउंट से साइन इन करते हैं। Seer में मूल वजह का विश्लेषण पेड है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Sentry",
+      "description": "Error, log, dan trace di Sentry: mencari issue, memahami penyebabnya, menandainya selesai atau menugaskannya. Anda masuk dengan akun Sentry Anda. Analisis akar masalah di Seer berbayar. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Sentry",
+      "description": "Mga error, log at trace sa Sentry: hanapin ang isang issue, alamin ang sanhi nito, i-resolve o i-assign ito. Magsa-sign in ka gamit ang iyong Sentry account. May bayad ang root-cause analysis sa Seer. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Sentry",
+      "description": "Sentry میں ایررز، لاگز اور ٹریسز: ایشو ڈھونڈنا، اس کی وجہ سمجھنا، اسے حل شدہ مارک کرنا یا کسی کو سونپنا۔ آپ اپنے Sentry اکاؤنٹ سے سائن ان کرتے ہیں۔ Seer میں اصل وجہ کا تجزیہ پیڈ ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Sentry",
+      "description": "Lỗi, nhật ký và trace trong Sentry: tìm một issue, hiểu nguyên nhân, đánh dấu đã giải quyết hoặc giao cho người khác. Bạn đăng nhập bằng tài khoản Sentry của mình. Phân tích nguyên nhân gốc trong Seer là có phí. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "sentry",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.sentry.dev/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "search_sentry_tools",
+        "find_organizations",
+        "find_projects",
+        "search_issues",
+        "search_errors",
+        "search_logs",
+        "search_traces",
+        "search_metrics",
+        "search_profiles",
+        "search_replays",
+        "get_sentry_resource"
+      ]
+    },
+    "long": [
+      "analyze_issue_with_seer"
+    ],
+    "paid": [
+      "analyze_issue_with_seer"
+    ],
+    "outside": true,
+    "note": "Вызывай инструменты Sentry по одному, Sentry ограничивает частоту. Разбор в Seer платный и идёт несколько минут.",
+    "locales": {
+      "en": {
+        "note": "Call Sentry's tools one at a time, Sentry limits the rate. An analysis in Seer is paid and takes a few minutes."
+      },
+      "de": {
+        "note": "Ruf die Sentry-Tools einzeln nacheinander auf, Sentry begrenzt die Zahl der Aufrufe. Eine Analyse in Seer ist kostenpflichtig und dauert ein paar Minuten."
+      },
+      "es": {
+        "note": "Llama a las herramientas de Sentry de una en una, Sentry limita la frecuencia de las llamadas. Un análisis en Seer es de pago y tarda unos minutos."
+      },
+      "fr": {
+        "note": "Appelle les outils Sentry un par un, Sentry limite la fréquence des appels. Une analyse dans Seer est payante et prend quelques minutes."
+      },
+      "pt": {
+        "note": "Chame as ferramentas do Sentry uma de cada vez, o Sentry limita a frequência das chamadas. Uma análise no Seer é paga e leva alguns minutos."
+      },
+      "uk": {
+        "note": "Викликай інструменти Sentry по одному, бо Sentry обмежує частоту запитів. Аналіз у Seer платний і триває кілька хвилин."
+      },
+      "tr": {
+        "note": "Sentry araçlarını teker teker çağır, çünkü Sentry istek sıklığını sınırlar. Seer'deki analiz ücretlidir ve birkaç dakika sürer."
+      },
+      "bn": {
+        "note": "Sentry-র টুলগুলো একটা একটা করে কল করো, Sentry কলের হার সীমিত রাখে। Seer-এ বিশ্লেষণ পেইড এবং কয়েক মিনিট লাগে।"
+      },
+      "hi": {
+        "note": "Sentry के टूल एक-एक करके कॉल करो, Sentry कॉल की रफ़्तार सीमित रखता है। Seer में विश्लेषण पेड है और इसमें कुछ मिनट लगते हैं।"
+      },
+      "id": {
+        "note": "Panggil alat Sentry satu per satu, karena Sentry membatasi frekuensi permintaan. Analisis di Seer berbayar dan memakan waktu beberapa menit."
+      },
+      "tl": {
+        "note": "Tawagin nang isa-isa ang mga tool ng Sentry, dahil nililimitahan ng Sentry ang dalas ng mga tawag. May bayad ang analysis sa Seer at tumatagal ito nang ilang minuto."
+      },
+      "ur": {
+        "note": "Sentry کے ٹولز ایک ایک کر کے کال کرو، Sentry کالز کی رفتار محدود رکھتا ہے۔ Seer میں تجزیہ پیڈ ہے اور اس میں چند منٹ لگتے ہیں۔"
+      },
+      "vi": {
+        "note": "Hãy gọi lần lượt từng công cụ của Sentry, vì Sentry giới hạn tần suất gọi. Phân tích trong Seer có phí và mất vài phút."
+      }
+    },
+    "icon": {
+      "path": "M13.91 2.505c-.873-1.448-2.972-1.448-3.844 0L6.904 7.92a15.478 15.478 0 0 1 8.53 12.811h-2.221A13.301 13.301 0 0 0 5.784 9.814l-2.926 5.06a7.65 7.65 0 0 1 4.435 5.848H2.194a.365.365 0 0 1-.298-.534l1.413-2.402a5.16 5.16 0 0 0-1.614-.913L.296 19.275a2.182 2.182 0 0 0 .812 2.999 2.24 2.24 0 0 0 1.086.288h6.983a9.322 9.322 0 0 0-3.845-8.318l1.11-1.922a11.47 11.47 0 0 1 4.95 10.24h5.915a17.242 17.242 0 0 0-7.885-15.28l2.244-3.845a.37.37 0 0 1 .504-.13c.255.14 9.75 16.708 9.928 16.9a.365.365 0 0 1-.327.543h-2.287c.029.612.029 1.223 0 1.831h2.297a2.206 2.206 0 0 0 1.922-3.31z",
+      "light": "#362D59",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

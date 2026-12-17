@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-38158bee40ca",
+  "version": "1.0.0",
+  "api": "^1",
+  "title": "Kiwi.com",
+  "description": "Поиск авиабилетов на Kiwi.com: рейсы в одну сторону и туда-обратно, даты плюс-минус три дня, класс и число пассажиров. Купить билет можно по ссылке на Kiwi.com. Работает без входа.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Kiwi.com",
+      "description": "Flight search on Kiwi.com: one-way and return flights, dates give or take three days, cabin class and passengers. You buy a ticket through the link to Kiwi.com. Works without signing in."
+    },
+    "de": {
+      "title": "Kiwi.com",
+      "description": "Flugsuche auf Kiwi.com: einfache Flüge sowie Hin- und Rückflüge, Daten bis zu drei Tage früher oder später, Reiseklasse und Zahl der Passagiere. Ein Ticket kaufen Sie über den Link zu Kiwi.com. Funktioniert ohne Anmeldung."
+    },
+    "es": {
+      "title": "Kiwi.com",
+      "description": "Búsqueda de vuelos en Kiwi.com: vuelos de solo ida y de ida y vuelta, fechas con un margen de tres días, clase y número de pasajeros. El billete lo compras con el enlace a Kiwi.com. Funciona sin iniciar sesión."
+    },
+    "fr": {
+      "title": "Kiwi.com",
+      "description": "Recherche de vols sur Kiwi.com : allers simples et allers-retours, dates à trois jours près, classe et nombre de passagers. Vous achetez un billet via le lien vers Kiwi.com. Fonctionne sans se connecter."
+    },
+    "pt": {
+      "title": "Kiwi.com",
+      "description": "Busca de voos no Kiwi.com: voos só de ida e de ida e volta, datas com três dias a mais ou a menos, classe e número de passageiros. Você compra a passagem pelo link para o Kiwi.com. Funciona sem precisar entrar."
+    },
+    "uk": {
+      "title": "Kiwi.com",
+      "description": "Пошук авіаквитків на Kiwi.com: рейси в один бік і туди й назад, дати плюс-мінус три дні, клас обслуговування й кількість пасажирів. Квиток ви купуєте за посиланням на Kiwi.com. Працює без входу."
+    },
+    "tr": {
+      "title": "Kiwi.com",
+      "description": "Kiwi.com'da uçuş arama: tek yön ve gidiş-dönüş uçuşlar, artı eksi üç günlük esnek tarihler, kabin sınıfı ve yolcu sayısı. Bileti Kiwi.com bağlantısından satın alırsınız. Giriş yapmadan çalışır."
+    },
+    "bn": {
+      "title": "Kiwi.com",
+      "description": "Kiwi.com-এ ফ্লাইট সার্চ: একমুখী ও যাওয়া-আসার ফ্লাইট, তারিখ তিন দিন আগে-পিছে, কেবিন ক্লাস ও যাত্রীর সংখ্যা। টিকিট আপনি কেনেন Kiwi.com-এর লিংক দিয়ে। সাইন ইন ছাড়াই কাজ করে।"
+    },
+    "hi": {
+      "title": "Kiwi.com",
+      "description": "Kiwi.com पर फ़्लाइट सर्च: एक तरफ़ा और आने-जाने की फ़्लाइट, तारीख़ें तीन दिन आगे-पीछे, केबिन क्लास और यात्रियों की संख्या। टिकट आप Kiwi.com के लिंक से ख़रीदते हैं। बिना साइन इन के काम करता है।"
+    },
+    "id": {
+      "title": "Kiwi.com",
+      "description": "Pencarian penerbangan di Kiwi.com: sekali jalan dan pulang-pergi, tanggal plus-minus tiga hari, kelas kabin, dan jumlah penumpang. Anda membeli tiket lewat tautan ke Kiwi.com. Bisa dipakai tanpa masuk."
+    },
+    "tl": {
+      "title": "Kiwi.com",
+      "description": "Paghahanap ng flight sa Kiwi.com: one-way at round-trip na flight, mga petsang puwedeng umusog nang tatlong araw pauna o pahuli, cabin class at bilang ng pasahero. Bibili ka ng ticket sa link papunta sa Kiwi.com. Gumagana kahit hindi nagsa-sign in."
+    },
+    "ur": {
+      "title": "Kiwi.com",
+      "description": "Kiwi.com پر فلائٹ سرچ: یک طرفہ اور آنے جانے کی فلائٹس، تاریخیں تین دن آگے پیچھے، کیبن کلاس اور مسافروں کی تعداد۔ ٹکٹ آپ Kiwi.com کے لنک سے خریدتے ہیں۔ سائن ان کے بغیر کام کرتا ہے۔"
+    },
+    "vi": {
+      "title": "Kiwi.com",
+      "description": "Tìm chuyến bay trên Kiwi.com: một chiều và khứ hồi, ngày bay xê dịch ba ngày trước hoặc sau, hạng ghế và số hành khách. Bạn mua vé qua liên kết đến Kiwi.com. Dùng được mà không cần đăng nhập."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "kiwi",
+    "category": "other",
+    "transport": "http",
+    "url": "https://mcp.kiwi.com",
+    "auth": "none",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "search-flight"
+      ]
+    },
+    "outside": true,
+    "note": "Билет здесь не покупается: у каждого рейса есть ссылка на покупку на Kiwi.com. Называй рейсы словами: откуда, куда, когда и почём.",
+    "locales": {
+      "en": {
+        "note": "Nothing is bought here: each flight has a link to buy it on Kiwi.com. Name flights in words: from where, to where, when and for how much."
+      },
+      "de": {
+        "note": "Hier wird nichts gekauft: Jeder Flug hat einen Link, über den man ihn auf Kiwi.com kauft. Beschreibe Flüge in Worten: von wo, wohin, wann und zu welchem Preis."
+      },
+      "es": {
+        "note": "Aquí no se compra nada: cada vuelo tiene un enlace para comprarlo en Kiwi.com. Describe los vuelos con palabras: desde dónde, hacia dónde, cuándo y por cuánto."
+      },
+      "fr": {
+        "note": "Rien ne s’achète ici : chaque vol a un lien pour l’acheter sur Kiwi.com. Décris les vols avec des mots : d’où, vers où, quand et pour combien."
+      },
+      "pt": {
+        "note": "Aqui nada é comprado: cada voo tem um link para comprá-lo no Kiwi.com. Descreva os voos com palavras: de onde, para onde, quando e por quanto."
+      },
+      "uk": {
+        "note": "Тут нічого не купується: у кожного рейсу є посилання, щоб купити його на Kiwi.com. Називай рейси словами: звідки, куди, коли й за скільки."
+      },
+      "tr": {
+        "note": "Burada hiçbir şey satın alınmaz: her uçuşun Kiwi.com'da satın alma bağlantısı vardır. Uçuşları kelimelerle anlat: nereden, nereye, ne zaman ve kaça."
+      },
+      "bn": {
+        "note": "এখানে কিছু কেনা হয় না: প্রতিটি ফ্লাইটের সঙ্গে Kiwi.com-এ সেটা কেনার লিংক থাকে। ফ্লাইটের কথা কথায় বলো: কোথা থেকে, কোথায়, কবে আর কত দামে।"
+      },
+      "hi": {
+        "note": "यहाँ कुछ नहीं ख़रीदा जाता: हर फ़्लाइट के साथ Kiwi.com पर उसे ख़रीदने का लिंक होता है। फ़्लाइट को शब्दों में बताओ: कहाँ से, कहाँ तक, कब और कितने में।"
+      },
+      "id": {
+        "note": "Tidak ada yang dibeli di sini: setiap penerbangan punya tautan untuk membelinya di Kiwi.com. Sebutkan penerbangan dengan kata-kata: dari mana, ke mana, kapan, dan berapa harganya."
+      },
+      "tl": {
+        "note": "Walang binibili rito: bawat flight ay may link para bilhin ito sa Kiwi.com. Sabihin ang mga flight sa salita: mula saan, papunta saan, kailan at magkano."
+      },
+      "ur": {
+        "note": "یہاں کچھ نہیں خریدا جاتا: ہر فلائٹ کے ساتھ Kiwi.com پر اسے خریدنے کا لنک ہوتا ہے۔ فلائٹس کو الفاظ میں بتاؤ: کہاں سے، کہاں تک، کب اور کتنے میں۔"
+      },
+      "vi": {
+        "note": "Ở đây không mua được gì: mỗi chuyến bay có một liên kết để mua trên Kiwi.com. Hãy nêu chuyến bay bằng lời: đi từ đâu, đến đâu, khi nào và giá bao nhiêu."
+      }
+    },
+    "icon": {
+      "path": "M30.5077 12.2798 c-.2917 -.2913 -.6477 -.4472 -1.0275 -.4472 s-.7461 .1593 -1.0343 .4472 l-6.6535 6.6497 c-.2849 .2846 -.4375 .6572 -.4307 1.0535 c-.0068 .4066 .1458 .7826 .4307 1.0671 l6.6535 6.6464 c.2882 .2879 .6578 .4471 1.0343 .4471 c.3798 0 .7325 -.1558 1.0275 -.4471 c.2984 -.2981 .4544 -.6606 .4476 -1.0468 c-.0068 -.3726 -.1662 -.7317 -.4476 -1.0129 l-5.6531 -5.647 l5.6531 -5.647 c.5968 -.5996 .5968 -1.4634 0 -2.063 z m-9.9972 1.0163 c0 -.393 -.1458 -.7622 -.4137 -1.0332 c-.2713 -.2744 -.6409 -.4235 -1.0445 -.4235 c-.8308 0 -1.4582 .6267 -1.4582 1.4567 v13.3672 c0 .8435 .6138 1.4566 1.4582 1.4566 c.4239 0 .7868 -.1457 1.0581 -.4234 c.2577 -.2676 .4001 -.6335 .4001 -1.0332 z M46.2427 18.8685 c-.8817 0 -1.6006 .7182 -1.6006 1.5989 c0 .8808 .7189 1.5989 1.6006 1.5989 s1.6006 -.7181 1.6006 -1.5989 c0 -.8807 -.7155 -1.5989 -1.6006 -1.5989 z M43.9197 28.5061 c-.2509 -.1863 -.5493 -.2846 -.8613 -.2846 c-.4612 0 -.8987 .2202 -1.17 .5895 c-1.821 2.4661 -4.3949 4.5359 -7.4436 5.9824 c-3.1673 1.504 -6.7891 2.3001 -10.4821 2.3001 c-5.6327 0 -10.9195 -1.8089 -14.88038 -5.0982 c-1.90245 -1.5752 -3.39117 -3.4045 -4.42547 -5.437 c-1.06143 -2.08 -1.59724 -4.2886 -1.60063 -6.5583 c0 -2.273 .5392 -4.4783 1.60063 -6.5617 c1.55993 -3.0589 4.16096 -5.67068 7.51825 -7.55415 c3.4827 -1.95122 7.5589 -2.98103 11.7944 -2.98103 c3.693 0 7.3215 .79945 10.4957 2.3103 c3.052 1.45325 5.6293 3.52981 7.447 6.00608 c.2713 .3726 .7121 .5928 1.1733 .5928 c.312 0 .607 -.0982 .858 -.2811 c.6477 -.4743 .7867 -1.3855 .312 -2.02917 c-2.1026 -2.86246 -5.0563 -5.25067 -8.539 -6.91057 c-3.5641 -1.697151 -7.6233 -2.59146 -11.747 -2.59146 c-6.3109 0 -12.2556 2.04946 -16.74215 5.76558 c-2.20765 1.82927 -3.94392 3.96681 -5.16135 6.35502 c-1.271685 2.4932 -1.916006 5.1423 -1.916006 7.8794 s.644321 5.3862 1.916006 7.8794 c1.82445 3.5739 4.82902 6.6057 8.6882 8.7669 c3.9134 2.1918 8.4846 3.3537 13.2153 3.3537 c4.1101 0 8.1625 -.8909 11.7199 -2.5813 c3.4759 -1.6497 6.4262 -4.0312 8.5321 -6.8801 c.4816 -.6436 .3425 -1.5549 -.3018 -2.0325 z",
+      "viewBox": "0.15 -3.85 47.69 47.69",
+      "fillRule": "evenodd",
+      "dark": "#00A58E",
+      "light": "#00A58E",
+      "source": "kiwi.com, images.kiwi.com/common/kiwicom-logo-mobile-no-whitespace.svg"
+    }
+  }
+}
