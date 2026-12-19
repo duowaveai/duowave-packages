@@ -29,6 +29,7 @@ tools/
   design.py               голоса по описанию (OmniVoice) → снимки и фразы в пакет
   pin.mjs                 рекомендовать пакет чужой ленты: хеш его архива → feed.config.json
   connection-icons.mjs    знаки карточек подключений из закреплённых библиотек → connection.icon в манифестах
+  probe.mjs               probe the published catalog: signatures, every archive's sha256, connection servers
 site/                     страница каталога (HTML, CSS, JS без фреймворков); сборка кладёт её в dist/
 dist/                     результат сборки, в git не хранится
 work/                     черновики голосов (варианты, отпечатки), архивы из tools/pin.mjs; в git не хранится
@@ -433,6 +434,26 @@ node tools/pin.mjs --platform darwin-arm64 https://store.duowave.app/catalog.jso
 node tools/pin.mjs                                                         # закреплённые: тот ли архив сейчас
 node tools/pin.mjs --remove https://example.org/catalog.json storyteller   # убрать (все строки пакета)
 ```
+
+## Probing the published catalog
+
+`node tools/probe.mjs` meets the live site the way a hub does, without signing in anywhere and without changing
+anything: both signatures (pages and the old catalog.json) against `packages.pub`, the old catalog.json's size against
+the 1 MiB a gateway reads and its archives against the pages', every archive of the main catalog, its extra feeds and
+the pinned feeds downloaded and its sha256 compared, every preview asked for, and each connection's server asked one
+plain MCP `initialize` with no key: an OAuth server must refuse with 401 and publish where to sign in and how the hub
+gets a client (registration, client document, or the card's own key); a key server must answer at all; a server with
+no sign-in must answer `initialize`; a program card's npm or PyPI version must exist. About a minute.
+
+```sh
+node tools/probe.mjs                     # everything; exit 1 when anything failed
+node tools/probe.mjs --quick --no-servers  # archives' sizes only
+node tools/probe.mjs --only linear       # some packages
+node tools/probe.mjs --json work/probe.json
+```
+
+The report decides nothing: a failed card is hidden by hand (`unlisted` in feed.config.json). Run it before handing a
+batch over and before a release.
 
 ## Посмотреть локально
 
