@@ -37,17 +37,13 @@ work/                     черновики голосов (варианты, �
 
 ## Персонажи
 
-| id пакета | Кто | Род | Запасной голос | Регуляторы |
-|---|---|---|---|---|
-| `p-6dbdfc39330b` | **Артур** — ИИ-дворецкий: «сэр» и «сударыня», безупречная учтивость, сухой британский юмор | мужской | `piper-denis` | Учтивость, Ирония, Многословие |
-| `p-c6f8c56befc2` | **Ковчег** — бортовой компьютер корабля: безупречно вежлива, чуть зловеща, докладывает о состоянии систем | женский | `piper-irina` | Доклады, Зловещесть, Многословие |
-| `p-401d9b3a0ef6` | **Палыч** — дед-ворчун: поворчит, вспомнит, как было раньше, и всё равно поможет | мужской | `piper-dmitri` | Ворчливость, Воспоминания, Многословие |
-| `p-e1d3a85be838` | **Бублик** — кот: помогает, но делает одолжение, всё сводит к корму и сну, мурлычет | любой (`any`), в речи — мужской | `piper-ruslan` | Одолжение, Мурчание, Мысли о корме |
+The catalog has no characters at the moment. The four Russian-only ones (Артур, Ковчег, Палыч, Бублик) were taken
+out on 19.12.2026 before the launch: the catalog's characters come in several languages from now on (the gateway's
+`docs/plans/catalog-before-launch.md`). Copies already installed stay where they are.
 
-Полный id персонажа в шлюзе — `<пакет>:<персонаж>`: `p-6dbdfc39330b:arthur`, `p-c6f8c56befc2:kovcheg` и так далее
-(id пакета случайный, id персонажа внутри — читаемый). Голосов пока нет
-(`voices: {}`, `samples: []`): их делает владелец — этап 0 плана, `tools/design.py` ниже. До тех пор персонажи
-говорят запасным встроенным голосом шлюза.
+Полный id персонажа в шлюзе — `<пакет>:<персонаж>`, например `p-0123456789ab:arthur` (id пакета случайный, id
+персонажа внутри — читаемый). Персонаж без голоса (`voices: {}`, `samples: []`) говорит запасным встроенным голосом
+шлюза; голоса делает владелец, `tools/design.py` ниже.
 
 ## Пакет персонажа
 
@@ -301,15 +297,15 @@ duowave set-from-plugin <папка плагина> <папка набора> --
 CS=../voice-gateway-server/clone-server          # или --clone-server / CLONE_SERVER
 PY=$CS/runtime/omnivoice/env/bin/python
 
-# 1. варианты: 10 штук фразы образца из voices.json → work/<id>/candidates/ («Артур» — p-6dbdfc39330b)
-$PY tools/design.py candidates p-6dbdfc39330b
-$PY tools/design.py candidates p-6dbdfc39330b --instruct "male, elderly, moderate pitch" --count 5   # ещё, с другим описанием
-open work/p-6dbdfc39330b/index.html              # послушать; у каждого — длина и годится ли он в образец
+# 1. варианты: 10 штук фразы образца из voices.json → work/<id>/candidates/ (p-0123456789ab — id пакета-персонажа)
+$PY tools/design.py candidates p-0123456789ab
+$PY tools/design.py candidates p-0123456789ab --instruct "male, elderly, moderate pitch" --count 5   # ещё, с другим описанием
+open work/p-0123456789ab/index.html              # послушать; у каждого — длина и годится ли он в образец
 
 # 2. выбранный вариант → пакет
-$PY tools/design.py adopt p-6dbdfc39330b 7
+$PY tools/design.py adopt p-0123456789ab 7
 
-# 3. послушать packages/p-6dbdfc39330b/assets/samples/*.opus, собрать, закоммитить
+# 3. послушать packages/p-0123456789ab/assets/samples/*.opus, собрать, закоммитить
 node tools/build.mjs
 ```
 
@@ -333,7 +329,7 @@ node tools/build.mjs
 node tools/build.mjs            # проверить пакеты и собрать dist/ — без пакетов с кодом
 node tools/build.mjs --signed   # то же с приложениями и плагинами: только когда ленту подпишут (CI)
 node tools/build.mjs --check    # только проверить
-node tools/check.mjs            # то же, с выбором пакетов: node tools/check.mjs packages/p-6dbdfc39330b
+node tools/check.mjs            # то же, с выбором пакетов: node tools/check.mjs packages/p-0123456789ab
 node tools/connection-icons.mjs --check   # знаки карточек подключений совпадают с библиотеками (нужна сеть)
 ```
 
