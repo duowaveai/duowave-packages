@@ -3,14 +3,9 @@
   "hidden": ["p-8711b037a2db"],
   "unlisted": ["p-580325a25f57","p-2b627f44da52","p-c1cfec38b041","p-fc939dadbbc9","p-af97c6c11ca4","p-90831df93485","p-eb256c9ec52c","p-6f3fb33ebc30","p-07c02ba92a9f","p-874668d3acd5","p-e881cacfe0e8","p-80b4b56afb45","p-315cac88f8de","p-94990d3b374a","p-f8d6071dcc7e","p-7537cb4a2ec6","p-1b651e3356fa","p-b850d8d4a026","p-c4cb9a545e9e","p-4b17263e2e7e","p-0cd989cc4fb9","p-91123e1c3980","p-f1d03846a9e3","p-a03fa703e155"],
   "recommends": [
-    { "id": "p-641639aa6d15", "sha256": "a7779ff089b04401c06f34c4125528c1f8c93eac611c3ff3fd0908ea6e2cb3cb" },
-    { "id": "p-6e99916617fc", "sha256": "9c6f926b4eb214e0001af2ccc62b0a1bf392ef98a6b5d37dc929ce2ef13bdf0b" },
     { "id": "p-379c5af66219", "sha256": "e1e1aae69d6f2015c5cbb73f727dd33e584f1c2646edf5f736aaa86efe8d4f29" },
     { "id": "p-61483aafb47f", "sha256": "40ad367934e7f0cf50bca6c93e7f3c6ab244e900cf89243294d7e671863fa0cb" },
     { "feed": "https://store.duowave.app/catalog.json", "id": "p-045b69c5df81", "sha256": "64cf1d0cdae1ccf9d3727b8f965a38ce899d7243a8b2841d4b387f901eed0ff5" },
-    { "feed": "https://store.duowave.app/catalog.json", "id": "p-045b69c5df81", "sha256": "3939fd292459a86b766462f581d39a343f43016347bc642f338a14e3e7614d74" },
-    { "id": "p-6e99916617fc", "sha256": "08d52d212e32340955c49a8103d8c35bce155c0e0d8fd0d9824b68e4c2cc582e" },
-    { "id": "p-6e99916617fc", "sha256": "6cbc9d2e7fbfe878be8323f1cf74762d4cdad2eacc5e04f28402ed9d2a19445f" },
-    { "id": "p-6e99916617fc", "sha256": "eaf1b9cc4d9ae9d10c43d0fc30b3efa2fb7d465874af3070c5a5f8f7f798b3d6" }
+    { "feed": "https://store.duowave.app/catalog.json", "id": "p-045b69c5df81", "sha256": "3939fd292459a86b766462f581d39a343f43016347bc642f338a14e3e7614d74" }
   ]
 }
