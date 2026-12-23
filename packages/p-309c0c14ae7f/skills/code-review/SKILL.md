@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review code changes for security
+description: Review code for security, performance and correctness
 ---
 
 **When to use:** Review code changes for security, performance, and correctness. Trigger with a PR URL or diff, "review this before I merge", "is this code safe?", or when checking a change for N+1 queries, injection risks, missing edge cases, or error handling gaps.

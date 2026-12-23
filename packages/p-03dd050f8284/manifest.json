@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-03dd050f8284",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Wolfram",
+  "description": "Точные вычисления и справочные данные Wolfram|Alpha: математика, физика, единицы, даты, страны, астрономия. Работает без входа и бесплатно.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Wolfram",
+      "description": "Exact calculations and reference data from Wolfram|Alpha: maths, physics, units, dates, countries, astronomy. Works without signing in and free of charge."
+    },
+    "de": {
+      "title": "Wolfram",
+      "description": "Genaue Berechnungen und Nachschlagewissen von Wolfram|Alpha: Mathematik, Physik, Einheiten, Datumsangaben, Länder, Astronomie. Funktioniert ohne Anmeldung und kostenlos."
+    },
+    "es": {
+      "title": "Wolfram",
+      "description": "Cálculos exactos y datos de referencia de Wolfram|Alpha: matemáticas, física, unidades, fechas, países, astronomía. Funciona sin iniciar sesión y gratis."
+    },
+    "fr": {
+      "title": "Wolfram",
+      "description": "Calculs exacts et données de référence de Wolfram|Alpha : mathématiques, physique, unités, dates, pays, astronomie. Fonctionne sans se connecter et gratuitement."
+    },
+    "pt": {
+      "title": "Wolfram",
+      "description": "Cálculos exatos e dados de referência do Wolfram|Alpha: matemática, física, unidades, datas, países, astronomia. Funciona sem precisar entrar e de graça."
+    },
+    "uk": {
+      "title": "Wolfram",
+      "description": "Точні обчислення й довідкові дані Wolfram|Alpha: математика, фізика, одиниці, дати, країни, астрономія. Працює без входу й безкоштовно."
+    },
+    "tr": {
+      "title": "Wolfram",
+      "description": "Wolfram|Alpha'dan kesin hesaplamalar ve başvuru bilgileri: matematik, fizik, birimler, tarihler, ülkeler, astronomi. Giriş yapmadan ve ücretsiz çalışır."
+    },
+    "bn": {
+      "title": "Wolfram",
+      "description": "Wolfram|Alpha থেকে নিখুঁত হিসাব ও রেফারেন্স তথ্য: গণিত, পদার্থবিদ্যা, একক, তারিখ, দেশ, জ্যোতির্বিদ্যা। সাইন ইন ছাড়াই আর বিনামূল্যে কাজ করে।"
+    },
+    "hi": {
+      "title": "Wolfram",
+      "description": "Wolfram|Alpha से सटीक हिसाब और संदर्भ जानकारी: गणित, भौतिकी, इकाइयाँ, तारीख़ें, देश, खगोल विज्ञान। बिना साइन इन के और मुफ़्त काम करता है।"
+    },
+    "id": {
+      "title": "Wolfram",
+      "description": "Perhitungan yang tepat dan data referensi dari Wolfram|Alpha: matematika, fisika, satuan, tanggal, negara, astronomi. Bisa dipakai tanpa masuk dan gratis."
+    },
+    "tl": {
+      "title": "Wolfram",
+      "description": "Eksaktong pagkalkula at reference data mula sa Wolfram|Alpha: math, physics, mga unit, petsa, bansa, astronomiya. Gumagana kahit hindi nagsa-sign in at libre."
+    },
+    "ur": {
+      "title": "Wolfram",
+      "description": "Wolfram|Alpha سے بالکل درست حساب اور حوالے کی معلومات: ریاضی، طبیعیات، اکائیاں، تاریخیں، ممالک، فلکیات۔ سائن ان کے بغیر اور مفت کام کرتا ہے۔"
+    },
+    "vi": {
+      "title": "Wolfram",
+      "description": "Phép tính chính xác và dữ liệu tra cứu từ Wolfram|Alpha: toán, vật lý, đơn vị, ngày tháng, quốc gia, thiên văn. Dùng được mà không cần đăng nhập và miễn phí."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "wolfram",
+    "category": "search",
+    "transport": "http",
+    "url": "https://agenttools.wolfram.com/mcp",
+    "auth": "none",
+    "enable": {
+      "names": [
+        "WolframAlpha"
+      ]
+    },
+    "outside": true,
+    "note": "Зови, когда нужен точный счёт или справочный факт, а не в каждом разговоре. Вопрос пиши по-английски и коротко. В ответе говори число словами и называй единицы.",
+    "locales": {
+      "en": {
+        "note": "Call it when an exact calculation or a reference fact is needed, not in every conversation. Write the question in English and keep it short. In the answer, say the number in words and name the units."
+      },
+      "de": {
+        "note": "Ruf es auf, wenn eine genaue Berechnung oder ein Fakt zum Nachschlagen gebraucht wird, nicht in jedem Gespräch. Schreib die Frage kurz und auf Englisch. Sag in der Antwort die Zahl in Worten und nenne die Einheiten."
+      },
+      "es": {
+        "note": "Llámalo cuando haga falta un cálculo exacto o un dato de referencia, no en todas las conversaciones. Escribe la pregunta en inglés y que sea corta. En la respuesta, di el número con palabras y nombra las unidades."
+      },
+      "fr": {
+        "note": "Appelle-le quand il faut un calcul exact ou un fait de référence, pas dans chaque conversation. Écris la question en anglais, en peu de mots. Dans la réponse, dis le nombre en toutes lettres et nomme les unités."
+      },
+      "pt": {
+        "note": "Chame quando precisar de um cálculo exato ou de um dado de referência, não em toda conversa. Escreva a pergunta em inglês e seja breve. Na resposta, diga o número por extenso e as unidades."
+      },
+      "uk": {
+        "note": "Викликай, коли потрібен точний розрахунок або довідковий факт, а не в кожній розмові. Запитання пиши англійською й коротко. У відповіді називай число словами й указуй одиниці."
+      },
+      "tr": {
+        "note": "Kesin bir hesaplama ya da başvuru bilgisi gerektiğinde çağır, her konuşmada değil. Soruyu İngilizce yaz ve kısa tut. Yanıtta sayıyı kelimelerle söyle ve birimleri belirt."
+      },
+      "bn": {
+        "note": "নিখুঁত হিসাব বা রেফারেন্স তথ্য দরকার হলে এটা কল করো, প্রতিটি কথোপকথনে নয়। প্রশ্ন ইংরেজিতে লেখো আর ছোট রাখো। উত্তরে সংখ্যাটা কথায় বলো, এককও বলো।"
+      },
+      "hi": {
+        "note": "इसे तब कॉल करो जब सटीक हिसाब या संदर्भ की कोई जानकारी चाहिए हो, हर बातचीत में नहीं। सवाल अंग्रेज़ी में और छोटा लिखो। जवाब में संख्या शब्दों में बोलो और इकाई बताओ।"
+      },
+      "id": {
+        "note": "Panggil saat diperlukan perhitungan yang tepat atau fakta referensi, bukan di setiap percakapan. Tulis pertanyaannya dalam bahasa Inggris dan singkat saja. Dalam jawaban, sebutkan angkanya dengan kata-kata beserta satuannya."
+      },
+      "tl": {
+        "note": "Tawagin ito kapag kailangan ng eksaktong pagkalkula o ng impormasyong pang-reference, hindi sa bawat pag-uusap. Isulat ang tanong sa Ingles at gawin itong maikli. Sa sagot, sabihin ang numero sa salita at banggitin ang mga unit."
+      },
+      "ur": {
+        "note": "اسے تب کال کرو جب بالکل درست حساب یا حوالے کی معلومات درکار ہوں، ہر گفتگو میں نہیں۔ سوال انگریزی میں اور مختصر لکھو۔ جواب میں عدد الفاظ میں بولو اور اکائی بتاؤ۔"
+      },
+      "vi": {
+        "note": "Hãy gọi khi cần một phép tính chính xác hoặc một thông tin tra cứu, không phải trong mọi cuộc trò chuyện. Viết câu hỏi bằng tiếng Anh và ngắn gọn. Trong câu trả lời, hãy nói con số bằng lời và nêu đơn vị."
+      }
+    },
+    "icon": {
+      "path": "M20.105 12.001l3.307-3.708-4.854-1.059.495-4.944-4.55 1.996L12 0 9.495 4.287 4.947 2.291l.494 4.944L.587 8.289l3.305 3.707-3.305 3.713 4.854 1.053-.5 4.945 4.553-1.994L12 24l2.504-4.287 4.55 1.994-.495-4.938 4.854-1.06-3.308-3.708zm1.605 2.792l-2.861-.982-1.899-2.471 2.526.942 2.234 2.511zm.459-6.096l-2.602 2.918-3.066-1.141 1.844-2.612 3.824.835zm-4.288-1.324l-1.533 2.179.088-3.162 1.788-2.415-.343 3.398zm-3.304-2.399l3.091-1.354L15.9 5.998l-2.943 1.049 1.62-2.073zm1.187 1.772l-.096 3.652-3.341 1.12V7.969l3.437-1.223zM12 1.308l1.969 3.371L12 7.199l-1.971-2.521L12 1.308zM9.423 4.974l1.619 2.072-2.948-1.048L6.332 3.62l3.091 1.354zm2.245 2.995v3.549l-3.335-1.12-.102-3.652 3.437 1.223zM7.564 6.39l.086 3.162-1.532-2.179-.341-3.397L7.564 6.39zM1.83 8.692l3.824-.83 1.839 2.612-3.065 1.136L1.83 8.692zm2.694 3.585l2.526-.937-1.9 2.471-2.861.977 2.235-2.511zm-2.093 3.159l2.929-1 3.045.896-2.622.837-3.352-.733zm3.28 5.212l.392-3.896 3.111-.982.082 3.31-3.585 1.568zm3.691-5.708l-3.498-1.03 2.226-2.892 3.335 1.126-2.063 2.796zm2.266 7.191l-1.711-2.934-.066-2.771 1.777 2.597v3.108zm-1.73-6.8L12 12.532l2.063 2.799L12 18.336l-2.062-3.005zm4.104 3.866l-1.715 2.934v-3.107l1.782-2.597-.067 2.77zm-1.514-7.052l3.341-1.126 2.221 2.892-3.499 1.03-2.063-2.796zm2.175 6.935l.077-3.31 3.116.982.386 3.901-3.579-1.573zm3.514-2.912l-2.625-.837 3.049-.896 2.928 1.003-3.352.73z",
+      "light": "#DD1100",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-b893755e0bb4",
+  "version": "2.14.65",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Маркетинг: реклама и рост",
+  "description": "Платная реклама и объявления, предложение и цена, запуски, реферальные программы, удержание клиентов, партнёры и мероприятия. Скиллы Corey Haines для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Marketing: Ads and Growth",
+      "description": "Paid ads and creatives, offers and pricing, launches, referrals, keeping customers, partners and events."
+    },
+    "de": {
+      "title": "Marketing: Werbung und Wachstum",
+      "description": "Bezahlte Werbung und Anzeigen, Angebote und Preise, Produkteinführungen, Empfehlungsprogramme, Kundenbindung, Partner und Veranstaltungen."
+    },
+    "es": {
+      "title": "Marketing: publicidad y crecimiento",
+      "description": "Publicidad de pago y anuncios, ofertas y precios, lanzamientos, programas de recomendación, fidelización de clientes, socios y eventos."
+    },
+    "fr": {
+      "title": "Marketing : publicité et croissance",
+      "description": "Publicité payante et annonces, offres et prix, lancements, parrainage, fidélisation des clients, partenaires et événements."
+    },
+    "pt": {
+      "title": "Marketing: anúncios e crescimento",
+      "description": "Publicidade paga e anúncios, ofertas e preços, lançamentos, programas de indicação, retenção de clientes, parceiros e eventos."
+    },
+    "uk": {
+      "title": "Маркетинг: реклама й зростання",
+      "description": "Платна реклама й оголошення, пропозиції та ціни, запуски, реферальні програми, утримання клієнтів, партнери й заходи."
+    },
+    "tr": {
+      "title": "Pazarlama: reklam ve büyüme",
+      "description": "Ücretli reklamlar ve reklam içerikleri, teklifler ve fiyatlandırma, lansmanlar, tavsiye programları, müşteriyi elde tutma, iş ortakları ve etkinlikler."
+    },
+    "bn": {
+      "title": "মার্কেটিং: বিজ্ঞাপন ও ব্যবসা বৃদ্ধি",
+      "description": "পেইড বিজ্ঞাপন, তার ছবি ও লেখা, অফার ও দাম, নতুন পণ্যের লঞ্চ, রেফারেল, গ্রাহক ধরে রাখা, পার্টনার আর ইভেন্ট।"
+    },
+    "hi": {
+      "title": "मार्केटिंग: विज्ञापन और ग्रोथ",
+      "description": "पेड विज्ञापन, उनकी तस्वीरें और टेक्स्ट, ऑफ़र और क़ीमतें, नए प्रोडक्ट का लॉन्च, रेफ़रल, ग्राहकों को जोड़े रखना, पार्टनर और इवेंट।"
+    },
+    "id": {
+      "title": "Pemasaran: iklan dan pertumbuhan",
+      "description": "Iklan berbayar dan materi iklan, penawaran dan harga, peluncuran, program referral, cara mempertahankan pelanggan, mitra, dan acara."
+    },
+    "tl": {
+      "title": "Marketing: mga ad at paglago",
+      "description": "Mga bayad na ad at creative, mga alok at presyo, paglulunsad, referral, pagpapanatili ng mga customer, mga partner at event."
+    },
+    "ur": {
+      "title": "مارکیٹنگ: اشتہارات اور کاروبار کی ترقی",
+      "description": "پیڈ اشتہارات، ان کی تصویریں اور متن، آفرز اور قیمتیں، نئی پروڈکٹ کا لانچ، ریفرلز، گاہکوں کو جوڑے رکھنا، پارٹنرز اور ایونٹس۔"
+    },
+    "vi": {
+      "title": "Tiếp thị: quảng cáo và tăng trưởng",
+      "description": "Quảng cáo trả phí và mẫu quảng cáo, ưu đãi và giá, ra mắt sản phẩm, chương trình giới thiệu bạn bè, giữ chân khách hàng, đối tác và sự kiện."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Corey Haines"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "skills": [
+      "ad-creative",
+      "ads",
+      "attribution",
+      "churn-prevention",
+      "co-marketing",
+      "community-marketing",
+      "events",
+      "launch",
+      "offers",
+      "pricing",
+      "product-marketing",
+      "referrals"
+    ],
+    "worksWith": [
+      {
+        "category": "sales",
+        "cards": [
+          "p-462fe2df36fa",
+          "p-d6e87415c902",
+          "p-bb898ba980d8"
+        ]
+      },
+      {
+        "category": "calendar",
+        "cards": [
+          "p-34a0ac35873f",
+          "p-fd2a1f94f726"
+        ]
+      },
+      {
+        "category": "code",
+        "cards": [
+          "p-ff57104d3b63",
+          "p-b4b3b997e582"
+        ]
+      },
+      {
+        "category": "chat",
+        "cards": [
+          "p-425becf4b6aa"
+        ]
+      },
+      {
+        "category": "design",
+        "cards": [
+          "p-e71823dd6709",
+          "p-545d9d680e0b",
+          "p-8d73e8d61ee8",
+          "p-dd905cf84452",
+          "p-580325a25f57"
+        ]
+      },
+      {
+        "category": "notes",
+        "cards": [
+          "p-1619444c0c30"
+        ]
+      },
+      {
+        "category": "other",
+        "cards": [
+          "p-c77dd2891b51"
+        ]
+      }
+    ]
+  },
+  "imported": {
+    "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+    "from": "github",
+    "path": "skills",
+    "repo": "coreyhaines31/marketingskills"
+  }
+}

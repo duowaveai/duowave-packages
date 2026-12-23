@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-f28dc2f4e323",
+  "version": "1.3.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Поиск по рабочим данным",
+  "description": "Один вопрос сразу по почте, чату, документам и задачам. Агент показывает, откуда взял ответ, и собирает сводку за день или неделю. Скиллы Anthropic для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Search Across Work Apps",
+      "description": "One question to your mail, chat, documents and tasks at once. The agent shows where the answer came from and sums up a day or a week."
+    },
+    "de": {
+      "title": "Suche in den Arbeits-Apps",
+      "description": "Eine Frage geht gleichzeitig an Ihre E-Mails, Chats, Dokumente und Aufgaben. Der Agent zeigt, woher die Antwort stammt, und fasst einen Tag oder eine Woche zusammen."
+    },
+    "es": {
+      "title": "Búsqueda en las apps de trabajo",
+      "description": "Una sola pregunta busca a la vez en tu correo, tu chat, tus documentos y tus tareas. El agente muestra de dónde sale la respuesta y resume un día o una semana."
+    },
+    "fr": {
+      "title": "Recherche dans les applications de travail",
+      "description": "Une seule question pour chercher à la fois dans vos e-mails, votre messagerie, vos documents et vos tâches. L’agent montre d’où vient la réponse et résume une journée ou une semaine."
+    },
+    "pt": {
+      "title": "Busca nos apps de trabalho",
+      "description": "Faça uma só pergunta ao e-mail, ao chat, aos documentos e às tarefas ao mesmo tempo. O agente mostra de onde veio a resposta e resume um dia ou uma semana."
+    },
+    "uk": {
+      "title": "Пошук у робочих застосунках",
+      "description": "Одне запитання одразу до пошти, чату, документів і завдань. Агент показує, звідки взяв відповідь, і складає підсумок дня або тижня."
+    },
+    "tr": {
+      "title": "İş uygulamalarında arama",
+      "description": "Tek bir soruyla e-postanızda, sohbetinizde, belgelerinizde ve görevlerinizde aynı anda arama yapın. Ajan yanıtın nereden geldiğini gösterir ve bir günü ya da haftayı özetler."
+    },
+    "bn": {
+      "title": "কাজের সব অ্যাপে খোঁজা",
+      "description": "একটা প্রশ্নেই ইমেল, চ্যাট, ডকুমেন্ট আর টাস্কে একসঙ্গে খোঁজা। এজেন্ট দেখায় উত্তর কোথা থেকে এসেছে, আর এক দিন বা এক সপ্তাহের সারাংশ বলে।"
+    },
+    "hi": {
+      "title": "काम के सभी ऐप में खोज",
+      "description": "एक ही सवाल से मेल, चैट, डॉक्यूमेंट और टास्क में एक साथ खोजना। एजेंट दिखाता है कि जवाब कहाँ से आया और एक दिन या हफ़्ते का सारांश बताता है।"
+    },
+    "id": {
+      "title": "Pencarian di aplikasi kerja",
+      "description": "Satu pertanyaan untuk email, chat, dokumen, dan tugas Anda sekaligus. Agen menunjukkan dari mana jawabannya berasal dan membuat ringkasan untuk satu hari atau satu minggu."
+    },
+    "tl": {
+      "title": "Paghahanap sa mga app sa trabaho",
+      "description": "Isang tanong sa iyong mail, chat, mga dokumento at gawain nang sabay-sabay. Ipinapakita ng agent kung saan galing ang sagot at ibinubuod nito ang nangyari sa isang araw o isang linggo."
+    },
+    "ur": {
+      "title": "کام کی تمام ایپس میں تلاش",
+      "description": "ایک ہی سوال سے میل، چیٹ، دستاویزات اور ٹاسکس میں ایک ساتھ تلاش کرنا۔ ایجنٹ دکھاتا ہے کہ جواب کہاں سے آیا اور ایک دن یا ہفتے کا خلاصہ بتاتا ہے۔"
+    },
+    "vi": {
+      "title": "Tìm kiếm trong các ứng dụng công việc",
+      "description": "Một câu hỏi cho cả email, chat, tài liệu và công việc của bạn cùng lúc. Agent cho biết câu trả lời lấy từ đâu và tóm tắt tình hình trong một ngày hoặc một tuần."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Anthropic"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "connectors": [
+      {
+        "category": "chat",
+        "placeholder": "~~chat"
+      },
+      {
+        "category": "mail",
+        "placeholder": "~~email"
+      },
+      {
+        "category": "files",
+        "placeholder": "~~cloud storage"
+      },
+      {
+        "category": "notes",
+        "placeholder": "~~knowledge base"
+      },
+      {
+        "category": "tasks",
+        "placeholder": "~~project tracker"
+      },
+      {
+        "category": "sales",
+        "placeholder": "~~CRM"
+      },
+      {
+        "category": "files",
+        "placeholder": "~~office suite"
+      }
+    ],
+    "skills": [
+      "digest",
+      "knowledge-synthesis",
+      "search",
+      "search-strategy",
+      "source-management"
+    ],
+    "worksWith": [
+      {
+        "category": "chat",
+        "cards": [
+          "p-425becf4b6aa"
+        ]
+      },
+      {
+        "category": "mail",
+        "cards": [
+          "p-b82ed41cc757",
+          "p-c81017585685"
+        ]
+      },
+      {
+        "category": "files",
+        "cards": [
+          "p-41de51cc31d8",
+          "p-db3bc75281d7",
+          "p-90831df93485"
+        ]
+      },
+      {
+        "category": "notes",
+        "cards": [
+          "p-874668d3acd5",
+          "p-1619444c0c30"
+        ]
+      },
+      {
+        "category": "tasks",
+        "cards": [
+          "p-5fce898df8a8",
+          "p-aad291fb278a"
+        ]
+      },
+      {
+        "category": "sales",
+        "cards": [
+          "p-d6e87415c902",
+          "p-24a5e02956b0",
+          "p-f71a13968a59"
+        ]
+      },
+      {
+        "category": "calendar",
+        "cards": [
+          "p-192ff2419059"
+        ]
+      }
+    ]
+  },
+  "imported": {
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "from": "github",
+    "path": "enterprise-search",
+    "repo": "anthropics/knowledge-work-plugins"
+  }
+}

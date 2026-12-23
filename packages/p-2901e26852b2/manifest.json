@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-2901e26852b2",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Sonos",
+  "description": "Колонки Sonos в доме: что играет, сделать тише, включить музыку в комнате, объединить колонки. Вход аккаунтом Sonos с почтой и паролем, колонкам нужна система S2. Пока это ранний доступ для взрослых, страницы входа на английском. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Sonos",
+      "description": "Sonos speakers at home: what is playing, turn it down, play music in a room, group speakers. You sign in with a Sonos account that has an email and a password, and the speakers need the S2 system. For now it is early access for adults, with sign-in pages in English. At first the agent can only read."
+    },
+    "de": {
+      "title": "Sonos",
+      "description": "Sonos-Lautsprecher zu Hause: was gerade läuft, leiser stellen, Musik in einem Zimmer abspielen, Lautsprecher gruppieren. Sie melden sich mit einem Sonos-Konto an, das eine E-Mail-Adresse und ein Passwort hat, und die Lautsprecher brauchen das System S2. Vorerst ist es ein Vorabzugang für Erwachsene, mit Anmeldeseiten auf Englisch. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Sonos",
+      "description": "Altavoces Sonos en casa: qué está sonando, bajar el volumen, poner música en una habitación, agrupar altavoces. Inicias sesión con una cuenta de Sonos que tenga correo y contraseña, y los altavoces necesitan el sistema S2. Por ahora es un acceso anticipado para adultos, con páginas de inicio de sesión en inglés. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Sonos",
+      "description": "Enceintes Sonos à la maison : ce qui passe en ce moment, baisser le son, mettre de la musique dans une pièce, regrouper des enceintes. Vous vous connectez avec un compte Sonos qui a une adresse e-mail et un mot de passe, et les enceintes ont besoin du système S2. Pour l’instant, c’est un accès anticipé pour adultes, avec des pages de connexion en anglais. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Sonos",
+      "description": "Alto-falantes Sonos em casa: o que está tocando, abaixar o volume, tocar música num cômodo, agrupar alto-falantes. Você entra com uma conta da Sonos que tenha e-mail e senha, e os alto-falantes precisam do sistema S2. Por enquanto é um acesso antecipado para adultos, com páginas de login em inglês. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Sonos",
+      "description": "Колонки Sonos удома: що грає, зробити тихіше, увімкнути музику в кімнаті, об'єднати колонки. Ви входите через акаунт Sonos з поштою й паролем, а колонкам потрібна система S2. Поки що це ранній доступ для дорослих, сторінки входу англійською. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Sonos",
+      "description": "Evdeki Sonos hoparlörleri: ne çalıyor, sesi kısma, bir odada müzik çalma, hoparlörleri gruplama. E-postası ve parolası olan bir Sonos hesabıyla giriş yaparsınız, hoparlörlerin S2 sistemini kullanması gerekir. Şimdilik yetişkinler için erken erişimdir, giriş sayfaları İngilizcedir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Sonos",
+      "description": "বাড়ির Sonos স্পিকার: কী বাজছে, আওয়াজ কমানো, কোনো ঘরে গান চালানো, স্পিকার গ্রুপ করা। যে Sonos অ্যাকাউন্টে ইমেল ও পাসওয়ার্ড আছে, আপনি সেটা দিয়ে সাইন ইন করেন, আর স্পিকারে S2 সিস্টেম লাগবে। এখন এটা প্রাপ্তবয়স্কদের জন্য আর্লি অ্যাক্সেস, সাইন ইনের পাতাগুলো ইংরেজিতে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Sonos",
+      "description": "घर के Sonos स्पीकर: क्या बज रहा है, आवाज़ कम करना, किसी कमरे में संगीत चलाना, स्पीकर को ग्रुप में जोड़ना। आप ऐसे Sonos अकाउंट से साइन इन करते हैं जिसमें ईमेल और पासवर्ड हो, और स्पीकर में S2 सिस्टम चाहिए। अभी यह वयस्कों के लिए अर्ली एक्सेस में है, और साइन इन के पेज अंग्रेज़ी में हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Sonos",
+      "description": "Speaker Sonos di rumah: apa yang sedang diputar, mengecilkan volume, memutar musik di sebuah ruangan, mengelompokkan speaker. Anda masuk dengan akun Sonos yang punya email dan kata sandi, dan speakernya perlu sistem S2. Saat ini masih berupa akses awal untuk orang dewasa, dengan halaman masuk berbahasa Inggris. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Sonos",
+      "description": "Mga Sonos speaker sa bahay: ano ang tumutugtog, hinaan ito, magpatugtog ng musika sa isang kuwarto, pagsamahin ang mga speaker. Magsa-sign in ka gamit ang Sonos account na may email at password, at kailangan ng mga speaker ang S2 system. Sa ngayon, early access ito para sa mga nasa hustong gulang, at nasa Ingles ang mga pahina ng pag-sign in. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Sonos",
+      "description": "گھر کے Sonos اسپیکرز: کیا چل رہا ہے، آواز کم کرنا، کسی کمرے میں موسیقی چلانا، اسپیکرز کو گروپ میں جوڑنا۔ آپ ایسے Sonos اکاؤنٹ سے سائن ان کرتے ہیں جس میں ای میل اور پاس ورڈ ہو، اور اسپیکرز میں S2 سسٹم چاہیے۔ ابھی یہ بالغوں کے لیے ابتدائی رسائی میں ہے، اور سائن ان کے صفحات انگریزی میں ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Sonos",
+      "description": "Loa Sonos trong nhà: đang phát gì, vặn nhỏ lại, phát nhạc trong một phòng, ghép nhóm loa. Bạn đăng nhập bằng tài khoản Sonos có email và mật khẩu, và loa cần dùng hệ thống S2. Hiện tại đây là bản truy cập sớm dành cho người lớn, với trang đăng nhập bằng tiếng Anh. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "sonos",
+    "category": "music",
+    "transport": "http",
+    "url": "https://mcp.ws.sonos.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": false,
+    "note": "Музыку и громкость меняй в той комнате, которую назвал человек: в доме могут спать, а в аккаунте бывает и второй дом. Громкость меняй понемногу. Названия комнат бери из ответа Sonos, не угадывай.",
+    "locales": {
+      "en": {
+        "note": "Change music and volume in the room the person named: someone may be asleep, and the account may hold a second home. Change the volume little by little. Take room names from Sonos’s answer, do not guess."
+      },
+      "de": {
+        "note": "Ändere Musik und Lautstärke in dem Zimmer, das die Person genannt hat: Vielleicht schläft jemand, und im Konto kann es ein zweites Zuhause geben. Ändere die Lautstärke in kleinen Schritten. Nimm die Namen der Zimmer aus der Antwort von Sonos, rate nicht."
+      },
+      "es": {
+        "note": "Cambia la música y el volumen en la habitación que nombró la persona: puede que alguien esté durmiendo, y en la cuenta puede haber una segunda casa. Cambia el volumen poco a poco. Toma los nombres de las habitaciones de la respuesta de Sonos, no adivines."
+      },
+      "fr": {
+        "note": "Change la musique et le volume dans la pièce que la personne a nommée : quelqu’un dort peut-être, et le compte peut contenir une deuxième maison. Change le volume petit à petit. Prends les noms des pièces dans la réponse de Sonos, ne devine pas."
+      },
+      "pt": {
+        "note": "Mude a música e o volume no cômodo que a pessoa disse: alguém pode estar dormindo, e a conta pode ter uma segunda casa. Mude o volume aos poucos. Pegue os nomes dos cômodos na resposta da Sonos, não adivinhe."
+      },
+      "uk": {
+        "note": "Музику й гучність змінюй у тій кімнаті, яку назвала людина: хтось може спати, а в акаунті буває й другий дім. Гучність змінюй потроху. Назви кімнат бери з відповіді Sonos, не вгадуй."
+      },
+      "tr": {
+        "note": "Müziği ve ses düzeyini kişinin söylediği odada değiştir: biri uyuyor olabilir, hesapta ikinci bir ev de olabilir. Ses düzeyini azar azar değiştir. Oda adlarını Sonos'un yanıtından al, tahmin etme."
+      },
+      "bn": {
+        "note": "গান আর আওয়াজ বদলাও শুধু সেই ঘরে, যার নাম মানুষটি বলেছে: কেউ ঘুমিয়ে থাকতে পারে, আর অ্যাকাউন্টে আরেকটা বাড়িও থাকতে পারে। আওয়াজ একটু একটু করে বদলাও। ঘরের নাম Sonos-এর উত্তর থেকে নাও, আন্দাজ কোরো না।"
+      },
+      "hi": {
+        "note": "संगीत और आवाज़ उसी कमरे में बदलो जिसका नाम व्यक्ति ने बताया हो: हो सकता है कोई सो रहा हो, और अकाउंट में दूसरा घर भी हो सकता है। आवाज़ थोड़ी-थोड़ी करके बदलो। कमरों के नाम Sonos के जवाब से लो, अंदाज़ा मत लगाओ।"
+      },
+      "id": {
+        "note": "Ubah musik dan volume di ruangan yang disebut orang itu: mungkin ada yang sedang tidur, dan di akun itu bisa ada rumah kedua. Ubah volume sedikit demi sedikit. Ambil nama ruangan dari jawaban Sonos, jangan menebak."
+      },
+      "tl": {
+        "note": "Baguhin ang musika at volume sa kuwartong binanggit ng tao: posibleng may natutulog, at puwedeng may pangalawang bahay sa account. Unti-unti lang ang pagbabago ng volume. Kunin ang mga pangalan ng kuwarto mula sa sagot ng Sonos, huwag manghula."
+      },
+      "ur": {
+        "note": "موسیقی اور آواز اسی کمرے میں بدلو جس کا نام اس شخص نے بتایا ہو: ہو سکتا ہے کوئی سو رہا ہو، اور اکاؤنٹ میں دوسرا گھر بھی ہو سکتا ہے۔ آواز تھوڑی تھوڑی کر کے بدلو۔ کمروں کے نام Sonos کے جواب سے لو، اندازہ نہ لگاؤ۔"
+      },
+      "vi": {
+        "note": "Hãy đổi nhạc và âm lượng ở phòng mà người dùng đã nêu: có thể có người đang ngủ, và trong tài khoản có thể có cả ngôi nhà thứ hai. Thay đổi âm lượng từng chút một. Lấy tên phòng từ câu trả lời của Sonos, đừng đoán."
+      }
+    },
+    "icon": {
+      "path": "M12.988 12.36l-2.813-2.634v4.429h.837V11.7l2.813 2.633V9.905h-.837zM6.464 9.665A2.3 2.3 0 0 0 4.13 12c0 1.257 1.077 2.334 2.334 2.334A2.3 2.3 0 0 0 8.798 12a2.3 2.3 0 0 0-2.334-2.334m0 3.83A1.482 1.482 0 0 1 4.968 12c0-.838.658-1.496 1.496-1.496S7.96 11.162 7.96 12s-.658 1.496-1.496 1.496M2.694 12c-.24-.18-.54-.3-.958-.419-.838-.24-.838-.479-.838-.598 0-.24.299-.48.718-.48.36 0 .658.18.778.24l.06.06.658-.479-.06-.06s-.538-.598-1.436-.598c-.419 0-.838.12-1.137.359-.3.24-.479.598-.479.958s.18.718.479.957c.24.18.538.3.957.42.838.239.838.478.838.598 0 .239-.299.478-.718.478-.359 0-.658-.18-.778-.239l-.06-.06-.658.479.06.06s.538.598 1.436.598c.42 0 .838-.12 1.137-.359.3-.24.48-.598.48-.957 0-.36-.18-.659-.48-.958m14.843-2.334A2.3 2.3 0 0 0 15.202 12a2.337 2.337 0 0 0 2.334 2.334A2.3 2.3 0 0 0 19.87 12a2.337 2.337 0 0 0-2.334-2.334m0 3.83A1.482 1.482 0 0 1 16.04 12c0-.838.658-1.496 1.496-1.496s1.496.658 1.496 1.496-.718 1.496-1.496 1.496m3.77-1.556c.24.18.54.3.958.42.838.239.838.478.838.598 0 .239-.299.478-.718.478-.36 0-.658-.18-.778-.239h-.06l-.658.479.06.06s.538.598 1.436.598c.419 0 .838-.12 1.137-.359s.479-.598.479-.958-.18-.718-.479-.957c-.24-.18-.538-.3-.957-.42-.838-.239-.838-.478-.838-.598 0-.239.299-.478.718-.478.359 0 .658.18.778.239l.06.06.658-.479-.06-.06s-.538-.598-1.436-.598c-.42 0-.838.12-1.137.359-.3.24-.48.598-.48.957-.059.36.12.659.48.898",
+      "light": "#000000",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

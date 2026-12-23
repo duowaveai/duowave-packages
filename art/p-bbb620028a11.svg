@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Дом и быт: дом</title>
+  <!-- Drawn for DuoWave (CC0): a house with a heart. Dark tile as the panel's icons. -->
+  <rect width="512" height="512" fill="#2B2C31"/>
+  <path d="M 256 104 L 420 244 L 372 244 L 372 372 Q 372 400 344 400 L 168 400 Q 140 400 140 372 L 140 244 L 92 244 Z" fill="#A6E3A1" stroke="#A6E3A1" stroke-opacity="1" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M 256 354 C 196 314 184 286 194 262 C 204 238 236 234 256 260 C 276 234 308 238 318 262 C 328 286 316 314 256 354 Z" fill="#2F5A3A"/>
+</svg>

@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "set",
   "id": "p-1b794cf663fe",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "api": "^1",
   "minGateway": "0.38.0",
   "title": "Дизайн",
@@ -107,11 +107,11 @@
         "placeholder": "~~project tracker"
       },
       {
-        "category": "other",
+        "category": "chat",
         "placeholder": "~~user feedback"
       },
       {
-        "category": "other",
+        "category": "code",
         "placeholder": "~~product analytics"
       }
     ],

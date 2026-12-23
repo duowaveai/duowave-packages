@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Продукт: стратегия</title>
+  <!-- Drawn for DuoWave (CC0): a compass. Dark tile as the panel's icons. -->
+  <rect width="512" height="512" fill="#2B2C31"/>
+  <circle cx="256" cy="256" r="152" fill="#3D5296"/>
+  <circle cx="256" cy="256" r="118" fill="#2B2C31"/>
+  <circle cx="390.0" cy="256.0" r="9" fill="#C9D7FF"/>
+  <circle cx="256.0" cy="390.0" r="9" fill="#C9D7FF"/>
+  <circle cx="122.0" cy="256.0" r="9" fill="#C9D7FF"/>
+  <circle cx="255.99999999999997" cy="122.0" r="9" fill="#C9D7FF"/>
+  <path d="M 330 182 L 286 286 L 226 226 Z" fill="#A9BFFF"/>
+  <path d="M 182 330 L 226 226 L 286 286 Z" fill="#5B7FEA"/>
+  <circle cx="256" cy="256" r="16" fill="#2B2C31"/>
+</svg>

@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-51aad93f0349",
+  "version": "1.1.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Голос бренда",
+  "description": "Находит материалы о бренде в подключённых приложениях, собирает из них правила голоса и тона и пишет тексты по этим правилам. Скиллы Tribe AI для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Brand Voice",
+      "description": "Finds your brand materials in connected apps, turns them into voice and tone guidelines, and writes by them."
+    },
+    "de": {
+      "title": "Ton der Marke",
+      "description": "Findet Material zu Ihrer Marke in den verbundenen Apps, leitet daraus Regeln für Sprache und Ton ab und hält sich beim Schreiben daran."
+    },
+    "es": {
+      "title": "Voz de marca",
+      "description": "Encuentra los materiales de tu marca en las apps conectadas, crea con ellos una guía de voz y tono, y escribe siguiéndola."
+    },
+    "fr": {
+      "title": "Voix de marque",
+      "description": "Trouve les contenus de votre marque dans les applications connectées, en tire des règles de voix et de ton, puis écrit en les suivant."
+    },
+    "pt": {
+      "title": "Voz da marca",
+      "description": "Encontra os materiais da sua marca nos apps conectados, monta com eles um guia de voz e tom e escreve textos seguindo esse guia."
+    },
+    "uk": {
+      "title": "Голос бренду",
+      "description": "Знаходить матеріали вашого бренду в підключених застосунках, складає з них правила голосу й тону та пише тексти за цими правилами."
+    },
+    "tr": {
+      "title": "Marka dili",
+      "description": "Bağlı uygulamalarda markanızın materyallerini bulur, bunlardan dil ve üslup kuralları çıkarır ve metinleri bu kurallara göre yazar."
+    },
+    "bn": {
+      "title": "ব্র্যান্ডের ভাষা ও সুর",
+      "description": "যুক্ত করা অ্যাপগুলোতে আপনার ব্র্যান্ডের ডকুমেন্ট আর লেখা খুঁজে বের করে, তা থেকে ভাষা ও সুরের নিয়ম তৈরি করে আর সেই নিয়ম মেনে লেখে।"
+    },
+    "hi": {
+      "title": "ब्रांड की भाषा और लहजा",
+      "description": "जुड़े हुए ऐप में आपके ब्रांड की सामग्री ढूँढता है, उससे भाषा और लहजे के नियम बनाता है और उन्हीं के हिसाब से लिखता है।"
+    },
+    "id": {
+      "title": "Suara merek",
+      "description": "Menemukan materi merek Anda di aplikasi yang terhubung, menyusunnya menjadi pedoman suara dan nada bicara, lalu menulis sesuai pedoman itu."
+    },
+    "tl": {
+      "title": "Boses ng brand",
+      "description": "Hinahanap ang mga materyal ng iyong brand sa mga nakakonektang app, ginagawang gabay sa boses at tono ang mga ito, at nagsusulat ayon sa gabay na iyon."
+    },
+    "ur": {
+      "title": "برانڈ کی زبان اور لہجہ",
+      "description": "جڑی ہوئی ایپس میں آپ کے برانڈ کا مواد ڈھونڈتا ہے، اس سے زبان اور لہجے کے اصول بناتا ہے اور انہی کے مطابق لکھتا ہے۔"
+    },
+    "vi": {
+      "title": "Giọng điệu thương hiệu",
+      "description": "Tìm tài liệu về thương hiệu của bạn trong các ứng dụng đã kết nối, biến chúng thành quy tắc về giọng điệu và cách nói, rồi viết theo các quy tắc đó."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Tribe AI"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "skills": [
+      "brand-voice-enforcement",
+      "discover-brand",
+      "guideline-generation"
+    ],
+    "worksWith": [
+      {
+        "category": "notes",
+        "cards": [
+          "p-1619444c0c30"
+        ]
+      },
+      {
+        "category": "files",
+        "cards": [
+          "p-41de51cc31d8",
+          "p-95b4b151fc8e",
+          "p-4371f0efe3d2",
+          "p-90831df93485"
+        ]
+      },
+      {
+        "category": "tasks",
+        "cards": [
+          "p-aad291fb278a"
+        ]
+      },
+      {
+        "category": "mail",
+        "cards": [
+          "p-c81017585685"
+        ]
+      },
+      {
+        "category": "chat",
+        "cards": [
+          "p-425becf4b6aa"
+        ]
+      },
+      {
+        "category": "meetings",
+        "cards": [
+          "p-03a35f53bb9f"
+        ]
+      },
+      {
+        "category": "design",
+        "cards": [
+          "p-580325a25f57"
+        ]
+      }
+    ],
+    "servers": [
+      {
+        "name": "gong",
+        "url": "https://mcp.gong.io/mcp"
+      }
+    ]
+  },
+  "imported": {
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "from": "github",
+    "path": "partner-built/brand-voice",
+    "repo": "anthropics/knowledge-work-plugins"
+  }
+}

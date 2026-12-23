@@ -1,0 +1,13 @@
+This set is made from the Claude plugin "Small Business" 1.35.4 by Anthropic,
+https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/small-business
+under Apache-2.0 (see LICENSE).
+The plugin's folder has no LICENSE of its own: LICENSE is the repository's,
+https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/LICENSE
+
+DuoWave changed it to fit DuoWave's skills:
+- Each skill's description is a short line of ours, up to 60 characters. The author's own description opens the skill's text as "When to use".
+- The plugin's skills are in two sets: 20 are here, and 20 are in "Small Business: Money and Operations". smb-onboard, smb-router, build-agent and build-connector are not taken: they manage Claude's own plugins.
+- smb-shared is a skill of ours: its SKILL.md is written by DuoWave, its other files are the plugin's shared/ folder and two files of smb-onboard. The skills' links lead there, and a line at the top of each skill says so.
+- Where a text spoke of Claude's memory folder, of Cowork, or of the plugin's own entries for a service, it speaks of the home's skills and of DuoWave's Connections.
+- content-strategy is named smb-content-strategy here, and lead-triage is smb-lead-triage, so that they do not meet skills of other sets.
+- The rest is not taken: hooks, agents, scripts, tests, and the sign-in settings of servers.

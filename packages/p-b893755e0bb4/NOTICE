@@ -1,0 +1,11 @@
+This set is made from the Claude plugin "Marketing Skills" 2.14.65 by Corey Haines,
+https://github.com/coreyhaines31/marketingskills/tree/52e78c716af775e50b80f72025413872aa0b09b5/skills
+under MIT (see LICENSE).
+
+DuoWave changed it to fit DuoWave's skills:
+- Each skill's description is a short line of ours, up to 60 characters. The author's own description opens the skill's text as "When to use".
+- The repository's skills are in four sets of the catalog. This one has 12. product-marketing is in each of the four, since the others read the document it makes. conversion-tracking and reverse-engineer-marketing are not taken: they are larger than a skill of a set may be.
+- The product document may be kept as a skill of the home, "product-marketing-context".
+- A link to a file that is not in this set leads to the repository at the same commit.
+- customer-research is named marketing-customer-research here, onboarding is user-onboarding, and seo-audit is seo-site-audit, so that they do not meet skills of other sets.
+- The rest is not taken: hooks, agents, scripts, tests, and the sign-in settings of servers.

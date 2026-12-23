@@ -5,6 +5,6 @@ The plugin's folder has no LICENSE of its own: LICENSE is the repository's,
 https://github.com/anthropics/knowledge-work-plugins/blob/f25a35d97b8f776bae5361a19172c4d23b7694d6/LICENSE
 
 DuoWave changed it to fit DuoWave's skills:
-- Each skill's description is cut to 60 characters. Where it was cut, the full description opens the skill's text as "When to use".
+- Each skill's description is at most 60 characters: cut, or said in fewer words. Where it was longer, the full description opens the skill's text as "When to use".
 - A command of the plugin's commands/ folder is a skill of skills/ with the same name.
 - The rest of the plugin is not taken: hooks, agents, scripts, and the sign-in settings of its servers.

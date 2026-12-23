@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Маркетинг: сайт</title>
+  <!-- Drawn for DuoWave (CC0): a page of a site and a pointer. Dark tile as the panel's icons. -->
+  <rect width="512" height="512" fill="#2B2C31"/>
+  <rect x="100" y="124" width="312" height="248" rx="32" fill="#8C4A42"/>
+  <path d="M 132 124 L 380 124 Q 412 124 412 156 L 412 188 L 100 188 L 100 156 Q 100 124 132 124 Z" fill="#FF8A7A"/>
+  <circle cx="136" cy="156" r="10" fill="#2B2C31"/>
+  <circle cx="168" cy="156" r="10" fill="#2B2C31"/>
+  <circle cx="200" cy="156" r="10" fill="#2B2C31"/>
+  <rect x="136" y="220" width="132" height="28" rx="14" fill="#FF8A7A"/>
+  <rect x="136" y="268" width="92" height="28" rx="14" fill="#C46A5E"/>
+  <path d="M 276 252 L 398 300 L 346 324 L 322 376 Z" fill="#FFE1DC" stroke="#2B2C31" stroke-opacity="1" stroke-width="14" stroke-linejoin="round"/>
+</svg>

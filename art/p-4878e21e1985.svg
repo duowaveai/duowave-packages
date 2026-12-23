@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Малый бизнес: деньги</title>
+  <!-- Drawn for DuoWave (CC0): a small shop and a coin. Dark tile as the panel's icons. -->
+  <rect width="512" height="512" fill="#2B2C31"/>
+  <rect x="128" y="236" width="256" height="156" rx="20" fill="#6E5A2A"/>
+  <path d="M 116 120 L 172 120 L 172 214 Q 172 242 144 242 Q 116 242 116 214 Z" fill="#FFD166"/>
+  <path d="M 172 120 L 228 120 L 228 214 Q 228 242 200 242 Q 172 242 172 214 Z" fill="#FFF0C2"/>
+  <path d="M 228 120 L 284 120 L 284 214 Q 284 242 256 242 Q 228 242 228 214 Z" fill="#FFD166"/>
+  <path d="M 284 120 L 340 120 L 340 214 Q 340 242 312 242 Q 284 242 284 214 Z" fill="#FFF0C2"/>
+  <path d="M 340 120 L 396 120 L 396 214 Q 396 242 368 242 Q 340 242 340 214 Z" fill="#FFD166"/>
+  <circle cx="344" cy="340" r="84" fill="#2B2C31"/>
+  <circle cx="344" cy="340" r="70" fill="#FFD166"/>
+  <circle cx="344" cy="340" r="50" fill="none" stroke="#8A6D22" stroke-opacity="1" stroke-width="10"/>
+  <path d="M 344 318 L 344 362" fill="none" stroke="#8A6D22" stroke-opacity="1" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

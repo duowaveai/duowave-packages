@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-8cf90c15526e",
+  "version": "2.3.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Продукт: от идеи до релиза",
+  "description": "Интервью, гипотезы и эксперименты, приоритеты, требования, истории пользователей, спринты, метрики и разбор A/B-тестов. Скиллы Paweł Huryn для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Product: From Idea to Release",
+      "description": "Interviews, assumptions and experiments, priorities, requirements, user stories, sprints, metrics and A/B test results."
+    },
+    "de": {
+      "title": "Produkt: von der Idee bis zum Release",
+      "description": "Interviews, Annahmen und Experimente, Prioritäten, Anforderungen, User Stories, Sprints, Kennzahlen und Ergebnisse von A/B-Tests."
+    },
+    "es": {
+      "title": "Producto: de la idea al lanzamiento",
+      "description": "Entrevistas, hipótesis y experimentos, prioridades, requisitos, historias de usuario, sprints, métricas y resultados de pruebas A/B."
+    },
+    "fr": {
+      "title": "Produit : de l’idée au lancement",
+      "description": "Entretiens, hypothèses et expériences, priorités, exigences, récits utilisateurs, sprints, indicateurs et résultats de tests A/B."
+    },
+    "pt": {
+      "title": "Produto: da ideia ao lançamento",
+      "description": "Entrevistas, hipóteses e experimentos, prioridades, requisitos, histórias de usuário, sprints, métricas e resultados de testes A/B."
+    },
+    "uk": {
+      "title": "Продукт: від ідеї до релізу",
+      "description": "Інтерв’ю, гіпотези й експерименти, пріоритети, вимоги, історії користувачів, спринти, метрики й результати A/B-тестів."
+    },
+    "tr": {
+      "title": "Ürün: fikirden yayına",
+      "description": "Görüşmeler, varsayımlar ve deneyler, öncelikler, gereksinimler, kullanıcı hikâyeleri, sprintler, metrikler ve A/B testi sonuçları."
+    },
+    "bn": {
+      "title": "প্রোডাক্ট: আইডিয়া থেকে রিলিজ পর্যন্ত",
+      "description": "ইন্টারভিউ, অনুমান ও এক্সপেরিমেন্ট, অগ্রাধিকার, রিকোয়ারমেন্ট, ইউজার স্টোরি, স্প্রিন্ট, মেট্রিক আর A/B টেস্টের ফলাফল।"
+    },
+    "hi": {
+      "title": "प्रोडक्ट: आइडिया से रिलीज़ तक",
+      "description": "इंटरव्यू, अनुमान और प्रयोग, प्राथमिकताएँ, ज़रूरतें, यूज़र स्टोरी, स्प्रिंट, मेट्रिक और A/B टेस्ट के नतीजे।"
+    },
+    "id": {
+      "title": "Produk: dari ide sampai rilis",
+      "description": "Wawancara, asumsi dan eksperimen, prioritas, kebutuhan produk, user story, sprint, metrik, dan hasil uji A/B."
+    },
+    "tl": {
+      "title": "Produkto: mula ideya hanggang release",
+      "description": "Mga interview, assumption at experiment, prayoridad, mga requirement, user story, sprint, metric at mga resulta ng A/B test."
+    },
+    "ur": {
+      "title": "پروڈکٹ: آئیڈیا سے ریلیز تک",
+      "description": "انٹرویوز، مفروضے اور تجربات، ترجیحات، تقاضے، یوزر اسٹوریز، اسپرنٹس، میٹرکس اور A/B ٹیسٹس کے نتائج۔"
+    },
+    "vi": {
+      "title": "Sản phẩm: từ ý tưởng đến phát hành",
+      "description": "Phỏng vấn, giả định và thử nghiệm, thứ tự ưu tiên, yêu cầu, câu chuyện người dùng, sprint, chỉ số và kết quả thử nghiệm A/B."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Paweł Huryn"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "skills": [
+      "ab-test-analysis",
+      "analyze-feature-requests",
+      "brainstorm-experiments-existing",
+      "brainstorm-experiments-new",
+      "brainstorm-ideas-existing",
+      "brainstorm-ideas-new",
+      "brainstorm-okrs",
+      "cohort-analysis",
+      "create-prd",
+      "draft-nda",
+      "dummy-dataset",
+      "grammar-check",
+      "identify-assumptions-existing",
+      "identify-assumptions-new",
+      "interview-script",
+      "job-stories",
+      "metrics-dashboard",
+      "opportunity-solution-tree",
+      "outcome-roadmap",
+      "pre-mortem",
+      "prioritization-frameworks",
+      "prioritize-assumptions",
+      "prioritize-features",
+      "privacy-policy",
+      "product-stakeholder-map",
+      "release-notes",
+      "retro",
+      "review-resume",
+      "sprint-plan",
+      "sql-queries",
+      "strategy-red-team",
+      "summarize-interview",
+      "summarize-meeting",
+      "test-scenarios",
+      "user-stories",
+      "wwas",
+      "brainstorm-session",
+      "customer-interview",
+      "discover",
+      "red-team-prd",
+      "sprint",
+      "triage-requests",
+      "write-prd",
+      "write-stories"
+    ]
+  },
+  "imported": {
+    "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+    "from": "github",
+    "repo": "phuryn/pm-skills"
+  }
+}

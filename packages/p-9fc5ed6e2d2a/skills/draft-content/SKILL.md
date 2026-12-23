@@ -1,6 +1,6 @@
 ---
 name: draft-content
-description: Draft blog posts
+description: Draft blog and social posts, newsletters, landing pages
 ---
 
 **When to use:** Draft blog posts, social media, email newsletters, landing pages, press releases, and case studies with channel-specific formatting and SEO recommendations. Use when writing any marketing content, when you need headline or subject line options, or when adapting a message for a specific platform, audience, and brand voice.

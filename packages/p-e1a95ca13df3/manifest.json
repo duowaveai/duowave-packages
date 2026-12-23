@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-e1a95ca13df3",
+  "version": "2.3.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Продукт: стратегия и рынок",
+  "description": "Видение и стратегия продукта, бизнес-модель, цена, размер рынка, конкуренты, портреты пользователей и выход на рынок. Скиллы Paweł Huryn для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Product: Strategy and Market",
+      "description": "Product vision and strategy, business model, pricing, market size, competitors, user personas and going to market."
+    },
+    "de": {
+      "title": "Produkt: Strategie und Markt",
+      "description": "Produktvision und Strategie, Geschäftsmodell, Preise, Marktgröße, Wettbewerber, Nutzerprofile und Markteinführung."
+    },
+    "es": {
+      "title": "Producto: estrategia y mercado",
+      "description": "Visión y estrategia del producto, modelo de negocio, precios, tamaño del mercado, competidores, perfiles de usuario y salida al mercado."
+    },
+    "fr": {
+      "title": "Produit : stratégie et marché",
+      "description": "Vision et stratégie du produit, modèle économique, prix, taille du marché, concurrents, profils d’utilisateurs et mise sur le marché."
+    },
+    "pt": {
+      "title": "Produto: estratégia e mercado",
+      "description": "Visão e estratégia do produto, modelo de negócio, preços, tamanho do mercado, concorrentes, perfis de usuários e entrada no mercado."
+    },
+    "uk": {
+      "title": "Продукт: стратегія й ринок",
+      "description": "Бачення й стратегія продукту, бізнес-модель, ціна, розмір ринку, конкуренти, портрети користувачів і вихід на ринок."
+    },
+    "tr": {
+      "title": "Ürün: strateji ve pazar",
+      "description": "Ürün vizyonu ve stratejisi, iş modeli, fiyatlandırma, pazar büyüklüğü, rakipler, kullanıcı profilleri ve pazara çıkış."
+    },
+    "bn": {
+      "title": "প্রোডাক্ট: কৌশল ও বাজার",
+      "description": "প্রোডাক্টের ভিশন ও কৌশল, ব্যবসার মডেল, দাম, বাজারের আকার, প্রতিযোগী, ব্যবহারকারীদের ধরন আর প্রোডাক্ট বাজারে আনা।"
+    },
+    "hi": {
+      "title": "प्रोडक्ट: रणनीति और बाज़ार",
+      "description": "प्रोडक्ट का विज़न और रणनीति, बिज़नेस मॉडल, क़ीमत, बाज़ार का आकार, प्रतिस्पर्धी, यूज़र के प्रकार और प्रोडक्ट को बाज़ार में उतारना।"
+    },
+    "id": {
+      "title": "Produk: strategi dan pasar",
+      "description": "Visi dan strategi produk, model bisnis, harga, ukuran pasar, pesaing, persona pengguna, dan cara masuk ke pasar."
+    },
+    "tl": {
+      "title": "Produkto: estratehiya at merkado",
+      "description": "Bisyon at estratehiya ng produkto, business model, presyo, laki ng merkado, mga kakumpitensya, mga user persona at paglabas sa merkado."
+    },
+    "ur": {
+      "title": "پروڈکٹ: حکمت عملی اور مارکیٹ",
+      "description": "پروڈکٹ کا وژن اور حکمت عملی، کاروباری ماڈل، قیمت، مارکیٹ کا حجم، حریف، صارفین کی اقسام اور پروڈکٹ کو مارکیٹ میں لانا۔"
+    },
+    "vi": {
+      "title": "Sản phẩm: chiến lược và thị trường",
+      "description": "Tầm nhìn và chiến lược sản phẩm, mô hình kinh doanh, giá, quy mô thị trường, đối thủ, chân dung người dùng và đưa sản phẩm ra thị trường."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Paweł Huryn"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "skills": [
+      "ansoff-matrix",
+      "beachhead-segment",
+      "business-model",
+      "competitive-battlecard",
+      "competitor-analysis",
+      "customer-journey-map",
+      "growth-loops",
+      "gtm-motions",
+      "gtm-strategy",
+      "ideal-customer-profile",
+      "lean-canvas",
+      "market-segments",
+      "market-sizing",
+      "monetization-strategy",
+      "north-star-metric",
+      "pestle-analysis",
+      "porters-five-forces",
+      "positioning-ideas",
+      "pricing-strategy",
+      "product-marketing-ideas",
+      "product-name",
+      "product-strategy",
+      "product-vision",
+      "sentiment-analysis",
+      "startup-canvas",
+      "survey-design",
+      "swot-analysis",
+      "user-personas",
+      "user-segmentation",
+      "value-prop-statements",
+      "value-proposition",
+      "growth-strategy",
+      "market-product",
+      "market-scan",
+      "plan-launch",
+      "plan-pricing",
+      "research-users",
+      "strategy-session"
+    ]
+  },
+  "imported": {
+    "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+    "from": "github",
+    "repo": "phuryn/pm-skills"
+  }
+}

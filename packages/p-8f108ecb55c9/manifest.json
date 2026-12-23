@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-8f108ecb55c9",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Philips Hue",
+  "description": "Свет Philips Hue: что горит, приглушить, включить сцену. Вход вашим аккаунтом Hue. О сервере Philips пока ничего не рассказывает, он может измениться или закрыться. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Philips Hue",
+      "description": "Philips Hue lights: what is on, dim it, turn on a scene. You sign in with your Hue account. Philips has not said anything about this server yet, so it may change or close. At first the agent can only read."
+    },
+    "de": {
+      "title": "Philips Hue",
+      "description": "Licht von Philips Hue: was an ist, dimmen, eine Szene einschalten. Sie melden sich mit Ihrem Hue-Konto an. Philips hat zu diesem Server noch nichts gesagt, er kann sich deshalb ändern oder abgeschaltet werden. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Philips Hue",
+      "description": "Luces Philips Hue: qué está encendido, atenuar, poner una escena. Inicias sesión con tu cuenta de Hue. Philips todavía no ha dicho nada sobre este servidor, así que puede cambiar o cerrarse. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Philips Hue",
+      "description": "Lumières Philips Hue : ce qui est allumé, baisser l’intensité, activer une scène. Vous vous connectez avec votre compte Hue. Philips n’a encore rien dit sur ce serveur, il peut donc changer ou fermer. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Philips Hue",
+      "description": "Luzes Philips Hue: o que está aceso, diminuir a luz, ativar uma cena. Você entra com sua conta do Hue. A Philips ainda não disse nada sobre este servidor, então ele pode mudar ou sair do ar. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Philips Hue",
+      "description": "Світло Philips Hue: що горить, приглушити, увімкнути сцену. Ви входите через свій акаунт Hue. Philips поки що нічого не розповідає про цей сервер, тож він може змінитися або закритися. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Philips Hue",
+      "description": "Philips Hue ışıkları: hangileri açık, ışığı kısma, bir sahneyi açma. Hue hesabınızla giriş yaparsınız. Philips bu sunucu hakkında henüz bir şey söylemedi, bu yüzden sunucu değişebilir ya da kapanabilir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Philips Hue",
+      "description": "Philips Hue আলো: কোন আলো জ্বলছে, আলো কমানো, কোনো সিন চালু করা। আপনি নিজের Hue অ্যাকাউন্ট দিয়ে সাইন ইন করেন। Philips এখনও এই সার্ভার নিয়ে কিছু জানায়নি, তাই এটা বদলে যেতে বা বন্ধ হয়ে যেতে পারে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Philips Hue",
+      "description": "Philips Hue लाइटें: कौन-सी लाइट जल रही है, रोशनी कम करना, कोई सीन चालू करना। आप अपने Hue अकाउंट से साइन इन करते हैं। Philips ने इस सर्वर के बारे में अब तक कुछ नहीं बताया है, इसलिए यह बदल या बंद हो सकता है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Philips Hue",
+      "description": "Lampu Philips Hue: mana yang menyala, meredupkannya, mengaktifkan scene. Anda masuk dengan akun Hue Anda. Philips belum mengatakan apa pun tentang server ini, jadi server ini bisa berubah atau ditutup. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Philips Hue",
+      "description": "Mga ilaw ng Philips Hue: ano ang naka-on, i-dim ito, i-on ang isang scene. Magsa-sign in ka gamit ang iyong Hue account. Wala pang sinasabi ang Philips tungkol sa server na ito, kaya puwede itong magbago o magsara. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Philips Hue",
+      "description": "Philips Hue لائٹس: کون سی لائٹ جل رہی ہے، روشنی کم کرنا، کوئی سین آن کرنا۔ آپ اپنے Hue اکاؤنٹ سے سائن ان کرتے ہیں۔ Philips نے اس سرور کے بارے میں ابھی تک کچھ نہیں بتایا، اس لیے یہ بدل یا بند ہو سکتا ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Philips Hue",
+      "description": "Đèn Philips Hue: đèn nào đang bật, giảm độ sáng, bật một cảnh ánh sáng. Bạn đăng nhập bằng tài khoản Hue của mình. Philips chưa nói gì về máy chủ này, nên nó có thể thay đổi hoặc đóng lại. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "philipshue",
+    "category": "home",
+    "transport": "http",
+    "url": "https://mcp.meethue.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": false,
+    "capability": "smart_home",
+    "note": "Свет меняй в той комнате, которую назвал человек. Названия похожи: уточни.",
+    "locales": {
+      "en": {
+        "note": "Change the light in the room the person named. If names are alike, ask which one."
+      },
+      "de": {
+        "note": "Ändere das Licht in dem Zimmer, das die Person genannt hat. Wenn sich Namen ähneln, frag, welches gemeint ist."
+      },
+      "es": {
+        "note": "Cambia la luz en la habitación que nombró la persona. Si los nombres se parecen, pregunta cuál es."
+      },
+      "fr": {
+        "note": "Change la lumière dans la pièce que la personne a nommée. Si les noms se ressemblent, demande laquelle."
+      },
+      "pt": {
+        "note": "Mude a luz no cômodo que a pessoa disse. Se os nomes forem parecidos, pergunte qual é."
+      },
+      "uk": {
+        "note": "Світло змінюй у тій кімнаті, яку назвала людина. Якщо назви схожі, уточни, яка саме."
+      },
+      "tr": {
+        "note": "Işığı kişinin söylediği odada değiştir. Adlar benziyorsa hangisi olduğunu sor."
+      },
+      "bn": {
+        "note": "আলো বদলাও শুধু সেই ঘরে, যার নাম মানুষটি বলেছে। নাম কাছাকাছি হলে জিজ্ঞেস করো কোনটা।"
+      },
+      "hi": {
+        "note": "लाइट उसी कमरे में बदलो जिसका नाम व्यक्ति ने बताया हो। अगर नाम मिलते-जुलते हों, तो पूछो कि कौन-सी।"
+      },
+      "id": {
+        "note": "Ubah lampu di ruangan yang disebut orang itu. Jika namanya mirip, tanyakan yang mana."
+      },
+      "tl": {
+        "note": "Baguhin ang ilaw sa kuwartong binanggit ng tao. Kung magkakatulad ang mga pangalan, itanong kung alin."
+      },
+      "ur": {
+        "note": "لائٹ اسی کمرے میں بدلو جس کا نام اس شخص نے بتایا ہو۔ اگر نام ملتے جلتے ہوں تو پوچھو کہ کون سی۔"
+      },
+      "vi": {
+        "note": "Hãy đổi đèn ở phòng mà người dùng đã nêu. Nếu tên giống nhau, hãy hỏi là cái nào."
+      }
+    },
+    "icon": {
+      "path": "M20.672 9.6c-2.043 0-3.505 1.386-3.682 3.416h-.664c-.247 0-.395.144-.395.384 0 .24.148.384.395.384h.661c.152 2.09 1.652 3.423 3.915 3.423.944 0 1.685-.144 2.332-.453.158-.075.337-.217.292-.471a.334.334 0 0 0-.15-.242c-.104-.065-.25-.072-.422-.02a7.93 7.93 0 0 0-.352.12c-.414.146-.771.273-1.599.273-1.75 0-2.908-1.023-2.952-2.605v-.025h5.444c.313 0 .492-.164.505-.463v-.058C23.994 9.865 21.452 9.6 20.672 9.6zm2.376 3.416h-5l.004-.035c.121-1.58 1.161-2.601 2.649-2.601 1.134 0 2.347.685 2.347 2.606zM9.542 10.221c0-.335-.195-.534-.52-.534s-.52.2-.52.534v2.795h1.04zm4.29 3.817c0 1.324-.948 2.361-2.16 2.361-1.433 0-2.13-.763-2.13-2.333v-.282h-1.04v.34c0 2.046.965 3.083 2.868 3.083 1.12 0 1.943-.486 2.443-1.445l.02-.036v.861c0 .334.193.534.519.534.325 0 .52-.2.52-.534v-2.803h-1.04zm.52-4.351c-.326 0-.52.2-.52.534v2.795h1.04v-2.795c0-.335-.195-.534-.52-.534zM3.645 9.6c-1.66 0-2.31 1.072-2.471 1.4l-.135.278V7.355c0-.347-.199-.562-.52-.562-.32 0-.519.215-.519.562v5.661h1.039v-.015c0-1.249.72-2.592 2.304-2.592 1.29 0 2.001.828 2.001 2.332v.275h1.04v-.246c0-2.044-.973-3.17-2.739-3.17zM0 16.558c0 .347.199.563.52.563.32 0 .519-.216.519-.563v-2.774H0zm5.344 0c0 .347.2.563.52.563s.52-.216.52-.563v-2.774h-1.04z",
+      "light": "#0065D3",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

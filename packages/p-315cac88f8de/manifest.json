@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "connection",
   "id": "p-315cac88f8de",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "api": "^1",
   "minGateway": "0.38.0",
   "title": "Google Maps",
@@ -104,7 +104,8 @@
     "note": "Условия Google требуют показывать источники: оставляй в ответе ссылки на Google Maps из результата. Результаты не сохраняй.",
     "register": false,
     "scopes": [
-      "https://www.googleapis.com/auth/maps-platform.mapstools"
+      "https://www.googleapis.com/auth/maps-platform.mapstools",
+      "offline_access"
     ],
     "ownKey": {
       "url": "https://console.cloud.google.com/auth/clients",

@@ -1,0 +1,10 @@
+This set is made from the Claude plugins pm-product-strategy, pm-market-research, pm-go-to-market and pm-marketing-growth 2.3.0 by Paweł Huryn,
+https://github.com/phuryn/pm-skills/tree/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef
+under MIT (see LICENSE).
+
+DuoWave changed it to fit DuoWave's skills:
+- Each skill's description is a short line of ours, up to 60 characters. The author's own description opens the skill's text as "When to use".
+- Seven commands that join several skills are skills here: market-scan, research-users, growth-strategy, plan-launch, market-product, pricing as plan-pricing, and strategy as strategy-session. A command that starts one skill is not taken.
+- marketing-ideas is named product-marketing-ideas here, so that it does not meet a skill of another set.
+- Two mentions of AskOne, a service of the author's, are taken out of survey-design and gtm-strategy.
+- The rest is not taken: hooks, agents, scripts, tests, and the sign-in settings of servers.

@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-23ba6bf4b528",
+  "version": "2.14.65",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Маркетинг: сайт и поиск",
+  "description": "SEO и ответы ИИ, структура сайта, страницы и формы, которые лучше продают, регистрация, аналитика и A/B-тесты. Скиллы Corey Haines для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Marketing: Website and Search",
+      "description": "SEO and AI answers, site structure, pages and forms that sell better, signup, analytics and A/B tests."
+    },
+    "de": {
+      "title": "Marketing: Website und Suche",
+      "description": "SEO und KI-Antworten, Aufbau der Website, Seiten und Formulare, die besser verkaufen, Registrierung, Webanalyse und A/B-Tests."
+    },
+    "es": {
+      "title": "Marketing: sitio web y búsqueda",
+      "description": "SEO y respuestas de la IA, estructura del sitio, páginas y formularios que venden mejor, registro, analítica y pruebas A/B."
+    },
+    "fr": {
+      "title": "Marketing : site web et recherche",
+      "description": "SEO et réponses de l’IA, structure du site, pages et formulaires qui vendent mieux, inscription, mesure d’audience et tests A/B."
+    },
+    "pt": {
+      "title": "Marketing: site e busca",
+      "description": "SEO e respostas de IA, estrutura do site, páginas e formulários que vendem mais, cadastro, análise de dados e testes A/B."
+    },
+    "uk": {
+      "title": "Маркетинг: сайт і пошук",
+      "description": "SEO й відповіді ШІ, структура сайту, сторінки й форми, які краще продають, реєстрація, аналітика й A/B-тести."
+    },
+    "tr": {
+      "title": "Pazarlama: web sitesi ve arama",
+      "description": "SEO ve yapay zekâ yanıtları, site yapısı, daha çok satış getiren sayfalar ve formlar, üye kaydı, analitik ve A/B testleri."
+    },
+    "bn": {
+      "title": "মার্কেটিং: ওয়েবসাইট ও সার্চ",
+      "description": "SEO, AI-এর উত্তরে জায়গা পাওয়া, সাইটের কাঠামো, যেসব পেজ ও ফর্মে বিক্রি বাড়ে, সাইন আপ, অ্যানালিটিক্স আর A/B টেস্ট।"
+    },
+    "hi": {
+      "title": "मार्केटिंग: वेबसाइट और सर्च",
+      "description": "SEO, AI के जवाबों में जगह पाना, साइट का ढाँचा, ज़्यादा बिक्री दिलाने वाले पेज और फ़ॉर्म, साइन अप, एनालिटिक्स और A/B टेस्ट।"
+    },
+    "id": {
+      "title": "Pemasaran: situs web dan pencarian",
+      "description": "SEO dan jawaban AI, struktur situs, halaman dan formulir yang lebih menjual, pendaftaran, analitik, dan uji A/B."
+    },
+    "tl": {
+      "title": "Marketing: website at search",
+      "description": "SEO at mga sagot ng AI, istruktura ng site, mga page at form na mas nakakabenta, pag-sign up, analytics at mga A/B test."
+    },
+    "ur": {
+      "title": "مارکیٹنگ: ویب سائٹ اور سرچ",
+      "description": "SEO، AI کے جوابات میں جگہ پانا، سائٹ کا ڈھانچہ، زیادہ فروخت دلانے والے صفحات اور فارمز، سائن اپ، اینالیٹکس اور A/B ٹیسٹس۔"
+    },
+    "vi": {
+      "title": "Tiếp thị: trang web và tìm kiếm",
+      "description": "SEO và câu trả lời của AI, cấu trúc trang web, trang và biểu mẫu bán hàng hiệu quả hơn, đăng ký, phân tích số liệu và thử nghiệm A/B."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Corey Haines"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "skills": [
+      "ab-testing",
+      "ai-seo",
+      "analytics",
+      "aso",
+      "competitors",
+      "cro",
+      "directory-submissions",
+      "free-tools",
+      "link-building",
+      "paywalls",
+      "popups",
+      "product-marketing",
+      "programmatic-seo",
+      "schema",
+      "seo-site-audit",
+      "signup",
+      "site-architecture",
+      "user-onboarding"
+    ],
+    "worksWith": [
+      {
+        "category": "sales",
+        "cards": [
+          "p-57199f59c835",
+          "p-af97c6c11ca4",
+          "p-d6e87415c902"
+        ]
+      },
+      {
+        "category": "design",
+        "cards": [
+          "p-dd905cf84452",
+          "p-f51b8cc4aeb8",
+          "p-00edfb26c0db"
+        ]
+      },
+      {
+        "category": "notes",
+        "cards": [
+          "p-206edc3921c0",
+          "p-1619444c0c30"
+        ]
+      },
+      {
+        "category": "code",
+        "cards": [
+          "p-ff57104d3b63",
+          "p-b4b3b997e582",
+          "p-2563ea396a63",
+          "p-242d3553d378",
+          "p-098ee13dd5c9",
+          "p-8e92175c5c8e",
+          "p-71325cc22203"
+        ]
+      },
+      {
+        "category": "search",
+        "cards": [
+          "p-c7f69be5dacd",
+          "p-fba75d0e1ece"
+        ]
+      },
+      {
+        "category": "tasks",
+        "cards": [
+          "p-16fee4d2ad19"
+        ]
+      },
+      {
+        "category": "other",
+        "cards": [
+          "p-c77dd2891b51",
+          "p-09b1b59dab38"
+        ]
+      }
+    ]
+  },
+  "imported": {
+    "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+    "from": "github",
+    "path": "skills",
+    "repo": "coreyhaines31/marketingskills"
+  }
+}

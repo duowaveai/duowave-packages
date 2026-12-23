@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-0047b9399c21",
+  "version": "2.14.65",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Маркетинг: план и продажи",
+  "description": "План маркетинга, исследование клиентов и конкурентов, поиск покупателей, холодные письма и материалы для отдела продаж. Скиллы Corey Haines для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Marketing: Plan and Sales",
+      "description": "A marketing plan, customer and competitor research, prospecting, cold email and materials for the sales team."
+    },
+    "de": {
+      "title": "Marketing: Plan und Vertrieb",
+      "description": "Marketingplan, Recherche zu Kunden und Wettbewerbern, Suche nach Interessenten, Kaltakquise per E-Mail und Material für das Vertriebsteam."
+    },
+    "es": {
+      "title": "Marketing: plan y ventas",
+      "description": "Plan de marketing, investigación de clientes y competidores, búsqueda de posibles clientes, correos en frío y materiales para el equipo de ventas."
+    },
+    "fr": {
+      "title": "Marketing : plan et ventes",
+      "description": "Plan marketing, étude des clients et des concurrents, recherche de prospects, e-mails à froid et supports pour l’équipe commerciale."
+    },
+    "pt": {
+      "title": "Marketing: plano e vendas",
+      "description": "Plano de marketing, pesquisa de clientes e concorrentes, busca de novos clientes, e-mails de primeiro contato e materiais para a equipe de vendas."
+    },
+    "uk": {
+      "title": "Маркетинг: план і продажі",
+      "description": "Маркетинговий план, дослідження клієнтів і конкурентів, пошук покупців, холодні листи й матеріали для відділу продажів."
+    },
+    "tr": {
+      "title": "Pazarlama: plan ve satış",
+      "description": "Pazarlama planı, müşteri ve rakip araştırması, yeni müşteri arama, ilk temas e-postaları ve satış ekibi için materyaller."
+    },
+    "bn": {
+      "title": "মার্কেটিং: পরিকল্পনা ও সেলস",
+      "description": "মার্কেটিংয়ের পরিকল্পনা, গ্রাহক ও প্রতিযোগীদের নিয়ে গবেষণা, নতুন ক্রেতা খোঁজা, অপরিচিতদের কাছে প্রথম ইমেল আর সেলস টিমের জন্য উপকরণ।"
+    },
+    "hi": {
+      "title": "मार्केटिंग: योजना और सेल्स",
+      "description": "मार्केटिंग की योजना, ग्राहकों और प्रतिस्पर्धियों पर शोध, नए ख़रीदार ढूँढना, अनजान लोगों को पहला ईमेल और सेल्स टीम के लिए सामग्री।"
+    },
+    "id": {
+      "title": "Pemasaran: rencana dan penjualan",
+      "description": "Rencana pemasaran, riset pelanggan dan pesaing, pencarian calon pembeli, email perkenalan, dan materi untuk tim penjualan."
+    },
+    "tl": {
+      "title": "Marketing: plano at pagbebenta",
+      "description": "Plano sa marketing, pananaliksik tungkol sa mga customer at kakumpitensya, paghahanap ng mga posibleng mamimili, cold email at mga materyal para sa sales team."
+    },
+    "ur": {
+      "title": "مارکیٹنگ: منصوبہ اور سیلز",
+      "description": "مارکیٹنگ کا منصوبہ، گاہکوں اور حریفوں پر تحقیق، نئے خریدار ڈھونڈنا، انجان لوگوں کو پہلی ای میل اور سیلز ٹیم کے لیے مواد۔"
+    },
+    "vi": {
+      "title": "Tiếp thị: kế hoạch và bán hàng",
+      "description": "Kế hoạch tiếp thị, nghiên cứu khách hàng và đối thủ, tìm người mua tiềm năng, email chào hàng lần đầu và tài liệu cho đội bán hàng."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Corey Haines"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "skills": [
+      "cold-email",
+      "competitor-profiling",
+      "marketing-council",
+      "marketing-customer-research",
+      "marketing-loops",
+      "marketing-plan",
+      "product-marketing",
+      "prospecting",
+      "revops",
+      "sales-enablement"
+    ],
+    "worksWith": [
+      {
+        "category": "sales",
+        "cards": [
+          "p-511bc3f17c4f",
+          "p-ef292bf8b48d",
+          "p-d6e87415c902",
+          "p-24a5e02956b0",
+          "p-ac44ac3aa4f4",
+          "p-57199f59c835",
+          "p-af97c6c11ca4",
+          "p-462fe2df36fa"
+        ]
+      },
+      {
+        "category": "mail",
+        "cards": [
+          "p-b82ed41cc757",
+          "p-2538a56a7b44",
+          "p-0a547b7b5d30"
+        ]
+      },
+      {
+        "category": "calendar",
+        "cards": [
+          "p-34a0ac35873f"
+        ]
+      },
+      {
+        "category": "search",
+        "cards": [
+          "p-c7f69be5dacd",
+          "p-98c838ee82c2"
+        ]
+      },
+      {
+        "category": "code",
+        "cards": [
+          "p-71325cc22203",
+          "p-2563ea396a63",
+          "p-b4b3b997e582"
+        ]
+      },
+      {
+        "category": "chat",
+        "cards": [
+          "p-425becf4b6aa"
+        ]
+      },
+      {
+        "category": "tasks",
+        "cards": [
+          "p-2d5b61016f21"
+        ]
+      },
+      {
+        "category": "notes",
+        "cards": [
+          "p-1619444c0c30"
+        ]
+      },
+      {
+        "category": "other",
+        "cards": [
+          "p-c77dd2891b51",
+          "p-09b1b59dab38"
+        ]
+      }
+    ]
+  },
+  "imported": {
+    "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+    "from": "github",
+    "path": "skills",
+    "repo": "coreyhaines31/marketingskills"
+  }
+}

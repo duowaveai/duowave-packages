@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Продукт: от идеи до релиза</title>
+  <!-- Drawn for DuoWave (CC0): a board of three columns, the last card done. Dark tile as the panel's icons. -->
+  <rect width="512" height="512" fill="#2B2C31"/>
+  <rect x="100" y="112" width="92" height="288" rx="24" fill="#33437A"/>
+  <rect x="210" y="112" width="92" height="288" rx="24" fill="#33437A"/>
+  <rect x="320" y="112" width="92" height="288" rx="24" fill="#33437A"/>
+  <rect x="114" y="128" width="64" height="56" rx="14" fill="#5B7FEA"/>
+  <rect x="114" y="196" width="64" height="56" rx="14" fill="#5B7FEA"/>
+  <rect x="114" y="264" width="64" height="56" rx="14" fill="#5B7FEA"/>
+  <rect x="224" y="128" width="64" height="56" rx="14" fill="#7A9DFF"/>
+  <rect x="224" y="196" width="64" height="56" rx="14" fill="#7A9DFF"/>
+  <rect x="330" y="128" width="72" height="72" rx="18" fill="#C9D7FF"/>
+  <path d="M 348 164 L 361 178 L 384 150" fill="none" stroke="#2B2C31" stroke-opacity="1" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

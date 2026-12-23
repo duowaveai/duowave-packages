@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "set",
   "id": "p-95b21e0b618c",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "api": "^1",
   "title": "Продажи",
   "description": "Подготовка к звонкам, письма клиентам, сделки и разбор конкурентов. Работает с инструментами, которые уже есть у команды. Скиллы Anthropic для агентов дома.",
@@ -132,28 +132,8 @@
     ],
     "servers": [
       {
-        "name": "apollo",
-        "url": "https://mcp.apollo.io/mcp"
-      },
-      {
-        "name": "calendly",
-        "url": "https://mcp.calendly.com/"
-      },
-      {
-        "name": "clay",
-        "url": "https://api.clay.com/v3/mcp"
-      },
-      {
-        "name": "close",
-        "url": "https://mcp.close.com/mcp"
-      },
-      {
         "name": "crunchbase",
         "url": "https://mcp.crunchbase.com/"
-      },
-      {
-        "name": "fireflies",
-        "url": "https://api.fireflies.ai/mcp"
       },
       {
         "name": "gong",
@@ -162,10 +142,6 @@
       {
         "name": "lusha",
         "url": "https://mcp.lusha.com/mcp/claude"
-      },
-      {
-        "name": "otter-ai",
-        "url": "https://mcp.otter.ai/mcp"
       },
       {
         "name": "outreach",
@@ -229,7 +205,10 @@
     "worksWith": [
       {
         "cards": [
-          "p-d6e87415c902"
+          "p-d6e87415c902",
+          "p-511bc3f17c4f",
+          "p-ef292bf8b48d",
+          "p-ac44ac3aa4f4"
         ],
         "category": "sales"
       },
@@ -242,7 +221,8 @@
       },
       {
         "cards": [
-          "p-192ff2419059"
+          "p-192ff2419059",
+          "p-34a0ac35873f"
         ],
         "category": "calendar"
       },
@@ -259,7 +239,10 @@
         "category": "notes"
       },
       {
-        "cards": [],
+        "cards": [
+          "p-8eac6df715f9",
+          "p-45ac335ce6c4"
+        ],
         "category": "meetings"
       },
       {

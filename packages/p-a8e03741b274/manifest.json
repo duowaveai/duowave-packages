@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-a8e03741b274",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Homey",
+  "description": "Умный дом Homey: заперта ли дверь, сколько градусов наверху, выключить свет, запустить сценарий Flow. Вход вашим аккаунтом Homey, подходят Homey Cloud, Pro, Pro mini и Self-Hosted Server. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Homey",
+      "description": "The Homey smart home: is the door locked, how warm is it upstairs, turn off the lights, start a Flow. You sign in with your Homey account, and Homey Cloud, Pro, Pro mini and Self-Hosted Server all fit. At first the agent can only read."
+    },
+    "de": {
+      "title": "Homey",
+      "description": "Das Smart Home mit Homey: ob die Tür abgeschlossen ist, wie warm es oben ist, das Licht ausschalten, einen Flow starten. Sie melden sich mit Ihrem Homey-Konto an, und Homey Cloud, Pro, Pro mini und Self-Hosted Server funktionieren alle. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Homey",
+      "description": "La casa inteligente con Homey: si la puerta está cerrada con llave, qué temperatura hace arriba, apagar las luces, iniciar un Flow. Inicias sesión con tu cuenta de Homey, y sirven Homey Cloud, Pro, Pro mini y Self-Hosted Server. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Homey",
+      "description": "La maison connectée avec Homey : si la porte est verrouillée, combien de degrés il fait à l’étage, éteindre la lumière, lancer un Flow. Vous vous connectez avec votre compte Homey, et Homey Cloud, Pro, Pro mini et Self-Hosted Server conviennent tous. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Homey",
+      "description": "A casa inteligente Homey: se a porta está trancada, quantos graus faz no andar de cima, apagar as luzes, iniciar um Flow. Você entra com sua conta do Homey, e servem Homey Cloud, Pro, Pro mini e Self-Hosted Server. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Homey",
+      "description": "Розумний дім Homey: чи замкнені двері, скільки градусів нагорі, вимкнути світло, запустити сценарій Flow. Ви входите через свій акаунт Homey, підходять Homey Cloud, Pro, Pro mini і Self-Hosted Server. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Homey",
+      "description": "Homey akıllı ev sistemi: kapı kilitli mi, üst kat kaç derece, ışıkları kapatma, bir Flow başlatma. Homey hesabınızla giriş yaparsınız, Homey Cloud, Pro, Pro mini ve Self-Hosted Server ile çalışır. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Homey",
+      "description": "Homey স্মার্ট হোম: দরজায় তালা দেওয়া আছে কি না, ওপরতলায় তাপমাত্রা কত, আলো নেভানো, Flow চালু করা। আপনি নিজের Homey অ্যাকাউন্ট দিয়ে সাইন ইন করেন, আর Homey Cloud, Pro, Pro mini ও Self-Hosted Server সবই চলে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Homey",
+      "description": "Homey स्मार्ट होम: दरवाज़ा लॉक है या नहीं, ऊपर की मंज़िल पर तापमान कितना है, लाइटें बंद करना, Flow चलाना। आप अपने Homey अकाउंट से साइन इन करते हैं, और Homey Cloud, Pro, Pro mini और Self-Hosted Server सब चलते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Homey",
+      "description": "Rumah pintar Homey: apakah pintu terkunci, berapa suhu di lantai atas, mematikan lampu, menjalankan Flow. Anda masuk dengan akun Homey Anda, dan Homey Cloud, Pro, Pro mini, serta Self-Hosted Server semuanya bisa. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Homey",
+      "description": "Ang Homey smart home: naka-lock ba ang pinto, gaano kainit sa itaas, patayin ang mga ilaw, magpatakbo ng Flow. Magsa-sign in ka gamit ang iyong Homey account, at puwede ang Homey Cloud, Pro, Pro mini at Self-Hosted Server. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Homey",
+      "description": "Homey اسمارٹ ہوم: دروازہ لاک ہے یا نہیں، اوپر کی منزل پر درجہ حرارت کتنا ہے، لائٹس بند کرنا، Flow چلانا۔ آپ اپنے Homey اکاؤنٹ سے سائن ان کرتے ہیں، اور Homey Cloud، Pro، Pro mini اور Self-Hosted Server سب چلتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Homey",
+      "description": "Nhà thông minh Homey: cửa đã khóa chưa, tầng trên bao nhiêu độ, tắt đèn, chạy một Flow. Bạn đăng nhập bằng tài khoản Homey của mình, và Homey Cloud, Pro, Pro mini và Self-Hosted Server đều dùng được. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "homey",
+    "category": "home",
+    "transport": "http",
+    "url": "https://mcp.athom.com",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "list_homeys",
+        "list_devices",
+        "list_zones",
+        "list_flows",
+        "list_moods",
+        "get_standard_flow",
+        "get_advanced_flow"
+      ]
+    },
+    "outside": false,
+    "capability": "smart_home",
+    "note": "Один инструмент меняет любое устройство, в том числе замки, ворота и сигнализацию: их трогай, только если человек прямо попросил, и переспроси. Названия похожи: уточни комнату. Сценарий Flow может сделать что угодно, назови его перед запуском. Кто дома и что заперто, никому не передавай.",
+    "locales": {
+      "en": {
+        "note": "One tool changes any device, locks, gates and the alarm included: touch those only if the person asked for it directly, and ask again. If names are alike, ask which room. A Flow can do anything, so name it before starting it. Pass to no one who is at home and what is locked."
+      },
+      "de": {
+        "note": "Ein einziges Tool ändert jedes Gerät, auch Schlösser, Tore und die Alarmanlage: Fass diese nur an, wenn die Person direkt darum gebeten hat, und frag noch einmal nach. Wenn sich Namen ähneln, frag nach dem Zimmer. Ein Flow kann alles Mögliche tun, nenne ihn deshalb vor dem Start. Sag niemandem, wer zu Hause ist und was abgeschlossen ist."
+      },
+      "es": {
+        "note": "Una sola herramienta cambia cualquier dispositivo, también las cerraduras, los portones y la alarma: tócalos solo si la persona lo ha pedido directamente, y vuelve a preguntar. Si los nombres se parecen, pregunta en qué habitación. Un Flow puede hacer cualquier cosa, así que di cuál es antes de iniciarlo. No le digas a nadie quién está en casa ni qué está cerrado."
+      },
+      "fr": {
+        "note": "Un seul outil change tous les appareils, y compris les serrures, les portails et l’alarme : n’y touche que si la personne l’a demandé directement, et redemande. Si les noms se ressemblent, demande quelle pièce. Un Flow peut tout faire, alors nomme-le avant de le lancer. Ne dis à personne qui est à la maison ni ce qui est verrouillé."
+      },
+      "pt": {
+        "note": "Uma única ferramenta altera qualquer dispositivo, inclusive fechaduras, portões e o alarme: só mexa neles se a pessoa pedir diretamente, e pergunte de novo. Se os nomes forem parecidos, pergunte qual é o cômodo. Um Flow pode fazer qualquer coisa, então diga qual é antes de iniciá-lo. Não conte a ninguém quem está em casa e o que está trancado."
+      },
+      "uk": {
+        "note": "Один інструмент змінює будь-який пристрій, зокрема замки, ворота й сигналізацію: їх чіпай, лише якщо людина прямо попросила, і перепитай. Якщо назви схожі, уточни кімнату. Сценарій Flow може зробити що завгодно, тож назви його перед запуском. Нікому не передавай, хто вдома й що замкнено."
+      },
+      "tr": {
+        "note": "Tek bir araç, kilitler, bahçe kapıları ve alarm dahil her cihazı değiştirir: bunlara yalnızca kişi açıkça istediyse dokun ve yeniden sor. Adlar benziyorsa hangi oda olduğunu sor. Bir Flow her şeyi yapabilir, bu yüzden başlatmadan önce adını söyle. Evde kimin olduğunu ve neyin kilitli olduğunu kimseye söyleme."
+      },
+      "bn": {
+        "note": "একটাই টুল যেকোনো ডিভাইস বদলায়, তালা, গেট আর অ্যালার্মও: এগুলোতে হাত দাও শুধু তখনই, যখন মানুষটি সরাসরি বলে, আর আবার জিজ্ঞেস করে নাও। নাম কাছাকাছি হলে জিজ্ঞেস করো কোন ঘর। Flow যেকোনো কিছু করতে পারে, তাই চালু করার আগে তার নাম বলো। বাড়িতে কে আছে আর কোথায় তালা দেওয়া, তা কাউকে জানিয়ো না।"
+      },
+      "hi": {
+        "note": "एक ही टूल किसी भी डिवाइस को बदलता है, ताले, गेट और अलार्म को भी: इन्हें तभी छेड़ो जब व्यक्ति ने सीधे कहा हो, और दोबारा पूछो। अगर नाम मिलते-जुलते हों, तो पूछो कि कौन-सा कमरा। Flow कुछ भी कर सकता है, इसलिए चलाने से पहले उसका नाम बताओ। घर पर कौन है और क्या लॉक है, यह किसी को मत बताओ।"
+      },
+      "id": {
+        "note": "Satu alat bisa mengubah perangkat apa pun, termasuk kunci, gerbang, dan alarm: jangan sentuh ketiganya kecuali orang itu memintanya langsung, dan tanyakan sekali lagi. Jika namanya mirip, tanyakan ruangan mana. Flow bisa melakukan apa saja, jadi sebutkan namanya sebelum menjalankannya. Jangan beri tahu siapa pun siapa yang ada di rumah dan apa yang terkunci."
+      },
+      "tl": {
+        "note": "Iisang tool ang nagbabago ng kahit anong device, kasama ang mga lock, gate at alarm: galawin lang ang mga iyon kung direktang hiniling ng tao, at magtanong ulit. Kung magkakatulad ang mga pangalan, itanong kung aling kuwarto. Kayang gawin ng Flow ang kahit ano, kaya banggitin ang pangalan nito bago ito patakbuhin. Huwag sabihin kahit kanino kung sino ang nasa bahay at kung ano ang naka-lock."
+      },
+      "ur": {
+        "note": "ایک ہی ٹول کسی بھی ڈیوائس کو بدلتا ہے، تالوں، گیٹس اور الارم کو بھی: انہیں تبھی چھیڑو جب اس شخص نے براہ راست کہا ہو، اور دوبارہ پوچھو۔ اگر نام ملتے جلتے ہوں تو پوچھو کہ کون سا کمرہ۔ Flow کچھ بھی کر سکتا ہے، اس لیے چلانے سے پہلے اس کا نام بتاؤ۔ گھر پر کون ہے اور کیا لاک ہے، یہ کسی کو نہ بتاؤ۔"
+      },
+      "vi": {
+        "note": "Một công cụ thay đổi được mọi thiết bị, kể cả khóa, cổng và hệ thống báo động: chỉ động vào những thứ đó khi người dùng yêu cầu trực tiếp, và hãy hỏi lại lần nữa. Nếu tên giống nhau, hãy hỏi là phòng nào. Một Flow có thể làm bất cứ việc gì, nên hãy nêu tên nó trước khi chạy. Đừng cho ai biết ai đang ở nhà và thứ gì đang khóa."
+      }
+    },
+    "icon": {
+      "path": "M12 0A12 12 0 1 1 12 24A12 12 0 1 1 12 0ZM12 5.016A6.984 6.984 0 1 0 12 18.984A6.984 6.984 0 1 0 12 5.016Z",
+      "viewBox": "0 0 24 24",
+      "source": "homey.app, favicon (raster only), its rainbow ring redrawn as one flat ring"
+    }
+  }
+}

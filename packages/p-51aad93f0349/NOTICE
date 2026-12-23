@@ -1,0 +1,10 @@
+This set is made from the Claude plugin "Brand Voice" 1.1.0 by Tribe AI,
+https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/partner-built/brand-voice
+under MIT (see LICENSE).
+
+DuoWave changed it to fit DuoWave's skills:
+- Each skill's description is a short line of ours, up to 60 characters. The author's own description opens the skill's text as "When to use".
+- The texts of the plugin's helper agents lie beside the skills that use them, as references/helper-*.md. The skills read them instead of calling the agents.
+- The approved guidelines are kept as a skill of the home, "brand-voice-guidelines", instead of the file .claude/brand-voice-guidelines.md. The settings file .claude/brand-voice.local.md is not used.
+- The plugin's three commands are not taken: each only starts one of the three skills.
+- The rest of the plugin is not taken: its settings, and the sign-in settings of its servers.

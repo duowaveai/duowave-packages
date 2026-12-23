@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-614081ab0908",
+  "version": "1.3.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Операции",
+  "description": "Описание процессов, оценка рисков и подрядчиков, загрузка команды, отчёты о ходе дел и инструкции для повторяющихся задач. Скиллы Anthropic для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Operations",
+      "description": "Process docs, risk and vendor reviews, team capacity, status reports and runbooks for recurring work."
+    },
+    "de": {
+      "title": "Betriebsabläufe",
+      "description": "Prozessbeschreibungen, Prüfung von Risiken und Lieferanten, Auslastung des Teams, Statusberichte und Anleitungen für wiederkehrende Aufgaben."
+    },
+    "es": {
+      "title": "Operaciones",
+      "description": "Documentación de procesos, revisión de riesgos y proveedores, carga de trabajo del equipo, informes de estado y guías para tareas que se repiten."
+    },
+    "fr": {
+      "title": "Opérations",
+      "description": "Description des processus, évaluation des risques et des fournisseurs, charge de l’équipe, rapports d’avancement et guides pour les tâches récurrentes."
+    },
+    "pt": {
+      "title": "Operações",
+      "description": "Descrição de processos, avaliação de riscos e fornecedores, carga de trabalho da equipe, relatórios de andamento e instruções para tarefas que se repetem."
+    },
+    "uk": {
+      "title": "Операційна робота",
+      "description": "Опис процесів, оцінка ризиків і постачальників, завантаженість команди, звіти про хід справ та інструкції для повторюваних завдань."
+    },
+    "tr": {
+      "title": "Operasyon",
+      "description": "Süreç belgeleri, risk ve tedarikçi değerlendirmeleri, ekibin iş yükü, durum raporları ve tekrar eden işler için talimatlar."
+    },
+    "bn": {
+      "title": "কাজকর্ম পরিচালনা",
+      "description": "প্রক্রিয়ার বিবরণ, ঝুঁকি ও সাপ্লায়ার মূল্যায়ন, টিমের কাজের চাপ, অগ্রগতির রিপোর্ট আর বারবার করতে হয় এমন কাজের নির্দেশিকা।"
+    },
+    "hi": {
+      "title": "कामकाज का संचालन",
+      "description": "प्रक्रियाओं का विवरण, जोखिम और सप्लायर की समीक्षा, टीम पर काम का बोझ, प्रगति रिपोर्ट और बार-बार होने वाले कामों के निर्देश।"
+    },
+    "id": {
+      "title": "Operasional",
+      "description": "Dokumentasi proses, penilaian risiko dan vendor, kapasitas tim, laporan status, dan panduan langkah demi langkah untuk pekerjaan yang berulang."
+    },
+    "tl": {
+      "title": "Operations",
+      "description": "Dokumentasyon ng mga proseso, pagsusuri ng mga panganib at vendor, kapasidad ng team, mga status report at mga gabay na hakbang-hakbang para sa paulit-ulit na trabaho."
+    },
+    "ur": {
+      "title": "انتظامی امور",
+      "description": "طریقہ کار کی تفصیل، خطرات اور سپلائرز کا جائزہ، ٹیم پر کام کا بوجھ، پیش رفت کی رپورٹس اور بار بار ہونے والے کاموں کی ہدایات۔"
+    },
+    "vi": {
+      "title": "Vận hành",
+      "description": "Mô tả quy trình, đánh giá rủi ro và nhà cung cấp, khối lượng công việc của nhóm, báo cáo tiến độ và hướng dẫn từng bước cho những việc lặp đi lặp lại."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Anthropic"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "connectors": [
+      {
+        "category": "calendar",
+        "placeholder": "~~calendar"
+      },
+      {
+        "category": "chat",
+        "placeholder": "~~chat"
+      },
+      {
+        "category": "mail",
+        "placeholder": "~~email"
+      },
+      {
+        "category": "tasks",
+        "placeholder": "~~ITSM"
+      },
+      {
+        "category": "notes",
+        "placeholder": "~~knowledge base"
+      },
+      {
+        "category": "tasks",
+        "placeholder": "~~project tracker"
+      },
+      {
+        "category": "other",
+        "placeholder": "~~procurement"
+      },
+      {
+        "category": "files",
+        "placeholder": "~~office suite"
+      }
+    ],
+    "skills": [
+      "capacity-plan",
+      "change-request",
+      "compliance-tracking",
+      "process-doc",
+      "process-optimization",
+      "risk-assessment",
+      "runbook",
+      "status-report",
+      "vendor-review"
+    ],
+    "worksWith": [
+      {
+        "category": "calendar",
+        "cards": [
+          "p-192ff2419059"
+        ]
+      },
+      {
+        "category": "chat",
+        "cards": [
+          "p-425becf4b6aa"
+        ]
+      },
+      {
+        "category": "mail",
+        "cards": [
+          "p-b82ed41cc757",
+          "p-c81017585685"
+        ]
+      },
+      {
+        "category": "tasks",
+        "cards": [
+          "p-5fce898df8a8",
+          "p-aad291fb278a"
+        ]
+      },
+      {
+        "category": "notes",
+        "cards": [
+          "p-1619444c0c30"
+        ]
+      },
+      {
+        "category": "files",
+        "cards": [
+          "p-41de51cc31d8",
+          "p-95b4b151fc8e",
+          "p-ba02fe44ef59"
+        ]
+      }
+    ]
+  },
+  "imported": {
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "from": "github",
+    "path": "operations",
+    "repo": "anthropics/knowledge-work-plugins"
+  }
+}

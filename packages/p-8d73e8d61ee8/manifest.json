@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-8d73e8d61ee8",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "fal",
+  "description": "Картинки, видео, музыка и озвучка на моделях fal: подобрать модель, узнать цену, сделать и забрать результат. Вход вашим аккаунтом fal, на нём нужны деньги. Каждый запуск платный. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "fal",
+      "description": "Pictures, video, music and speech on the models of fal: pick a model, learn the price, make it and take the result. You sign in with your fal account, and it needs money on it. Each run is paid. At first the agent can only read."
+    },
+    "de": {
+      "title": "fal",
+      "description": "Bilder, Videos, Musik und Sprachausgabe mit den Modellen von fal: ein Modell aussuchen, den Preis erfahren, erstellen und das Ergebnis abholen. Sie melden sich mit Ihrem fal-Konto an, und es braucht Guthaben. Jede Ausführung kostet Geld. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "fal",
+      "description": "Imágenes, vídeos, música y voz con los modelos de fal: elegir un modelo, saber el precio, crear y recoger el resultado. Inicias sesión con tu cuenta de fal, que debe tener saldo. Cada ejecución es de pago. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "fal",
+      "description": "Images, vidéos, musique et synthèse vocale avec les modèles de fal : choisir un modèle, connaître le prix, créer et récupérer le résultat. Vous vous connectez avec votre compte fal, et il doit être approvisionné. Chaque exécution est payante. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "fal",
+      "description": "Imagens, vídeo, música e narração com os modelos da fal: escolher um modelo, saber o preço, criar e pegar o resultado. Você entra com sua conta da fal, que precisa ter saldo. Cada execução é paga. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "fal",
+      "description": "Зображення, відео, музика й озвучення на моделях fal: підібрати модель, дізнатися ціну, створити й забрати результат. Ви входите через свій акаунт fal, на ньому мають бути гроші. Кожен запуск платний. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "fal",
+      "description": "fal modelleriyle resim, video, müzik ve seslendirme: bir model seçme, fiyatı öğrenme, oluşturma ve sonucu alma. fal hesabınızla giriş yaparsınız, hesapta para olması gerekir. Her çalıştırma ücretlidir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "fal",
+      "description": "fal-এর মডেল দিয়ে ছবি, ভিডিও, মিউজিক ও ভয়েসওভার: মডেল বেছে নেওয়া, দাম জানা, তৈরি করা আর ফলাফল নেওয়া। আপনি নিজের fal অ্যাকাউন্ট দিয়ে সাইন ইন করেন, তাতে টাকা থাকতে হবে। প্রতিবার চালাতে টাকা লাগে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "fal",
+      "description": "fal के मॉडल से तस्वीरें, वीडियो, संगीत और वॉइसओवर: मॉडल चुनना, क़ीमत जानना, बनाना और नतीजा लेना। आप अपने fal अकाउंट से साइन इन करते हैं, और उसमें पैसे होने चाहिए। हर बार चलाने के पैसे लगते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "fal",
+      "description": "Gambar, video, musik, dan sulih suara dengan model di fal: memilih model, mengecek harganya, menjalankannya, dan mengambil hasilnya. Anda masuk dengan akun fal Anda, dan akun itu harus ada saldonya. Setiap kali dijalankan, ada biayanya. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "fal",
+      "description": "Mga larawan, video, musika at voiceover gamit ang mga model ng fal: pumili ng model, alamin ang presyo, patakbuhin ito at kunin ang resulta. Magsa-sign in ka gamit ang iyong fal account, at kailangang may laman itong pera. May bayad ang bawat run. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "fal",
+      "description": "fal کے ماڈلز سے تصویریں، ویڈیو، موسیقی اور وائس اوور: ماڈل چننا، قیمت جاننا، بنانا اور نتیجہ لینا۔ آپ اپنے fal اکاؤنٹ سے سائن ان کرتے ہیں، اور اس میں پیسے ہونے چاہییں۔ ہر بار چلانے کے پیسے لگتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "fal",
+      "description": "Hình ảnh, video, nhạc và lồng tiếng bằng các mô hình của fal: chọn mô hình, xem giá, tạo và lấy kết quả. Bạn đăng nhập bằng tài khoản fal của mình, và trong tài khoản cần có tiền. Mỗi lần chạy đều mất phí. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "fal",
+    "category": "design",
+    "transport": "http",
+    "url": "https://mcp.fal.ai/mcp-relay",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "search_models",
+        "get_model_schema",
+        "get_pricing",
+        "search_docs",
+        "recommend_model",
+        "check_job",
+        "get_job_result"
+      ]
+    },
+    "long": [
+      "run_model"
+    ],
+    "paid": [
+      "run_model",
+      "submit_job"
+    ],
+    "outside": true,
+    "note": "Перед запуском узнай цену через get_pricing и назови её человеку вместе с моделью. Каждый запуск это новая оплата: если исход неясен, не запускай снова, а проверь check_job. Файлы и результаты хранятся на серверах fal: личное загружай туда, только если человек согласен.",
+    "locales": {
+      "en": {
+        "note": "Before a run, learn the price with get_pricing and tell the person the price and the model. Each run is a new charge: if the outcome is unclear, do not run it again, check it with check_job. Files and results are kept on fal’s servers: upload anything personal only if the person agrees."
+      },
+      "de": {
+        "note": "Frag vor einer Ausführung den Preis mit get_pricing ab und nenne der Person den Preis und das Modell. Jede Ausführung kostet erneut Geld: Wenn das Ergebnis unklar ist, starte sie nicht noch einmal, sondern prüfe sie mit check_job. Dateien und Ergebnisse liegen auf den Servern von fal: Lade Persönliches nur hoch, wenn die Person zustimmt."
+      },
+      "es": {
+        "note": "Antes de una ejecución, consulta el precio con get_pricing y dile a la persona el precio y el modelo. Cada ejecución es un cobro nuevo: si el resultado no está claro, no la vuelvas a lanzar, compruébala con check_job. Los archivos y los resultados se guardan en los servidores de fal: sube algo personal solo si la persona está de acuerdo."
+      },
+      "fr": {
+        "note": "Avant une exécution, vérifie le prix avec get_pricing et indique à la personne le prix et le modèle. Chaque exécution est un nouveau paiement : si le résultat n’est pas clair, ne la relance pas, vérifie-la avec check_job. Les fichiers et les résultats sont conservés sur les serveurs de fal : n’envoie quelque chose de personnel que si la personne est d’accord."
+      },
+      "pt": {
+        "note": "Antes de uma execução, veja o preço com get_pricing e diga à pessoa o preço e o modelo. Cada execução é uma nova cobrança: se o resultado não estiver claro, não execute de novo, confira com check_job. Os arquivos e os resultados ficam nos servidores da fal: só envie algo pessoal se a pessoa concordar."
+      },
+      "uk": {
+        "note": "Перед запуском дізнайся ціну через get_pricing і назви людині ціну й модель. Кожен запуск це нова оплата: якщо результат незрозумілий, не запускай знову, а перевір через check_job. Файли й результати зберігаються на серверах fal: особисте завантажуй туди, лише якщо людина згодна."
+      },
+      "tr": {
+        "note": "Bir çalıştırmadan önce fiyatı get_pricing ile öğren ve kişiye fiyatı ve modeli söyle. Her çalıştırma yeni bir ücret demektir: sonuç belirsizse yeniden çalıştırma, check_job ile kontrol et. Dosyalar ve sonuçlar fal'ın sunucularında tutulur: kişisel bir şeyi yalnızca kişi kabul ederse yükle."
+      },
+      "bn": {
+        "note": "চালানোর আগে get_pricing দিয়ে দাম জেনে নাও এবং মানুষটিকে দাম আর মডেল বলো। প্রতিবার চালালে নতুন করে টাকা কাটে: ফল কী হলো বোঝা না গেলে আবার চালিয়ো না, check_job দিয়ে দেখে নাও। ফাইল আর ফলাফল fal-এর সার্ভারে থাকে: ব্যক্তিগত কিছু আপলোড করো শুধু মানুষটি রাজি হলে।"
+      },
+      "hi": {
+        "note": "चलाने से पहले get_pricing से क़ीमत पता करो और व्यक्ति को क़ीमत और मॉडल बताओ। हर बार चलाने पर नए सिरे से पैसे कटते हैं: अगर नतीजा साफ़ न हो, तो दोबारा मत चलाओ, check_job से देख लो। फ़ाइलें और नतीजे fal के सर्वर पर रहते हैं: कोई भी निजी चीज़ तभी अपलोड करो जब व्यक्ति राज़ी हो।"
+      },
+      "id": {
+        "note": "Sebelum menjalankan model, cek harganya dengan get_pricing dan beri tahu orang itu harga dan modelnya. Setiap kali dijalankan, ada biaya baru: jika hasilnya tidak jelas, jangan jalankan lagi, cek dengan check_job. File dan hasilnya disimpan di server fal: unggah apa pun yang bersifat pribadi hanya jika orang itu setuju."
+      },
+      "tl": {
+        "note": "Bago magpatakbo, alamin ang presyo gamit ang get_pricing at sabihin sa tao ang presyo at ang model. Bagong singil ang bawat run: kung hindi malinaw ang kinalabasan, huwag itong patakbuhin ulit, tingnan ito gamit ang check_job. Nakatago sa mga server ng fal ang mga file at resulta: mag-upload lang ng anumang personal kung pumayag ang tao."
+      },
+      "ur": {
+        "note": "چلانے سے پہلے get_pricing سے قیمت معلوم کرو اور اس شخص کو قیمت اور ماڈل بتاؤ۔ ہر بار چلانے پر نئے سرے سے پیسے کٹتے ہیں: اگر نتیجہ واضح نہ ہو تو دوبارہ نہ چلاؤ، check_job سے دیکھ لو۔ فائلیں اور نتائج fal کے سرورز پر رہتے ہیں: کوئی بھی ذاتی چیز تبھی اپلوڈ کرو جب یہ شخص راضی ہو۔"
+      },
+      "vi": {
+        "note": "Trước khi chạy, hãy xem giá bằng get_pricing và cho người dùng biết giá cùng mô hình. Mỗi lần chạy là một lần tính phí mới: nếu chưa rõ kết quả, đừng chạy lại, hãy kiểm tra bằng check_job. Tệp và kết quả được lưu trên máy chủ của fal: chỉ tải lên nội dung riêng tư khi người dùng đồng ý."
+      }
+    },
+    "icon": {
+      "path": "M15.477 0c.415 0 .749.338.788.752a7.775 7.775 0 006.985 6.984c.413.04.752.373.752.788v6.952c0 .415-.338.748-.752.788a7.775 7.775 0 00-6.985 6.984c-.04.414-.373.752-.788.752H8.525c-.416 0-.749-.338-.789-.752a7.775 7.775 0 00-6.984-6.984c-.414-.04-.752-.373-.752-.788V8.524c0-.415.338-.748.752-.788A7.775 7.775 0 007.736.752C7.776.338 8.11 0 8.526 0h6.95zM4.819 11.98a7.226 7.226 0 007.223 7.23 7.226 7.226 0 007.223-7.23c0-3.994-3.234-7.23-7.223-7.23a7.227 7.227 0 00-7.223 7.23z",
+      "fillRule": "evenodd",
+      "light": "#EC0648",
+      "source": "@lobehub/icons-static-svg@1.102.0"
+    }
+  }
+}

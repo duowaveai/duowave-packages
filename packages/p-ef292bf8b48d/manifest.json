@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-ef292bf8b48d",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Clay",
+  "description": "Компании и люди в Clay: найти нужных, узнать о компании, дополнить контакты. Вход вашим аккаунтом Clay, подходит и бесплатный план. В компании администратор может закрыть вход незнакомым приложениям. Дополнение данных тратит кредиты. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Clay",
+      "description": "Companies and people in Clay: find the right ones, learn about a company, add to contacts. You sign in with your Clay account, and the free plan works too. In a company, an admin may have closed the door to unknown apps. Adding data uses credits. At first the agent can only read."
+    },
+    "de": {
+      "title": "Clay",
+      "description": "Unternehmen und Personen in Clay: die richtigen finden, mehr über ein Unternehmen erfahren, Kontakte ergänzen. Sie melden sich mit Ihrem Clay-Konto an, und auch der kostenlose Tarif reicht. In einer Firma kann ein Administrator unbekannte Apps gesperrt haben. Das Ergänzen von Daten verbraucht Credits. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Clay",
+      "description": "Empresas y personas en Clay: encontrar las adecuadas, saber más de una empresa, completar contactos. Inicias sesión con tu cuenta de Clay, y también sirve el plan gratuito. En una empresa, puede que un administrador haya bloqueado las apps desconocidas. Completar datos consume créditos. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Clay",
+      "description": "Entreprises et personnes dans Clay : trouver les bonnes, en savoir plus sur une entreprise, compléter des contacts. Vous vous connectez avec votre compte Clay, et le forfait gratuit convient aussi. Dans une entreprise, un administrateur peut avoir bloqué les applications inconnues. Compléter des données consomme des crédits. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Clay",
+      "description": "Empresas e pessoas no Clay: encontrar as certas, saber mais sobre uma empresa, completar contatos. Você entra com sua conta do Clay, e o plano gratuito também serve. Numa empresa, um administrador pode ter bloqueado apps desconhecidos. Adicionar dados consome créditos. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Clay",
+      "description": "Компанії й люди в Clay: знайти потрібних, дізнатися про компанію, доповнити контакти. Ви входите через свій акаунт Clay, підходить і безкоштовний тариф. У компанії адміністратор міг закрити вхід незнайомим застосункам. Доповнення даних витрачає кредити. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Clay",
+      "description": "Clay'deki şirketler ve kişiler: doğru olanları bulma, bir şirket hakkında bilgi alma, kişi bilgilerini tamamlama. Clay hesabınızla giriş yaparsınız, ücretsiz planla da çalışır. Bir şirkette yönetici tanınmayan uygulamaları engellemiş olabilir. Veri eklemek kredi harcar. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Clay",
+      "description": "Clay-তে কোম্পানি ও মানুষ: যাদের দরকার তাদের খুঁজে বের করা, কোনো কোম্পানি সম্পর্কে জানা, কন্টাক্টের তথ্য পূরণ করা। আপনি নিজের Clay অ্যাকাউন্ট দিয়ে সাইন ইন করেন, আর ফ্রি প্ল্যানেও চলে। কোম্পানিতে অ্যাডমিন হয়তো অচেনা অ্যাপের ঢোকা বন্ধ রেখেছেন। তথ্য পূরণে ক্রেডিট খরচ হয়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Clay",
+      "description": "Clay में कंपनियाँ और लोग: जिनकी ज़रूरत है उन्हें ढूँढना, किसी कंपनी के बारे में जानना, कॉन्टैक्ट की जानकारी भरना। आप अपने Clay अकाउंट से साइन इन करते हैं, और फ़्री प्लान भी चलता है। कंपनी में हो सकता है कि एडमिन ने अनजान ऐप का रास्ता बंद कर रखा हो। जानकारी भरने में क्रेडिट ख़र्च होते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Clay",
+      "description": "Perusahaan dan orang di Clay: mencari yang tepat, mengenal sebuah perusahaan, melengkapi kontak. Anda masuk dengan akun Clay Anda, dan paket gratis juga bisa. Di perusahaan, admin mungkin menutup akses bagi aplikasi yang tidak dikenal. Melengkapi data memakai kredit. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Clay",
+      "description": "Mga kumpanya at tao sa Clay: hanapin ang mga tamang tao at kumpanya, alamin ang tungkol sa isang kumpanya, dagdagan ang impormasyon ng mga contact. Magsa-sign in ka gamit ang iyong Clay account, at puwede rin ang libreng plan. Sa isang kumpanya, posibleng isinara ng admin ang access ng mga hindi kilalang app. Gumagamit ng credits ang pagdagdag ng data. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Clay",
+      "description": "Clay میں کمپنیاں اور لوگ: جن کی ضرورت ہے انہیں ڈھونڈنا، کسی کمپنی کے بارے میں جاننا، کانٹیکٹس کی معلومات بھرنا۔ آپ اپنے Clay اکاؤنٹ سے سائن ان کرتے ہیں، اور فری پلان بھی چلتا ہے۔ کمپنی میں ہو سکتا ہے کہ ایڈمن نے انجان ایپس کا راستہ بند کر رکھا ہو۔ معلومات بھرنے میں کریڈٹس خرچ ہوتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Clay",
+      "description": "Công ty và con người trong Clay: tìm đúng công ty và người cần tìm, tìm hiểu về một công ty, bổ sung thông tin liên hệ. Bạn đăng nhập bằng tài khoản Clay của mình, và gói miễn phí cũng dùng được. Trong công ty, quản trị viên có thể đã chặn các ứng dụng lạ. Bổ sung dữ liệu sẽ tốn credit. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "clay",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://api.clay.com/v3/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "get-credits-available",
+        "get-existing-search",
+        "search-companies",
+        "search-contacts",
+        "search-contacts-by-name",
+        "load-more-search-results",
+        "get-task",
+        "get-task-context",
+        "list_subroutines"
+      ]
+    },
+    "paid": [
+      "find-and-enrich-*",
+      "add-contact-data-points",
+      "add-company-data-points",
+      "query-objects",
+      "ask-question-about-accounts",
+      "run_subroutine*"
+    ],
+    "outside": true,
+    "note": "Поиск бесплатный, а дополнение данных и запуск функций тратят кредиты за каждую запись: сначала сузь список и скажи человеку, сколько записей будет. run_subroutine запускает функцию компании, она может написать в CRM или начать рассылку: перед ней дождись «да». Телефоны и почта это личные данные чужих людей, не повторяй их без нужды.",
+    "locales": {
+      "en": {
+        "note": "Search is free, while adding data and running functions use credits for every record: narrow the list first and tell the person how many records there will be. run_subroutine runs a company’s own function, which may write to its CRM or start a mailing: wait for a yes first. Phones and emails are other people’s personal data, so do not repeat them without need."
+      },
+      "de": {
+        "note": "Die Suche ist kostenlos, aber das Ergänzen von Daten und das Ausführen von Funktionen verbrauchen Credits für jeden Datensatz: Grenze zuerst die Liste ein und sag der Person, wie viele Datensätze es sein werden. run_subroutine führt eine eigene Funktion der Firma aus, die in ihr CRM schreiben oder einen Massenversand starten kann: Warte vorher auf ein Ja. Telefonnummern und E-Mail-Adressen sind persönliche Daten anderer Menschen, wiederhole sie deshalb nicht ohne Grund."
+      },
+      "es": {
+        "note": "La búsqueda es gratis, pero completar datos y ejecutar funciones consumen créditos por cada registro: primero reduce la lista y dile a la persona cuántos registros serán. run_subroutine ejecuta una función propia de la empresa, que puede escribir en su CRM o iniciar un envío masivo: antes, espera un sí. Los teléfonos y los correos son datos personales de otras personas, así que no los repitas sin necesidad."
+      },
+      "fr": {
+        "note": "La recherche est gratuite, mais compléter des données et lancer des fonctions consomment des crédits pour chaque enregistrement : réduis d’abord la liste et indique à la personne combien d’enregistrements il y aura. run_subroutine lance une fonction propre à l’entreprise, qui peut écrire dans son CRM ou démarrer un envoi en masse : attends d’abord l’accord de la personne. Les téléphones et les e-mails sont des données personnelles d’autres personnes, alors ne les répète pas sans nécessité."
+      },
+      "pt": {
+        "note": "A busca é gratuita, mas adicionar dados e executar funções consome créditos por registro: primeiro reduza a lista e diga à pessoa quantos registros serão. run_subroutine executa uma função da própria empresa, que pode escrever no CRM dela ou iniciar um envio de mensagens em massa: antes, espere um sim. Telefones e e-mails são dados pessoais de outras pessoas, então não os repita sem necessidade."
+      },
+      "uk": {
+        "note": "Пошук безкоштовний, а доповнення даних і запуск функцій витрачають кредити за кожен запис: спершу звузь список і скажи людині, скільки буде записів. run_subroutine запускає власну функцію компанії, яка може написати в її CRM або почати розсилку: спершу дочекайся «так». Телефони й пошта це особисті дані інших людей, тож не повторюй їх без потреби."
+      },
+      "tr": {
+        "note": "Arama ücretsizdir, veri eklemek ve işlev çalıştırmak ise her kayıt için kredi harcar: önce listeyi daralt ve kişiye kaç kayıt olacağını söyle. run_subroutine şirketin kendi işlevini çalıştırır, bu işlev şirketin CRM'ine yazabilir ya da toplu gönderim başlatabilir: önce kişinin “evet” demesini bekle. Telefonlar ve e-postalar başka insanların kişisel verileridir, bu yüzden gerekmedikçe tekrarlama."
+      },
+      "bn": {
+        "note": "সার্চ ফ্রি, কিন্তু তথ্য পূরণ আর ফাংশন চালানোয় প্রতিটি রেকর্ডের জন্য ক্রেডিট খরচ হয়: আগে তালিকা ছোট করো আর মানুষটিকে বলো কতগুলো রেকর্ড হবে। run_subroutine কোম্পানির নিজের ফাংশন চালায়, সেটা কোম্পানির CRM-এ লিখতে বা মেইলিং শুরু করতে পারে: আগে হ্যাঁ-র জন্য অপেক্ষা করো। ফোন নম্বর আর ইমেল অন্য মানুষের ব্যক্তিগত ডেটা, তাই দরকার না হলে আবার বোলো না।"
+      },
+      "hi": {
+        "note": "सर्च मुफ़्त है, लेकिन जानकारी भरने और फ़ंक्शन चलाने में हर रिकॉर्ड पर क्रेडिट ख़र्च होते हैं: पहले सूची छोटी करो और व्यक्ति को बताओ कि कितने रिकॉर्ड होंगे। run_subroutine कंपनी का अपना फ़ंक्शन चलाता है, जो उसके CRM में लिख सकता है या मेलिंग शुरू कर सकता है: पहले हाँ का इंतज़ार करो। फ़ोन नंबर और ईमेल दूसरे लोगों का निजी डेटा हैं, इसलिए उन्हें बिना ज़रूरत के मत दोहराओ।"
+      },
+      "id": {
+        "note": "Pencarian gratis, sedangkan melengkapi data dan menjalankan fungsi memakai kredit untuk setiap record: persempit dulu daftarnya dan beri tahu orang itu berapa jumlah record-nya. run_subroutine menjalankan fungsi milik perusahaan, yang bisa menulis ke CRM-nya atau memulai pengiriman email massal: tunggu dulu persetujuan orang itu. Nomor telepon dan email adalah data pribadi orang lain, jadi jangan ulangi jika tidak perlu."
+      },
+      "tl": {
+        "note": "Libre ang paghahanap, pero gumagamit ng credits para sa bawat record ang pagdagdag ng data at pagpapatakbo ng mga function: paliitin muna ang listahan at sabihin sa tao kung ilang record ang masasakop. Pinapatakbo ng run_subroutine ang sariling function ng kumpanya, na puwedeng magsulat sa CRM nito o magsimula ng mailing: hintayin munang mag-oo ang tao. Personal na data ng ibang tao ang mga telepono at email, kaya huwag ulitin ang mga ito kung hindi kailangan."
+      },
+      "ur": {
+        "note": "سرچ مفت ہے، لیکن معلومات بھرنے اور فنکشنز چلانے میں ہر ریکارڈ پر کریڈٹس خرچ ہوتے ہیں: پہلے فہرست چھوٹی کرو اور اس شخص کو بتاؤ کہ کتنے ریکارڈز ہوں گے۔ run_subroutine کمپنی کا اپنا فنکشن چلاتا ہے، جو اس کے CRM میں لکھ سکتا ہے یا میلنگ شروع کر سکتا ہے: پہلے ہاں کا انتظار کرو۔ فون نمبر اور ای میلز دوسرے لوگوں کا ذاتی ڈیٹا ہیں، اس لیے انہیں بلا ضرورت نہ دہراؤ۔"
+      },
+      "vi": {
+        "note": "Tìm kiếm thì miễn phí, còn bổ sung dữ liệu và chạy hàm tốn credit cho từng bản ghi: hãy thu hẹp danh sách trước và cho người dùng biết sẽ có bao nhiêu bản ghi. run_subroutine chạy hàm riêng của công ty, hàm này có thể ghi vào CRM của họ hoặc bắt đầu gửi thư hàng loạt: hãy chờ người dùng đồng ý trước. Số điện thoại và email là dữ liệu cá nhân của người khác, nên đừng nhắc lại khi không cần."
+      }
+    },
+    "icon": {
+      "path": "M0 17.411C0 12.641 .557 6.954 5.102 4.269 6.246 3.594 7.537 3.142 8.869 3.077 10.366 3.004 12.091 3.538 13.578 3.822 14.333 3.965 15.085 4.126 15.838 4.28 18.153 4.754 20.459 5.236 21.967 7.24 23.954 9.881 24 14.05 24 17.223 24 17.717 23.725 17.929 23.278 18.084 22.878 18.216 22.36 18.282 21.983 18.273 21.583 18.263 21.371 18.212 21.371 17.882 21.371 15.783 21.503 13.522 20.944 11.478 19.238 5.238 12.226 6.818 10.509 12.137 9.755 14.471 9.835 17.768 9.835 20.236 9.835 20.613 9.505 20.74 9.128 20.806 8.705 20.886 8.281 20.938 7.928 20.929 7.645 20.919 7.386 20.825 7.104 20.721 6.162 20.373 5.314 20.006 4.467 19.756 3.242 19.393 1.83 18.97 .7 18.48 .252 18.282 0 18.047 0 17.411ZM12.613 19.106C12.613 16.945 12.329 14.558 13.24 12.514 14.319 10.091 17.243 9.842 18.058 12.608 18.495 14.098 18.358 16.135 18.358 17.694 18.358 18.423 18.24 18.885 17.745 18.984 16.662 19.205 15.25 19.441 14.261 19.582 13.743 19.648 13.272 19.619 12.895 19.488 12.683 19.412 12.613 19.342 12.613 19.106Z",
+      "viewBox": "0 0 24 24",
+      "dark": "#49CDF4",
+      "source": "clay.com, 2026 favicon (raster only), redrawn flat from it, its red middle arch left open"
+    }
+  }
+}

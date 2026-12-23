@@ -1,6 +1,6 @@
 ---
 name: people-report
-description: Generate headcount
+description: Headcount, attrition, diversity and org health reports
 ---
 
 **When to use:** Generate headcount, attrition, diversity, or org health reports. Use when pulling a headcount snapshot for leadership, analyzing turnover trends by team, preparing diversity representation metrics, or assessing span of control and flight risk across the org.

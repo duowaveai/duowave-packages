@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-86d131284e73",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Wikidata",
+  "description": "Факты о людях, местах, книгах, фильмах и организациях из Wikidata, открытой базы знаний рядом с Википедией. Работает без входа. Сервер ведёт Wikimedia Deutschland.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Wikidata",
+      "description": "Facts about people, places, books, films and organisations from Wikidata, the open knowledge base beside Wikipedia. Works without signing in. The server is run by Wikimedia Deutschland."
+    },
+    "de": {
+      "title": "Wikidata",
+      "description": "Fakten über Menschen, Orte, Bücher, Filme und Organisationen aus Wikidata, der offenen Wissensdatenbank neben Wikipedia. Funktioniert ohne Anmeldung. Den Server betreibt Wikimedia Deutschland."
+    },
+    "es": {
+      "title": "Wikidata",
+      "description": "Datos sobre personas, lugares, libros, películas y organizaciones de Wikidata, la base de conocimiento abierta hermana de Wikipedia. Funciona sin iniciar sesión. El servidor lo gestiona Wikimedia Deutschland."
+    },
+    "fr": {
+      "title": "Wikidata",
+      "description": "Faits sur des personnes, des lieux, des livres, des films et des organisations tirés de Wikidata, la base de connaissances ouverte liée à Wikipedia. Fonctionne sans se connecter. Le serveur est géré par Wikimedia Deutschland."
+    },
+    "pt": {
+      "title": "Wikidata",
+      "description": "Fatos sobre pessoas, lugares, livros, filmes e organizações do Wikidata, a base de conhecimento aberta ao lado da Wikipedia. Funciona sem precisar entrar. O servidor é mantido pela Wikimedia Deutschland."
+    },
+    "uk": {
+      "title": "Wikidata",
+      "description": "Факти про людей, місця, книжки, фільми й організації з Wikidata, відкритої бази знань поруч із Wikipedia. Працює без входу. Сервер веде Wikimedia Deutschland."
+    },
+    "tr": {
+      "title": "Wikidata",
+      "description": "Wikipedia'nın yanındaki açık bilgi tabanı Wikidata'dan kişiler, yerler, kitaplar, filmler ve kuruluşlar hakkında bilgiler. Giriş yapmadan çalışır. Sunucuyu Wikimedia Deutschland işletir."
+    },
+    "bn": {
+      "title": "Wikidata",
+      "description": "Wikidata থেকে মানুষ, জায়গা, বই, সিনেমা ও প্রতিষ্ঠান নিয়ে তথ্য, এটা Wikipedia-র পাশের এক খোলা জ্ঞানভান্ডার। সাইন ইন ছাড়াই কাজ করে। সার্ভারটি চালায় Wikimedia Deutschland।"
+    },
+    "hi": {
+      "title": "Wikidata",
+      "description": "Wikidata से लोगों, जगहों, किताबों, फ़िल्मों और संगठनों के बारे में तथ्य, यह Wikipedia के साथ चलने वाला खुला ज्ञान भंडार है। बिना साइन इन के काम करता है। सर्वर Wikimedia Deutschland चलाता है।"
+    },
+    "id": {
+      "title": "Wikidata",
+      "description": "Fakta tentang orang, tempat, buku, film, dan organisasi dari Wikidata, basis pengetahuan terbuka pendamping Wikipedia. Bisa dipakai tanpa masuk. Servernya dikelola oleh Wikimedia Deutschland."
+    },
+    "tl": {
+      "title": "Wikidata",
+      "description": "Mga impormasyon tungkol sa mga tao, lugar, libro, pelikula at organisasyon mula sa Wikidata, ang bukas na knowledge base na kasama ng Wikipedia. Gumagana kahit hindi nagsa-sign in. Pinapatakbo ng Wikimedia Deutschland ang server."
+    },
+    "ur": {
+      "title": "Wikidata",
+      "description": "Wikidata سے لوگوں، جگہوں، کتابوں، فلموں اور اداروں کے بارے میں حقائق، یہ Wikipedia کے ساتھ چلنے والا معلومات کا کھلا ذخیرہ ہے۔ سائن ان کے بغیر کام کرتا ہے۔ سرور Wikimedia Deutschland چلاتا ہے۔"
+    },
+    "vi": {
+      "title": "Wikidata",
+      "description": "Thông tin về con người, địa điểm, sách, phim và tổ chức từ Wikidata, kho tri thức mở bên cạnh Wikipedia. Dùng được mà không cần đăng nhập. Máy chủ do Wikimedia Deutschland vận hành."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "wikidata",
+    "category": "search",
+    "transport": "http",
+    "url": "https://wd-mcp.wmcloud.org/mcp",
+    "auth": "none",
+    "enable": {
+      "names": [
+        "search_items",
+        "search_properties",
+        "get_statements",
+        "get_statement_values",
+        "get_instance_and_subclass_hierarchy",
+        "execute_sparql"
+      ]
+    },
+    "outside": true,
+    "note": "Сначала найди объект поиском и бери его номер оттуда, номеров не придумывай. Данные вносят добровольцы: если факт важен, посмотри его источник. Номера и названия свойств человеку не называй, говори сам факт.",
+    "locales": {
+      "en": {
+        "note": "First find the item by search and take its number from there, and never make numbers up. The data is entered by volunteers: if a fact matters, look at its source. Do not name the numbers and property names to the person, say the fact itself."
+      },
+      "de": {
+        "note": "Finde das Objekt zuerst über die Suche, nimm seine Nummer von dort und erfinde nie Nummern. Die Daten tragen Freiwillige ein: Wenn ein Fakt wichtig ist, sieh dir seine Quelle an. Nenne der Person nicht die Nummern und die Namen der Eigenschaften, sondern den Fakt selbst."
+      },
+      "es": {
+        "note": "Primero encuentra el elemento con la búsqueda, toma de ahí su número y nunca te inventes números. Los datos los introducen voluntarios: si un dato es importante, mira su fuente. No le digas a la persona los números ni los nombres de las propiedades, di el dato en sí."
+      },
+      "fr": {
+        "note": "Trouve d’abord l’élément avec la recherche, prends-y son numéro et n’invente jamais de numéros. Les données sont saisies par des bénévoles : si un fait est important, regarde sa source. Ne donne pas à la personne les numéros ni les noms des propriétés, dis le fait lui-même."
+      },
+      "pt": {
+        "note": "Primeiro encontre o item pela busca e pegue dali o número dele, nunca invente números. Os dados são inseridos por voluntários: se um fato for importante, veja a fonte dele. Não diga à pessoa os números nem os nomes das propriedades, diga o fato em si."
+      },
+      "uk": {
+        "note": "Спершу знайди об'єкт пошуком і бери його номер звідти, номерів ніколи не вигадуй. Дані вносять волонтери: якщо факт важливий, подивися його джерело. Номерів і назв властивостей людині не називай, кажи сам факт."
+      },
+      "tr": {
+        "note": "Önce öğeyi aramayla bul ve numarasını oradan al, asla numara uydurma. Verileri gönüllüler girer: bir bilgi önemliyse kaynağına bak. Kişiye numaraları ve özellik adlarını söyleme, bilginin kendisini söyle."
+      },
+      "bn": {
+        "note": "আগে সার্চ করে আইটেমটা খুঁজে বের করো এবং তার নম্বর সেখান থেকে নাও, নম্বর কখনো নিজে বানিয়ো না। ডেটা যোগ করেন স্বেচ্ছাসেবকরা: তথ্যটা গুরুত্বপূর্ণ হলে তার উৎস দেখে নাও। মানুষটিকে নম্বর আর প্রপার্টির নাম বোলো না, তথ্যটাই বলো।"
+      },
+      "hi": {
+        "note": "पहले सर्च से आइटम ढूँढो और उसका नंबर वहीं से लो, नंबर कभी ख़ुद मत बनाओ। डेटा वॉलंटियर डालते हैं: अगर कोई तथ्य अहम हो, तो उसका स्रोत देखो। व्यक्ति को नंबर और प्रॉपर्टी के नाम मत बताओ, सीधे तथ्य बताओ।"
+      },
+      "id": {
+        "note": "Temukan dulu itemnya lewat pencarian dan ambil nomornya dari sana, jangan pernah mengarang nomor. Datanya diisi oleh relawan: jika sebuah fakta penting, lihat sumbernya. Jangan sebutkan nomor dan nama properti kepada orang itu, sampaikan faktanya saja."
+      },
+      "tl": {
+        "note": "Hanapin muna ang item sa search at doon kunin ang numero nito, at huwag na huwag mag-imbento ng mga numero. Mga boluntaryo ang naglalagay ng data: kung mahalaga ang isang impormasyon, tingnan ang pinagmulan nito. Huwag banggitin sa tao ang mga numero at pangalan ng property, sabihin ang mismong impormasyon."
+      },
+      "ur": {
+        "note": "پہلے سرچ سے آئٹم ڈھونڈو اور اس کا نمبر وہیں سے لو، نمبر کبھی خود نہ بناؤ۔ ڈیٹا رضاکار ڈالتے ہیں: اگر کوئی حقیقت اہم ہو تو اس کا ذریعہ دیکھو۔ اس شخص کو نمبر اور پراپرٹیز کے نام نہ بتاؤ، سیدھی حقیقت بتاؤ۔"
+      },
+      "vi": {
+        "note": "Trước tiên hãy tìm mục cần thiết bằng tìm kiếm và lấy mã số của nó từ đó, đừng bao giờ tự bịa mã số. Dữ liệu do tình nguyện viên nhập: nếu một thông tin quan trọng, hãy xem nguồn của nó. Đừng nêu mã số và tên thuộc tính cho người dùng, hãy nói chính thông tin đó."
+      }
+    },
+    "icon": {
+      "path": "M0 4.583v14.833h.865V4.583zm1.788 0v14.833h2.653V4.583zm3.518 0v14.832H7.96V4.583zm3.547 0v14.834h.866V4.583zm1.789 0v14.833h.865V4.583zm1.759 0v14.834h2.653V4.583zm3.518 0v14.834h.923V4.583zm1.788 0v14.833h2.653V4.583zm3.64 0v14.834h.865V4.583zm1.788 0v14.834H24V4.583Z",
+      "light": "#006699",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

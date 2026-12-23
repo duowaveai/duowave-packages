@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Маркетинг: реклама</title>
+  <!-- Drawn for DuoWave (CC0): an arrow in the middle of a target. Dark tile as the panel's icons. -->
+  <rect width="512" height="512" fill="#2B2C31"/>
+  <circle cx="236" cy="276" r="140" fill="#8C4A42"/>
+  <circle cx="236" cy="276" r="96" fill="#2B2C31"/>
+  <circle cx="236" cy="276" r="96" fill="#FF8A7A"/>
+  <circle cx="236" cy="276" r="50" fill="#2B2C31"/>
+  <circle cx="236" cy="276" r="28" fill="#FFE1DC"/>
+  <path d="M 236 276 L 372 140" fill="none" stroke="#FFE1DC" stroke-opacity="1" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 346 166 L 350 110 L 402 74 L 404 108 L 438 110 L 402 162 Z" fill="#FFE1DC" stroke="#2B2C31" stroke-opacity="1" stroke-width="10" stroke-linejoin="round"/>
+</svg>

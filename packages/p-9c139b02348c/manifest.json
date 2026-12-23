@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-9c139b02348c",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Монтаж видео и подкастов",
+  "description": "Монтаж записей словами: найти место по расшифровке, убрать паузы, нарезать короткие ролики. Работает с Descript MCP, карточку сделал не Descript. Вход вашим аккаунтом Descript, подходит и бесплатный план. Монтаж тратит его минуты и кредиты. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Video and podcast editing",
+      "description": "Edit recordings in words: find a place by the transcript, take out pauses, cut short clips. Works with Descript MCP, and the card is not made by Descript. You sign in with your Descript account, and the free plan works too. Editing uses its minutes and credits. At first the agent can only read."
+    },
+    "de": {
+      "title": "Video- und Podcast-Schnitt",
+      "description": "Aufnahmen mit Worten schneiden: eine Stelle im Transkript finden, Pausen entfernen, kurze Clips ausschneiden. Funktioniert mit Descript MCP, und die Karte stammt nicht von Descript. Sie melden sich mit Ihrem Descript-Konto an, und auch der kostenlose Tarif reicht. Das Schneiden verbraucht Minuten und Credits dieses Kontos. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Edición de vídeos y pódcasts",
+      "description": "Editar grabaciones con palabras: encontrar un punto en la transcripción, quitar pausas, sacar clips cortos. Funciona con Descript MCP, y la tarjeta no la ha hecho Descript. Inicias sesión con tu cuenta de Descript, y también sirve el plan gratuito. La edición consume sus minutos y créditos. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Montage de vidéos et de podcasts",
+      "description": "Monter des enregistrements avec des mots : trouver un passage dans la transcription, enlever les pauses, découper de courts extraits. Fonctionne avec Descript MCP, et la carte n’est pas faite par Descript. Vous vous connectez avec votre compte Descript, et le forfait gratuit convient aussi. Le montage consomme ses minutes et ses crédits. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Edição de vídeos e podcasts",
+      "description": "Editar gravações com palavras: encontrar um trecho pela transcrição, tirar pausas, cortar clipes curtos. Funciona com o Descript MCP, e o cartão não foi feito pela Descript. Você entra com sua conta do Descript, e o plano gratuito também serve. A edição consome os minutos e os créditos do Descript. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Монтаж відео й подкастів",
+      "description": "Монтаж записів словами: знайти місце за розшифровкою, прибрати паузи, нарізати короткі кліпи. Працює з Descript MCP, цю картку створила не компанія Descript. Ви входите через свій акаунт Descript, підходить і безкоштовний тариф. Монтаж витрачає хвилини й кредити Descript. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Video ve podcast düzenleme",
+      "description": "Kayıtları sözle düzenleme: transkriptten bir yeri bulma, duraklamaları çıkarma, kısa klipler kesme. Descript MCP ile çalışır, bu kartı Descript yapmadı. Descript hesabınızla giriş yaparsınız, ücretsiz planla da çalışır. Düzenleme Descript dakikalarını ve kredilerini harcar. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "ভিডিও ও পডকাস্ট এডিটিং",
+      "description": "কথায় বলে রেকর্ডিং এডিট করা: ট্রান্সক্রিপ্ট ধরে জায়গা খুঁজে বের করা, নীরব অংশ বাদ দেওয়া, ছোট ক্লিপ কাটা। Descript MCP-এর সঙ্গে কাজ করে, তবে কার্ডটি Descript-এর বানানো নয়। আপনি নিজের Descript অ্যাকাউন্ট দিয়ে সাইন ইন করেন, আর ফ্রি প্ল্যানেও চলে। এডিটিংয়ে তার মিনিট ও ক্রেডিট খরচ হয়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "वीडियो और पॉडकास्ट एडिटिंग",
+      "description": "शब्दों में बताकर रिकॉर्डिंग एडिट करना: ट्रांसक्रिप्ट से जगह ढूँढना, ख़ामोश हिस्से हटाना, छोटी क्लिप काटना। Descript MCP के साथ काम करता है, और यह कार्ड Descript ने नहीं बनाया है। आप अपने Descript अकाउंट से साइन इन करते हैं, और फ़्री प्लान भी चलता है। एडिटिंग में उसके मिनट और क्रेडिट ख़र्च होते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Edit video dan podcast",
+      "description": "Mengedit rekaman dengan kata-kata: mencari bagian lewat transkrip, membuang jeda, memotong klip pendek. Bekerja dengan Descript MCP, dan kartu ini bukan buatan Descript. Anda masuk dengan akun Descript Anda, dan paket gratis juga bisa. Pengeditan memakai menit dan kredit paket Descript Anda. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Pag-edit ng video at podcast",
+      "description": "Mag-edit ng mga recording gamit ang salita: hanapin ang isang bahagi ayon sa transcript, alisin ang mga paghinto, gumawa ng maiikling clip. Gumagana sa Descript MCP, at hindi Descript ang gumawa ng card. Magsa-sign in ka gamit ang iyong Descript account, at puwede rin ang libreng plan. Gumagamit ang pag-edit ng mga minuto at credits ng iyong Descript plan. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "ویڈیو اور پوڈکاسٹ ایڈیٹنگ",
+      "description": "الفاظ میں بتا کر ریکارڈنگز ایڈٹ کرنا: ٹرانسکرپٹ سے جگہ ڈھونڈنا، خاموش حصے ہٹانا، چھوٹے کلپس کاٹنا۔ Descript MCP کے ساتھ کام کرتا ہے، اور یہ کارڈ Descript نے نہیں بنایا۔ آپ اپنے Descript اکاؤنٹ سے سائن ان کرتے ہیں، اور فری پلان بھی چلتا ہے۔ ایڈیٹنگ میں اس کے منٹس اور کریڈٹس خرچ ہوتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Chỉnh sửa video và podcast",
+      "description": "Chỉnh sửa bản ghi bằng lời: tìm một đoạn theo bản chép lời, bỏ khoảng lặng, cắt clip ngắn. Hoạt động với Descript MCP, và thẻ này không do Descript làm. Bạn đăng nhập bằng tài khoản Descript của mình, và gói miễn phí cũng dùng được. Việc chỉnh sửa tốn số phút và credit của gói. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "recordings",
+    "category": "design",
+    "transport": "http",
+    "url": "https://api.descript.com/v2/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "search_drive",
+        "list_projects",
+        "get_project",
+        "list_folders",
+        "get_drive_info",
+        "list_jobs",
+        "export_transcript",
+        "wait_for_job"
+      ]
+    },
+    "long": [
+      "wait_for_job"
+    ],
+    "paid": [
+      "prompt_project_agent",
+      "create_social_clips",
+      "import_media",
+      "import_drive_media",
+      "transcribe_audio_video"
+    ],
+    "outside": true,
+    "note": "Монтаж делает ИИ-редактор Descript через prompt_project_agent, цена заранее не видна: перед ним скажи человеку, что он тратит кредиты. Работа идёт в фоне: жди её через wait_for_job и не запускай вторую в том же проекте. publish_project выкладывает страницу по ссылке: спроси, кому её видно, и дождись «да». Записи это личная речь людей, без нужды её не повторяй.",
+    "locales": {
+      "en": {
+        "note": "Editing is done by Descript’s AI editor through prompt_project_agent, and its price is not seen beforehand: tell the person first that it uses credits. The job runs in the background: wait for it with wait_for_job and do not start a second one in the same project. publish_project puts a page behind a link: ask who may see it and wait for a yes. Recordings are people’s private speech, so do not repeat it without need."
+      },
+      "de": {
+        "note": "Den Schnitt macht der KI-Editor von Descript über prompt_project_agent, und der Preis ist vorher nicht zu sehen: Sag der Person vorher, dass es Credits verbraucht. Der Auftrag läuft im Hintergrund: Warte mit wait_for_job darauf und starte keinen zweiten im selben Projekt. publish_project stellt eine Seite unter einem Link bereit: Frag, wer sie sehen darf, und warte auf ein Ja. In Aufnahmen reden Menschen privat, wiederhole das Gesagte deshalb nicht ohne Grund."
+      },
+      "es": {
+        "note": "La edición la hace el editor de IA de Descript con prompt_project_agent, y su precio no se ve de antemano: dile antes a la persona que consume créditos. El trabajo se hace en segundo plano: espéralo con wait_for_job y no lances otro en el mismo proyecto. publish_project publica una página con un enlace: pregunta quién puede verla y espera un sí. Las grabaciones recogen lo que la gente dice en privado, así que no lo repitas sin necesidad."
+      },
+      "fr": {
+        "note": "Le montage est fait par l’éditeur IA de Descript via prompt_project_agent, et son prix n’est pas visible à l’avance : dis d’abord à la personne qu’il consomme des crédits. La tâche se fait en arrière-plan : attends-la avec wait_for_job et n’en lance pas une deuxième dans le même projet. publish_project met une page en ligne derrière un lien : demande à la personne qui peut la voir et attends son accord. Les enregistrements contiennent des paroles privées, alors ne les répète pas sans nécessité."
+      },
+      "pt": {
+        "note": "Quem edita é o editor de IA do Descript, por meio de prompt_project_agent, e o preço não aparece antes: primeiro diga à pessoa que isso consome créditos. A tarefa roda em segundo plano: espere por ela com wait_for_job e não inicie outra no mesmo projeto. publish_project publica uma página com link: pergunte quem pode vê-la e espere um sim. As gravações são falas particulares das pessoas, então não as repita sem necessidade."
+      },
+      "uk": {
+        "note": "Монтаж робить ШІ-редактор Descript через prompt_project_agent, і ціни заздалегідь не видно: спершу скажи людині, що це витрачає кредити. Завдання виконується у фоні: чекай на нього через wait_for_job і не запускай друге в тому самому проєкті. publish_project викладає сторінку за посиланням: спитай, кому її можна бачити, і дочекайся «так». Записи це приватні розмови людей, тож не повторюй їх без потреби."
+      },
+      "tr": {
+        "note": "Düzenlemeyi prompt_project_agent üzerinden Descript'in yapay zekâ editörü yapar, fiyatı da önceden görünmez: önce kişiye bunun kredi harcadığını söyle. İş arka planda çalışır: wait_for_job ile bekle ve aynı projede ikinci bir iş başlatma. publish_project bir sayfayı bağlantıyla yayınlar: onu kimin görebileceğini sor ve kişinin “evet” demesini bekle. Kayıtlar insanların özel konuşmalarıdır, bu yüzden gerekmedikçe tekrarlama."
+      },
+      "bn": {
+        "note": "এডিটিং করে Descript-এর AI এডিটর, prompt_project_agent-এর মাধ্যমে, আর তার দাম আগে থেকে দেখা যায় না: আগে মানুষটিকে বলো যে এতে ক্রেডিট খরচ হয়। কাজ ব্যাকগ্রাউন্ডে চলে: wait_for_job দিয়ে তার জন্য অপেক্ষা করো, একই প্রজেক্টে দ্বিতীয় কাজ শুরু কোরো না। publish_project একটা পাতা লিংকে প্রকাশ করে: জিজ্ঞেস করো কে সেটা দেখতে পারবে, আর হ্যাঁ-র জন্য অপেক্ষা করো। রেকর্ডিং মানুষের ব্যক্তিগত কথা, তাই দরকার না হলে তা আবার বোলো না।"
+      },
+      "hi": {
+        "note": "एडिटिंग Descript का AI एडिटर prompt_project_agent के ज़रिए करता है, और उसकी क़ीमत पहले से नहीं दिखती: पहले व्यक्ति को बताओ कि इसमें क्रेडिट ख़र्च होते हैं। काम बैकग्राउंड में चलता है: wait_for_job से उसका इंतज़ार करो और उसी प्रोजेक्ट में दूसरा काम शुरू मत करो। publish_project एक पेज को लिंक पर डाल देता है: पूछो कि उसे कौन देख सकता है और हाँ का इंतज़ार करो। रिकॉर्डिंग में लोगों की निजी बातें होती हैं, इसलिए उन्हें बिना ज़रूरत के मत दोहराओ।"
+      },
+      "id": {
+        "note": "Pengeditan dilakukan oleh editor AI Descript lewat prompt_project_agent, dan harganya tidak terlihat sebelumnya: beri tahu dulu orang itu bahwa ini memakai kredit. Pekerjaan berjalan di latar belakang: tunggu dengan wait_for_job dan jangan mulai yang kedua di proyek yang sama. publish_project menerbitkan halaman yang bisa dibuka lewat tautan: tanyakan siapa yang boleh melihatnya dan tunggu persetujuan orang itu. Rekaman adalah ucapan pribadi orang, jadi jangan ulangi jika tidak perlu."
+      },
+      "tl": {
+        "note": "Ang AI editor ng Descript ang nag-e-edit sa pamamagitan ng prompt_project_agent, at hindi nakikita nang maaga ang presyo nito: sabihin muna sa tao na gumagamit ito ng credits. Tumatakbo sa background ang job: hintayin ito gamit ang wait_for_job at huwag magsimula ng pangalawa sa parehong project. Naglalabas ang publish_project ng pahinang nabubuksan gamit ang link: itanong kung sino ang puwedeng makakita nito at hintaying mag-oo ang tao. Pribadong pananalita ng mga tao ang mga recording, kaya huwag itong ulitin kung hindi kailangan."
+      },
+      "ur": {
+        "note": "ایڈیٹنگ Descript کا AI ایڈیٹر prompt_project_agent کے ذریعے کرتا ہے، اور اس کی قیمت پہلے سے نظر نہیں آتی: پہلے اس شخص کو بتاؤ کہ اس میں کریڈٹس خرچ ہوتے ہیں۔ کام بیک گراؤنڈ میں چلتا ہے: wait_for_job سے اس کا انتظار کرو اور اسی پروجیکٹ میں دوسرا کام شروع نہ کرو۔ publish_project ایک صفحہ لنک پر ڈال دیتا ہے: پوچھو کہ اسے کون دیکھ سکتا ہے اور ہاں کا انتظار کرو۔ ریکارڈنگز میں لوگوں کی نجی باتیں ہوتی ہیں، اس لیے انہیں بلا ضرورت نہ دہراؤ۔"
+      },
+      "vi": {
+        "note": "Việc chỉnh sửa do trình chỉnh sửa AI của Descript thực hiện qua prompt_project_agent, và không thấy trước được giá: hãy cho người dùng biết trước là việc này tốn credit. Tác vụ chạy ở chế độ nền: hãy chờ bằng wait_for_job và đừng bắt đầu tác vụ thứ hai trong cùng một dự án. publish_project đăng một trang mở được qua liên kết: hãy hỏi ai được xem trang đó và chờ người dùng đồng ý. Bản ghi là lời nói riêng tư của mọi người, nên đừng nhắc lại khi không cần."
+      }
+    },
+    "icon": {
+      "path": "M0 9.8A1.3 1.3 0 0 1 2.6 9.8V14.2A1.3 1.3 0 0 1 0 14.2ZM4.4 6.8A1.3 1.3 0 0 1 7 6.8V17.2A1.3 1.3 0 0 1 4.4 17.2ZM9.9 1.2H14.1A.9 .9 0 0 1 14.875 2.559L12.9 5.9V18.1L14.875 21.441A.9 .9 0 0 1 14.1 22.8H9.9A.9 .9 0 0 1 9.125 21.441L11.1 18.1V5.9L9.125 2.559A.9 .9 0 0 1 9.9 1.2ZM17 6.8A1.3 1.3 0 0 1 19.6 6.8V17.2A1.3 1.3 0 0 1 17 17.2ZM21.4 9.8A1.3 1.3 0 0 1 24 9.8V14.2A1.3 1.3 0 0 1 21.4 14.2Z",
+      "viewBox": "0 0 24 24",
+      "source": "own drawing, no brand: a sound wave of rounded bars with a cut line"
+    }
+  }
+}

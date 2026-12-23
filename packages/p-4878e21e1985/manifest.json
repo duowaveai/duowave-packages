@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-4878e21e1985",
+  "version": "1.35.4",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Малый бизнес: деньги и дела",
+  "description": "Счета и платежи, прогноз по деньгам, зарплата, налоги США, закрытие месяца, склад, найм, договоры и почта небольшой компании. Скиллы Anthropic для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Small Business: Money and Operations",
+      "description": "Bills and payments, cash forecast, payroll, US taxes, month-end close, stock, hiring, contracts and mail of a small company."
+    },
+    "de": {
+      "title": "Kleinunternehmen: Geld und Abläufe",
+      "description": "Rechnungen und Zahlungen, Liquiditätsplanung, Gehälter, Steuern in den USA, Monatsabschluss, Lagerbestand, Personalsuche, Verträge und E-Mails einer kleinen Firma."
+    },
+    "es": {
+      "title": "Pequeña empresa: dinero y gestión",
+      "description": "Facturas y pagos, previsión de caja, nóminas, impuestos de Estados Unidos, cierre de mes, existencias, selección de personal, contratos y correo de una empresa pequeña."
+    },
+    "fr": {
+      "title": "Petite entreprise : argent et gestion",
+      "description": "Factures et paiements, prévisions de trésorerie, paie, impôts aux États-Unis, clôture mensuelle, stock, recrutement, contrats et e-mails d’une petite entreprise."
+    },
+    "pt": {
+      "title": "Pequena empresa: dinheiro e operações",
+      "description": "Contas e pagamentos, previsão de caixa, folha de pagamento, impostos dos Estados Unidos, fechamento do mês, estoque, contratação de pessoal, contratos e e-mails de uma pequena empresa."
+    },
+    "uk": {
+      "title": "Малий бізнес: гроші й справи",
+      "description": "Рахунки й платежі, прогноз руху коштів, зарплата, податки США, закриття місяця, склад, найм, договори й пошта невеликої компанії."
+    },
+    "tr": {
+      "title": "Küçük işletme: para ve günlük işler",
+      "description": "Küçük bir şirket için faturalar ve ödemeler, nakit akışı tahmini, maaş bordrosu, ABD vergileri, ay sonu kapanışı, stok, işe alım, sözleşmeler ve e-posta."
+    },
+    "bn": {
+      "title": "ছোট ব্যবসা: টাকাপয়সা ও কাজকর্ম",
+      "description": "ছোট কোম্পানির বিল ও পেমেন্ট, নগদ টাকার পূর্বাভাস, বেতন, ট্যাক্স (শুধু আমেরিকার নিয়মে), মাস শেষের হিসাব, মজুত পণ্য, নিয়োগ, চুক্তি আর ইমেল।"
+    },
+    "hi": {
+      "title": "छोटा कारोबार: पैसा और कामकाज",
+      "description": "छोटी कंपनी के बिल और पेमेंट, नक़दी का पूर्वानुमान, वेतन, टैक्स (सिर्फ़ अमेरिका के नियम), महीने के अंत का हिसाब, माल का स्टॉक, भर्ती, अनुबंध और मेल।"
+    },
+    "id": {
+      "title": "Usaha kecil: uang dan operasional",
+      "description": "Tagihan dan pembayaran, perkiraan arus kas, penggajian, pajak Amerika Serikat, tutup buku akhir bulan, stok, rekrutmen, kontrak, dan email perusahaan kecil."
+    },
+    "tl": {
+      "title": "Maliit na negosyo: pera at operations",
+      "description": "Mga bill at bayad, forecast ng cash flow, payroll, mga buwis sa US, pagsasara ng mga libro sa katapusan ng buwan, stock, pag-hire, mga kontrata at mail ng isang maliit na kumpanya."
+    },
+    "ur": {
+      "title": "چھوٹا کاروبار: پیسہ اور کام کاج",
+      "description": "چھوٹی کمپنی کے بل اور ادائیگیاں، نقد رقم کا پیشگی اندازہ، تنخواہیں، ٹیکس (صرف امریکہ کے قواعد)، مہینے کے آخر کا حساب، مال کا اسٹاک، بھرتی، معاہدے اور میل۔"
+    },
+    "vi": {
+      "title": "Doanh nghiệp nhỏ: tiền bạc và vận hành",
+      "description": "Hóa đơn và thanh toán, dự báo dòng tiền, bảng lương, thuế theo luật Mỹ, khóa sổ cuối tháng, hàng tồn kho, tuyển dụng, hợp đồng và thư từ của một công ty nhỏ."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Anthropic"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "skills": [
+      "ap-processor",
+      "business-pulse",
+      "cash-flow-snapshot",
+      "close-month",
+      "contract-review",
+      "hiring-screener",
+      "inbox-manager",
+      "inventory-planner",
+      "invoice-chase",
+      "job-post-builder",
+      "monday-brief",
+      "month-end-prep",
+      "pay-the-bills",
+      "payroll-prep",
+      "plan-payroll",
+      "report-builder",
+      "report-pack",
+      "restock",
+      "smb-shared",
+      "tax-prep",
+      "tax-season-organizer"
+    ],
+    "worksWith": [
+      {
+        "category": "other",
+        "cards": [
+          "p-55747f96c79d",
+          "p-e1eb33ba4333",
+          "p-9873a9e70edc",
+          "p-6f3fb33ebc30",
+          "p-d32e4f13ca07",
+          "p-c77dd2891b51"
+        ]
+      },
+      {
+        "category": "sales",
+        "cards": [
+          "p-65fffdcdb4dc",
+          "p-462fe2df36fa",
+          "p-86984b22da46",
+          "p-bb898ba980d8",
+          "p-d6e87415c902"
+        ]
+      },
+      {
+        "category": "mail",
+        "cards": [
+          "p-b82ed41cc757",
+          "p-c81017585685"
+        ]
+      },
+      {
+        "category": "calendar",
+        "cards": [
+          "p-192ff2419059"
+        ]
+      },
+      {
+        "category": "chat",
+        "cards": [
+          "p-425becf4b6aa"
+        ]
+      },
+      {
+        "category": "files",
+        "cards": [
+          "p-eb256c9ec52c",
+          "p-41de51cc31d8"
+        ]
+      },
+      {
+        "category": "notes",
+        "cards": [
+          "p-1619444c0c30"
+        ]
+      },
+      {
+        "category": "design",
+        "cards": [
+          "p-e71823dd6709"
+        ]
+      },
+      {
+        "category": "tasks",
+        "cards": [
+          "p-a332c02eb495",
+          "p-2ee41c2836f6"
+        ]
+      }
+    ],
+    "servers": [
+      {
+        "name": "myob",
+        "url": "https://mcp.myob.com/mcp"
+      }
+    ]
+  },
+  "imported": {
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "from": "github",
+    "path": "small-business",
+    "repo": "anthropics/knowledge-work-plugins"
+  }
+}

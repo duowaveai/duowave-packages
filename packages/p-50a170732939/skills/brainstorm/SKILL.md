@@ -1,6 +1,6 @@
 ---
 name: brainstorm
-description: Brainstorm a product idea
+description: Brainstorm a product idea, problem or strategic question
 ---
 
 **When to use:** Brainstorm a product idea, problem space, or strategic question with a sharp thinking partner

@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-269b32f9c682",
+  "version": "2.14.65",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Маркетинг: тексты и соцсети",
+  "description": "Тексты для сайта, посты, рассылки и SMS, картинки, видео, пресса и работа с блогерами. Помогает решить, о чём и где писать. Скиллы Corey Haines для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Marketing: Copy and Social",
+      "description": "Website copy, posts, email and SMS, images, video, press and creators. Helps decide what to write about and where."
+    },
+    "de": {
+      "title": "Marketing: Texte und Social Media",
+      "description": "Texte für die Website, Beiträge, E-Mails und SMS, Bilder, Videos, Presse und Influencer. Hilft bei der Entscheidung, worüber und wo Sie schreiben."
+    },
+    "es": {
+      "title": "Marketing: textos y redes sociales",
+      "description": "Textos para el sitio web, publicaciones, correos y SMS, imágenes, vídeos, prensa y creadores de contenido. Ayuda a decidir sobre qué escribir y dónde."
+    },
+    "fr": {
+      "title": "Marketing : textes et réseaux sociaux",
+      "description": "Textes pour le site web, publications, e-mails et SMS, images, vidéos, presse et créateurs de contenu. Aide à décider sur quoi écrire et où."
+    },
+    "pt": {
+      "title": "Marketing: textos e redes sociais",
+      "description": "Textos para o site, posts, e-mails e SMS, imagens, vídeo, imprensa e criadores de conteúdo. Ajuda a decidir sobre o que escrever e onde."
+    },
+    "uk": {
+      "title": "Маркетинг: тексти й соцмережі",
+      "description": "Тексти для сайту, дописи, розсилки й SMS, зображення, відео, преса й робота з блогерами. Допомагає вирішити, про що й де писати."
+    },
+    "tr": {
+      "title": "Pazarlama: metinler ve sosyal medya",
+      "description": "Web sitesi metinleri, gönderiler, e-posta ve SMS, görseller, video, basın ve içerik üreticileri. Ne hakkında ve nerede yazılacağına karar vermeye yardımcı olur."
+    },
+    "bn": {
+      "title": "মার্কেটিং: লেখা ও সোশ্যাল মিডিয়া",
+      "description": "ওয়েবসাইটের লেখা, পোস্ট, ইমেল ও SMS, ছবি, ভিডিও আর সংবাদমাধ্যম ও ক্রিয়েটরদের সঙ্গে কাজ। কী নিয়ে আর কোথায় লিখবেন, তা ঠিক করতে সাহায্য করে।"
+    },
+    "hi": {
+      "title": "मार्केटिंग: टेक्स्ट और सोशल मीडिया",
+      "description": "वेबसाइट के टेक्स्ट, पोस्ट, ईमेल और SMS, तस्वीरें, वीडियो, और प्रेस व क्रिएटर के साथ काम। किस बारे में और कहाँ लिखना है, यह तय करने में मदद करता है।"
+    },
+    "id": {
+      "title": "Pemasaran: teks dan media sosial",
+      "description": "Teks situs web, postingan, email dan SMS, gambar, video, pers, dan kerja sama dengan kreator. Membantu memutuskan mau menulis tentang apa dan di mana."
+    },
+    "tl": {
+      "title": "Marketing: mga teksto at social media",
+      "description": "Mga teksto sa website, post, email at SMS, larawan, video, press at mga creator. Tumutulong magpasya kung tungkol saan ang isusulat at kung saan ito ilalabas."
+    },
+    "ur": {
+      "title": "مارکیٹنگ: تحریریں اور سوشل میڈیا",
+      "description": "ویب سائٹ کی تحریریں، پوسٹس، ای میل اور SMS، تصویریں، ویڈیو، نیز پریس اور کریئیٹرز کے ساتھ کام۔ یہ طے کرنے میں مدد کرتا ہے کہ کس بارے میں اور کہاں لکھنا ہے۔"
+    },
+    "vi": {
+      "title": "Tiếp thị: nội dung và mạng xã hội",
+      "description": "Nội dung trang web, bài đăng, email và SMS, hình ảnh, video, báo chí và nhà sáng tạo nội dung. Giúp quyết định viết về gì và đăng ở đâu."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Corey Haines"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "skills": [
+      "content-strategy",
+      "copy-editing",
+      "copywriting",
+      "emails",
+      "image",
+      "influencer-marketing",
+      "lead-magnets",
+      "marketing-ideas",
+      "marketing-psychology",
+      "product-marketing",
+      "public-relations",
+      "sms",
+      "social",
+      "video"
+    ],
+    "worksWith": [
+      {
+        "category": "sales",
+        "cards": [
+          "p-2a0d8dec2a1a",
+          "p-9f986b9c892d",
+          "p-57199f59c835"
+        ]
+      },
+      {
+        "category": "mail",
+        "cards": [
+          "p-2538a56a7b44",
+          "p-0a547b7b5d30"
+        ]
+      },
+      {
+        "category": "design",
+        "cards": [
+          "p-e71823dd6709",
+          "p-545d9d680e0b",
+          "p-e881cacfe0e8",
+          "p-580325a25f57"
+        ]
+      },
+      {
+        "category": "notes",
+        "cards": [
+          "p-1619444c0c30",
+          "p-206edc3921c0"
+        ]
+      },
+      {
+        "category": "files",
+        "cards": [
+          "p-8dc8421f2cbc"
+        ]
+      }
+    ]
+  },
+  "imported": {
+    "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+    "from": "github",
+    "path": "skills",
+    "repo": "coreyhaines31/marketingskills"
+  }
+}

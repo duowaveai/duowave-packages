@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-566dbe9f30d4",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Viator",
+  "description": "Экскурсии, билеты и занятия в поездке от Viator: найти на ваши даты, сравнить цену, время и условия отмены. Купить можно по ссылке на Viator. Работает без входа.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Viator",
+      "description": "Tours, tickets and things to do on a trip from Viator: find for your dates, compare price, time and cancellation terms. You buy through the link on Viator. Works without signing in."
+    },
+    "de": {
+      "title": "Viator",
+      "description": "Touren, Tickets und Aktivitäten für Ihre Reise von Viator: passend zu Ihren Reisedaten finden, Preis, Dauer und Stornobedingungen vergleichen. Sie kaufen über den Link zu Viator. Funktioniert ohne Anmeldung."
+    },
+    "es": {
+      "title": "Viator",
+      "description": "Excursiones, entradas y actividades de Viator para tu viaje: encontrar para tus fechas, comparar precio, duración y condiciones de cancelación. Compras con el enlace a Viator. Funciona sin iniciar sesión."
+    },
+    "fr": {
+      "title": "Viator",
+      "description": "Excursions, billets et activités de Viator pour votre voyage : trouver pour vos dates, comparer le prix, la durée et les conditions d’annulation. Vous achetez via le lien vers Viator. Fonctionne sans se connecter."
+    },
+    "pt": {
+      "title": "Viator",
+      "description": "Passeios, ingressos e atividades de viagem do Viator: encontrar para as suas datas, comparar preço, duração e condições de cancelamento. Você compra pelo link, no Viator. Funciona sem precisar entrar."
+    },
+    "uk": {
+      "title": "Viator",
+      "description": "Екскурсії, квитки й розваги в подорожі від Viator: знайти на ваші дати, порівняти ціну, тривалість і умови скасування. Купуєте ви за посиланням на Viator. Працює без входу."
+    },
+    "tr": {
+      "title": "Viator",
+      "description": "Viator'dan turlar, biletler ve gezi etkinlikleri: tarihlerinize göre bulma, fiyatı, süreyi ve iptal koşullarını karşılaştırma. Viator bağlantısından satın alırsınız. Giriş yapmadan çalışır."
+    },
+    "bn": {
+      "title": "Viator",
+      "description": "Viator থেকে ট্যুর, টিকিট আর বেড়াতে গিয়ে করার মতো নানা কিছু: আপনার তারিখের জন্য খুঁজে বের করা, দাম, সময় আর বাতিলের শর্ত মিলিয়ে দেখা। আপনি কেনেন Viator-এর লিংক দিয়ে। সাইন ইন ছাড়াই কাজ করে।"
+    },
+    "hi": {
+      "title": "Viator",
+      "description": "Viator से टूर, टिकट और घूमने के दौरान करने लायक़ चीज़ें: आपकी तारीख़ों के लिए ढूँढना, क़ीमत, समय और रद्द करने की शर्तों की तुलना करना। आप Viator के लिंक से ख़रीदते हैं। बिना साइन इन के काम करता है।"
+    },
+    "id": {
+      "title": "Viator",
+      "description": "Tur, tiket, dan kegiatan selama perjalanan dari Viator: mencari untuk tanggal Anda, membandingkan harga, waktu, dan syarat pembatalan. Anda membeli lewat tautan ke Viator. Bisa dipakai tanpa masuk."
+    },
+    "tl": {
+      "title": "Viator",
+      "description": "Mga tour, ticket at puwedeng gawin sa biyahe mula sa Viator: maghanap para sa mga petsa mo, ikumpara ang presyo, oras at mga kondisyon sa pagkansela. Bibili ka sa Viator gamit ang link. Gumagana kahit hindi nagsa-sign in."
+    },
+    "ur": {
+      "title": "Viator",
+      "description": "Viator سے ٹورز، ٹکٹ اور سیر کے دوران کرنے کی چیزیں: آپ کی تاریخوں کے لیے ڈھونڈنا، قیمت، وقت اور منسوخی کی شرائط کا موازنہ کرنا۔ آپ Viator کے لنک سے خریدتے ہیں۔ سائن ان کے بغیر کام کرتا ہے۔"
+    },
+    "vi": {
+      "title": "Viator",
+      "description": "Tour, vé và hoạt động trong chuyến đi từ Viator: tìm theo ngày bạn chọn, so sánh giá, thời gian và điều kiện hủy. Bạn mua qua liên kết đến Viator. Dùng được mà không cần đăng nhập."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "viator",
+    "category": "other",
+    "transport": "http",
+    "url": "https://exp-app-mcp.prod.ep.viator.com/mcp",
+    "auth": "none",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "search_experiences",
+        "get_experience_details"
+      ]
+    },
+    "outside": true,
+    "note": "Здесь ничего не покупается: у каждой экскурсии есть ссылка на Viator. Для поиска нужны место и даты, узнай их у человека. Называй два или три варианта: что это, сколько длится, цену и можно ли отменить.",
+    "locales": {
+      "en": {
+        "note": "Nothing is bought here: each tour has a link to Viator. A search needs the place and the dates, so ask the person for them. Name two or three options: what it is, how long it takes, the price and whether it can be cancelled."
+      },
+      "de": {
+        "note": "Hier wird nichts gekauft: Jede Tour hat einen Link zu Viator. Eine Suche braucht den Ort und den Reisezeitraum, frag die Person danach. Nenne zwei oder drei Angebote: was es ist, wie lange es dauert, den Preis und ob man stornieren kann."
+      },
+      "es": {
+        "note": "Aquí no se compra nada: cada excursión tiene un enlace a Viator. Una búsqueda necesita el lugar y las fechas, así que pregúntaselos a la persona. Nombra dos o tres opciones: qué es, cuánto dura, el precio y si se puede cancelar."
+      },
+      "fr": {
+        "note": "Rien ne s’achète ici : chaque excursion a un lien vers Viator. Pour une recherche, il faut le lieu et les dates, alors demande-les à la personne. Cite deux ou trois options : ce que c’est, combien de temps ça dure, le prix et si on peut annuler."
+      },
+      "pt": {
+        "note": "Nada é comprado aqui: cada passeio tem um link para o Viator. A busca precisa do lugar e das datas, então pergunte isso à pessoa. Diga duas ou três opções: o que é, quanto tempo dura, o preço e se dá para cancelar."
+      },
+      "uk": {
+        "note": "Тут нічого не купують: у кожної екскурсії є посилання на Viator. Для пошуку потрібні місце й дати, тож спитай про них людину. Назви два чи три варіанти: що це, скільки триває, ціну й чи можна скасувати."
+      },
+      "tr": {
+        "note": "Burada bir şey satın alınmaz: her turun Viator'a giden bir bağlantısı vardır. Arama için yer ve tarihler gerekir, bu yüzden bunları kişiye sor. İki ya da üç seçenek söyle: ne olduğunu, ne kadar sürdüğünü, fiyatını ve iptal edilip edilemeyeceğini."
+      },
+      "bn": {
+        "note": "এখানে কিছু কেনা হয় না: প্রতিটি ট্যুরের সঙ্গে Viator-এর লিংক থাকে। খুঁজতে জায়গা আর তারিখ লাগে, তাই মানুষটির কাছ থেকে জেনে নাও। দুই-তিনটি অপশন বলো: সেটা কী, কতক্ষণ লাগে, দাম কত আর বাতিল করা যায় কি না।"
+      },
+      "hi": {
+        "note": "यहाँ कुछ नहीं ख़रीदा जाता: हर टूर के साथ Viator का लिंक होता है। खोजने के लिए जगह और तारीख़ें चाहिए, इसलिए व्यक्ति से पूछ लो। दो-तीन विकल्प बताओ: क्या है, कितना समय लगता है, क़ीमत क्या है और रद्द हो सकता है या नहीं।"
+      },
+      "id": {
+        "note": "Tidak ada yang dibeli di sini: setiap tur punya tautan ke Viator. Pencarian perlu tempat dan tanggal, jadi tanyakan keduanya kepada orang itu. Sebutkan dua atau tiga pilihan: apa itu, berapa lama, berapa harganya, dan apakah bisa dibatalkan."
+      },
+      "tl": {
+        "note": "Walang binibili rito: bawat tour ay may link papunta sa Viator. Kailangan sa paghahanap ang lugar at ang mga petsa, kaya itanong ang mga ito sa tao. Magbanggit ng dalawa o tatlong opsyon: kung ano ito, gaano ito katagal, ang presyo at kung puwede itong kanselahin."
+      },
+      "ur": {
+        "note": "یہاں کچھ نہیں خریدا جاتا: ہر ٹور کے ساتھ Viator کا لنک ہوتا ہے۔ تلاش کے لیے جگہ اور تاریخیں چاہییں، اس لیے اس شخص سے پوچھ لو۔ دو تین آپشنز بتاؤ: کیا ہے، کتنا وقت لگتا ہے، قیمت کیا ہے اور منسوخ ہو سکتا ہے یا نہیں۔"
+      },
+      "vi": {
+        "note": "Ở đây không mua được gì: mỗi tour có một liên kết đến Viator. Để tìm cần có địa điểm và ngày, nên hãy hỏi người dùng. Nêu hai hoặc ba lựa chọn: đó là gì, kéo dài bao lâu, giá bao nhiêu và có hủy được không."
+      }
+    },
+    "icon": {
+      "path": "M.626 .471H8.317L16.439 18.838 14.15 24H11.035ZM18.976 0A4.398 4.398 0 1 1 18.976 8.797A4.398 4.398 0 1 1 18.976 0Z",
+      "viewBox": "0 0 24 24",
+      "light": "#008768",
+      "source": "partnerresources.viator.com, V-logo_Green.png (raster), five straight lines and a circle redrawn from it; colour from viator.com favicon.ico"
+    }
+  }
+}

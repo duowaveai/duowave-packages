@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-681d86ae0705",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Google Задачи",
+  "description": "Списки дел в Google Задачах: что на сегодня, добавить дело, перенести, отметить сделанное. Для входа нужно своё приложение в Google Cloud, его заводят на одной странице. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Google Tasks",
+      "description": "To-do lists in Google Tasks: what’s on today, add a task, move it, tick off what’s done. To sign in you need your own app in Google Cloud, made on one page. At first the agent can only read."
+    },
+    "de": {
+      "title": "Google Tasks",
+      "description": "Aufgabenlisten in Google Tasks: was heute ansteht, eine Aufgabe hinzufügen, verschieben, Erledigtes abhaken. Zum Anmelden brauchen Sie eine eigene App in Google Cloud, die Sie auf einer einzigen Seite anlegen. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Google Tasks",
+      "description": "Listas de tareas en Google Tasks: qué hay para hoy, añadir una tarea, moverla, marcar lo hecho. Para iniciar sesión necesitas tu propia app en Google Cloud, que se crea en una sola página. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Google Tasks",
+      "description": "Listes de tâches dans Google Tasks : ce qui est prévu aujourd’hui, ajouter une tâche, la déplacer, cocher ce qui est fait. Pour vous connecter, il vous faut votre propre application dans Google Cloud, créée sur une seule page. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Google Tasks",
+      "description": "Listas de tarefas no Google Tasks: o que tem para hoje, adicionar uma tarefa, passá-la para outro dia, marcar o que já foi feito. Para entrar, você precisa de um app próprio no Google Cloud, criado em uma única página. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Google Tasks",
+      "description": "Списки справ у Google Tasks: що на сьогодні, додати завдання, перенести його, позначити зроблене. Щоб увійти, потрібен власний застосунок у Google Cloud, його створюють на одній сторінці. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Google Tasks",
+      "description": "Google Tasks'taki yapılacaklar listeleri: bugün neler var, görev ekleme, görevi başka bir güne alma, yapılanları işaretleme. Giriş yapmak için Google Cloud'da kendi uygulamanız gerekir, bu uygulama tek bir sayfada oluşturulur. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Google Tasks",
+      "description": "Google Tasks-এর কাজের তালিকা: আজ কী আছে, কাজ যোগ করা, অন্য দিনে সরানো, শেষ হওয়া কাজে টিক দেওয়া। সাইন ইন করতে Google Cloud-এ আপনার নিজের একটি অ্যাপ লাগবে, সেটা এক পাতাতেই তৈরি হয়ে যায়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Google Tasks",
+      "description": "Google Tasks में काम की सूचियाँ: आज क्या करना है, काम जोड़ना, उसे दूसरे दिन पर ले जाना, जो हो गया उस पर निशान लगाना। साइन इन के लिए Google Cloud में आपका अपना ऐप चाहिए, जो एक ही पेज पर बन जाता है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Google Tasks",
+      "description": "Daftar tugas di Google Tasks: apa saja hari ini, menambah tugas, memindahkannya, mencentang yang sudah selesai. Untuk masuk, Anda perlu aplikasi sendiri di Google Cloud, yang dibuat di satu halaman saja. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Google Tasks",
+      "description": "Mga to-do list sa Google Tasks: ano ang meron ngayon, magdagdag ng gawain, ilipat ito, i-tsek ang tapos na. Para makapag-sign in, kailangan mo ng sarili mong app sa Google Cloud, na magagawa sa iisang pahina lang. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Google Tasks",
+      "description": "Google Tasks میں کاموں کی فہرستیں: آج کیا کرنا ہے، کام شامل کرنا، اسے دوسرے دن پر لے جانا، جو ہو گیا اس پر نشان لگانا۔ سائن ان کے لیے Google Cloud میں آپ کی اپنی ایپ چاہیے، جو ایک ہی صفحے پر بن جاتی ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Google Tasks",
+      "description": "Danh sách việc cần làm trong Google Tasks: hôm nay có gì, thêm một việc, dời việc, đánh dấu việc đã xong. Để đăng nhập, bạn cần một ứng dụng của riêng mình trong Google Cloud, được tạo trên một trang duy nhất. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "googletasks",
+    "category": "tasks",
+    "transport": "http",
+    "url": "https://tasksmcp.googleapis.com/mcp/v1",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true
+    },
+    "outside": false,
+    "note": "Это личные списки дел человека. Если список не назван, бери основной. Перед удалением задачи назови её и спроси.",
+    "register": false,
+    "scopes": [
+      "https://www.googleapis.com/auth/tasks",
+      "offline_access"
+    ],
+    "ownKey": {
+      "url": "https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&clientType=web&isAgent=true",
+      "steps": [
+        "Откройте быструю настройку Google и войдите в свой аккаунт. В «Select Project» оставьте «Create a new project» или выберите проект, который уже завели так же.",
+        "Проверьте, что тип приложения «Web application» и стоит отметка «Use this client for an AI-powered agent».",
+        "В «Authorized redirect URIs» нажмите «Add URI» и вставьте адрес возврата этого хаба, он показан рядом с полями.",
+        "Согласитесь с правилами Google для данных и нажмите «Continue». Проект создаётся до минуты.",
+        "Скопируйте Client ID и Client Secret и вставьте их в поля рядом. Сохраните их у себя: этот же ключ подойдёт другим карточкам Google.",
+        "Такой ключ работает только с тем аккаунтом Google, в котором вы его завели. В рабочем аккаунте создание проектов может закрыть администратор.",
+        "Для нескольких людей компании заведите обычный проект: в «Audience» выберите Internal, включите Google Tasks API (tasks.googleapis.com) и сервер tasksmcp.googleapis.com, в «Data Access» добавьте tasks."
+      ],
+      "secret": true
+    },
+    "locales": {
+      "en": {
+        "note": "These are the person’s own to-do lists. If no list is named, use the main one. Before deleting a task, name it and ask.",
+        "steps": [
+          "Open Google’s quick setup and sign in to your account. Under Select Project keep “Create a new project” or pick a project you made the same way before.",
+          "Check that the application type is Web application and that “Use this client for an AI-powered agent” is ticked.",
+          "Under Authorized redirect URIs, click “Add URI” and paste this hub’s return address, shown beside the fields.",
+          "Agree to Google’s user data policy and click “Continue”. The project takes up to a minute to make.",
+          "Copy the Client ID and Client Secret and paste them into the fields beside. Keep them: the same key fits the other Google cards.",
+          "Such a key works only with the Google account you made it in. In a work account an administrator may have closed the making of projects.",
+          "For several people of a company, make an ordinary project: under Audience choose Internal, enable the Google Tasks API (tasks.googleapis.com) and the server tasksmcp.googleapis.com, and under Data Access add tasks."
+        ]
+      },
+      "de": {
+        "note": "Das sind die eigenen Aufgabenlisten der Person. Wenn keine Liste genannt ist, nimm die Hauptliste. Bevor du eine Aufgabe löschst, nenne sie und frag nach.",
+        "steps": [
+          "Öffnen Sie die Schnelleinrichtung von Google und melden Sie sich bei Ihrem Konto an. Lassen Sie unter Select Project „Create a new project“ stehen oder wählen Sie ein Projekt, das Sie schon früher auf diese Weise angelegt haben.",
+          "Prüfen Sie, ob als Anwendungstyp Web application eingestellt und „Use this client for an AI-powered agent“ angehakt ist.",
+          "Klicken Sie unter Authorized redirect URIs auf „Add URI“ und fügen Sie die Rückgabeadresse dieses Hubs ein. Sie steht neben den Feldern.",
+          "Stimmen Sie den Google-Richtlinien für Nutzerdaten zu und klicken Sie auf „Continue“. Das Anlegen des Projekts dauert bis zu einer Minute.",
+          "Kopieren Sie Client ID und Client Secret und fügen Sie beide in die Felder daneben ein. Bewahren Sie sie auf: Derselbe Schlüssel passt auch zu den anderen Google-Karten.",
+          "So ein Schlüssel funktioniert nur mit dem Google-Konto, in dem Sie ihn angelegt haben. In einem Firmenkonto kann ein Administrator das Anlegen von Projekten gesperrt haben.",
+          "Für mehrere Personen einer Firma legen Sie ein normales Projekt an: Wählen Sie Internal unter Audience, aktivieren Sie die Google Tasks API (tasks.googleapis.com) und den Server tasksmcp.googleapis.com und fügen Sie unter Data Access das Recht tasks hinzu."
+        ]
+      },
+      "es": {
+        "note": "Son las listas de tareas de la propia persona. Si no se nombra ninguna lista, usa la principal. Antes de borrar una tarea, di cuál es y pregunta.",
+        "steps": [
+          "Abre la configuración rápida de Google e inicia sesión en tu cuenta. En Select Project deja «Create a new project» o elige un proyecto que ya hayas creado antes de la misma manera.",
+          "Comprueba que el tipo de aplicación sea Web application y que «Use this client for an AI-powered agent» esté marcado.",
+          "En Authorized redirect URIs, haz clic en «Add URI» y pega la dirección de retorno de este hub, que aparece junto a los campos.",
+          "Acepta la política de datos de usuario de Google y haz clic en «Continue». El proyecto tarda hasta un minuto en crearse.",
+          "Copia el Client ID y el Client Secret y pégalos en los campos de al lado. Guárdalos: la misma clave sirve para las demás tarjetas de Google.",
+          "Esta clave solo funciona con la cuenta de Google en la que la creaste. En una cuenta de trabajo, puede que un administrador haya bloqueado la creación de proyectos.",
+          "Para varias personas de una empresa, crea un proyecto normal: en Audience elige Internal, activa la Google Tasks API (tasks.googleapis.com) y el servidor tasksmcp.googleapis.com, y en Data Access añade el permiso tasks."
+        ]
+      },
+      "fr": {
+        "note": "Ce sont les listes de tâches de la personne elle-même. Si aucune liste n’est nommée, prends la liste principale. Avant de supprimer une tâche, nomme-la et demande.",
+        "steps": [
+          "Ouvrez la configuration rapide de Google et connectez-vous à votre compte. Dans Select Project, laissez « Create a new project » ou choisissez un projet que vous avez déjà créé de la même façon.",
+          "Vérifiez que le type d’application est Web application et que « Use this client for an AI-powered agent » est coché.",
+          "Dans Authorized redirect URIs, cliquez sur « Add URI » et collez l’adresse de retour de ce hub, affichée à côté des champs.",
+          "Acceptez les règles de Google sur les données utilisateur et cliquez sur « Continue ». La création du projet prend jusqu’à une minute.",
+          "Copiez le Client ID et le Client Secret, puis collez-les dans les champs à côté. Conservez-les : la même clé convient aux autres cartes Google.",
+          "Cette clé fonctionne seulement avec le compte Google dans lequel vous l’avez créée. Dans un compte professionnel, un administrateur peut avoir bloqué la création de projets.",
+          "Pour plusieurs personnes d’une entreprise, créez un projet ordinaire : dans Audience, choisissez Internal, activez la Google Tasks API (tasks.googleapis.com) et le serveur tasksmcp.googleapis.com, puis dans Data Access, ajoutez l’autorisation tasks."
+        ]
+      },
+      "pt": {
+        "note": "Estas são as listas de tarefas da própria pessoa. Se ela não disser qual lista, use a principal. Antes de excluir uma tarefa, diga qual é e pergunte.",
+        "steps": [
+          "Abra a configuração rápida do Google e entre na sua conta. Em Select Project, deixe “Create a new project” ou escolha um projeto que você já criou do mesmo jeito.",
+          "Confira se o tipo do app é Web application e se “Use this client for an AI-powered agent” está marcado.",
+          "Em Authorized redirect URIs, clique em “Add URI” e cole o endereço de retorno deste hub, que aparece ao lado dos campos.",
+          "Aceite a política de dados do usuário do Google e clique em “Continue”. O projeto leva até um minuto para ser criado.",
+          "Copie o Client ID e o Client Secret e cole nos campos ao lado. Guarde os dois: a mesma chave serve para os outros cartões do Google.",
+          "Essa chave só funciona com a conta do Google em que você a criou. Numa conta de trabalho, um administrador pode ter bloqueado a criação de projetos.",
+          "Para várias pessoas de uma empresa, crie um projeto comum: em Audience, escolha Internal, ative a Google Tasks API (tasks.googleapis.com) e o servidor tasksmcp.googleapis.com, e em Data Access adicione tasks."
+        ]
+      },
+      "uk": {
+        "note": "Це особисті списки справ людини. Якщо список не названо, бери основний. Перед видаленням завдання назви його й спитай.",
+        "steps": [
+          "Відкрийте швидке налаштування Google та увійдіть у свій акаунт. У полі Select Project залиште «Create a new project» або виберіть проєкт, який ви вже створили так само.",
+          "Перевірте, що тип застосунку Web application і що позначено «Use this client for an AI-powered agent».",
+          "У розділі Authorized redirect URIs натисніть «Add URI» і вставте адресу повернення цього хаба, вона показана біля полів.",
+          "Погодьтеся з правилами Google щодо даних користувачів і натисніть «Continue». Створення проєкту триває до хвилини.",
+          "Скопіюйте Client ID та Client Secret і вставте їх у поля поруч. Збережіть їх у себе: цей самий ключ підійде для інших карток Google.",
+          "Такий ключ працює лише з тим акаунтом Google, у якому ви його створили. У робочому акаунті створення проєктів міг закрити адміністратор.",
+          "Для кількох людей з компанії створіть звичайний проєкт: у розділі Audience виберіть Internal, увімкніть Google Tasks API (tasks.googleapis.com) і сервер tasksmcp.googleapis.com, а в розділі Data Access додайте tasks."
+        ]
+      },
+      "tr": {
+        "note": "Bunlar kişinin kendi yapılacaklar listeleridir. Liste adı söylenmediyse ana listeyi kullan. Bir görevi silmeden önce adını söyle ve sor.",
+        "steps": [
+          "Google'ın hızlı kurulumunu açın ve hesabınıza giriş yapın. Select Project altında “Create a new project” seçeneğini olduğu gibi bırakın ya da daha önce aynı şekilde oluşturduğunuz bir projeyi seçin.",
+          "Uygulama türünün Web application olduğunu ve “Use this client for an AI-powered agent” kutusunun işaretli olduğunu kontrol edin.",
+          "Authorized redirect URIs bölümünde “Add URI” düğmesine tıklayın ve bu hub'ın dönüş adresini yapıştırın. Adres, alanların yanında gösterilir.",
+          "Google'ın kullanıcı verileri politikasını kabul edin ve “Continue” düğmesine tıklayın. Projenin oluşturulması en fazla bir dakika sürer.",
+          "Client ID ve Client Secret değerlerini kopyalayıp yandaki alanlara yapıştırın. Bunları saklayın: aynı anahtar diğer Google kartları için de geçerlidir.",
+          "Bu anahtar yalnızca onu oluşturduğunuz Google hesabıyla çalışır. Bir iş hesabında yönetici proje oluşturmayı kapatmış olabilir.",
+          "Şirketten birkaç kişi kullanacaksa normal bir proje oluşturun: Audience bölümünde Internal seçeneğini seçin, Google Tasks API'yi (tasks.googleapis.com) ve tasksmcp.googleapis.com sunucusunu etkinleştirin, Data Access bölümünde tasks kapsamını ekleyin."
+        ]
+      },
+      "bn": {
+        "note": "এগুলো মানুষটির নিজের কাজের তালিকা। কোনো তালিকার নাম বলা না হলে প্রধান তালিকাটা নাও। কোনো কাজ মোছার আগে তার নাম বলো আর জিজ্ঞেস করো।",
+        "steps": [
+          "Google-এর দ্রুত সেটআপের পাতা খুলুন এবং নিজের অ্যাকাউন্টে সাইন ইন করুন। Select Project অংশে “Create a new project” রেখে দিন, অথবা আগে একইভাবে তৈরি করা কোনো প্রজেক্ট বেছে নিন।",
+          "দেখে নিন, অ্যাপের ধরন Web application কি না আর “Use this client for an AI-powered agent”-এ টিক দেওয়া আছে কি না।",
+          "Authorized redirect URIs অংশে “Add URI”-তে ক্লিক করুন এবং এই হাবের ফেরার ঠিকানা পেস্ট করুন, যেটা ফিল্ডগুলোর পাশে দেখানো আছে।",
+          "ব্যবহারকারীর ডেটা নিয়ে Google-এর নীতিতে সম্মতি দিন এবং “Continue”-তে ক্লিক করুন। প্রজেক্ট তৈরি হতে এক মিনিট পর্যন্ত লাগতে পারে।",
+          "Client ID ও Client Secret কপি করে পাশের ফিল্ডগুলোতে পেস্ট করুন। এগুলো রেখে দিন: একই কী দিয়ে অন্য Google কার্ডগুলোও চলবে।",
+          "এই কী-টি শুধু সেই Google অ্যাকাউন্টেই কাজ করে, যেটায় আপনি এটা তৈরি করেছেন। কাজের অ্যাকাউন্টে অ্যাডমিন হয়তো প্রজেক্ট তৈরি করা বন্ধ রেখেছেন।",
+          "কোম্পানির কয়েকজনের জন্য হলে সাধারণ প্রজেক্ট তৈরি করুন: Audience অংশে Internal বেছে নিন, Google Tasks API (tasks.googleapis.com) ও tasksmcp.googleapis.com সার্ভার চালু করুন, আর Data Access অংশে tasks যোগ করুন।"
+        ]
+      },
+      "hi": {
+        "note": "ये व्यक्ति की अपनी काम की सूचियाँ हैं। अगर किसी सूची का नाम न बताया गया हो, तो मुख्य सूची लो। कोई काम डिलीट करने से पहले उसका नाम बताओ और पूछो।",
+        "steps": [
+          "Google के क्विक सेटअप का पेज खोलें और अपने अकाउंट में साइन इन करें। Select Project में “Create a new project” रहने दें, या कोई ऐसा प्रोजेक्ट चुनें जो आपने पहले इसी तरह बनाया था।",
+          "देख लें कि ऐप का टाइप Web application है और “Use this client for an AI-powered agent” पर टिक लगा है।",
+          "Authorized redirect URIs में “Add URI” पर क्लिक करें और इस हब का वापसी पता पेस्ट करें, जो फ़ील्ड के पास दिखाया गया है।",
+          "यूज़र डेटा के बारे में Google की पॉलिसी पर सहमति दें और “Continue” पर क्लिक करें। प्रोजेक्ट बनने में एक मिनट तक लग सकता है।",
+          "Client ID और Client Secret कॉपी करें और पास वाले फ़ील्ड में पेस्ट करें। इन्हें सँभालकर रखें: यही कुंजी दूसरे Google कार्ड में भी चलेगी।",
+          "यह कुंजी सिर्फ़ उसी Google अकाउंट के साथ काम करती है जिसमें आपने इसे बनाया है। काम के अकाउंट में हो सकता है कि एडमिन ने प्रोजेक्ट बनाना बंद कर रखा हो।",
+          "कंपनी के कई लोगों के लिए सामान्य प्रोजेक्ट बनाएँ: Audience में Internal चुनें, Google Tasks API (tasks.googleapis.com) और tasksmcp.googleapis.com सर्वर चालू करें, और Data Access में tasks जोड़ें।"
+        ]
+      },
+      "id": {
+        "note": "Ini daftar tugas pribadi orang itu. Jika tidak ada daftar yang disebut, pakai daftar utama. Sebelum menghapus tugas, sebutkan namanya dan tanyakan dulu.",
+        "steps": [
+          "Buka penyiapan cepat Google dan masuk ke akun Anda. Di Select Project, biarkan “Create a new project” atau pilih proyek yang pernah Anda buat dengan cara yang sama.",
+          "Pastikan jenis aplikasinya Web application dan “Use this client for an AI-powered agent” sudah dicentang.",
+          "Di Authorized redirect URIs, klik “Add URI” dan tempelkan alamat kembali hub ini, yang ditampilkan di samping kolom isian.",
+          "Setujui kebijakan data pengguna Google dan klik “Continue”. Pembuatan proyek memakan waktu hingga satu menit.",
+          "Salin Client ID dan Client Secret, lalu tempelkan ke kolom di sampingnya. Simpan keduanya: kunci yang sama bisa dipakai untuk kartu Google lainnya.",
+          "Kunci seperti ini hanya berfungsi dengan akun Google tempat Anda membuatnya. Di akun kantor, admin mungkin tidak mengizinkan pembuatan proyek.",
+          "Untuk beberapa orang di satu perusahaan, buat proyek biasa: di Audience pilih Internal, aktifkan Google Tasks API (tasks.googleapis.com) dan server tasksmcp.googleapis.com, lalu di Data Access tambahkan tasks."
+        ]
+      },
+      "tl": {
+        "note": "Sariling mga to-do list ito ng tao. Kung walang binanggit na listahan, gamitin ang pangunahing listahan. Bago magbura ng gawain, banggitin ang pangalan nito at magtanong muna.",
+        "steps": [
+          "Buksan ang quick setup ng Google at mag-sign in sa iyong account. Sa Select Project, panatilihin ang “Create a new project” o pumili ng project na ginawa mo na dati sa ganitong paraan.",
+          "Tiyaking Web application ang uri ng application at may tsek ang “Use this client for an AI-powered agent”.",
+          "Sa Authorized redirect URIs, i-click ang “Add URI” at i-paste ang return address ng hub na ito, na nakikita sa tabi ng mga field.",
+          "Sumang-ayon sa user data policy ng Google at i-click ang “Continue”. Aabutin ng hanggang isang minuto ang paggawa ng project.",
+          "Kopyahin ang Client ID at Client Secret at i-paste sa mga field sa tabi. Itago ang mga ito: magagamit din ang parehong key sa iba pang Google card.",
+          "Gumagana lang ang ganitong key sa Google account kung saan mo ito ginawa. Sa work account, posibleng hindi pinapayagan ng admin ang paggawa ng mga project.",
+          "Para sa ilang tao sa isang kumpanya, gumawa ng ordinaryong project: sa Audience, piliin ang Internal, i-enable ang Google Tasks API (tasks.googleapis.com) at ang server na tasksmcp.googleapis.com, at sa Data Access, idagdag ang tasks."
+        ]
+      },
+      "ur": {
+        "note": "یہ اس شخص کی اپنی کاموں کی فہرستیں ہیں۔ اگر کسی فہرست کا نام نہ بتایا گیا ہو تو مرکزی فہرست لو۔ کوئی کام ڈیلیٹ کرنے سے پہلے اس کا نام بتاؤ اور پوچھو۔",
+        "steps": [
+          "Google کے فوری سیٹ اپ کا صفحہ کھولیں اور اپنے اکاؤنٹ میں سائن ان کریں۔ Select Project میں “Create a new project” رہنے دیں، یا کوئی ایسا پروجیکٹ چنیں جو آپ نے پہلے اسی طرح بنایا تھا۔",
+          "دیکھ لیں کہ ایپ کی قسم Web application ہے اور “Use this client for an AI-powered agent” پر ٹک لگا ہوا ہے۔",
+          "Authorized redirect URIs میں “Add URI” پر کلک کریں اور اس ہب کا واپسی کا پتہ پیسٹ کریں، جو خانوں کے ساتھ دکھایا گیا ہے۔",
+          "صارف کے ڈیٹا کے بارے میں Google کی پالیسی سے اتفاق کریں اور “Continue” پر کلک کریں۔ پروجیکٹ بننے میں ایک منٹ تک لگ سکتا ہے۔",
+          "Client ID اور Client Secret کاپی کریں اور ساتھ والے خانوں میں پیسٹ کریں۔ انہیں سنبھال کر رکھیں: یہی کلید Google کے دوسرے کارڈز میں بھی چلے گی۔",
+          "یہ کلید صرف اسی Google اکاؤنٹ کے ساتھ کام کرتی ہے جس میں آپ نے اسے بنایا ہے۔ کام کے اکاؤنٹ میں ہو سکتا ہے کہ ایڈمن نے پروجیکٹ بنانا بند کر رکھا ہو۔",
+          "کمپنی کے کئی لوگوں کے لیے عام پروجیکٹ بنائیں: Audience میں Internal چنیں، Google Tasks API (tasks.googleapis.com) اور tasksmcp.googleapis.com سرور فعال کریں، اور Data Access میں tasks شامل کریں۔"
+        ]
+      },
+      "vi": {
+        "note": "Đây là danh sách việc cần làm riêng của người dùng. Nếu không có danh sách nào được nêu tên, hãy dùng danh sách chính. Trước khi xóa một việc, hãy nêu tên việc đó và hỏi người dùng.",
+        "steps": [
+          "Mở trang thiết lập nhanh của Google và đăng nhập vào tài khoản của bạn. Trong Select Project, giữ nguyên “Create a new project” hoặc chọn một dự án bạn đã tạo theo cách này trước đây.",
+          "Kiểm tra để chắc chắn loại ứng dụng là Web application và “Use this client for an AI-powered agent” đã được đánh dấu.",
+          "Trong Authorized redirect URIs, bấm “Add URI” và dán địa chỉ quay về của hub này, được hiện bên cạnh các ô nhập.",
+          "Đồng ý với chính sách dữ liệu người dùng của Google và bấm “Continue”. Việc tạo dự án mất tối đa một phút.",
+          "Sao chép Client ID và Client Secret rồi dán vào các ô bên cạnh. Hãy giữ lại chúng: cùng một khóa này dùng được cho các thẻ Google khác.",
+          "Khóa như vậy chỉ dùng được với tài khoản Google mà bạn đã dùng để tạo khóa. Với tài khoản công việc, quản trị viên có thể đã chặn việc tạo dự án.",
+          "Nếu nhiều người trong công ty cùng dùng, hãy tạo một dự án thông thường: trong Audience chọn Internal, bật Google Tasks API (tasks.googleapis.com) và máy chủ tasksmcp.googleapis.com, và trong Data Access thêm tasks."
+        ]
+      }
+    },
+    "icon": {
+      "path": "M11.383.617C5.097.617 0 5.714 0 12c0 6.286 5.097 11.383 11.383 11.383 6.286 0 11.38-5.097 11.38-11.383a11.34 11.34 0 0 0-.878-4.389l-3.203 3.203c.062.387.1.782.1 1.186a7.398 7.398 0 1 1-7.4-7.398c1.499 0 2.889.448 4.054 1.214l2.857-2.857a11.325 11.325 0 0 0-6.91-2.342zm9.674.756c-.292 0-.583.112-.805.334-2.97 2.965-5.934 5.934-8.9 8.902L9.596 8.854a1.139 1.139 0 0 0-1.61 0l-1.775 1.773a1.139 1.139 0 0 0 0 1.61l4.166 4.163a1.421 1.421 0 0 0 2.012 0L23.666 5.121a1.136 1.136 0 0 0 0-1.61l-1.805-1.804a1.136 1.136 0 0 0-.804-.334z",
+      "dark": "#2684FC",
+      "light": "#2684FC",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

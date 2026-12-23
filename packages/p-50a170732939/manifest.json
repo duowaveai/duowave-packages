@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "set",
   "id": "p-50a170732939",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "api": "^1",
   "title": "Управление продуктом",
   "description": "Описания функций, дорожные карты и выводы из исследований пользователей. Помогает держать команду в курсе и следить за конкурентами. Скиллы Anthropic для агентов дома.",
@@ -118,7 +118,7 @@
         "placeholder": "~~meeting transcription"
       },
       {
-        "category": "other",
+        "category": "code",
         "placeholder": "~~product analytics"
       },
       {
@@ -126,30 +126,14 @@
         "placeholder": "~~project tracker"
       },
       {
-        "category": "other",
+        "category": "chat",
         "placeholder": "~~user feedback"
       }
     ],
     "servers": [
       {
-        "name": "amplitude",
-        "url": "https://mcp.amplitude.com/mcp"
-      },
-      {
-        "name": "amplitude-eu",
-        "url": "https://mcp.eu.amplitude.com/mcp"
-      },
-      {
         "name": "figma",
         "url": "https://mcp.figma.com/mcp"
-      },
-      {
-        "name": "fireflies",
-        "url": "https://api.fireflies.ai/mcp"
-      },
-      {
-        "name": "intercom",
-        "url": "https://mcp.intercom.com/mcp"
       },
       {
         "name": "pendo",
@@ -180,7 +164,8 @@
       },
       {
         "cards": [
-          "p-425becf4b6aa"
+          "p-425becf4b6aa",
+          "p-6199fb51b88c"
         ],
         "category": "chat"
       },
@@ -205,7 +190,9 @@
         "category": "notes"
       },
       {
-        "cards": [],
+        "cards": [
+          "p-8eac6df715f9"
+        ],
         "category": "meetings"
       },
       {
@@ -217,6 +204,13 @@
           "p-2ee41c2836f6"
         ],
         "category": "tasks"
+      },
+      {
+        "cards": [
+          "p-b4b3b997e582",
+          "p-8194736e3fcc"
+        ],
+        "category": "code"
       }
     ]
   },

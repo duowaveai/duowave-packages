@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-545d9d680e0b",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Runway",
+  "description": "Видео, картинки, музыка и озвучка в Runway: оживить фото, убрать фон, улучшить качество. Вход вашим аккаунтом Runway. На странице цен сервер назван для планов Pro и Max. Каждая работа тратит кредиты. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Runway",
+      "description": "Video, pictures, music and speech in Runway: bring a photo to life, remove a background, improve quality. You sign in with your Runway account. The pricing page names the server for the Pro and Max plans. Each job uses credits. At first the agent can only read."
+    },
+    "de": {
+      "title": "Runway",
+      "description": "Videos, Bilder, Musik und Sprachausgabe in Runway: ein Foto zum Leben erwecken, einen Hintergrund entfernen, die Qualität verbessern. Sie melden sich mit Ihrem Runway-Konto an. Auf der Preisseite ist der Server für die Tarife Pro und Max aufgeführt. Jeder Auftrag verbraucht Credits. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Runway",
+      "description": "Vídeos, imágenes, música y voz en Runway: dar vida a una foto, quitar un fondo, mejorar la calidad. Inicias sesión con tu cuenta de Runway. En la página de precios, el servidor aparece para los planes Pro y Max. Cada trabajo consume créditos. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Runway",
+      "description": "Vidéos, images, musique et synthèse vocale dans Runway : donner vie à une photo, retirer un arrière-plan, améliorer la qualité. Vous vous connectez avec votre compte Runway. Sur la page des tarifs, le serveur est indiqué pour les forfaits Pro et Max. Chaque tâche consomme des crédits. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Runway",
+      "description": "Vídeo, imagens, música e narração no Runway: dar vida a uma foto, remover um fundo, melhorar a qualidade. Você entra com sua conta do Runway. Na página de preços, o servidor aparece nos planos Pro e Max. Cada tarefa consome créditos. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Runway",
+      "description": "Відео, зображення, музика й озвучення в Runway: оживити фото, прибрати фон, поліпшити якість. Ви входите через свій акаунт Runway. На сторінці цін сервер указано для тарифів Pro і Max. Кожне завдання витрачає кредити. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Runway",
+      "description": "Runway'de video, resim, müzik ve seslendirme: bir fotoğrafı canlandırma, arka planı kaldırma, kaliteyi artırma. Runway hesabınızla giriş yaparsınız. Fiyat sayfasında sunucu Pro ve Max planları için belirtilmiştir. Her iş kredi harcar. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Runway",
+      "description": "Runway-তে ভিডিও, ছবি, মিউজিক ও ভয়েসওভার: ছবিকে জীবন্ত করে তোলা, ব্যাকগ্রাউন্ড সরানো, মান বাড়ানো। আপনি নিজের Runway অ্যাকাউন্ট দিয়ে সাইন ইন করেন। Runway-র দামের পাতা অনুযায়ী সার্ভারটি Pro ও Max প্ল্যানের জন্য। প্রতিটি কাজে ক্রেডিট খরচ হয়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Runway",
+      "description": "Runway में वीडियो, तस्वीरें, संगीत और वॉइसओवर: फ़ोटो में जान डालना, बैकग्राउंड हटाना, क्वालिटी सुधारना। आप अपने Runway अकाउंट से साइन इन करते हैं। Runway के क़ीमत वाले पेज के मुताबिक़ सर्वर Pro और Max प्लान के लिए है। हर काम में क्रेडिट ख़र्च होते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Runway",
+      "description": "Video, gambar, musik, dan sulih suara di Runway: menghidupkan foto, menghapus latar belakang, meningkatkan kualitas. Anda masuk dengan akun Runway Anda. Di halaman harga, server ini tercantum untuk paket Pro dan Max. Setiap pekerjaan memakai kredit. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Runway",
+      "description": "Mga video, larawan, musika at voiceover sa Runway: bigyang-buhay ang isang larawan, alisin ang background, pagandahin ang kalidad. Magsa-sign in ka gamit ang iyong Runway account. Sa pricing page, nakalista ang server para sa mga plan na Pro at Max. Gumagamit ng credits ang bawat job. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Runway",
+      "description": "Runway میں ویڈیو، تصویریں، موسیقی اور وائس اوور: تصویر میں جان ڈالنا، بیک گراؤنڈ ہٹانا، کوالٹی بہتر کرنا۔ آپ اپنے Runway اکاؤنٹ سے سائن ان کرتے ہیں۔ Runway کے قیمتوں والے صفحے کے مطابق سرور Pro اور Max پلانز کے لیے ہے۔ ہر کام میں کریڈٹس خرچ ہوتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Runway",
+      "description": "Video, hình ảnh, nhạc và lồng tiếng trong Runway: làm ảnh chuyển động, xóa nền, nâng chất lượng. Bạn đăng nhập bằng tài khoản Runway của mình. Trên trang bảng giá, máy chủ này được ghi cho gói Pro và Max. Mỗi tác vụ đều tốn credit. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "runway",
+    "category": "design",
+    "transport": "http",
+    "url": "https://mcp.runwayml.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "whoami",
+        "get_task",
+        "list_recent",
+        "list_workflows",
+        "get_workflow",
+        "list_workspaces",
+        "show_plans_and_credits"
+      ]
+    },
+    "paid": [
+      "generate_*",
+      "edit_video",
+      "expand_video",
+      "localize_ad",
+      "remove_*",
+      "upscale_*",
+      "convert_video_to_hdr",
+      "run_workflow"
+    ],
+    "outside": true,
+    "note": "Каждая работа и каждый повтор тратят кредиты: перед запуском скажи человеку, что сделаешь и на какой модели, остаток покажет show_plans_and_credits. Работа идёт в фоне: если исход неясен, проверь get_task, а не запускай снова. run_workflow запускает целую цепочку, её цена заранее не видна. Лицо и голос бери только с согласия.",
+    "locales": {
+      "en": {
+        "note": "Each job and each retry uses credits: before a run, tell the person what you will make and on which model, and show_plans_and_credits shows what is left. The job runs in the background: if the outcome is unclear, check get_task, do not run it again. run_workflow starts a whole chain, and its price is not seen beforehand. Use a face and a voice only with consent."
+      },
+      "de": {
+        "note": "Jeder Auftrag und jede Wiederholung verbraucht Credits: Sag der Person vor dem Start, was du erstellst und mit welchem Modell. Was noch übrig ist, zeigt show_plans_and_credits. Der Auftrag läuft im Hintergrund: Wenn das Ergebnis unklar ist, prüfe get_task und starte ihn nicht noch einmal. run_workflow startet eine ganze Kette, und ihr Preis ist vorher nicht zu sehen. Nutze ein Gesicht und eine Stimme nur mit Einwilligung."
+      },
+      "es": {
+        "note": "Cada trabajo y cada reintento consumen créditos: antes de una ejecución, dile a la persona qué vas a crear y con qué modelo. Lo que queda lo muestra show_plans_and_credits. El trabajo se hace en segundo plano: si el resultado no está claro, consulta get_task y no lo vuelvas a lanzar. run_workflow lanza una cadena entera, y su precio no se ve de antemano. Usa una cara y una voz solo con consentimiento."
+      },
+      "fr": {
+        "note": "Chaque tâche et chaque nouvel essai consomment des crédits : avant une exécution, indique à la personne ce que tu vas créer et avec quel modèle. Ce qui reste s’affiche avec show_plans_and_credits. La tâche se fait en arrière-plan : si le résultat n’est pas clair, vérifie get_task et ne la relance pas. run_workflow lance toute une chaîne, et son prix n’est pas visible à l’avance. N’utilise un visage et une voix qu’avec le consentement de la personne concernée."
+      },
+      "pt": {
+        "note": "Cada tarefa e cada nova tentativa consomem créditos: antes de uma execução, diga à pessoa o que você vai criar e com qual modelo, e show_plans_and_credits mostra quanto resta. A tarefa roda em segundo plano: se o resultado não estiver claro, confira get_task, não execute de novo. run_workflow inicia uma cadeia inteira, e o preço dela não aparece antes. Só use um rosto e uma voz com consentimento."
+      },
+      "uk": {
+        "note": "Кожне завдання й кожен повтор витрачають кредити: перед запуском скажи людині, що створиш і на якій моделі, а залишок покаже show_plans_and_credits. Завдання виконується у фоні: якщо результат незрозумілий, перевір get_task, а не запускай знову. run_workflow запускає цілий ланцюжок, і його ціни заздалегідь не видно. Обличчя й голос бери лише за згодою."
+      },
+      "tr": {
+        "note": "Her iş ve her yeniden deneme kredi harcar: bir çalıştırmadan önce kişiye ne oluşturacağını ve hangi modeli kullanacağını söyle, kalan krediyi show_plans_and_credits gösterir. İş arka planda çalışır: sonuç belirsizse yeniden çalıştırma, get_task ile kontrol et. run_workflow bütün bir zinciri başlatır, fiyatı da önceden görünmez. Bir yüzü ve sesi yalnızca izinle kullan."
+      },
+      "bn": {
+        "note": "প্রতিটি কাজে আর প্রতিবার আবার চেষ্টায় ক্রেডিট খরচ হয়: চালানোর আগে মানুষটিকে বলো, কী তৈরি করতে যাচ্ছ আর কোন মডেলে, কত ক্রেডিট বাকি আছে show_plans_and_credits দেখায়। কাজ ব্যাকগ্রাউন্ডে চলে: ফল কী হলো বোঝা না গেলে get_task দিয়ে দেখে নাও, আবার চালিয়ো না। run_workflow পুরো একটা চেইন চালু করে, আর তার দাম আগে থেকে দেখা যায় না। কারও মুখ আর কণ্ঠ ব্যবহার করো শুধু তার সম্মতি নিয়ে।"
+      },
+      "hi": {
+        "note": "हर काम और हर दोबारा कोशिश में क्रेडिट ख़र्च होते हैं: चलाने से पहले व्यक्ति को बताओ कि क्या बनाओगे और किस मॉडल पर, कितने क्रेडिट बचे हैं यह show_plans_and_credits बताता है। काम बैकग्राउंड में चलता है: अगर नतीजा साफ़ न हो, तो get_task से देखो, दोबारा मत चलाओ। run_workflow कामों की पूरी कड़ी चला देता है, और उसकी क़ीमत पहले से नहीं दिखती। किसी का चेहरा और आवाज़ सिर्फ़ उसकी सहमति से इस्तेमाल करो।"
+      },
+      "id": {
+        "note": "Setiap pekerjaan dan setiap pengulangan memakai kredit: sebelum menjalankannya, beri tahu orang itu apa yang akan kamu buat dan dengan model apa, dan show_plans_and_credits menunjukkan sisanya. Pekerjaan berjalan di latar belakang: jika hasilnya tidak jelas, cek get_task, jangan jalankan lagi. run_workflow memulai satu rangkaian penuh, dan harganya tidak terlihat sebelumnya. Pakai wajah dan suara hanya dengan persetujuan pemiliknya."
+      },
+      "tl": {
+        "note": "Gumagamit ng credits ang bawat job at bawat pag-ulit: bago magpatakbo, sabihin sa tao kung ano ang gagawin mo at sa aling model, at ipinapakita ng show_plans_and_credits kung ilan pa ang natitira. Tumatakbo sa background ang job: kung hindi malinaw ang kinalabasan, tingnan ang get_task, huwag itong patakbuhin ulit. Sinisimulan ng run_workflow ang isang buong serye, at hindi nakikita nang maaga ang presyo nito. Gumamit lang ng mukha at boses kung may pahintulot."
+      },
+      "ur": {
+        "note": "ہر کام اور ہر دوبارہ کوشش میں کریڈٹس خرچ ہوتے ہیں: چلانے سے پہلے اس شخص کو بتاؤ کہ کیا بناؤ گے اور کس ماڈل پر، کتنے کریڈٹس بچے ہیں یہ show_plans_and_credits بتاتا ہے۔ کام بیک گراؤنڈ میں چلتا ہے: اگر نتیجہ واضح نہ ہو تو get_task سے دیکھو، دوبارہ نہ چلاؤ۔ run_workflow کاموں کا پورا سلسلہ چلا دیتا ہے، اور اس کی قیمت پہلے سے نظر نہیں آتی۔ کسی کا چہرہ اور آواز صرف اس کی رضامندی سے استعمال کرو۔"
+      },
+      "vi": {
+        "note": "Mỗi tác vụ và mỗi lần thử lại đều tốn credit: trước khi chạy, hãy cho người dùng biết bạn sẽ tạo gì và bằng mô hình nào, còn show_plans_and_credits cho biết số credit còn lại. Tác vụ chạy ở chế độ nền: nếu chưa rõ kết quả, hãy kiểm tra get_task, đừng chạy lại. run_workflow khởi động cả một chuỗi, và không thấy trước được giá. Chỉ dùng khuôn mặt và giọng nói khi có sự đồng ý."
+      }
+    },
+    "icon": {
+      "path": "M17.86 22.992c-2.669.245-4.887-2.876-6.597-4.454C10.398 24.759 1 24.177 1 17.86V6.15c0-.921.244-1.861.733-2.65C2.635 1.977 4.383.98 6.15 1h11.71c6.316 0 6.918 9.398.677 10.243l2.97 2.951c3.252 3.064.808 8.929-3.646 8.797zm-1.428-3.721c1.842 1.898 4.774-1.034 2.876-2.876l-5.132-5.132H11.3v2.876l4.436 4.436.696.696zM4.12 17.842c-.037 2.632 4.117 2.632 4.06 0V6.132c.038-1.316-1.353-2.35-2.612-1.955-.057.019-.113.037-.15.056-.79.301-1.335 1.09-1.317 1.936v11.673h.02zm13.74-9.68c2.632.037 2.632-4.098 0-4.06h-6.973c.526 1.109.395 2.857.413 4.06h6.56z",
+      "fillRule": "evenodd",
+      "source": "@lobehub/icons-static-svg@1.102.0"
+    }
+  }
+}

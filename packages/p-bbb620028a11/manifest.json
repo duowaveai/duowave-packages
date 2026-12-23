@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-bbb620028a11",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Дом и быт",
+  "description": "Меню на неделю со списком покупок, план поездки, домашние расходы и уборка по дням. Агент спрашивает только то, чего ещё не знает. Скиллы DuoWave для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Home and Daily Life",
+      "description": "A week’s menu with a shopping list, a trip plan, home expenses and cleaning by days. The agent asks only what it does not know yet."
+    },
+    "de": {
+      "title": "Haushalt und Alltag",
+      "description": "Speiseplan für die Woche mit Einkaufsliste, Reiseplan, Haushaltsausgaben und Putzplan nach Tagen. Der Agent fragt nur nach dem, was er noch nicht weiß."
+    },
+    "es": {
+      "title": "Casa y vida diaria",
+      "description": "Un menú semanal con lista de la compra, un plan de viaje, los gastos de la casa y la limpieza por días. El agente solo pregunta lo que aún no sabe."
+    },
+    "fr": {
+      "title": "Maison et quotidien",
+      "description": "Un menu pour la semaine avec une liste de courses, un plan de voyage, les dépenses de la maison et le ménage jour par jour. L’agent demande seulement ce qu’il ne sait pas encore."
+    },
+    "pt": {
+      "title": "Casa e dia a dia",
+      "description": "Cardápio da semana com lista de compras, plano de viagem, despesas da casa e limpeza dividida por dia. O agente só pergunta o que ainda não sabe."
+    },
+    "uk": {
+      "title": "Дім і побут",
+      "description": "Меню на тиждень зі списком покупок, план подорожі, домашні витрати й прибирання по днях. Агент питає лише те, чого ще не знає."
+    },
+    "tr": {
+      "title": "Ev ve günlük yaşam",
+      "description": "Alışveriş listesiyle haftalık menü, gezi planı, ev harcamaları ve günlere göre temizlik planı. Ajan yalnızca henüz bilmediği şeyleri sorar."
+    },
+    "bn": {
+      "title": "ঘর ও প্রতিদিনের জীবন",
+      "description": "কেনাকাটার তালিকাসহ এক সপ্তাহের মেনু, ভ্রমণের পরিকল্পনা, সংসারের খরচ আর দিন ভাগ করে ঘর পরিষ্কার করা। এজেন্ট শুধু সেটুকুই জিজ্ঞেস করে, যা এখনও জানে না।"
+    },
+    "hi": {
+      "title": "घर और रोज़मर्रा की ज़िंदगी",
+      "description": "ख़रीदारी की सूची के साथ हफ़्ते का मेन्यू, यात्रा की योजना, घर का ख़र्च और दिनों के हिसाब से सफ़ाई। एजेंट सिर्फ़ वही पूछता है जो उसे अभी पता नहीं है।"
+    },
+    "id": {
+      "title": "Rumah dan kehidupan sehari-hari",
+      "description": "Menu seminggu beserta daftar belanja, rencana perjalanan, pengeluaran rumah tangga, dan jadwal bersih-bersih per hari. Agen hanya menanyakan hal yang belum ia ketahui."
+    },
+    "tl": {
+      "title": "Bahay at araw-araw na buhay",
+      "description": "Menu para sa isang linggo na may listahan ng bibilhin, plano ng biyahe, mga gastos sa bahay at paglilinis ayon sa araw. Itinatanong lang ng agent ang hindi pa nito alam."
+    },
+    "ur": {
+      "title": "گھر اور روزمرہ زندگی",
+      "description": "خریداری کی فہرست کے ساتھ ہفتے کا مینو، سفر کا منصوبہ، گھر کا خرچ اور دنوں کے حساب سے صفائی۔ ایجنٹ صرف وہی پوچھتا ہے جو اسے ابھی معلوم نہیں۔"
+    },
+    "vi": {
+      "title": "Nhà cửa và đời sống hằng ngày",
+      "description": "Thực đơn cả tuần kèm danh sách đi chợ, kế hoạch chuyến đi, chi tiêu trong nhà và lịch dọn dẹp theo ngày. Agent chỉ hỏi những gì nó chưa biết."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "DuoWave"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "connectors": [
+      {
+        "category": "calendar",
+        "placeholder": "~~calendar"
+      },
+      {
+        "category": "files",
+        "placeholder": "~~files"
+      },
+      {
+        "category": "notes",
+        "placeholder": "~~notes"
+      },
+      {
+        "category": "home",
+        "placeholder": "~~smart home"
+      },
+      {
+        "category": "tasks",
+        "placeholder": "~~tasks"
+      },
+      {
+        "category": "search",
+        "placeholder": "~~web search"
+      }
+    ],
+    "skills": [
+      "cleaning-plan",
+      "home-expenses",
+      "trip-plan",
+      "weekly-menu"
+    ],
+    "worksWith": [
+      {
+        "category": "calendar",
+        "cards": [
+          "p-192ff2419059"
+        ]
+      },
+      {
+        "category": "tasks",
+        "cards": [
+          "p-979a0882c6ce",
+          "p-f02e099092f3",
+          "p-681d86ae0705",
+          "p-a332c02eb495",
+          "p-d8247dbe6ee3"
+        ]
+      },
+      {
+        "category": "notes",
+        "cards": [
+          "p-1619444c0c30",
+          "p-dfc42e357032",
+          "p-2076ddfdc239"
+        ]
+      },
+      {
+        "category": "files",
+        "cards": [
+          "p-ba02fe44ef59",
+          "p-95b4b151fc8e",
+          "p-41de51cc31d8"
+        ]
+      },
+      {
+        "category": "home",
+        "cards": [
+          "p-a8e03741b274",
+          "p-8f108ecb55c9"
+        ]
+      },
+      {
+        "category": "search",
+        "cards": [
+          "p-fba75d0e1ece",
+          "p-df37156bb179",
+          "p-133043845712",
+          "p-94524e9dd018"
+        ]
+      },
+      {
+        "category": "other",
+        "cards": [
+          "p-38158bee40ca",
+          "p-b13de7081da7",
+          "p-566dbe9f30d4",
+          "p-aec7fc525e3c",
+          "p-315cac88f8de",
+          "p-3875da4b1b56",
+          "p-8a6a0b541be7"
+        ]
+      }
+    ]
+  }
+}
