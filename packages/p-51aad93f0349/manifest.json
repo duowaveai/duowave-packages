@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "set",
   "id": "p-51aad93f0349",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "api": "^1",
   "minGateway": "0.38.0",
   "title": "Голос бренда",
@@ -131,7 +131,8 @@
       {
         "category": "meetings",
         "cards": [
-          "p-03a35f53bb9f"
+          "p-03a35f53bb9f",
+          "p-e37dccbeadd3"
         ]
       },
       {
@@ -139,12 +140,6 @@
         "cards": [
           "p-580325a25f57"
         ]
-      }
-    ],
-    "servers": [
-      {
-        "name": "gong",
-        "url": "https://mcp.gong.io/mcp"
       }
     ]
   },

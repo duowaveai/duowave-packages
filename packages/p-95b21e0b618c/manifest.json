@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "set",
   "id": "p-95b21e0b618c",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "api": "^1",
   "title": "Продажи",
   "description": "Подготовка к звонкам, письма клиентам, сделки и разбор конкурентов. Работает с инструментами, которые уже есть у команды. Скиллы Anthropic для агентов дома.",
@@ -136,20 +136,12 @@
         "url": "https://mcp.crunchbase.com/"
       },
       {
-        "name": "gong",
-        "url": "https://mcp.gong.io/mcp"
-      },
-      {
         "name": "lusha",
         "url": "https://mcp.lusha.com/mcp/claude"
       },
       {
         "name": "outreach",
         "url": "https://api.outreach.io/mcp/"
-      },
-      {
-        "name": "salesforce",
-        "url": "https://api.salesforce.com/platform/mcp/v1/platform/headless-360"
       },
       {
         "name": "similarweb",
@@ -204,63 +196,73 @@
     ],
     "worksWith": [
       {
+        "category": "sales",
         "cards": [
           "p-d6e87415c902",
           "p-511bc3f17c4f",
           "p-ef292bf8b48d",
-          "p-ac44ac3aa4f4"
-        ],
-        "category": "sales"
+          "p-ac44ac3aa4f4",
+          "p-c2936ca5e912",
+          "p-b8faf202749e",
+          "p-92308f46461a",
+          "p-3da08409042a",
+          "p-24a5e02956b0",
+          "p-f71a13968a59"
+        ]
       },
       {
+        "category": "mail",
         "cards": [
           "p-b82ed41cc757",
           "p-c81017585685"
-        ],
-        "category": "mail"
+        ]
       },
       {
+        "category": "calendar",
         "cards": [
           "p-192ff2419059",
           "p-34a0ac35873f"
-        ],
-        "category": "calendar"
+        ]
       },
       {
+        "category": "chat",
         "cards": [
           "p-425becf4b6aa"
-        ],
-        "category": "chat"
+        ]
       },
       {
+        "category": "notes",
         "cards": [
           "p-1619444c0c30"
-        ],
-        "category": "notes"
+        ]
       },
       {
+        "category": "meetings",
         "cards": [
           "p-8eac6df715f9",
-          "p-45ac335ce6c4"
-        ],
-        "category": "meetings"
+          "p-45ac335ce6c4",
+          "p-e37dccbeadd3",
+          "p-b89d1f7ad790"
+        ]
       },
       {
-        "cards": [],
-        "category": "search"
+        "category": "search",
+        "cards": []
       },
       {
+        "category": "tasks",
         "cards": [
           "p-aad291fb278a",
-          "p-2ee41c2836f6"
-        ],
-        "category": "tasks"
+          "p-2ee41c2836f6",
+          "p-2d5b61016f21",
+          "p-5fce898df8a8"
+        ]
       },
       {
+        "category": "files",
         "cards": [
           "p-41de51cc31d8"
-        ],
-        "category": "files"
+        ]
       }
     ]
   },

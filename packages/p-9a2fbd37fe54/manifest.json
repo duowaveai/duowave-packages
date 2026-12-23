@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "set",
   "id": "p-9a2fbd37fe54",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "api": "^1",
   "minGateway": "0.38.0",
   "title": "Юристы",
@@ -140,40 +140,45 @@
     ],
     "worksWith": [
       {
+        "category": "calendar",
         "cards": [
           "p-192ff2419059"
-        ],
-        "category": "calendar"
+        ]
       },
       {
+        "category": "chat",
         "cards": [
           "p-425becf4b6aa"
-        ],
-        "category": "chat"
+        ]
       },
       {
+        "category": "files",
         "cards": [
           "p-90831df93485",
           "p-eb256c9ec52c",
           "p-d707bd0e3bc5"
-        ],
-        "category": "files"
+        ]
       },
       {
-        "cards": [],
-        "category": "sales"
+        "category": "sales",
+        "cards": [
+          "p-c2936ca5e912",
+          "p-d6e87415c902"
+        ]
       },
       {
+        "category": "mail",
         "cards": [
           "p-b82ed41cc757"
-        ],
-        "category": "mail"
+        ]
       },
       {
+        "category": "tasks",
         "cards": [
-          "p-aad291fb278a"
-        ],
-        "category": "tasks"
+          "p-aad291fb278a",
+          "p-2d5b61016f21",
+          "p-5fce898df8a8"
+        ]
       }
     ]
   },

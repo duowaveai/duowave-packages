@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "set",
   "id": "p-309c0c14ae7f",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "api": "^1",
   "minGateway": "0.38.0",
   "title": "Разработка",
@@ -133,44 +133,54 @@
     ],
     "worksWith": [
       {
+        "category": "chat",
         "cards": [
           "p-425becf4b6aa"
-        ],
-        "category": "chat"
+        ]
       },
       {
+        "category": "code",
         "cards": [
           "p-b6e1ac6a8226",
           "p-71325cc22203",
-          "p-94990d3b374a"
-        ],
-        "category": "code"
+          "p-94990d3b374a",
+          "p-3e01a2c51844",
+          "p-a97197d5cc0b",
+          "p-c72643ff5346",
+          "p-e3a82a703941",
+          "p-ba9f9f3997b3",
+          "p-b5b000b1f3c6",
+          "p-47f65ae088b7"
+        ]
       },
       {
+        "category": "tasks",
         "cards": [
           "p-5fce898df8a8",
           "p-aad291fb278a",
-          "p-2d5b61016f21"
-        ],
-        "category": "tasks"
+          "p-2d5b61016f21",
+          "p-65afaca8c6b2",
+          "p-02ef1e1af8ea"
+        ]
       },
       {
+        "category": "notes",
         "cards": [
-          "p-1619444c0c30"
-        ],
-        "category": "notes"
+          "p-1619444c0c30",
+          "p-c4cb9a545e9e"
+        ]
       },
       {
+        "category": "calendar",
         "cards": [
           "p-192ff2419059"
-        ],
-        "category": "calendar"
+        ]
       },
       {
+        "category": "mail",
         "cards": [
           "p-b82ed41cc757"
-        ],
-        "category": "mail"
+        ]
       }
     ]
   },

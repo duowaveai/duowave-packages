@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-3da08409042a",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.42.0",
+  "title": "Lusha",
+  "description": "Контакты для продаж в Lusha: кто отвечает за продажи в этой фирме, его рабочая почта, похожие компании. Вход вашим аккаунтом Lusha. Почти каждый поиск тратит кредиты. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Lusha",
+      "description": "Contacts for sales in Lusha: who runs sales in this company, their work email, similar companies. You sign in with your Lusha account. Almost every search spends credits. At first the agent can only read."
+    },
+    "de": {
+      "title": "Lusha",
+      "description": "Kontakte für den Vertrieb in Lusha: wer in dieser Firma den Vertrieb leitet, die geschäftliche E-Mail-Adresse dazu, ähnliche Firmen. Sie melden sich mit Ihrem Lusha-Konto an. Fast jede Suche verbraucht Credits. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Lusha",
+      "description": "Contactos para ventas en Lusha: quién dirige las ventas en esta empresa, su correo de trabajo, empresas parecidas. Inicias sesión con tu cuenta de Lusha. Casi todas las búsquedas consumen créditos. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Lusha",
+      "description": "Contacts pour la vente dans Lusha : qui dirige les ventes dans cette entreprise, son e-mail professionnel, des entreprises similaires. Vous vous connectez avec votre compte Lusha. Presque chaque recherche consomme des crédits. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Lusha",
+      "description": "Contatos para vendas na Lusha: quem comanda as vendas nesta empresa, o e-mail de trabalho dessa pessoa, empresas parecidas. Você entra com sua conta da Lusha. Quase toda busca consome créditos. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Lusha",
+      "description": "Контакти для продажів у Lusha: хто керує продажами в цій компанії, робоча пошта цієї людини, схожі компанії. Ви входите через свій акаунт Lusha. Майже кожен пошук витрачає кредити. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Lusha",
+      "description": "Satış için Lusha'daki iletişim bilgileri: bu şirkette satışı kim yönetiyor, onun iş e-postası, benzer şirketler. Lusha hesabınızla giriş yaparsınız. Neredeyse her arama kredi harcar. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Lusha",
+      "description": "Lusha-তে সেলসের জন্য কন্টাক্ট: এই কোম্পানিতে সেলস কে দেখেন, তাঁর কাজের ইমেল, একই রকম কোম্পানি। আপনি নিজের Lusha অ্যাকাউন্ট দিয়ে সাইন ইন করেন। প্রায় প্রতিটি সার্চে ক্রেডিট খরচ হয়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Lusha",
+      "description": "Lusha में सेल्स के लिए कॉन्टैक्ट: इस कंपनी में सेल्स कौन सँभालता है, उसका काम का ईमेल, मिलती-जुलती कंपनियाँ। आप अपने Lusha अकाउंट से साइन इन करते हैं। लगभग हर सर्च में क्रेडिट ख़र्च होते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Lusha",
+      "description": "Kontak untuk penjualan di Lusha: siapa yang memimpin penjualan di perusahaan ini, email kantornya, perusahaan serupa. Anda masuk dengan akun Lusha Anda. Hampir setiap pencarian memakai kredit. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Lusha",
+      "description": "Mga contact para sa pagbebenta sa Lusha: sino ang namamahala sa sales sa kumpanyang ito, ang work email niya, mga katulad na kumpanya. Magsa-sign in ka gamit ang iyong Lusha account. Gumagamit ng credits ang halos bawat paghahanap. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Lusha",
+      "description": "Lusha میں سیلز کے لیے کانٹیکٹس: اس کمپنی میں سیلز کون سنبھالتا ہے، اس کی کام کی ای میل، ملتی جلتی کمپنیاں۔ آپ اپنے Lusha اکاؤنٹ سے سائن ان کرتے ہیں۔ تقریباً ہر سرچ میں کریڈٹس خرچ ہوتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Lusha",
+      "description": "Người liên hệ để bán hàng trong Lusha: ai phụ trách bán hàng ở công ty này, email công việc của họ, các công ty tương tự. Bạn đăng nhập bằng tài khoản Lusha của mình. Hầu như lần tìm nào cũng tốn credit. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "lusha",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://mcp.lusha.com",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "prospecting_contact_filters",
+        "prospecting_company_filters",
+        "saved_searches_list",
+        "contacts_enrich_job_list",
+        "contacts_enrich_job_status",
+        "contacts_enrich_job_results",
+        "lookalike_contact_filters",
+        "lookalike_company_filters",
+        "signals_contact_filters",
+        "signals_company_filters",
+        "recommendations_contacts_filters",
+        "recommendations_companies_filters",
+        "icp_filters_get",
+        "icp_profiles_get",
+        "table_list",
+        "table_status",
+        "table_columns_catalog",
+        "table_list_columns",
+        "get_supported_integrations",
+        "waterfall_status_get",
+        "account_usage"
+      ]
+    },
+    "paid": [
+      "contacts_search",
+      "companies_search",
+      "prospecting_contact_search",
+      "prospecting_contact_enrich",
+      "prospecting_company_search",
+      "prospecting_company_enrich",
+      "prospecting_contact_search_by_text",
+      "prospecting_company_search_by_text",
+      "saved_search_run",
+      "decision_makers_buying_group_search",
+      "lookalike_contacts",
+      "lookalike_companies",
+      "signals_contacts_search",
+      "signals_contacts_get",
+      "signals_companies_search",
+      "signals_companies_get",
+      "signal_score_contacts",
+      "signal_score_companies",
+      "website_visits_search",
+      "recommendations_contacts",
+      "recommendations_companies",
+      "predictive_score_companies",
+      "icp_fit_score_contacts",
+      "icp_fit_score_companies",
+      "table_add_entities",
+      "table_get_entities",
+      "table_run_column",
+      "export_contacts_to_crm",
+      "export_companies_to_crm",
+      "conversations_search",
+      "conversations_transcript_get",
+      "purchase_credits"
+    ],
+    "outside": true,
+    "note": "Почти каждый вызов стоит кредитов: скажи человеку, что ищешь, и дождись «да». Остаток покажет account_usage. purchase_credits покупает кредиты за деньги, не зови его. Это почта и телефоны настоящих людей: бери только то, о чём просят, и не пересказывай посторонним.",
+    "locales": {
+      "en": {
+        "note": "Almost every call costs credits: tell the person what you are looking for and wait for a yes. account_usage shows what is left. purchase_credits buys credits for money: do not call it. These are real people’s emails and phones: take only what is asked for, and do not pass them on to outsiders."
+      },
+      "de": {
+        "note": "Fast jeder Aufruf kostet Credits: Sag der Person, was du suchst, und warte auf ein Ja. account_usage zeigt, was noch übrig ist. purchase_credits kauft Credits für echtes Geld: Ruf es nicht auf. Das sind E-Mail-Adressen und Telefonnummern echter Menschen: Nimm nur, wonach gefragt wurde, und gib sie nicht an Außenstehende weiter."
+      },
+      "es": {
+        "note": "Casi todas las llamadas cuestan créditos: dile a la persona qué buscas y espera un sí. account_usage muestra lo que queda. purchase_credits compra créditos con dinero de verdad: no llames a esta herramienta. Son correos y teléfonos de personas reales: toma solo lo que se pide y no los compartas con terceros."
+      },
+      "fr": {
+        "note": "Presque chaque appel coûte des crédits : dis ce que tu cherches et attends l’accord de la personne. account_usage montre ce qu’il reste. purchase_credits achète des crédits avec du vrai argent : n’appelle pas cet outil. Ce sont les e-mails et les téléphones de vraies personnes : prends seulement ce qui est demandé et ne les transmets pas à des tiers."
+      },
+      "pt": {
+        "note": "Quase toda chamada custa créditos: diga à pessoa o que você está procurando e espere um sim. account_usage mostra quanto resta. purchase_credits compra créditos com dinheiro: não chame essa ferramenta. São e-mails e telefones de pessoas reais: pegue só o que foi pedido e não os repasse para pessoas de fora."
+      },
+      "uk": {
+        "note": "Майже кожен виклик коштує кредитів: скажи людині, що шукаєш, і дочекайся «так». Залишок покаже account_usage. purchase_credits купує кредити за гроші: не викликай його. Це пошта й телефони справжніх людей: бери лише те, про що просять, і не передавай стороннім."
+      },
+      "tr": {
+        "note": "Neredeyse her çağrı kredi harcar: kişiye ne aradığını söyle ve “evet” demesini bekle. Kalan krediyi account_usage gösterir. purchase_credits parayla kredi satın alır: onu çağırma. Bunlar gerçek insanların e-postaları ve telefonlarıdır: yalnızca isteneni al ve dışarıdan kimseyle paylaşma."
+      },
+      "bn": {
+        "note": "প্রায় প্রতিটি কলে ক্রেডিট খরচ হয়: কী খুঁজছ তা মানুষটিকে বলো, আর হ্যাঁ-র জন্য অপেক্ষা করো। কত বাকি আছে তা account_usage দেখায়। purchase_credits টাকা দিয়ে ক্রেডিট কেনে: এটা কল কোরো না। এগুলো আসল মানুষের ইমেল আর ফোন নম্বর: যেটুকু চাওয়া হয়েছে, শুধু সেটুকুই নাও, আর বাইরের কাউকে জানিয়ো না।"
+      },
+      "hi": {
+        "note": "लगभग हर कॉल में क्रेडिट ख़र्च होते हैं: व्यक्ति को बताओ कि क्या ढूँढ रहे हो, और हाँ का इंतज़ार करो। कितना बचा है, यह account_usage बताता है। purchase_credits पैसे देकर क्रेडिट ख़रीदता है: इसे कॉल मत करो। ये असली लोगों के ईमेल और फ़ोन नंबर हैं: सिर्फ़ वही लो जो माँगा गया हो, और उसे बाहरी लोगों तक मत पहुँचाओ।"
+      },
+      "id": {
+        "note": "Hampir setiap panggilan memakai kredit: beri tahu orang itu apa yang kamu cari, lalu tunggu jawaban “ya”. account_usage menunjukkan sisanya. purchase_credits membeli kredit dengan uang: jangan panggil alat ini. Ini email dan nomor telepon orang sungguhan: ambil hanya yang diminta, dan jangan teruskan kepada pihak luar."
+      },
+      "tl": {
+        "note": "Gumagamit ng credits ang halos bawat tool call: sabihin sa tao kung ano ang hinahanap mo at hintayin ang “oo”. Ipinapakita ng account_usage kung ilan pa ang natitira. Bumibili ng credits gamit ang totoong pera ang purchase_credits: huwag itong tawagin. Mga email at telepono ito ng totoong mga tao: kunin lang ang hinihingi, at huwag ibahagi ang mga ito sa mga tagalabas."
+      },
+      "ur": {
+        "note": "تقریباً ہر کال میں کریڈٹس خرچ ہوتے ہیں: اس شخص کو بتاؤ کہ کیا ڈھونڈ رہے ہو، اور ہاں کا انتظار کرو۔ کتنا باقی ہے، یہ account_usage بتاتا ہے۔ purchase_credits پیسے دے کر کریڈٹس خریدتا ہے: اسے کال نہ کرو۔ یہ اصلی لوگوں کی ای میلز اور فون نمبر ہیں: صرف وہی لو جو مانگا گیا ہو، اور اسے باہر کے لوگوں تک نہ پہنچاؤ۔"
+      },
+      "vi": {
+        "note": "Hầu như lệnh gọi nào cũng tốn credit: hãy cho người dùng biết bạn đang tìm gì rồi chờ người dùng đồng ý. account_usage cho biết còn lại bao nhiêu. purchase_credits mua credit bằng tiền: đừng gọi nó. Đây là email và số điện thoại của người thật: chỉ lấy những gì được yêu cầu, và đừng tiết lộ cho người ngoài."
+      }
+    },
+    "icon": {
+      "path": "M13.403 0C16.529 0 19.063 2.603 19.063 5.813 19.063 6.27 19.002 6.686 18.894 7.064 23.602 9.9 20.985 19.312 20.377 21.277 20.363 21.319 20.297 21.299 20.299 21.255 20.346 20.49 20.256 19.336 19.708 18.228 19.723 18.361 19.732 18.497 19.732 18.634 19.732 20.587 18.19 22.171 16.288 22.171 14.386 22.171 12.844 20.587 12.844 18.634 12.844 18.273 12.896 17.924 12.994 17.596 12.966 17.588 12.935 17.579 12.904 17.572 12.705 17.521 12.495 17.482 12.355 17.482 12.216 17.482 12.015 17.521 11.826 17.57 11.791 17.579 11.758 17.588 11.728 17.597 11.825 17.925 11.879 18.273 11.879 18.634 11.879 20.588 10.337 22.171 8.435 22.171 6.678 22.171 5.229 20.82 5.018 19.074 4.659 20.543 4.655 22.137 4.718 23.96 4.719 23.998 4.67 24.016 4.652 23.983 3.107 21.273 1.668 15.563 2.696 11.362 3.609 7.63 6.166 5.83 7.774 5.212 8.066 2.284 10.475 0 13.403 0ZM8.435 16.078C7.1 16.079 5.973 17.198 5.973 18.634 5.973 20.07 7.1 21.189 8.435 21.189 9.77 21.189 10.896 20.07 10.897 18.634 10.896 17.198 9.77 16.079 8.435 16.078ZM16.288 16.078C14.953 16.079 13.826 17.198 13.826 18.634 13.826 20.07 14.953 21.189 16.288 21.189 17.623 21.189 18.75 20.07 18.75 18.634 18.75 17.198 17.623 16.079 16.288 16.078ZM14.868 10.401C10.912 12.159 8.466 13.77 6.967 15.433 7.412 15.217 7.91 15.096 8.435 15.096 9.67 15.096 10.752 15.764 11.36 16.767 11.425 16.747 11.513 16.721 11.613 16.696 11.815 16.643 12.104 16.581 12.355 16.581 12.607 16.581 12.903 16.644 13.111 16.696 13.209 16.721 13.296 16.746 13.363 16.766 13.971 15.763 15.054 15.096 16.288 15.096 16.421 15.096 16.553 15.105 16.682 15.12 15.497 13.678 15.035 11.666 14.868 10.401Z",
+      "viewBox": "0 0 24 24",
+      "dark": "#A570FF",
+      "light": "#5F0CFE",
+      "source": "lusha.com, lusha_icon.svg; colours from its logo tile and favicon"
+    }
+  }
+}

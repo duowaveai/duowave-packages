@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-1f54aba3c7b0",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Coursera",
+  "description": "Курсы Coursera: найти курс для начинающих, короткое видео об одной теме, что в нём по неделям. Нужна лицензия Coursera от вашей организации. Агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Coursera",
+      "description": "Coursera courses: find a course for beginners, a short video on one topic, what it covers week by week. Needs a Coursera licence from your organization. The agent can only read."
+    },
+    "de": {
+      "title": "Coursera",
+      "description": "Kurse von Coursera: einen Kurs für Anfänger finden, ein kurzes Video zu einem Thema, was in welcher Woche drankommt. Benötigt eine Coursera-Lizenz Ihrer Organisation. Der Agent kann nur lesen."
+    },
+    "es": {
+      "title": "Coursera",
+      "description": "Cursos de Coursera: encontrar un curso para principiantes, un vídeo corto sobre un tema, qué se ve semana a semana. Necesita una licencia de Coursera de tu organización. El agente solo puede leer."
+    },
+    "fr": {
+      "title": "Coursera",
+      "description": "Cours Coursera : trouver un cours pour débutants, une courte vidéo sur un sujet, le programme semaine par semaine. Nécessite une licence Coursera de votre organisation. L’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Coursera",
+      "description": "Cursos da Coursera: encontrar um curso para iniciantes, um vídeo curto sobre um só tema, o que o curso ensina semana a semana. Precisa de uma licença da Coursera fornecida pela sua organização. O agente só pode ler."
+    },
+    "uk": {
+      "title": "Coursera",
+      "description": "Курси Coursera: знайти курс для початківців, коротке відео на одну тему, що в курсі тиждень за тижнем. Потрібна ліцензія Coursera від вашої організації. Агент може лише читати."
+    },
+    "tr": {
+      "title": "Coursera",
+      "description": "Coursera kursları: yeni başlayanlar için bir kurs bulma, tek bir konuda kısa bir video, kursta hafta hafta neler işleniyor. Kuruluşunuzun verdiği bir Coursera lisansı gerekir. Ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Coursera",
+      "description": "Coursera-র কোর্স: নতুনদের জন্য কোর্স খুঁজে বের করা, কোনো একটা বিষয়ে ছোট ভিডিও, কোন সপ্তাহে কী পড়ানো হয়। আপনার প্রতিষ্ঠানের দেওয়া Coursera লাইসেন্স লাগবে। এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Coursera",
+      "description": "Coursera के कोर्स: नए सीखने वालों के लिए कोर्स ढूँढना, किसी एक विषय पर छोटा वीडियो, किस हफ़्ते में क्या पढ़ाया जाता है। आपके संगठन से मिला Coursera लाइसेंस चाहिए। एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Coursera",
+      "description": "Kursus di Coursera: mencari kursus untuk pemula, video singkat tentang satu topik, apa isi materinya minggu demi minggu. Perlu lisensi Coursera dari organisasi Anda. Agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Coursera",
+      "description": "Mga kurso sa Coursera: maghanap ng kurso para sa mga baguhan, maikling video tungkol sa isang paksa, ano ang itinuturo rito bawat linggo. Kailangan ng Coursera license mula sa iyong organisasyon. Pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Coursera",
+      "description": "Coursera کے کورسز: نئے سیکھنے والوں کے لیے کورس ڈھونڈنا، کسی ایک موضوع پر مختصر ویڈیو، کس ہفتے میں کیا پڑھایا جاتا ہے۔ آپ کے ادارے سے ملا ہوا Coursera لائسنس چاہیے۔ ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Coursera",
+      "description": "Khóa học trên Coursera: tìm khóa cho người mới bắt đầu, một video ngắn về một chủ đề, từng tuần học những gì. Cần giấy phép Coursera từ tổ chức của bạn. Agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "coursera",
+    "category": "other",
+    "transport": "http",
+    "url": "https://api.coursera.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "search_courses",
+        "search_videos",
+        "search_hands_on_learning",
+        "get_course_material"
+      ]
+    },
+    "outside": true,
+    "note": "Называй курс, кто его ведёт и сколько он идёт. Записаться и заплатить отсюда нельзя: дай ссылку.",
+    "locales": {
+      "en": {
+        "note": "Name the course, who teaches it and how long it takes. You cannot enrol or pay from here: give the link."
+      },
+      "de": {
+        "note": "Nenne den Kurs, wer ihn leitet und wie lange er dauert. Von hier aus kann man sich nicht einschreiben und auch nicht bezahlen: Gib der Person den Link."
+      },
+      "es": {
+        "note": "Di qué curso es, quién lo imparte y cuánto dura. Desde aquí no es posible inscribirse ni pagar: dale el enlace a la persona."
+      },
+      "fr": {
+        "note": "Indique le cours, qui l’enseigne et combien de temps il dure. On ne peut ni s’inscrire ni payer d’ici : donne le lien à la personne."
+      },
+      "pt": {
+        "note": "Diga o nome do curso, quem ensina e quanto tempo ele dura. Daqui não dá para se inscrever nem pagar: passe o link."
+      },
+      "uk": {
+        "note": "Називай курс, хто його веде й скільки він триває. Записатися чи заплатити звідси не можна: дай посилання."
+      },
+      "tr": {
+        "note": "Kursun adını, kimin verdiğini ve ne kadar sürdüğünü söyle. Buradan kayıt olunamaz ve ödeme yapılamaz: bağlantıyı ver."
+      },
+      "bn": {
+        "note": "কোর্সের নাম, কে পড়ান আর কত সময় লাগে, তা বলো। এখান থেকে ভর্তি হওয়া বা টাকা দেওয়া যায় না: লিংক দাও।"
+      },
+      "hi": {
+        "note": "कोर्स का नाम, उसे कौन पढ़ाता है और कितना समय लगता है, यह बताओ। यहाँ से न दाख़िला लिया जा सकता है, न पैसे दिए जा सकते हैं: लिंक दो।"
+      },
+      "id": {
+        "note": "Sebutkan nama kursusnya, siapa pengajarnya, dan berapa lama durasinya. Mendaftar dan membayar tidak bisa dari sini: berikan tautannya."
+      },
+      "tl": {
+        "note": "Banggitin ang kurso, kung sino ang nagtuturo at kung gaano ito katagal. Hindi puwedeng mag-enroll o magbayad mula rito: ibigay ang link."
+      },
+      "ur": {
+        "note": "کورس کا نام، اسے کون پڑھاتا ہے اور کتنا وقت لگتا ہے، یہ بتاؤ۔ یہاں سے نہ داخلہ لیا جا سکتا ہے، نہ پیسے دیے جا سکتے ہیں: لنک دو۔"
+      },
+      "vi": {
+        "note": "Hãy nêu tên khóa học, ai dạy và học trong bao lâu. Không thể ghi danh hay thanh toán từ đây: hãy đưa liên kết."
+      }
+    },
+    "icon": {
+      "path": "M11.374 23.977c-4.183-.21-8.006-2.626-9.959-6.347-2.097-3.858-1.871-8.864.732-12.454C4.748 1.338 9.497-.698 14.281.23c4.583.857 8.351 4.494 9.358 8.911 1.122 4.344-.423 9.173-3.925 12.04-2.289 1.953-5.295 2.956-8.34 2.797zm7.705-8.05a588.737 588.737 0 0 0-3.171-1.887c-.903 1.483-2.885 2.248-4.57 1.665-2.024-.639-3.394-2.987-2.488-5.134.801-2.009 2.79-2.707 4.357-2.464a4.19 4.19 0 0 1 2.623 1.669c1.077-.631 2.128-1.218 3.173-1.855-2.03-3.118-6.151-4.294-9.656-2.754-3.13 1.423-4.89 4.68-4.388 7.919.54 3.598 3.73 6.486 7.716 6.404a7.664 7.664 0 0 0 6.404-3.563z",
+      "light": "#0056D2",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

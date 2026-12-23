@@ -146,13 +146,17 @@ export const CONNECTION_LIMITS = {
   iconPathBytes: 16 * 1024, // MAX_ICON_PATH
   fieldTitleChars: 120,
   clientIdBytes: 256,
+  addressTitle: 120, // MAX_TITLE of mcp_address.rs
+  addressPlaceholder: 200, // MAX_PLACEHOLDER
+  addressHint: 300, // MAX_HINT
+  addressHosts: 12, // MAX_HOSTS
   args: 32, // правило каталога: аргументов программы
 };
 /** Программы, которые карточка может запустить (`RUNNERS`): первый запуск скачивает закреплённый пакет. */
 const CONNECTION_RUNNERS = ['npx', 'uvx'];
 /** Поля карточки (`Connection` в mcp_cards.rs, camelCase). Других шлюз не читает, а каталог не пропускает. */
 const CONNECTION_KEYS = [
-  'brand', 'category', 'transport', 'url', 'command', 'args', 'auth', 'fields', 'install', 'enable', 'long', 'paid',
+  'brand', 'category', 'transport', 'url', 'address', 'command', 'args', 'auth', 'fields', 'install', 'enable', 'long', 'paid',
   'outside', 'capability', 'note', 'webSearch', 'register', 'scopes', 'client', 'ownKey', 'replaces', 'checked', 'order', 'icon',
   'locales', 'builtIn',
 ];
@@ -166,6 +170,12 @@ export const CONNECTIONS_GATEWAY = '0.37.0';
  * before it, under the 1 MiB they read.
  */
 export const PAGES_GATEWAY = '0.38.0';
+/**
+ * The first gateway that asks the person for their own address at a service (`connection.address`) and keeps the secret a
+ * service gives when it registers the hub (docs/plans/connections.md of the gateway, «The seventh wave»). Older ones
+ * refuse a card whose url begins with `{ADDRESS}`, so such a card needs this version, and the build stops without it.
+ */
+export const ADDRESS_GATEWAY = '0.42.0';
 /** Пределы набора (sets/mod.rs): приложений, разделов «Работает с» (раздел один раз), карточек в разделе, скиллов, слов `~~`, своих серверов. */
 export const SET_LIMITS = { apps: 16, worksWith: 14, cards: 16, skills: 64, connectors: 32, servers: 24 };
 /**
@@ -1018,6 +1028,64 @@ function addressProblem(text, homeAssistant = false) {
   return 'нужен адрес https://, обычный http бывает только на этом же компьютере';
 }
 
+/** Where the person's own address goes in a card's `url` (`ADDRESS` in the gateway's mcp_address.rs). */
+const OWN_ADDRESS = '{ADDRESS}';
+
+/**
+ * The address a card asks the person for: the rules of `OwnAddress::check` in the gateway's mcp_address.rs. The url begins
+ * with `{ADDRESS}`, so what the person types goes nowhere but their own service; a service with hosts of its own names
+ * their endings; the example in the field is itself taken.
+ */
+function checkOwnAddress(address, url, errors) {
+  const at = 'connection.address';
+  if (!isObject(address)) return errors.push(`${at}: an object {title, placeholder, hint, hosts, path}`);
+  unknownKeys(address, ['title', 'placeholder', 'hint', 'hosts', 'path'], at, errors);
+  const { addressTitle, addressPlaceholder, addressHint, addressHosts } = CONNECTION_LIMITS;
+  const line = (text, max) => typeof text === 'string' && text.trim() && chars(text) <= max && !/\p{Cc}/u.test(text);
+  if (!line(address.title, addressTitle)) errors.push(`${at}.title: the field's name, one line up to ${addressTitle} characters`);
+  else foreignIn(address.title, `${at}.title`, errors);
+  if (!line(address.placeholder, addressPlaceholder)) errors.push(`${at}.placeholder: an example, one line up to ${addressPlaceholder} characters`);
+  if (address.hint !== undefined) {
+    if (!line(address.hint, addressHint)) errors.push(`${at}.hint: where the person finds it, one line up to ${addressHint} characters`);
+    else foreignIn(address.hint, `${at}.hint`, errors);
+  }
+  const hosts = address.hosts ?? [];
+  const ending = (text) =>
+    typeof text === 'string' && text.length <= 100 && /^(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?){2,}$/.test(text);
+  if (!Array.isArray(hosts) || hosts.length > addressHosts || !hosts.every(ending)) {
+    errors.push(`${at}.hosts: up to ${addressHosts} endings of the service's hosts, like .azuredatabricks.net`);
+    return;
+  }
+  const tail = typeof url === 'string' && url.startsWith(OWN_ADDRESS) ? url.slice(OWN_ADDRESS.length) : null;
+  if (tail === null || /[{}]/.test(tail) || (tail && !tail.startsWith('/'))) {
+    errors.push(`connection.url: with ${at} it begins with ${OWN_ADDRESS}, and a path or nothing follows`);
+    return;
+  }
+  // The whole address from a person, of any host, would be «Свой сервер».
+  if (!tail && !hosts.length) errors.push(`${at}.hosts: needed where the person gives the whole address (the url is ${OWN_ADDRESS} alone)`);
+  if (address.path !== undefined && !(typeof address.path === 'string' && address.path.startsWith('/') && !tail)) {
+    errors.push(`${at}.path: how the path begins, only where the whole address is asked`);
+  }
+  if (!ownAddressTakes(address, tail)) errors.push(`${at}.placeholder: the hub would not take this example`);
+}
+
+/** Whether the hub takes the card's own example (`OwnAddress::read`). */
+function ownAddressTakes(address, tail) {
+  const given = typeof address.placeholder === 'string' ? address.placeholder.trim() : '';
+  const hosts = address.hosts ?? [];
+  if (tail && hosts.length === 1 && /^[A-Za-z0-9]([A-Za-z0-9_-]{0,61}[A-Za-z0-9])?$/.test(given)) return true;
+  if (!given || /\s/.test(given)) return false;
+  let url;
+  try {
+    url = new URL(given.includes('://') ? given : `https://${given}`);
+  } catch {
+    return false;
+  }
+  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return false;
+  if (hosts.length && !hosts.some((host) => url.hostname.length > host.length && url.hostname.endsWith(host))) return false;
+  return Boolean(tail) || (url.pathname.replace(/\/+$/, '') !== '' && url.pathname.startsWith(address.path ?? '/'));
+}
+
 /** Пакет программы с точной версией: npm `имя@1.2.3` или `@scope/имя@1.2.3`, PyPI `имя==1.2.3`. */
 function pinnedPackage(runner, text) {
   if (typeof text !== 'string') return false;
@@ -1116,8 +1184,18 @@ export function checkConnection(manifest, errors, warnings, { own = false } = {}
       const homeAssistant = url.includes('{HA_URL}');
       if (homeAssistant && own) errors.push('connection.url: {HA_URL} бывает только в карточках DuoWave');
       else if (homeAssistant && !url.startsWith('{HA_URL}')) errors.push('connection.url: {HA_URL} стоит в начале адреса');
-      const problem = addressProblem(url.replaceAll('{HA_URL}', 'http://homeassistant.local:8123'), homeAssistant);
+      const problem = addressProblem(
+        url.replaceAll('{HA_URL}', 'http://homeassistant.local:8123').replaceAll(OWN_ADDRESS, 'https://service.example'),
+        homeAssistant,
+      );
       if (problem) errors.push(`connection.url: ${problem}`);
+      if (url.includes(OWN_ADDRESS) && c.address === undefined) errors.push(`connection.address: the url has ${OWN_ADDRESS}, so the card asks for it`);
+    }
+    if (c.address !== undefined) {
+      checkOwnAddress(c.address, url, errors);
+      if (!isSemver(manifest.minGateway) || compareSemver(manifest.minGateway, ADDRESS_GATEWAY) < 0) {
+        errors.push(`minGateway: a card that asks for an address needs ${ADDRESS_GATEWAY}, older hubs refuse a url with ${OWN_ADDRESS}`);
+      }
     }
     for (const key of ['command', 'args', 'install']) {
       if (c[key] !== undefined) errors.push(`connection.${key}: сервер по адресу не запускает программу`);
@@ -1126,6 +1204,7 @@ export function checkConnection(manifest, errors, warnings, { own = false } = {}
     if (own) errors.push('connection.transport: программу запускают только карточки DuoWave, в своей ленте только серверы по адресу');
     if (!CONNECTION_RUNNERS.includes(c.command)) errors.push(`connection.command: ${CONNECTION_RUNNERS.join(' или ')}`);
     if (c.url !== undefined) errors.push('connection.url: у программы нет адреса');
+    if (c.address !== undefined) errors.push('connection.address: у программы нет адреса');
     if (auth !== 'none') errors.push('connection.auth: программа берёт ключи из fields, здесь none');
     const args = c.args ?? [];
     const argsOk = Array.isArray(args) && args.length <= CONNECTION_LIMITS.args && args.every((arg) => typeof arg === 'string' && arg && chars(arg) <= 300 && !/[\r\n]/.test(arg));
@@ -1273,10 +1352,24 @@ export function checkConnection(manifest, errors, warnings, { own = false } = {}
         continue;
       }
       if (!isObject(texts)) {
-        errors.push(`${at}: объект {note, fields, steps}`);
+        errors.push(`${at}: объект {note, fields, steps, address}`);
         continue;
       }
-      unknownKeys(texts, ['note', 'fields', 'steps'], at, errors);
+      unknownKeys(texts, ['note', 'fields', 'steps', 'address'], at, errors);
+      if (texts.address !== undefined) {
+        if (!isObject(c.address)) errors.push(`${at}.address: у карточки нет address`);
+        else if (!isObject(texts.address)) errors.push(`${at}.address: an object {title, hint}`);
+        else {
+          unknownKeys(texts.address, ['title', 'hint'], `${at}.address`, errors);
+          for (const [key, max] of [['title', CONNECTION_LIMITS.addressTitle], ['hint', CONNECTION_LIMITS.addressHint]]) {
+            const text = texts.address[key];
+            if (text === undefined) continue;
+            if (typeof text !== 'string' || !text.trim() || chars(text) > max || /\p{Cc}/u.test(text)) {
+              errors.push(`${at}.address.${key}: one line up to ${max} characters`);
+            } else foreignIn(text, `${at}.address.${key}`, errors);
+          }
+        }
+      }
       if (texts.note !== undefined) {
         if (c.note === undefined) errors.push(`${at}.note: у карточки нет note`);
         else if (typeof texts.note !== 'string' || !texts.note.trim() || chars(texts.note) > CONNECTION_LIMITS.noteChars) {
@@ -1310,6 +1403,7 @@ export function checkConnection(manifest, errors, warnings, { own = false } = {}
       if (c.note !== undefined && texts.note === undefined) missing.push('note');
       if (Array.isArray(fields) && fields.some((field) => isObject(field) && texts.fields?.[field.name] === undefined)) missing.push('fields');
       if (Array.isArray(ownKey?.steps) && ownKey.steps.length && texts.steps === undefined) missing.push('steps');
+      if (isObject(c.address) && ['title', 'hint'].some((key) => c.address[key] !== undefined && texts.address?.[key] === undefined)) missing.push('address');
       if (missing.length) {
         warnings.push(`connection.locales.${code}: нет перевода ${missing.join(', ')}. На этом языке человек увидит их по-английски или на языке манифеста`);
       }

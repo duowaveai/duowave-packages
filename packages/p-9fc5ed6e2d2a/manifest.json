@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "set",
   "id": "p-9fc5ed6e2d2a",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "api": "^1",
   "title": "Маркетинг",
   "description": "Тексты, кампании и отчёты по каналам. Помогает держать единый голос бренда и следить за конкурентами. Скиллы Anthropic для агентов дома.",
@@ -118,7 +118,7 @@
         "placeholder": "~~email marketing"
       },
       {
-        "category": "other",
+        "category": "sales",
         "placeholder": "~~marketing analytics"
       }
     ],
@@ -130,10 +130,6 @@
       {
         "name": "similarweb",
         "url": "https://mcp.similarweb.com"
-      },
-      {
-        "name": "supermetrics",
-        "url": "https://mcp.supermetrics.com/mcp"
       }
     ],
     "skills": [
@@ -148,49 +144,57 @@
     ],
     "worksWith": [
       {
+        "category": "chat",
         "cards": [
           "p-425becf4b6aa"
-        ],
-        "category": "chat"
+        ]
       },
       {
+        "category": "design",
         "cards": [
           "p-e71823dd6709"
-        ],
-        "category": "design"
+        ]
       },
       {
+        "category": "notes",
         "cards": [
           "p-1619444c0c30"
-        ],
-        "category": "notes"
+        ]
       },
       {
+        "category": "mail",
         "cards": [
           "p-b82ed41cc757"
-        ],
-        "category": "mail"
+        ]
       },
       {
+        "category": "calendar",
         "cards": [
           "p-192ff2419059"
-        ],
-        "category": "calendar"
+        ]
       },
       {
+        "category": "sales",
         "cards": [
           "p-d6e87415c902",
           "p-57199f59c835",
-          "p-2a0d8dec2a1a"
-        ],
-        "category": "sales"
+          "p-2a0d8dec2a1a",
+          "p-cfb8bccfa5c1",
+          "p-2538a56a7b44",
+          "p-19aba91f8b59",
+          "p-b9b6d9a30b7c",
+          "p-43c0cf03797e",
+          "p-b1386303e68d",
+          "p-e108337a0bfd"
+        ]
       },
       {
+        "category": "code",
         "cards": [
           "p-b4b3b997e582",
-          "p-8194736e3fcc"
-        ],
-        "category": "code"
+          "p-8194736e3fcc",
+          "p-2563ea396a63"
+        ]
       }
     ]
   },

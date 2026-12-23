@@ -364,7 +364,20 @@
         "brand": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$", "description": "Чей знак: пульт рисует свой знак этого бренда, если он у него есть, иначе icon." },
         "category": { "$ref": "#/$defs/category" },
         "transport": { "enum": ["http", "stdio"], "description": "http: сервер по адресу, stdio: программа (только на компьютере)." },
-        "url": { "type": "string", "minLength": 1, "maxLength": 500, "description": "Адрес сервера. {HA_URL} в начале значит адрес Home Assistant, который знает шлюз." },
+        "url": { "type": "string", "minLength": 1, "maxLength": 500, "description": "Адрес сервера. {HA_URL} в начале значит адрес Home Assistant, который знает шлюз, {ADDRESS} в начале значит адрес самого человека у сервиса (address)." },
+        "address": {
+          "type": "object",
+          "required": ["title", "placeholder"],
+          "additionalProperties": false,
+          "description": "The person's own address at the service, asked before the sign-in (gateway 0.42.0, docs/plans/connections.md of the gateway, «The seventh wave»): it goes where url says {ADDRESS}. hosts are the endings its host may have, none means any host, a server the person runs. path is how the path begins where the whole address is asked (url is {ADDRESS} alone).",
+          "properties": {
+            "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "placeholder": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "hint": { "type": "string", "minLength": 1, "maxLength": 300 },
+            "hosts": { "type": "array", "minItems": 1, "maxItems": 12, "items": { "type": "string", "maxLength": 100, "pattern": "^(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?){2,}$" } },
+            "path": { "type": "string", "pattern": "^/" }
+          }
+        },
         "command": { "enum": ["npx", "uvx"] },
         "args": { "type": "array", "maxItems": 32, "items": { "type": "string", "minLength": 1, "maxLength": 300 } },
         "auth": { "enum": ["none", "token", "oauth"], "default": "none" },
@@ -389,6 +402,7 @@
         "note": { "type": "string", "minLength": 1, "maxLength": 1000, "description": "Подсказка модели, как заметка человека." },
         "webSearch": { "type": "boolean", "description": "Ищет или читает интернет: без такого подключения «Подключения» предложат одно." },
         "register": { "type": "boolean", "default": true, "description": "Регистрируется ли шлюз у сервиса сам. false: войти можно только нашим приложением (client) или своим ключом (ownKey)." },
+        "scopes": { "type": "array", "minItems": 1, "maxItems": 20, "uniqueItems": true, "items": { "type": "string", "pattern": "^[!-~]{1,200}$" }, "description": "What the sign-in asks for, where the server's own list is wider than the card needs. Only with auth oauth." },
         "client": {
           "type": "object",
           "required": ["id"],
@@ -408,9 +422,11 @@
           "properties": {
             "url": { "type": "string", "pattern": "^https://" },
             "steps": { "type": "array", "maxItems": 8, "items": { "type": "string", "minLength": 1, "maxLength": 300 } },
-            "secret": { "type": "boolean", "default": false }
+            "secret": { "type": "boolean", "default": false },
+            "tenant": { "type": "boolean", "default": false, "description": "It asks for the app's directory too (Microsoft's tenant), only with builtIn." }
           }
         },
+        "builtIn": { "enum": ["microsoft365"], "description": "A server inside the gateway: no program and no foreign address." },
         "replaces": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$", "description": "Имя старой заготовки, строки которой берут эту карточку." },
         "checked": {
           "type": "object",
@@ -431,7 +447,12 @@
             "properties": {
               "note": { "type": "string", "minLength": 1, "maxLength": 1000 },
               "fields": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 120 } },
-              "steps": { "type": "array", "maxItems": 8, "items": { "type": "string", "minLength": 1, "maxLength": 300 } }
+              "steps": { "type": "array", "maxItems": 8, "items": { "type": "string", "minLength": 1, "maxLength": 300 } },
+              "address": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": { "title": { "type": "string", "minLength": 1, "maxLength": 120 }, "hint": { "type": "string", "minLength": 1, "maxLength": 300 } }
+              }
             }
           }
         }

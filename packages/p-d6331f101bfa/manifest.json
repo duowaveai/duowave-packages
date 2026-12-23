@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-d6331f101bfa",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Splice",
+  "description": "Сэмплы и лупы в Splice: пыльный барабанный луп на 90 ударов в минуту, бас к нему, собрать всё в один стек. Вход вашим аккаунтом Splice. Искать и собирать можно бесплатно, скачивание тратит кредиты платного плана. Сервер пока в бете. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Splice",
+      "description": "Samples and loops in Splice: a dusty drum loop at 90 beats a minute, a bass to go with it, put it all into one stack. You sign in with your Splice account. Searching and building are free, downloading spends the credits of a paid plan. The server is in beta. At first the agent can only read."
+    },
+    "de": {
+      "title": "Splice",
+      "description": "Samples und Loops in Splice: ein staubiger Drumloop mit 90 Schlägen pro Minute, ein passender Bass dazu, alles zu einem Stack zusammenstellen. Sie melden sich mit Ihrem Splice-Konto an. Suchen und Zusammenstellen ist kostenlos, Herunterladen verbraucht die Credits eines bezahlten Tarifs. Der Server ist in der Beta. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Splice",
+      "description": "Samples y loops en Splice: un loop de batería polvoriento a 90 pulsaciones por minuto, un bajo que le vaya bien, juntarlo todo en un stack. Inicias sesión con tu cuenta de Splice. Buscar y montar es gratis, descargar consume los créditos de un plan de pago. El servidor está en beta. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Splice",
+      "description": "Samples et boucles dans Splice : une boucle de batterie poussiéreuse à 90 battements par minute, une basse qui va avec, tout réunir dans un stack. Vous vous connectez avec votre compte Splice. Chercher et assembler est gratuit, télécharger consomme les crédits d’un forfait payant. Le serveur est en bêta. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Splice",
+      "description": "Samples e loops no Splice: um loop de bateria empoeirado a 90 batidas por minuto, um baixo que combine com ele, juntar tudo num stack. Você entra com sua conta do Splice. Buscar e montar é de graça, baixar consome os créditos de um plano pago. O servidor está em beta. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Splice",
+      "description": "Семпли й лупи в Splice: запилений барабанний луп на 90 ударів за хвилину, бас до нього, зібрати все в один стек. Ви входите через свій акаунт Splice. Шукати й збирати можна безкоштовно, а завантаження витрачає кредити платного тарифу. Сервер у беті. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Splice",
+      "description": "Splice'taki sample'lar ve loop'lar: dakikada 90 vuruşluk tozlu bir davul loop'u, ona uygun bir bas, hepsini tek bir stack'te toplama. Splice hesabınızla giriş yaparsınız. Aramak ve birleştirmek ücretsizdir, indirmek ücretli planın kredilerini harcar. Sunucu beta aşamasındadır. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Splice",
+      "description": "Splice-এর স্যাম্পল ও লুপ: পুরোনো রেকর্ডের ধাঁচে মিনিটে ৯০ বিটের ড্রাম লুপ, তার সঙ্গে মানানসই বেস লাইন, সব এক স্ট্যাকে সাজানো। আপনি নিজের Splice অ্যাকাউন্ট দিয়ে সাইন ইন করেন। খোঁজা আর সাজানো ফ্রি, ডাউনলোড করতে পেইড প্ল্যানের ক্রেডিট খরচ হয়। সার্ভারটি এখনও বিটায়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Splice",
+      "description": "Splice में सैंपल और लूप: पुराने रिकॉर्ड के अंदाज़ में 90 बीट प्रति मिनट का ड्रम लूप, उसके साथ जँचने वाली बेस लाइन, सब कुछ एक स्टैक में जोड़ना। आप अपने Splice अकाउंट से साइन इन करते हैं। ढूँढना और जोड़ना फ़्री है, डाउनलोड करने में पेड प्लान के क्रेडिट ख़र्च होते हैं। सर्वर अभी बीटा में है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Splice",
+      "description": "Sampel dan loop di Splice: loop drum bernuansa lawas dengan 90 ketukan per menit, bass yang cocok dengannya, menggabungkan semuanya dalam satu stack. Anda masuk dengan akun Splice Anda. Mencari dan menyusun gratis, mengunduh memakai kredit paket berbayar. Servernya masih beta. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Splice",
+      "description": "Mga sample at loop sa Splice: isang dusty na drum loop na 90 beats kada minuto, bass na babagay rito, pagsama-samahin ang lahat sa iisang stack. Magsa-sign in ka gamit ang iyong Splice account. Libre ang paghahanap at pagbuo, at gumagamit ang pag-download ng credits ng bayad na plan. Nasa beta pa ang server. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Splice",
+      "description": "Splice میں سیمپلز اور لوپس: پرانے ریکارڈز کے انداز میں 90 بیٹس فی منٹ کا ڈرم لوپ، اس کے ساتھ جچنے والی بیس لائن، سب کچھ ایک اسٹیک میں جوڑنا۔ آپ اپنے Splice اکاؤنٹ سے سائن ان کرتے ہیں۔ ڈھونڈنا اور جوڑنا فری ہے، ڈاؤن لوڈ کرنے میں پیڈ پلان کے کریڈٹس خرچ ہوتے ہیں۔ سرور ابھی بیٹا میں ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Splice",
+      "description": "Sample và loop trong Splice: một loop trống đậm chất bụi bặm 90 nhịp mỗi phút, một tiếng bass hợp với nó, gom tất cả vào một stack. Bạn đăng nhập bằng tài khoản Splice của mình. Tìm và ghép thì miễn phí, tải xuống tốn credit của gói trả phí. Máy chủ đang ở bản beta. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "splice",
+    "category": "music",
+    "transport": "http",
+    "url": "https://mcp.splice.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "describe_a_sound"
+      ]
+    },
+    "paid": [
+      "download_asset"
+    ],
+    "outside": true,
+    "note": "describe_a_sound ищет звук по описанию словами. download_asset тратит кредит за каждый новый сэмпл, а повторно скачать тот же можно бесплатно. share_stack делает ссылку, которую откроет любой: перед ней спроси человека.",
+    "locales": {
+      "en": {
+        "note": "describe_a_sound finds a sound by a description in words. download_asset spends a credit for every new sample, and downloading the same one again is free. share_stack makes a link anyone can open: ask the person first."
+      },
+      "de": {
+        "note": "describe_a_sound findet einen Klang, den du mit Worten beschreibst. download_asset verbraucht für jedes neue Sample einen Credit, dasselbe noch einmal herunterzuladen ist kostenlos. share_stack erstellt einen Link, den jeder öffnen kann: Frag vorher die Person."
+      },
+      "es": {
+        "note": "describe_a_sound encuentra un sonido descrito con palabras. download_asset consume un crédito por cada sample nuevo, y volver a descargar el mismo es gratis. share_stack crea un enlace que cualquiera puede abrir: pregunta antes a la persona."
+      },
+      "fr": {
+        "note": "describe_a_sound trouve un son que tu décris avec des mots. download_asset consomme un crédit pour chaque nouveau sample, et télécharger à nouveau le même est gratuit. share_stack crée un lien que n’importe qui peut ouvrir : demande d’abord à la personne."
+      },
+      "pt": {
+        "note": "describe_a_sound encontra um som por uma descrição em palavras. download_asset consome um crédito a cada sample novo, e baixar o mesmo de novo é de graça. share_stack cria um link que qualquer um pode abrir: pergunte antes à pessoa."
+      },
+      "uk": {
+        "note": "describe_a_sound знаходить звук за описом словами. download_asset витрачає кредит на кожен новий семпл, а завантажити той самий ще раз можна безкоштовно. share_stack створює посилання, яке відкриє будь-хто: спершу спитай людину."
+      },
+      "tr": {
+        "note": "describe_a_sound, kelimelerle tarif edilen bir sesi bulur. download_asset her yeni sample için bir kredi harcar, aynısını yeniden indirmek ücretsizdir. share_stack herkesin açabileceği bir bağlantı oluşturur: önce kişiye sor."
+      },
+      "bn": {
+        "note": "describe_a_sound কথায় দেওয়া বর্ণনা থেকে সাউন্ড খুঁজে দেয়। download_asset প্রতিটি নতুন স্যাম্পলে একটা করে ক্রেডিট খরচ করে, একই স্যাম্পল আবার ডাউনলোড করা ফ্রি। share_stack এমন লিংক তৈরি করে, যেটা যে কেউ খুলতে পারে: আগে মানুষটিকে জিজ্ঞেস করো।"
+      },
+      "hi": {
+        "note": "describe_a_sound शब्दों में दिए गए विवरण से साउंड ढूँढता है। download_asset हर नए सैंपल पर एक क्रेडिट ख़र्च करता है, और वही सैंपल दोबारा डाउनलोड करना फ़्री है। share_stack ऐसा लिंक बनाता है जिसे कोई भी खोल सकता है: पहले व्यक्ति से पूछो।"
+      },
+      "id": {
+        "note": "describe_a_sound mencari suara dari deskripsi dengan kata-kata. download_asset memakai satu kredit untuk setiap sampel baru, sedangkan mengunduh ulang sampel yang sama tidak memakai kredit. share_stack membuat tautan yang bisa dibuka siapa saja: tanyakan dulu kepada orang itu."
+      },
+      "tl": {
+        "note": "Naghahanap ang describe_a_sound ng tunog ayon sa paglalarawan sa salita. Gumagamit ang download_asset ng isang credit para sa bawat bagong sample, at libre ang muling pag-download ng parehong sample. Gumagawa ang share_stack ng link na mabubuksan ng kahit sino: tanungin muna ang tao."
+      },
+      "ur": {
+        "note": "describe_a_sound الفاظ میں دی گئی تفصیل سے ساؤنڈ ڈھونڈتا ہے۔ download_asset ہر نئے سیمپل پر ایک کریڈٹ خرچ کرتا ہے، اور وہی سیمپل دوبارہ ڈاؤن لوڈ کرنا فری ہے۔ share_stack ایسا لنک بناتا ہے جسے کوئی بھی کھول سکتا ہے: پہلے اس شخص سے پوچھو۔"
+      },
+      "vi": {
+        "note": "describe_a_sound tìm âm thanh theo mô tả bằng lời. download_asset tốn một credit cho mỗi sample mới, còn tải lại đúng sample đó thì miễn phí. share_stack tạo một liên kết mà ai cũng mở được: hãy hỏi người dùng trước."
+      }
+    },
+    "icon": {
+      "path": "M9.387 15.104C9.387 15.223 9.295 15.321 9.179 15.333 8.999 15.352 8.815 15.362 8.629 15.362 5.763 15.362 3.44 13.043 3.44 10.182 3.44 8.752 4.02 7.457 4.96 6.52L10.478 1.011C11.104 .387 11.969 0 12.924 0 14.835 0 16.384 1.546 16.384 3.453 16.384 4.407 15.997 5.271 15.37 5.896L9.037 12.217C8.361 12.892 8.361 13.985 9.037 14.659L9.319 14.941C9.361 14.983 9.387 15.04 9.387 15.104ZM14.82 8.072C15.001 8.052 15.185 8.041 15.371 8.041 18.237 8.041 20.56 10.36 20.56 13.221 20.56 14.652 19.979 15.948 19.039 16.885L12.924 22.989C12.298 23.613 11.433 24 10.478 24 8.567 24 7.018 22.454 7.018 20.547 7.018 19.593 7.405 18.73 8.032 18.105L14.963 11.186C15.639 10.512 15.639 9.418 14.963 8.744L14.681 8.463C14.639 8.421 14.613 8.363 14.613 8.3 14.613 8.181 14.704 8.084 14.82 8.072Z",
+      "viewBox": "0 0 24 24",
+      "light": "#000000",
+      "source": "splice.com, the icon-splice-logo SVG in the page"
+    }
+  }
+}

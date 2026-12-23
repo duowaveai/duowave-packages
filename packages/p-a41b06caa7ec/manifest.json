@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-a41b06caa7ec",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "OneSignal",
+  "description": "Уведомления, письма и SMS в OneSignal: сколько людей открыло вчерашнее уведомление, что уйдёт на этой неделе, сколько людей в сегменте. Вход вашим аккаунтом OneSignal. Если OneSignal ответит, что доступ для программ выключен, его включает только их поддержка. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "OneSignal",
+      "description": "Push notifications, emails and SMS in OneSignal: how many people opened yesterday’s push, what goes out this week, how big a segment is. You sign in with your OneSignal account. If OneSignal says that tool access is off, only their support can turn it on. At first the agent can only read."
+    },
+    "de": {
+      "title": "OneSignal",
+      "description": "Push-Nachrichten, E-Mails und SMS in OneSignal: wie viele Leute die Push-Nachricht von gestern geöffnet haben, was diese Woche rausgeht, wie groß ein Segment ist. Sie melden sich mit Ihrem OneSignal-Konto an. Wenn OneSignal meldet, dass der Zugriff für Tools ausgeschaltet ist, kann ihn nur der dortige Support einschalten. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "OneSignal",
+      "description": "Notificaciones push, correos y SMS en OneSignal: cuánta gente abrió la notificación de ayer, qué sale esta semana, cuánta gente hay en un segmento. Inicias sesión con tu cuenta de OneSignal. Si OneSignal dice que el acceso de las herramientas está desactivado, solo su equipo de soporte puede activarlo. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "OneSignal",
+      "description": "Notifications push, e-mails et SMS dans OneSignal : combien de personnes ont ouvert la notification d’hier, ce qui part cette semaine, combien de personnes compte un segment. Vous vous connectez avec votre compte OneSignal. Si OneSignal répond que l’accès des outils est désactivé, seul son support peut l’activer. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "OneSignal",
+      "description": "Notificações push, e-mails e SMS no OneSignal: quantas pessoas abriram o push de ontem, o que sai esta semana, de que tamanho é um segmento. Você entra com sua conta do OneSignal. Se o OneSignal disser que o acesso das ferramentas está desativado, só o suporte deles pode ativá-lo. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "OneSignal",
+      "description": "Push-сповіщення, листи й SMS в OneSignal: скільки людей відкрило вчорашнє сповіщення, що надсилаємо цього тижня, скільки людей у сегменті. Ви входите через свій акаунт OneSignal. Якщо OneSignal скаже, що доступ для інструментів вимкнено, увімкнути його може лише їхня підтримка. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "OneSignal",
+      "description": "OneSignal'daki anlık bildirimler, e-postalar ve SMS'ler: dünkü bildirimi kaç kişi açtı, bu hafta neler gönderilecek, bir segmentte kaç kişi var. OneSignal hesabınızla giriş yaparsınız. OneSignal araç erişiminin kapalı olduğunu söylerse onu yalnızca OneSignal destek ekibi açabilir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "OneSignal",
+      "description": "OneSignal-এর পুশ নোটিফিকেশন, ইমেল ও SMS: গতকালের পুশ কতজন খুলেছে, এই সপ্তাহে কী কী পাঠানো হবে, সেগমেন্টে কতজন আছে। আপনি নিজের OneSignal অ্যাকাউন্ট দিয়ে সাইন ইন করেন। OneSignal যদি বলে যে টুলের অ্যাক্সেস বন্ধ, সেটা চালু করতে পারে শুধু তাদের সাপোর্ট টিম। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "OneSignal",
+      "description": "OneSignal में पुश नोटिफ़िकेशन, ईमेल और SMS: कल का पुश कितने लोगों ने खोला, इस हफ़्ते क्या-क्या भेजा जाएगा, सेगमेंट कितना बड़ा है। आप अपने OneSignal अकाउंट से साइन इन करते हैं। अगर OneSignal बताए कि टूल का एक्सेस बंद है, तो उसे सिर्फ़ उनकी सपोर्ट टीम चालू कर सकती है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "OneSignal",
+      "description": "Notifikasi push, email, dan SMS di OneSignal: berapa orang yang membuka notifikasi kemarin, apa yang akan dikirim minggu ini, seberapa besar sebuah segmen. Anda masuk dengan akun OneSignal Anda. Jika OneSignal mengatakan bahwa akses untuk alat sedang nonaktif, hanya tim dukungan mereka yang bisa mengaktifkannya. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "OneSignal",
+      "description": "Mga push notification, email at SMS sa OneSignal: ilang tao ang nagbukas ng push kahapon, ano ang ipapadala ngayong linggo, gaano kalaki ang isang segment. Magsa-sign in ka gamit ang iyong OneSignal account. Kung sabihin ng OneSignal na naka-off ang access para sa mga tool, ang support lang nila ang makakapag-on nito. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "OneSignal",
+      "description": "OneSignal میں پش نوٹیفکیشنز، ای میلز اور SMS: کل کا پش کتنے لوگوں نے کھولا، اس ہفتے کون سے پیغامات جانے والے ہیں، سیگمنٹ کتنا بڑا ہے۔ آپ اپنے OneSignal اکاؤنٹ سے سائن ان کرتے ہیں۔ اگر OneSignal بتائے کہ ٹولز کی رسائی بند ہے تو اسے صرف ان کی سپورٹ ٹیم آن کر سکتی ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "OneSignal",
+      "description": "Thông báo đẩy, email và SMS trong OneSignal: bao nhiêu người đã mở thông báo hôm qua, tuần này sẽ gửi những gì, một phân khúc có bao nhiêu người. Bạn đăng nhập bằng tài khoản OneSignal của mình. Nếu OneSignal báo rằng quyền truy cập cho công cụ đang tắt, chỉ bộ phận hỗ trợ của họ mới bật được. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "onesignal",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://api.onesignal.com/mcp/oauth",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "check_send_volume",
+        "estimate_recipient_count",
+        "get_active_warm_up_schedules",
+        "get_app_channel_availability",
+        "get_app_push_platforms",
+        "get_custom_events",
+        "get_email_domains",
+        "get_email_reputation",
+        "get_journey",
+        "get_journey_schema",
+        "get_journey_stats",
+        "get_provider_metrics",
+        "get_provider_metrics_timeseries",
+        "get_segment",
+        "get_template",
+        "get_user_identity",
+        "get_user_identity_by_subscription",
+        "list_apps",
+        "list_journeys",
+        "list_messages",
+        "list_segments",
+        "list_templates",
+        "onesignal_config",
+        "onesignal_health",
+        "onesignal_reference_overview",
+        "read_skills",
+        "recommended_warm_up_schedule",
+        "view_message",
+        "view_outcomes",
+        "view_user"
+      ]
+    },
+    "paid": [
+      "send_message"
+    ],
+    "outside": true,
+    "note": "send_message пишет настоящим людям, иногда сразу всем: прочитай человеку текст и кому он уйдёт, дождись «да». Включённая цепочка в update_journey тоже начинает писать людям. delete_journey не вернуть. Телефоны, адреса и устройства людей не пересказывай посторонним.",
+    "locales": {
+      "en": {
+        "note": "send_message writes to real people, sometimes to everyone at once: read the person the text and who gets it, and wait for a yes. A journey made active in update_journey starts writing to people too. delete_journey cannot be undone. Do not pass people’s phone numbers, addresses and devices on to outsiders."
+      },
+      "de": {
+        "note": "send_message schreibt an echte Menschen, manchmal an alle auf einmal: Lies der Person den Text vor, sag ihr, wer ihn bekommt, und warte auf ihr Ja. Auch eine Journey, die in update_journey aktiviert wird, fängt an, den Leuten zu schreiben. delete_journey lässt sich nicht rückgängig machen. Gib Telefonnummern, Adressen und Gerätedaten der Leute nicht an Außenstehende weiter."
+      },
+      "es": {
+        "note": "send_message escribe a personas reales, a veces a todas a la vez: léele a la persona el texto, dile quién lo recibe y espera su sí. Un recorrido activado en update_journey también empieza a escribir a la gente. delete_journey no se puede deshacer. No compartas con terceros los teléfonos, las direcciones ni los datos de los dispositivos de la gente."
+      },
+      "fr": {
+        "note": "send_message écrit à de vraies personnes, parfois à tout le monde d’un coup : lis le texte à la personne, dis-lui qui le reçoit et attends son accord. Un parcours activé dans update_journey se met aussi à écrire aux gens. delete_journey ne peut pas être annulé. Ne transmets pas à des tiers les numéros de téléphone, les adresses ni les données sur les appareils des gens."
+      },
+      "pt": {
+        "note": "send_message escreve para pessoas reais, às vezes para todas de uma vez: leia para a pessoa os destinatários e o texto e espere um sim. Uma jornada ativada em update_journey também começa a escrever para as pessoas. delete_journey não pode ser desfeito. Não repasse a terceiros os telefones, os endereços nem os dispositivos das pessoas."
+      },
+      "uk": {
+        "note": "send_message пише справжнім людям, іноді одразу всім: прочитай людині отримувачів і текст і дочекайся «так». Ланцюжок повідомлень, увімкнений в update_journey, теж починає писати людям. delete_journey не можна скасувати. Телефони, адреси й пристрої людей не переказуй стороннім."
+      },
+      "tr": {
+        "note": "send_message gerçek insanlara yazar, bazen tek seferde herkese: kişiye alıcıları ve metni oku ve “evet” demesini bekle. update_journey ile etkinleştirilen bir mesaj akışı da insanlara yazmaya başlar. delete_journey geri alınamaz. İnsanların telefon numaralarını, adreslerini ve cihazlarını dışarıdan kimseyle paylaşma."
+      },
+      "bn": {
+        "note": "send_message আসল মানুষের কাছে মেসেজ পাঠায়, কখনও কখনও সবার কাছে একসঙ্গে: মানুষটিকে লেখাটা পড়ে শোনাও, কে এটা পাবে তা বলো, আর হ্যাঁ-র জন্য অপেক্ষা করো। update_journey-তে Journey চালু করলে সেটাও মানুষকে মেসেজ পাঠাতে শুরু করে। delete_journey ফেরানো যায় না। মানুষের ফোন নম্বর, ঠিকানা আর ডিভাইসের তথ্য বাইরের কাউকে জানিয়ো না।"
+      },
+      "hi": {
+        "note": "send_message असली लोगों को मैसेज भेजता है, कभी-कभी सबको एक साथ: व्यक्ति को टेक्स्ट पढ़कर सुनाओ, बताओ कि यह किसे मिलेगा, और हाँ का इंतज़ार करो। update_journey में चालू की गई Journey भी लोगों को मैसेज भेजने लगती है। delete_journey को पलटा नहीं जा सकता। लोगों के फ़ोन नंबर, पते और डिवाइस की जानकारी बाहर किसी को मत बताओ।"
+      },
+      "id": {
+        "note": "send_message mengirim pesan ke orang sungguhan, kadang ke semua orang sekaligus: bacakan kepada orang itu teksnya dan siapa penerimanya, lalu tunggu jawaban “ya”. Journey yang diaktifkan di update_journey juga mulai mengirim pesan ke orang-orang. delete_journey tidak bisa dibatalkan. Jangan bagikan nomor telepon, alamat, dan perangkat orang-orang kepada orang luar."
+      },
+      "tl": {
+        "note": "Nagpapadala ang send_message ng mensahe sa mga totoong tao, minsan sa lahat nang sabay-sabay: basahin sa tao ang text at kung sino ang tatanggap nito, at hintayin ang “oo” niya. Nagsisimula ring magpadala ng mensahe sa mga tao ang journey na ginawang aktibo sa update_journey. Hindi na mababawi ang delete_journey. Huwag ibahagi sa mga tagalabas ang mga numero ng telepono, address at device ng mga tao."
+      },
+      "ur": {
+        "note": "send_message اصلی لوگوں کو پیغام بھیجتا ہے، کبھی کبھی سب کو ایک ساتھ: اس شخص کو متن پڑھ کر سناؤ، بتاؤ کہ یہ کسے ملے گا، اور ہاں کا انتظار کرو۔ update_journey میں آن کی گئی Journey بھی لوگوں کو پیغام بھیجنے لگتی ہے۔ delete_journey واپس نہیں ہو سکتا۔ لوگوں کے فون نمبر، پتے اور ڈیوائسز کی معلومات باہر کسی کو نہ بتاؤ۔"
+      },
+      "vi": {
+        "note": "send_message gửi tin cho người thật, đôi khi cho tất cả mọi người cùng lúc: hãy đọc cho người dùng nghe nội dung và ai sẽ nhận, rồi chờ người dùng đồng ý. Một journey được bật trong update_journey cũng bắt đầu gửi tin cho mọi người. delete_journey không thể hoàn tác. Đừng tiết lộ số điện thoại, địa chỉ và thiết bị của mọi người cho người ngoài."
+      }
+    },
+    "icon": {
+      "path": "M11.976 .047C5.356 .06-.037 5.488 0 12.1 .033 18.275 4.749 23.345 10.781 23.952A.138 .138 0 0 0 10.887 23.917A.138 .138 0 0 0 10.933 23.815V12.031H10.003A.138 .138 0 0 1 9.865 11.893V10.035A.138 .138 0 0 1 10.003 9.897H12.93A.138 .138 0 0 1 13.068 10.035V23.815A.138 .138 0 0 0 13.219 23.952C19.274 23.342 24 18.238 24 12.031 24 5.404 18.614 .034 11.976 .047ZM15.389 21.282A.138 .138 0 0 1 15.264 21.265A.138 .138 0 0 1 15.206 21.153V19.186A.206 .206 0 0 1 15.324 18.999A7.735 7.735 0 0 0 18.534 16.15A7.72 7.72 0 0 0 19.729 12.031C19.729 7.734 16.196 4.247 11.88 4.313 7.774 4.376 4.406 7.681 4.275 11.78A7.718 7.718 0 0 0 5.4 16.044A7.733 7.733 0 0 0 8.677 18.999A.207 .207 0 0 1 8.796 19.186V21.153A.138 .138 0 0 1 8.738 21.266A.138 .138 0 0 1 8.612 21.283C4.81 19.89 2.097 16.223 2.136 11.939 2.185 6.587 6.562 2.221 11.922 2.18 17.397 2.138 21.864 6.573 21.864 12.031 21.864 16.275 19.163 19.9 15.389 21.282Z",
+      "viewBox": "0 0 24 24",
+      "light": "#051B2C",
+      "source": "onesignal.com, favicon.svg"
+    }
+  }
+}

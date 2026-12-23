@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-92308f46461a",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.42.0",
+  "title": "ZoomInfo",
+  "description": "Фирмы и люди для продаж в ZoomInfo: найти компании в Остине от ста до пятисот человек, кто там отвечает за маркетинг, на кого они похожи. Вход вашим аккаунтом ZoomInfo, нужна лицензия. Телефоны, почта и разборы тратят кредиты. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "ZoomInfo",
+      "description": "Companies and people for sales in ZoomInfo: find companies in Austin with a hundred to five hundred people, who runs marketing there, which others are like them. You sign in with your ZoomInfo account and need a licence. Phones, emails and research spend credits. At first the agent can only read."
+    },
+    "de": {
+      "title": "ZoomInfo",
+      "description": "Firmen und Personen für den Vertrieb in ZoomInfo: Firmen in Austin mit hundert bis fünfhundert Mitarbeitern finden, wer dort das Marketing leitet, welche anderen Firmen ähnlich sind. Sie melden sich mit Ihrem ZoomInfo-Konto an und brauchen eine Lizenz. Telefonnummern, E-Mail-Adressen und Recherchen verbrauchen Credits. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "ZoomInfo",
+      "description": "Empresas y personas para ventas en ZoomInfo: encontrar empresas de entre cien y quinientas personas en Austin, quién lleva allí el marketing, qué otras se les parecen. Inicias sesión con tu cuenta de ZoomInfo y necesitas una licencia. Los teléfonos, los correos y las investigaciones consumen créditos. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "ZoomInfo",
+      "description": "Entreprises et personnes pour la vente dans ZoomInfo : trouver des entreprises de cent à cinq cents personnes à Austin, qui y dirige le marketing, quelles autres leur ressemblent. Vous vous connectez avec votre compte ZoomInfo, et il vous faut une licence. Les téléphones, les e-mails et les analyses consomment des crédits. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "ZoomInfo",
+      "description": "Empresas e pessoas para vendas no ZoomInfo: encontrar empresas em Austin com cem a quinhentos funcionários, quem cuida do marketing lá, quais outras são parecidas. Você entra com sua conta do ZoomInfo e precisa de uma licença. Telefones, e-mails e pesquisas consomem créditos. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "ZoomInfo",
+      "description": "Компанії й люди для продажів у ZoomInfo: знайти компанії в Остіні, де працює від ста до п’ятисот людей, хто там відповідає за маркетинг, які ще на них схожі. Ви входите через свій акаунт ZoomInfo, потрібна ліцензія. Телефони, пошта й дослідження витрачають кредити. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "ZoomInfo",
+      "description": "Satış için ZoomInfo'daki şirketler ve kişiler: Austin'de yüz ila beş yüz çalışanı olan şirketleri bulma, orada pazarlamayı kim yönetiyor, onlara benzeyen başka hangi şirketler var. ZoomInfo hesabınızla giriş yaparsınız, lisans gerekir. Telefonlar, e-postalar ve araştırmalar kredi harcar. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "ZoomInfo",
+      "description": "ZoomInfo-তে সেলসের জন্য কোম্পানি ও মানুষ: অস্টিনে একশো থেকে পাঁচশো কর্মীর কোম্পানি খুঁজে বের করা, সেখানে মার্কেটিং কে দেখেন, তাদের মতো আর কোন কোম্পানি আছে। আপনি নিজের ZoomInfo অ্যাকাউন্ট দিয়ে সাইন ইন করেন, আর লাইসেন্স লাগবে। ফোন নম্বর, ইমেল আর রিসার্চে ক্রেডিট খরচ হয়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "ZoomInfo",
+      "description": "ZoomInfo में सेल्स के लिए कंपनियाँ और लोग: ऑस्टिन में सौ से पाँच सौ लोगों वाली कंपनियाँ ढूँढना, वहाँ मार्केटिंग कौन सँभालता है, उनके जैसी और कौन-सी कंपनियाँ हैं। आप अपने ZoomInfo अकाउंट से साइन इन करते हैं, और लाइसेंस चाहिए। फ़ोन नंबर, ईमेल और रिसर्च में क्रेडिट ख़र्च होते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "ZoomInfo",
+      "description": "Perusahaan dan orang untuk penjualan di ZoomInfo: mencari perusahaan di Austin dengan seratus sampai lima ratus karyawan, siapa yang memimpin pemasaran di sana, perusahaan lain mana yang mirip. Anda masuk dengan akun ZoomInfo Anda dan perlu lisensi. Nomor telepon, email, dan riset memakai kredit. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "ZoomInfo",
+      "description": "Mga kumpanya at tao para sa pagbebenta sa ZoomInfo: maghanap ng mga kumpanya sa Austin na may isandaan hanggang limandaang tao, sino ang namamahala sa marketing doon, ano pang mga kumpanya ang katulad nila. Magsa-sign in ka gamit ang iyong ZoomInfo account at kailangan mo ng license. Gumagamit ng credits ang mga numero ng telepono, email at pananaliksik. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "ZoomInfo",
+      "description": "ZoomInfo میں سیلز کے لیے کمپنیاں اور لوگ: آسٹن میں سو سے پانچ سو افراد والی کمپنیاں ڈھونڈنا، وہاں مارکیٹنگ کون سنبھالتا ہے، ان جیسی اور کون سی کمپنیاں ہیں۔ آپ اپنے ZoomInfo اکاؤنٹ سے سائن ان کرتے ہیں، اور لائسنس چاہیے۔ فون نمبر، ای میلز اور ریسرچ میں کریڈٹس خرچ ہوتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "ZoomInfo",
+      "description": "Công ty và người liên hệ để bán hàng trong ZoomInfo: tìm các công ty ở Austin có từ một trăm đến năm trăm người, ai phụ trách marketing ở đó, còn công ty nào giống họ. Bạn đăng nhập bằng tài khoản ZoomInfo của mình và cần có giấy phép. Số điện thoại, email và nghiên cứu đều tốn credit. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "zoominfo",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://mcp.zoominfo.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "search_companies",
+        "search_contacts",
+        "lookup",
+        "find_similar_companies",
+        "find_similar_contacts",
+        "get_recommended_contacts",
+        "get_gtm_context",
+        "browse_engagements",
+        "search_intent",
+        "search_scoops",
+        "browse_audiences",
+        "get_audience"
+      ]
+    },
+    "paid": [
+      "enrich_companies",
+      "enrich_contacts",
+      "enrich_company_signals",
+      "account_research",
+      "contact_research",
+      "conversation_intelligence",
+      "audience_analysis",
+      "manage_audience_rows",
+      "update_gtm_context",
+      "upsert_audience"
+    ],
+    "outside": true,
+    "note": "Поиск бесплатный, но с redeem: true каждая новая запись стоит кредита: не ставь его без «да» человека. enrich_*, account_research, contact_research и conversation_intelligence тратят кредиты. Это данные настоящих людей: бери только то, о чём просят, и не пересказывай посторонним. browse_engagements показывает письма и встречи самого человека.",
+    "locales": {
+      "en": {
+        "note": "Searching is free, but with redeem: true every new record costs a credit: do not set it without the person’s yes. enrich_*, account_research, contact_research and conversation_intelligence spend credits. These are real people’s details: take only what is asked for, and do not pass them on to outsiders. browse_engagements shows the person’s own emails and meetings."
+      },
+      "de": {
+        "note": "Die Suche ist kostenlos, aber mit redeem: true kostet jeder neue Datensatz einen Credit: Setz es nicht ohne ein Ja der Person. enrich_*, account_research, contact_research und conversation_intelligence verbrauchen Credits. Das sind Daten echter Menschen: Nimm nur, wonach gefragt wurde, und gib sie nicht an Außenstehende weiter. browse_engagements zeigt die eigenen E-Mails und Meetings der Person."
+      },
+      "es": {
+        "note": "Buscar es gratis, pero con redeem: true cada registro nuevo cuesta un crédito: no lo pongas sin un sí de la persona. enrich_*, account_research, contact_research y conversation_intelligence consumen créditos. Son datos de personas reales: toma solo lo que se pide y no los compartas con terceros. browse_engagements muestra los correos y las reuniones de la propia persona."
+      },
+      "fr": {
+        "note": "La recherche est gratuite, mais avec redeem: true chaque nouvel enregistrement coûte un crédit : ne l’active pas sans l’accord de la personne. enrich_*, account_research, contact_research et conversation_intelligence consomment des crédits. Ce sont les données de vraies personnes : prends seulement ce qui est demandé et ne les transmets pas à des tiers. browse_engagements montre les e-mails et les réunions de la personne elle-même."
+      },
+      "pt": {
+        "note": "A busca é gratuita, mas com redeem: true cada registro novo custa um crédito: não use isso sem o sim da pessoa. enrich_*, account_research, contact_research e conversation_intelligence consomem créditos. São dados de pessoas reais: pegue só o que foi pedido e não os repasse para pessoas de fora. browse_engagements mostra os e-mails e as reuniões da própria pessoa."
+      },
+      "uk": {
+        "note": "Пошук безкоштовний, але з redeem: true кожен новий запис коштує кредит: не став його без «так» від людини. enrich_*, account_research, contact_research і conversation_intelligence витрачають кредити. Це дані справжніх людей: бери лише те, про що просять, і не передавай стороннім. browse_engagements показує листи й зустрічі самої людини."
+      },
+      "tr": {
+        "note": "Arama ücretsizdir ama redeem: true ile her yeni kayıt bir krediye mal olur: kişi “evet” demeden bunu ayarlama. enrich_*, account_research, contact_research ve conversation_intelligence kredi harcar. Bunlar gerçek insanların bilgileridir: yalnızca isteneni al ve dışarıdan kimseyle paylaşma. browse_engagements kişinin kendi e-postalarını ve toplantılarını gösterir."
+      },
+      "bn": {
+        "note": "সার্চ ফ্রি, কিন্তু redeem: true দিলে প্রতিটি নতুন রেকর্ডে একটা করে ক্রেডিট খরচ হয়: মানুষটি হ্যাঁ না বললে এটা দিয়ো না। enrich_*, account_research, contact_research আর conversation_intelligence-এ ক্রেডিট খরচ হয়। এগুলো আসল মানুষের তথ্য: যেটুকু চাওয়া হয়েছে, শুধু সেটুকুই নাও, আর বাইরের কাউকে জানিয়ো না। browse_engagements মানুষটির নিজের ইমেল আর মিটিং দেখায়।"
+      },
+      "hi": {
+        "note": "सर्च फ़्री है, लेकिन redeem: true के साथ हर नए रिकॉर्ड पर एक क्रेडिट लगता है: व्यक्ति की हाँ के बिना इसे मत लगाओ। enrich_*, account_research, contact_research और conversation_intelligence में क्रेडिट ख़र्च होते हैं। यह असली लोगों की जानकारी है: सिर्फ़ वही लो जो माँगा गया हो, और उसे बाहरी लोगों तक मत पहुँचाओ। browse_engagements व्यक्ति के अपने ईमेल और मीटिंग दिखाता है।"
+      },
+      "id": {
+        "note": "Pencarian gratis, tetapi dengan redeem: true setiap data baru memakai satu kredit: jangan memasangnya tanpa jawaban “ya” dari orang itu. enrich_*, account_research, contact_research, dan conversation_intelligence memakai kredit. Ini data orang sungguhan: ambil hanya yang diminta, dan jangan teruskan kepada pihak luar. browse_engagements menunjukkan email dan rapat orang itu sendiri."
+      },
+      "tl": {
+        "note": "Libre ang paghahanap, pero kapag may redeem: true, isang credit ang bayad sa bawat bagong record: huwag itong ilagay nang walang “oo” ng tao. Gumagamit ng credits ang enrich_*, account_research, contact_research at conversation_intelligence. Mga detalye ito ng totoong mga tao: kunin lang ang hinihingi, at huwag ibahagi ang mga ito sa mga tagalabas. Ipinapakita ng browse_engagements ang sariling mga email at meeting ng tao."
+      },
+      "ur": {
+        "note": "سرچ فری ہے، لیکن redeem: true کے ساتھ ہر نئے ریکارڈ پر ایک کریڈٹ لگتا ہے: اس شخص کی ہاں کے بغیر اسے نہ لگاؤ۔ enrich_*، account_research، contact_research اور conversation_intelligence میں کریڈٹس خرچ ہوتے ہیں۔ یہ اصلی لوگوں کی معلومات ہیں: صرف وہی لو جو مانگا گیا ہو، اور اسے باہر کے لوگوں تک نہ پہنچاؤ۔ browse_engagements اس شخص کی اپنی ای میلز اور میٹنگز دکھاتا ہے۔"
+      },
+      "vi": {
+        "note": "Tìm kiếm thì miễn phí, nhưng với redeem: true, mỗi bản ghi mới tốn một credit: đừng đặt giá trị đó khi người dùng chưa đồng ý. enrich_*, account_research, contact_research và conversation_intelligence tốn credit. Đây là thông tin của người thật: chỉ lấy những gì được yêu cầu, và đừng tiết lộ cho người ngoài. browse_engagements cho thấy email và cuộc họp của chính người dùng."
+      }
+    },
+    "icon": {
+      "path": "M21 0H23.578C23.811 0 24 .189 24 .422V7.07C24 7.304 23.819 7.492 23.585 7.5H21.422C21.188 7.5 21 7.311 21 7.078V5.133L4.324 21H8.578C8.811 21 9 21.189 9 21.422V23.578C9 23.811 8.811 24 8.578 24H.422C.188 24 0 23.811 0 23.578V21L18.902 3H16.922C16.688 3 16.5 2.811 16.5 2.578V.43C16.5 .196 16.688 .007 16.922 .007L21 0ZM6 3L13.078 2.992C13.311 2.992 13.5 2.804 13.5 2.57V.422C13.5 .189 13.311 0 13.085 0H.437C.204 0 .015 .189 .015 .422V7.078C.015 7.311 .204 7.5 .437 7.5H2.585C2.819 7.5 3 7.311 3 7.078V3H6ZM21 21H12.422C12.188 21 12 21.189 12 21.422V23.578C12 23.811 12.188 24 12.422 24H23.578C23.811 24 24 23.811 24 23.578V16.887C24 16.653 23.811 16.465 23.578 16.465H21.422C21.188 16.465 21 16.653 21 16.887V21Z",
+      "viewBox": "0 0 24 24",
+      "light": "#EA1B15",
+      "source": "ZoomInfo's own zoominfo-mcp-plugin repository on GitHub, zoominfo-logomark-red.svg, the Z without its tile"
+    }
+  }
+}

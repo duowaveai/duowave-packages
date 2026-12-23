@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-a855187af2fc",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "MDN",
+  "description": "Справочник для веб-разработчиков MDN: как работает свойство CSS, метод JavaScript, в каких браузерах это есть. Без входа и бесплатно. Mozilla пока пробует этот сервер и может его закрыть, а слова поиска сохраняет без имени.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "MDN",
+      "description": "MDN, the reference for web developers: how a CSS property or a JavaScript method works, which browsers have it. No sign-in and free. Mozilla is still trying this server out and may close it, and it keeps the words of searches without a name."
+    },
+    "de": {
+      "title": "MDN",
+      "description": "MDN, das Nachschlagewerk für Webentwickler: wie eine CSS-Eigenschaft oder eine JavaScript-Methode funktioniert, welche Browser sie unterstützen. Ohne Anmeldung und kostenlos. Mozilla probiert diesen Server noch aus und kann ihn wieder abschalten. Die Suchbegriffe speichert Mozilla, aber ohne Namen."
+    },
+    "es": {
+      "title": "MDN",
+      "description": "MDN, la referencia para desarrolladores web: cómo funciona una propiedad de CSS o un método de JavaScript, qué navegadores lo admiten. Sin iniciar sesión y gratis. Mozilla todavía está probando este servidor y puede cerrarlo. También guarda las palabras de las búsquedas, pero sin nombre."
+    },
+    "fr": {
+      "title": "MDN",
+      "description": "MDN, la référence des développeurs web : comment marche une propriété CSS ou une méthode JavaScript, quels navigateurs la prennent en charge. Sans connexion et gratuit. Mozilla teste encore ce serveur et peut le fermer. Les mots des recherches sont conservés, mais sans nom."
+    },
+    "pt": {
+      "title": "MDN",
+      "description": "MDN, a referência para desenvolvedores web: como funciona uma propriedade de CSS ou um método de JavaScript, quais navegadores são compatíveis. Sem login e grátis. A Mozilla ainda está testando este servidor e pode encerrá-lo, e guarda as palavras das buscas sem o nome de quem buscou."
+    },
+    "uk": {
+      "title": "MDN",
+      "description": "MDN, довідник для веброзробників: як працює властивість CSS чи метод JavaScript, у яких браузерах це є. Без входу й безкоштовно. Mozilla ще випробовує цей сервер і може його закрити, а слова пошуку зберігає без імен."
+    },
+    "tr": {
+      "title": "MDN",
+      "description": "MDN, web geliştiricileri için başvuru kaynağı: bir CSS özelliği ya da JavaScript metodu nasıl çalışır, hangi tarayıcılar destekliyor. Giriş gerekmez ve ücretsizdir. Mozilla bu sunucuyu hâlâ deniyor ve kapatabilir, arama sözcüklerini de anonim olarak saklar."
+    },
+    "bn": {
+      "title": "MDN",
+      "description": "ওয়েব ডেভেলপারদের রেফারেন্স MDN: কোনো CSS প্রপার্টি বা JavaScript মেথড কীভাবে কাজ করে, কোন কোন ব্রাউজারে সেটা আছে। সাইন ইন লাগে না, আর এটা ফ্রি। Mozilla এখনও এই সার্ভার পরখ করে দেখছে এবং বন্ধও করে দিতে পারে, আর সার্চের শব্দগুলো নাম ছাড়া জমা রাখে।"
+    },
+    "hi": {
+      "title": "MDN",
+      "description": "वेब डेवलपर का रेफ़रेंस MDN: कोई CSS प्रॉपर्टी या JavaScript मेथड कैसे काम करता है, वह किन ब्राउज़र में है। साइन इन की ज़रूरत नहीं, और यह फ़्री है। Mozilla अभी इस सर्वर को आज़मा रहा है और इसे बंद भी कर सकता है, और सर्च के शब्द बिना नाम के सेव रखता है।"
+    },
+    "id": {
+      "title": "MDN",
+      "description": "MDN, referensi untuk developer web: cara kerja properti CSS atau metode JavaScript, browser mana yang mendukungnya. Gratis dan tidak perlu masuk. Mozilla masih menguji coba server ini dan bisa saja menutupnya. Kata kunci pencarian disimpan tanpa nama."
+    },
+    "tl": {
+      "title": "MDN",
+      "description": "MDN, ang reference para sa mga web developer: paano gumagana ang isang CSS property o JavaScript method, aling mga browser ang sumusuporta rito. Libre at hindi kailangang mag-sign in. Sinusubukan pa lang ng Mozilla ang server na ito at posibleng isara nila ito. Sine-save ang mga search term nang walang pangalan."
+    },
+    "ur": {
+      "title": "MDN",
+      "description": "ویب ڈیولپرز کا ریفرنس MDN: کوئی CSS پراپرٹی یا JavaScript میتھڈ کیسے کام کرتا ہے، وہ کن براؤزرز میں ہے۔ سائن ان کی ضرورت نہیں، اور یہ فری ہے۔ Mozilla ابھی اس سرور کو آزما رہا ہے اور اسے بند بھی کر سکتا ہے، اور سرچ کے الفاظ بغیر نام کے محفوظ رکھتا ہے۔"
+    },
+    "vi": {
+      "title": "MDN",
+      "description": "MDN, tài liệu tra cứu cho lập trình viên web: một thuộc tính CSS hay một phương thức JavaScript hoạt động thế nào, trình duyệt nào hỗ trợ. Miễn phí và không cần đăng nhập. Mozilla vẫn đang thử nghiệm máy chủ này và có thể đóng nó, còn từ khóa tìm kiếm thì được lưu ẩn danh."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "mdn",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.mdn.mozilla.net/",
+    "auth": "none",
+    "enable": {
+      "names": [
+        "get-compat",
+        "get-doc",
+        "search"
+      ]
+    },
+    "outside": true,
+    "note": "Называй страницу MDN, на которую опираешься. Mozilla сохраняет слова поиска: личное и код человека туда не пиши.",
+    "locales": {
+      "en": {
+        "note": "Name the MDN page you rely on. Mozilla keeps the words of a search: do not put anything private or the person’s code there."
+      },
+      "de": {
+        "note": "Nenne die MDN-Seite, auf die du dich stützt. Mozilla speichert die Suchbegriffe: Schreib nichts Privates und keinen Code der Person hinein."
+      },
+      "es": {
+        "note": "Di en qué página de MDN te basas. Mozilla guarda las palabras de la búsqueda: no pongas nada privado ni código de la persona."
+      },
+      "fr": {
+        "note": "Nomme la page MDN sur laquelle tu t’appuies. Mozilla conserve les mots de la recherche : n’y mets rien de privé ni aucun code de la personne."
+      },
+      "pt": {
+        "note": "Cite a página da MDN em que você se baseia. A Mozilla guarda as palavras da busca: não coloque ali nada pessoal nem código da pessoa."
+      },
+      "uk": {
+        "note": "Називай сторінку MDN, на яку спираєшся. Mozilla зберігає слова пошуку: не пиши туди нічого особистого й не вставляй код людини."
+      },
+      "tr": {
+        "note": "Dayandığın MDN sayfasını belirt. Mozilla arama sözcüklerini saklar: oraya özel bir şey ya da kişinin kodunu yazma."
+      },
+      "bn": {
+        "note": "যে MDN পাতার ওপর ভিত্তি করে উত্তর দিচ্ছ, তার নাম বলো। Mozilla সার্চের শব্দগুলো জমা রাখে: সেখানে ব্যক্তিগত কিছু বা মানুষটির নিজের কোড লিখো না।"
+      },
+      "hi": {
+        "note": "MDN के जिस पेज के आधार पर जवाब दे रहे हो, उसका नाम बताओ। Mozilla सर्च के शब्द सेव रखता है: उनमें कुछ भी निजी या व्यक्ति का अपना कोड मत लिखो।"
+      },
+      "id": {
+        "note": "Sebutkan halaman MDN yang menjadi dasar jawabanmu. Mozilla menyimpan kata kunci pencarian: jangan tulis hal pribadi atau kode milik orang itu di sana."
+      },
+      "tl": {
+        "note": "Banggitin ang pahina ng MDN na pinagbatayan mo. Sine-save ng Mozilla ang mga search term: huwag maglagay roon ng anumang pribado o ng code ng tao."
+      },
+      "ur": {
+        "note": "MDN کے جس صفحے کی بنیاد پر جواب دے رہے ہو، اس کا نام بتاؤ۔ Mozilla سرچ کے الفاظ محفوظ رکھتا ہے: ان میں کوئی ذاتی بات یا اس شخص کا اپنا کوڈ نہ لکھو۔"
+      },
+      "vi": {
+        "note": "Hãy nêu rõ trang MDN mà bạn dựa vào. Mozilla lưu lại từ khóa tìm kiếm: đừng đưa vào đó điều gì riêng tư hay mã nguồn của người dùng."
+      }
+    },
+    "icon": {
+      "path": "m21.538 1.1-6.745 21.8h-2.77L18.77 1.1ZM24 1.1v21.8h-2.462V1.1Zm-12 0v21.8H9.538V1.1Zm-2.462 0L2.77 22.9H0L6.746 1.1Z",
+      "light": "#000000",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

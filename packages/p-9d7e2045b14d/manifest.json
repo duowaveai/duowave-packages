@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "set",
   "id": "p-9d7e2045b14d",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "api": "^1",
   "minGateway": "0.38.0",
   "title": "Кадры",
@@ -132,34 +132,49 @@
     ],
     "worksWith": [
       {
+        "category": "calendar",
         "cards": [
           "p-192ff2419059"
-        ],
-        "category": "calendar"
+        ]
       },
       {
+        "category": "chat",
         "cards": [
           "p-425becf4b6aa"
-        ],
-        "category": "chat"
+        ]
       },
       {
+        "category": "mail",
         "cards": [
           "p-b82ed41cc757"
-        ],
-        "category": "mail"
+        ]
       },
       {
+        "category": "notes",
         "cards": [
-          "p-1619444c0c30"
-        ],
-        "category": "notes"
+          "p-1619444c0c30",
+          "p-c4cb9a545e9e",
+          "p-874668d3acd5"
+        ]
       },
       {
+        "category": "tasks",
         "cards": [
           "p-aad291fb278a"
-        ],
-        "category": "tasks"
+        ]
+      },
+      {
+        "category": "other",
+        "cards": [
+          "p-312f4ad8ee8d",
+          "p-209e6a332e3e",
+          "p-a78f27e8acca",
+          "p-45e28991eef1",
+          "p-16e4962cf11d",
+          "p-2959ce4dbda3",
+          "p-c143b359ebac",
+          "p-7cd8eb491e81"
+        ]
       }
     ]
   },

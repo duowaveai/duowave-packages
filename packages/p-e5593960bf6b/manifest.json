@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-e5593960bf6b",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "MYOB",
+  "description": "Деньги фирмы в MYOB: кто ещё не заплатил, кому должны вы, прибыль за прошлый месяц. Вход вашим аккаунтом MYOB, нужна подписка в Австралии или Новой Зеландии и разрешение владельца бизнеса. Сервер пока в бете. Агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "MYOB",
+      "description": "Your business’s money in MYOB: who has not paid yet, whom you owe, last month’s profit. You sign in with your MYOB account, with a subscription in Australia or New Zealand and the business owner’s approval. The server is in beta. The agent can only read."
+    },
+    "de": {
+      "title": "MYOB",
+      "description": "Das Geld Ihrer Firma in MYOB: wer noch nicht bezahlt hat, wem Sie Geld schulden, der Gewinn vom letzten Monat. Sie melden sich mit Ihrem MYOB-Konto an, mit einem Abo in Australien oder Neuseeland und der Zustimmung des Firmeninhabers. Der Server ist in der Beta. Der Agent kann nur lesen."
+    },
+    "es": {
+      "title": "MYOB",
+      "description": "El dinero de tu empresa en MYOB: quién no ha pagado todavía, a quién le debes dinero, el beneficio del mes pasado. Inicias sesión con tu cuenta de MYOB, con una suscripción en Australia o Nueva Zelanda y el permiso del dueño de la empresa. El servidor está en beta. El agente solo puede leer."
+    },
+    "fr": {
+      "title": "MYOB",
+      "description": "L’argent de votre entreprise dans MYOB : qui n’a pas encore payé, à qui vous devez de l’argent, le bénéfice du mois dernier. Vous vous connectez avec votre compte MYOB, avec un abonnement en Australie ou en Nouvelle-Zélande et l’accord du propriétaire de l’entreprise. Le serveur est en bêta. L’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "MYOB",
+      "description": "O dinheiro da sua empresa no MYOB: quem ainda não pagou, a quem você deve, o lucro do mês passado. Você entra com sua conta do MYOB, com uma assinatura na Austrália ou na Nova Zelândia e com a aprovação do dono da empresa. O servidor está em beta. O agente só pode ler."
+    },
+    "uk": {
+      "title": "MYOB",
+      "description": "Гроші вашої компанії в MYOB: хто ще не заплатив, кому ви винні, прибуток за минулий місяць. Ви входите через свій акаунт MYOB, потрібні підписка в Австралії або Новій Зеландії та дозвіл власника бізнесу. Сервер у беті. Агент може лише читати."
+    },
+    "tr": {
+      "title": "MYOB",
+      "description": "İşletmenizin MYOB'daki parası: kim hâlâ ödeme yapmadı, kime borcunuz var, geçen ayın kârı. MYOB hesabınızla giriş yaparsınız, Avustralya ya da Yeni Zelanda'da bir abonelik ve işletme sahibinin onayı gerekir. Sunucu beta aşamasındadır. Ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "MYOB",
+      "description": "MYOB-এ আপনার ব্যবসার টাকাপয়সা: কে এখনও টাকা দেয়নি, কাকে টাকা দেওয়া বাকি, গত মাসে কত লাভ হয়েছে। আপনি নিজের MYOB অ্যাকাউন্ট দিয়ে সাইন ইন করেন, এর জন্য অস্ট্রেলিয়া বা নিউজিল্যান্ডের সাবস্ক্রিপশন আর ব্যবসার মালিকের অনুমতি লাগবে। সার্ভারটি এখনও বিটায়। এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "MYOB",
+      "description": "MYOB में आपके कारोबार का पैसा: किसने अभी तक पैसे नहीं दिए, किसे पैसे देने बाक़ी हैं, पिछले महीने कितना मुनाफ़ा हुआ। आप अपने MYOB अकाउंट से साइन इन करते हैं, इसके लिए ऑस्ट्रेलिया या न्यूज़ीलैंड का सब्सक्रिप्शन और कारोबार के मालिक की मंज़ूरी चाहिए। सर्वर अभी बीटा में है। एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "MYOB",
+      "description": "Uang bisnis Anda di MYOB: siapa yang belum membayar, kepada siapa Anda berutang, laba bulan lalu. Anda masuk dengan akun MYOB Anda, dengan langganan di Australia atau Selandia Baru dan persetujuan pemilik bisnis. Servernya masih beta. Agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "MYOB",
+      "description": "Pera ng negosyo mo sa MYOB: sino ang hindi pa nagbabayad, kanino ka may utang, magkano ang tubo noong nakaraang buwan. Magsa-sign in ka gamit ang iyong MYOB account, na may subscription sa Australia o New Zealand at pahintulot ng may-ari ng negosyo. Nasa beta pa ang server. Pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "MYOB",
+      "description": "MYOB میں آپ کے کاروبار کا پیسہ: کس نے ابھی تک پیسے نہیں دیے، کسے پیسے دینے باقی ہیں، پچھلے مہینے کتنا منافع ہوا۔ آپ اپنے MYOB اکاؤنٹ سے سائن ان کرتے ہیں، اس کے لیے آسٹریلیا یا نیوزی لینڈ کی سبسکرپشن اور کاروبار کے مالک کی منظوری چاہیے۔ سرور ابھی بیٹا میں ہے۔ ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "MYOB",
+      "description": "Tiền của doanh nghiệp bạn trong MYOB: ai chưa trả tiền, bạn đang nợ ai, lợi nhuận tháng trước. Bạn đăng nhập bằng tài khoản MYOB của mình, với gói đăng ký ở Úc hoặc New Zealand và sự đồng ý của chủ doanh nghiệp. Máy chủ đang ở bản beta. Agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "myob",
+    "category": "other",
+    "transport": "http",
+    "url": "https://mcp.myob.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "myob_get_business_info",
+        "myob_get_financial_year_dates",
+        "myob_get_outstanding_customer_balances",
+        "myob_get_outstanding_payables",
+        "myob_get_profit_loss",
+        "myob_get_sales_invoice_totals",
+        "myob_get_standard_payment_terms"
+      ]
+    },
+    "outside": true,
+    "note": "Доступ дан только на чтение. Долги, имена клиентов и прибыль не называй при других без просьбы. Советов о налогах по этим цифрам не давай.",
+    "scopes": [
+      "read:customer-balances",
+      "read:payment-terms",
+      "read:profit-and-loss",
+      "read:sales-invoices",
+      "read:supplier-balances",
+      "offline_access"
+    ],
+    "locales": {
+      "en": {
+        "note": "The access is for reading only. Do not say debts, customers’ names and profit in front of others unasked. Do not give tax advice from these figures."
+      },
+      "de": {
+        "note": "Du hast nur Lesezugriff. Nenne Schulden, Kundennamen und den Gewinn nicht ungefragt vor anderen. Gib anhand dieser Zahlen keine Steuertipps."
+      },
+      "es": {
+        "note": "El acceso es de solo lectura. No menciones deudas, nombres de clientes ni beneficios delante de otros si no te lo piden. No des consejos de impuestos a partir de estas cifras."
+      },
+      "fr": {
+        "note": "L’accès est en lecture seule. Ne parle pas des dettes, des noms des clients ni du bénéfice devant d’autres personnes sans qu’on te le demande. Ne donne pas de conseils fiscaux à partir de ces chiffres."
+      },
+      "pt": {
+        "note": "O acesso é só de leitura. Não fale de dívidas, nomes de clientes e lucro na frente dos outros sem a pessoa pedir. Não dê conselhos sobre impostos com base nesses números."
+      },
+      "uk": {
+        "note": "Доступ лише на читання. Борги, імена клієнтів і прибуток не називай при інших без прохання. Порад щодо податків за цими цифрами не давай."
+      },
+      "tr": {
+        "note": "Erişim yalnızca okuma içindir. Borçları, müşteri adlarını ve kârı kişi istemedikçe başkalarının yanında söyleme. Bu rakamlara dayanarak vergi tavsiyesi verme."
+      },
+      "bn": {
+        "note": "অ্যাক্সেস শুধু পড়ার জন্য। মানুষটি না চাইলে অন্যদের সামনে দেনাপাওনা, গ্রাহকদের নাম আর লাভের কথা বোলো না। এই সংখ্যাগুলো দেখে ট্যাক্সের পরামর্শ দিয়ো না।"
+      },
+      "hi": {
+        "note": "एक्सेस सिर्फ़ पढ़ने के लिए है। जब तक पूछा न जाए, दूसरों के सामने बक़ाया, ग्राहकों के नाम और मुनाफ़ा मत बताओ। इन आँकड़ों के आधार पर टैक्स की सलाह मत दो।"
+      },
+      "id": {
+        "note": "Aksesnya hanya untuk membaca. Jangan sebut utang, nama pelanggan, dan laba di depan orang lain tanpa diminta. Jangan memberi saran pajak dari angka-angka ini."
+      },
+      "tl": {
+        "note": "Para sa pagbasa lang ang access. Huwag banggitin sa harap ng iba ang mga utang, pangalan ng mga customer at tubo kung hindi hinihingi. Huwag magbigay ng payo sa buwis batay sa mga numerong ito."
+      },
+      "ur": {
+        "note": "رسائی صرف پڑھنے کے لیے ہے۔ جب تک پوچھا نہ جائے، دوسروں کے سامنے بقایا رقم، کسٹمرز کے نام اور منافع نہ بتاؤ۔ ان اعداد و شمار کی بنیاد پر ٹیکس کا مشورہ نہ دو۔"
+      },
+      "vi": {
+        "note": "Quyền truy cập này chỉ để đọc. Đừng nhắc đến các khoản nợ, tên khách hàng và lợi nhuận trước mặt người khác khi không được yêu cầu. Đừng đưa ra lời khuyên về thuế dựa trên những con số này."
+      }
+    },
+    "icon": {
+      "path": "m11.276 9.347-1.254 3.346a366.37 366.37 0 0 1-1.325-3.346H7.275l2.038 5.132-.86 2.063h1.38l2.845-7.195ZM5.083 10.46c.551 0 .818.33.818 1.01v3.112h1.314v-3.259c0-1.241-.853-2.108-2.075-2.108-.588 0-1.127.206-1.516.58l-.016.015-.016-.015c-.39-.374-.926-.58-1.512-.58-1.225 0-2.08.867-2.08 2.108v3.26h1.314V11.47c0-.68.267-1.01.818-1.01.552 0 .819.33.819 1.01v3.112h1.314V11.47c0-.68.267-1.01.819-1.01zm18.2-.398c-.494-.547-1.191-.849-1.962-.849a2.56 2.56 0 0 0-1.521.497V7.458h-1.315v4.51c0 .721.258 1.396.725 1.9.512.553 1.215.846 2.035.846.819 0 1.52-.293 2.03-.845.467-.505.725-1.18.725-1.9a2.83 2.83 0 0 0-.717-1.908Zm-2.039 3.405c-.937 0-1.446-.772-1.446-1.499 0-.726.51-1.509 1.446-1.509.937 0 1.442.778 1.442 1.51 0 .73-.505 1.498-1.442 1.498m-5.965 1.248c1.788 0 2.753-1.418 2.753-2.753 0-1.334-.965-2.752-2.753-2.752-1.789 0-2.753 1.418-2.753 2.753 0 1.335.964 2.753 2.753 2.753zm.001-1.248c-.936 0-1.445-.773-1.445-1.5 0-.728.509-1.511 1.445-1.511s1.441.778 1.441 1.51c0 .733-.505 1.501-1.441 1.501",
+      "light": "#7B14EF",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

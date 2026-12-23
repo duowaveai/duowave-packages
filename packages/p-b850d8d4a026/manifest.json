@@ -2,9 +2,9 @@
   "schema": 1,
   "kind": "connection",
   "id": "p-b850d8d4a026",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "api": "^1",
-  "minGateway": "0.38.0",
+  "minGateway": "0.42.0",
   "title": "Krisp",
   "description": "Встречи, заметки, расшифровки и задачи из встреч в Krisp. Вход вашим аккаунтом Krisp, нужен план Core или Advanced. Сначала агенту доступно только чтение.",
   "languages": [

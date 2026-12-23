@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-81c0991356d8",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Toggl",
+  "description": "Учёт времени в Toggl: сколько часов ушло на клиента, что записано за сегодня, запустить и остановить таймер. Нужен аккаунт нового Toggl, аккаунт Toggl Track не подойдёт. Бесплатного плана хватает. Для организаций, чьи данные Toggl хранит в США, для Европы есть «Toggl (Европа)». Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Toggl",
+      "description": "Time tracking in Toggl: how many hours went to a client, what is logged for today, start and stop the timer. Needs an account of the new Toggl, a Toggl Track account does not fit. The free plan is enough. For organizations whose data Toggl keeps in the US, and for Europe there is Toggl (Europe). At first the agent can only read."
+    },
+    "de": {
+      "title": "Toggl",
+      "description": "Zeiterfassung in Toggl: wie viele Stunden für einen Kunden angefallen sind, was für heute eingetragen ist, den Timer starten und stoppen. Benötigt ein Konto im neuen Toggl, ein Konto bei Toggl Track passt nicht. Der kostenlose Tarif reicht. Diese Karte ist für Organisationen, deren Daten Toggl in den USA speichert, für Europa gibt es Toggl (Europa). Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Toggl",
+      "description": "Control de horas en Toggl: cuántas horas se han dedicado a un cliente, qué hay anotado hoy, poner en marcha y parar el cronómetro. Necesita una cuenta del nuevo Toggl, una de Toggl Track no sirve. Basta con el plan gratuito. Esta tarjeta es para organizaciones cuyos datos guarda Toggl en Estados Unidos, para Europa está Toggl (Europa). Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Toggl",
+      "description": "Suivi du temps dans Toggl : combien d’heures on a passées pour un client, ce qui est noté pour aujourd’hui, lancer et arrêter le chronomètre. Nécessite un compte du nouveau Toggl, un compte Toggl Track ne convient pas. Le forfait gratuit suffit. Cette carte est pour les organisations dont Toggl conserve les données aux États-Unis. Pour l’Europe, il y a Toggl (Europe). Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Toggl",
+      "description": "Controle de tempo no Toggl: quantas horas foram gastas com um cliente, o que já foi registrado hoje, iniciar e parar o cronômetro. Precisa de uma conta do novo Toggl, uma conta do Toggl Track não serve. O plano gratuito basta. Este cartão é para organizações cujos dados o Toggl guarda nos Estados Unidos, para a Europa existe o Toggl (Europa). No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Toggl",
+      "description": "Облік часу в Toggl: скільки годин пішло на клієнта, що записано за сьогодні, запустити й зупинити таймер. Потрібен акаунт нового Toggl, акаунт Toggl Track не підійде. Вистачає безкоштовного тарифу. Ця картка для організацій, чиї дані Toggl зберігає у США, а для Європи є Toggl (Європа). Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Toggl",
+      "description": "Toggl'da zaman takibi: bir müşteriye kaç saat gitti, bugün neler kaydedildi, zamanlayıcıyı başlatma ve durdurma. Yeni Toggl'da bir hesap gerekir, Toggl Track hesabıyla çalışmaz. Ücretsiz plan yeterlidir. Bu kart, verilerini Toggl'ın ABD'de tuttuğu kuruluşlar içindir, Avrupa için Toggl (Avrupa) kartı var. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Toggl",
+      "description": "Toggl-এ সময়ের হিসাব: কোনো ক্লায়েন্টের কাজে কত ঘণ্টা গেল, আজকের হিসাবে কী কী লেখা আছে, টাইমার চালু আর বন্ধ করা। নতুন Toggl-এর অ্যাকাউন্ট লাগবে, Toggl Track অ্যাকাউন্টে চলবে না। ফ্রি প্ল্যানই যথেষ্ট। এই কার্ড সেই প্রতিষ্ঠানগুলোর জন্য, যাদের ডেটা Toggl আমেরিকায় রাখে, ইউরোপের জন্য আছে Toggl (ইউরোপ)। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Toggl",
+      "description": "Toggl में समय का हिसाब: किसी क्लाइंट पर कितने घंटे लगे, आज के लिए क्या-क्या दर्ज है, टाइमर चालू और बंद करना। नए Toggl का अकाउंट चाहिए, Toggl Track का अकाउंट नहीं चलेगा। फ़्री प्लान काफ़ी है। यह कार्ड उन संगठनों के लिए है जिनका डेटा Toggl अमेरिका में रखता है, यूरोप के लिए Toggl (यूरोप) है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Toggl",
+      "description": "Pencatatan waktu di Toggl: berapa jam yang terpakai untuk satu klien, apa yang sudah tercatat hari ini, menjalankan dan menghentikan timer. Perlu akun Toggl versi baru, akun Toggl Track tidak bisa dipakai. Paket gratis sudah cukup. Kartu ini untuk organisasi yang datanya disimpan Toggl di AS, untuk Eropa ada Toggl (Eropa). Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Toggl",
+      "description": "Pag-track ng oras sa Toggl: ilang oras ang napunta sa isang kliyente, ano na ang nakatala ngayong araw, simulan at ihinto ang timer. Kailangan ng account sa bagong Toggl, hindi puwede ang Toggl Track account. Sapat na ang libreng plan. Ang card na ito ay para sa mga organisasyong may data na iniimbak ng Toggl sa US, at para sa Europa, may Toggl (Europa). Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Toggl",
+      "description": "Toggl میں وقت کا حساب: کسی کلائنٹ پر کتنے گھنٹے لگے، آج کے لیے کیا کیا درج ہے، ٹائمر چلانا اور روکنا۔ نئے Toggl کا اکاؤنٹ چاہیے، Toggl Track کا اکاؤنٹ نہیں چلے گا۔ فری پلان کافی ہے۔ یہ کارڈ ان اداروں کے لیے ہے جن کا ڈیٹا Toggl امریکہ میں رکھتا ہے، یورپ کے لیے Toggl (یورپ) ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Toggl",
+      "description": "Theo dõi thời gian trong Toggl: đã dành bao nhiêu giờ cho một khách hàng, hôm nay đã ghi những gì, bật và dừng đồng hồ tính giờ. Cần tài khoản Toggl phiên bản mới, tài khoản Toggl Track không dùng được. Gói miễn phí là đủ. Thẻ này dành cho các tổ chức có dữ liệu được Toggl lưu ở Mỹ, còn với châu Âu đã có Toggl (Châu Âu). Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "toggl",
+    "category": "tasks",
+    "transport": "http",
+    "url": "https://app.toggl.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "readOnly": true,
+      "names": [
+        "list_workspaces",
+        "select_workspace"
+      ]
+    },
+    "outside": true,
+    "note": "Сначала возьми рабочие пространства из list_workspaces и выбери нужное через select_workspace, без этого Toggl не ответит. Изменение идёт в два вызова: первый говорит, что изменится, и даёт confirm_token, второй с ним выполняет. Перед вторым спроси человека. Если вызов не удался, сначала проверь, не записалось ли, и только потом повторяй. Часы, ставки и загрузку коллег не пересказывай посторонним.",
+    "locales": {
+      "en": {
+        "note": "First take the workspaces from list_workspaces and pick the right one with select_workspace: without it Toggl does not answer. A change takes two calls: the first says what will change and gives a confirm_token, the second does it with that token. Ask the person before the second. If a call failed, first check whether it was saved, and only then repeat it. Do not pass colleagues’ hours, rates and workload on to outsiders."
+      },
+      "de": {
+        "note": "Hol dir zuerst mit list_workspaces die Workspaces und wähle mit select_workspace den richtigen: Ohne das antwortet Toggl nicht. Eine Änderung braucht zwei Aufrufe: Der erste sagt, was sich ändert, und liefert ein confirm_token, der zweite führt sie mit diesem Token aus. Frag die Person vor dem zweiten. Ist ein Aufruf fehlgeschlagen, prüfe zuerst, ob nicht doch etwas gespeichert wurde, und wiederhole ihn erst dann. Gib Stunden, Stundensätze und Auslastung von Kollegen nicht an Außenstehende weiter."
+      },
+      "es": {
+        "note": "Primero consulta los espacios de trabajo con list_workspaces y elige el correcto con select_workspace: sin eso, Toggl no responde. Un cambio lleva dos llamadas: la primera dice qué va a cambiar y da un confirm_token, la segunda lo hace con ese token. Pregunta a la persona antes de la segunda. Si una llamada falla, comprueba primero si el cambio se ha guardado y solo después repítela. No compartas con terceros las horas, las tarifas ni la carga de trabajo de los compañeros."
+      },
+      "fr": {
+        "note": "Récupère d’abord les espaces de travail avec list_workspaces et choisis le bon avec select_workspace : sans cela, Toggl ne répond pas. Une modification demande deux appels : le premier dit ce qui va changer et donne un confirm_token, le second l’exécute avec ce jeton. Demande à la personne avant le second. Si un appel a échoué, vérifie d’abord s’il n’a pas quand même été enregistré, et recommence seulement ensuite. Ne transmets pas à des tiers les heures, les tarifs ni la charge de travail des collègues."
+      },
+      "pt": {
+        "note": "Primeiro pegue os workspaces com list_workspaces e escolha o certo com select_workspace: sem isso, o Toggl não responde. Uma alteração leva duas chamadas: a primeira diz o que vai mudar e dá um confirm_token, a segunda faz a alteração com esse token. Pergunte à pessoa antes da segunda. Se uma chamada falhar, primeiro confira se a alteração foi salva e só depois repita. Não repasse a terceiros as horas, o valor da hora nem a carga de trabalho dos colegas."
+      },
+      "uk": {
+        "note": "Спершу візьми робочі простори через list_workspaces і вибери потрібний через select_workspace: без цього Toggl не відповідає. Зміна потребує двох викликів: перший каже, що зміниться, і дає confirm_token, другий виконує зміну з цим токеном. Перед другим спитай людину. Якщо виклик не вдався, спершу перевір, чи збереглася зміна, і лише потім повторюй. Години, ставки й завантаженість колег не переказуй стороннім."
+      },
+      "tr": {
+        "note": "Önce çalışma alanlarını list_workspaces ile al ve doğru olanı select_workspace ile seç: bu yapılmadan Toggl yanıt vermez. Bir değişiklik iki çağrı gerektirir: ilki neyin değişeceğini söyler ve bir confirm_token verir, ikincisi değişikliği bu token ile yapar. İkinciden önce kişiye sor. Bir çağrı başarısız olursa önce değişikliğin kaydedilip kaydedilmediğine bak, ancak ondan sonra tekrarla. İş arkadaşlarının saatlerini, saatlik ücretlerini ve iş yükünü dışarıdan kimseyle paylaşma."
+      },
+      "bn": {
+        "note": "আগে list_workspaces দিয়ে ওয়ার্কস্পেসগুলো নাও আর select_workspace দিয়ে ঠিকটা বেছে নাও: এটা না করলে Toggl উত্তর দেয় না। কিছু বদলাতে দুটি কল লাগে: প্রথমটি বলে কী বদলাবে আর একটি confirm_token দেয়, দ্বিতীয়টি সেই টোকেন দিয়ে কাজটা করে। দ্বিতীয়টির আগে মানুষটিকে জিজ্ঞেস করো। কোনো কল ব্যর্থ হলে আগে দেখে নাও সেটা সেভ হয়ে গেছে কি না, তারপরই আবার করো। সহকর্মীদের কাজের ঘণ্টা, রেট আর কাজের চাপের কথা বাইরের কাউকে জানিয়ো না।"
+      },
+      "hi": {
+        "note": "पहले list_workspaces से वर्कस्पेस लो और select_workspace से सही वाला चुनो: इसके बिना Toggl जवाब नहीं देता। कुछ बदलने में दो कॉल लगती हैं: पहली बताती है कि क्या बदलेगा और confirm_token देती है, दूसरी उसी टोकन से काम पूरा करती है। दूसरी से पहले व्यक्ति से पूछो। कोई कॉल फ़ेल हो जाए, तो पहले देखो कि बदलाव सेव तो नहीं हो गया, उसके बाद ही दोबारा करो। साथ काम करने वालों के घंटे, रेट और काम का बोझ बाहर किसी को मत बताओ।"
+      },
+      "id": {
+        "note": "Ambil dulu daftar workspace dari list_workspaces dan pilih yang tepat dengan select_workspace: tanpa itu Toggl tidak menjawab. Perubahan butuh dua panggilan: yang pertama menunjukkan apa yang akan berubah dan memberi confirm_token, yang kedua menjalankannya dengan token itu. Sebelum panggilan kedua, tanyakan dulu kepada orang itu. Jika panggilan gagal, periksa dulu apakah sudah tersimpan, baru ulangi. Jangan bagikan jumlah jam, tarif, dan beban tugas rekan kerja kepada orang luar."
+      },
+      "tl": {
+        "note": "Kunin muna ang mga workspace mula sa list_workspaces at piliin ang tama gamit ang select_workspace: kung wala ito, hindi sasagot ang Toggl. Dalawang tawag ang kailangan sa isang pagbabago: sinasabi ng una kung ano ang magbabago at nagbibigay ito ng confirm_token, at ginagawa ito ng ikalawa gamit ang token na iyon. Tanungin muna ang tao bago ang ikalawa. Kung pumalya ang isang tawag, tingnan muna kung na-save ito, saka lang ulitin. Huwag ibahagi sa mga tagalabas ang mga oras, rate at workload ng mga katrabaho."
+      },
+      "ur": {
+        "note": "پہلے list_workspaces سے ورک اسپیسز لو اور select_workspace سے صحیح والا چنو: اس کے بغیر Toggl جواب نہیں دیتا۔ کچھ بدلنے میں دو کالز لگتی ہیں: پہلی بتاتی ہے کہ کیا بدلے گا اور confirm_token دیتی ہے، دوسری اسی ٹوکن سے کام مکمل کرتی ہے۔ دوسری سے پہلے اس شخص سے پوچھو۔ کوئی کال ناکام ہو جائے تو پہلے دیکھو کہ تبدیلی محفوظ تو نہیں ہو گئی، اس کے بعد ہی دوبارہ کرو۔ ساتھ کام کرنے والوں کے گھنٹے، ریٹس اور کام کا بوجھ باہر کسی کو نہ بتاؤ۔"
+      },
+      "vi": {
+        "note": "Trước tiên hãy lấy danh sách không gian làm việc từ list_workspaces và chọn đúng cái cần dùng bằng select_workspace: không làm vậy thì Toggl không trả lời. Mỗi thay đổi cần hai lần gọi: lần đầu cho biết điều gì sẽ thay đổi và đưa ra confirm_token, lần thứ hai thực hiện với token đó. Hãy hỏi người dùng trước lần thứ hai. Nếu một lần gọi bị lỗi, hãy kiểm tra xem đã lưu chưa rồi mới gọi lại. Đừng tiết lộ số giờ, đơn giá và khối lượng công việc của đồng nghiệp cho người ngoài."
+      }
+    },
+    "icon": {
+      "path": "M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm-.883 4.322h1.766v8.757h-1.766zm-.74 2.053v1.789a4.448 4.448 0 1 0 3.247 0V6.375a6.146 6.146 0 1 1-5.669 10.552 6.145 6.145 0 0 1 2.421-10.552z",
+      "dark": "#E57CD8",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

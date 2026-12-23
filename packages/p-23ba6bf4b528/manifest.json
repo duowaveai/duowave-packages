@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "set",
   "id": "p-23ba6bf4b528",
-  "version": "2.14.65",
+  "version": "2.14.66",
   "api": "^1",
   "minGateway": "0.38.0",
   "title": "Маркетинг: сайт и поиск",
@@ -115,7 +115,8 @@
         "cards": [
           "p-57199f59c835",
           "p-af97c6c11ca4",
-          "p-d6e87415c902"
+          "p-d6e87415c902",
+          "p-cfb8bccfa5c1"
         ]
       },
       {
@@ -123,7 +124,8 @@
         "cards": [
           "p-dd905cf84452",
           "p-f51b8cc4aeb8",
-          "p-00edfb26c0db"
+          "p-00edfb26c0db",
+          "p-ca2581ef5d4a"
         ]
       },
       {
@@ -142,7 +144,11 @@
           "p-242d3553d378",
           "p-098ee13dd5c9",
           "p-8e92175c5c8e",
-          "p-71325cc22203"
+          "p-71325cc22203",
+          "p-8f8c90c747c7",
+          "p-5a7642ae12af",
+          "p-c415f8b92b94",
+          "p-7592cedc23ea"
         ]
       },
       {
@@ -162,7 +168,10 @@
         "category": "other",
         "cards": [
           "p-c77dd2891b51",
-          "p-09b1b59dab38"
+          "p-09b1b59dab38",
+          "p-79f81eaaf113",
+          "p-2def6191c5fa",
+          "p-80b4b56afb45"
         ]
       }
     ]

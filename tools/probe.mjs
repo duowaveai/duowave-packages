@@ -273,6 +273,8 @@ async function connection(entry, card) {
   const c = card.connection;
   if (c.transport === 'stdio') return program(entry, c);
   if (!c.url) return line('fail', entry, 'no server address');
+  // The person's own address: there is no server to ask until somebody gives theirs.
+  if (c.url.includes('{ADDRESS}')) return line('ok', entry, "the person's own server: its address is asked in the hub");
   if (c.builtIn !== undefined) {
     // Served by the hub itself over the service's API (Microsoft 365 over Graph): the API should answer at all.
     const answer = await request(c.url);

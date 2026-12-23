@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "set",
   "id": "p-1b794cf663fe",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "api": "^1",
   "minGateway": "0.38.0",
   "title": "Дизайн",
@@ -126,43 +126,55 @@
     ],
     "worksWith": [
       {
+        "category": "chat",
         "cards": [
           "p-6199fb51b88c",
           "p-425becf4b6aa"
-        ],
-        "category": "chat"
+        ]
       },
       {
+        "category": "design",
         "cards": [
-          "p-580325a25f57"
-        ],
-        "category": "design"
+          "p-580325a25f57",
+          "p-969f5f008d72",
+          "p-bb7045001905",
+          "p-f51b8cc4aeb8"
+        ]
       },
       {
+        "category": "notes",
         "cards": [
-          "p-1619444c0c30"
-        ],
-        "category": "notes"
+          "p-1619444c0c30",
+          "p-f40edd23f126",
+          "p-c4cb9a545e9e"
+        ]
       },
       {
+        "category": "tasks",
         "cards": [
           "p-5fce898df8a8",
           "p-aad291fb278a",
           "p-2d5b61016f21"
-        ],
-        "category": "tasks"
+        ]
       },
       {
+        "category": "calendar",
         "cards": [
           "p-192ff2419059"
-        ],
-        "category": "calendar"
+        ]
       },
       {
+        "category": "mail",
         "cards": [
           "p-b82ed41cc757"
-        ],
-        "category": "mail"
+        ]
+      },
+      {
+        "category": "code",
+        "cards": [
+          "p-b4b3b997e582",
+          "p-2563ea396a63"
+        ]
       }
     ]
   },

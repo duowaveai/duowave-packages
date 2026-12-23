@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "set",
   "id": "p-269b32f9c682",
-  "version": "2.14.65",
+  "version": "2.14.66",
   "api": "^1",
   "minGateway": "0.38.0",
   "title": "Маркетинг: тексты и соцсети",
@@ -111,13 +111,22 @@
         "cards": [
           "p-2a0d8dec2a1a",
           "p-9f986b9c892d",
-          "p-57199f59c835"
+          "p-57199f59c835",
+          "p-2538a56a7b44",
+          "p-b9b6d9a30b7c",
+          "p-19aba91f8b59",
+          "p-43c0cf03797e",
+          "p-b10ca338512f",
+          "p-b1386303e68d",
+          "p-be2bad98fc5a",
+          "p-a41b06caa7ec",
+          "p-1d82c08d671a",
+          "p-14350270bfa4"
         ]
       },
       {
         "category": "mail",
         "cards": [
-          "p-2538a56a7b44",
           "p-0a547b7b5d30"
         ]
       },
@@ -127,7 +136,9 @@
           "p-e71823dd6709",
           "p-545d9d680e0b",
           "p-e881cacfe0e8",
-          "p-580325a25f57"
+          "p-580325a25f57",
+          "p-01b894434c99",
+          "p-6895c8555ea0"
         ]
       },
       {
@@ -141,6 +152,13 @@
         "category": "files",
         "cards": [
           "p-8dc8421f2cbc"
+        ]
+      },
+      {
+        "category": "code",
+        "cards": [
+          "p-8f8c90c747c7",
+          "p-c415f8b92b94"
         ]
       }
     ]

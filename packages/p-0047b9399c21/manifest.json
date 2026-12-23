@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "set",
   "id": "p-0047b9399c21",
-  "version": "2.14.65",
+  "version": "2.14.66",
   "api": "^1",
   "minGateway": "0.38.0",
   "title": "Маркетинг: план и продажи",
@@ -112,14 +112,21 @@
           "p-ac44ac3aa4f4",
           "p-57199f59c835",
           "p-af97c6c11ca4",
-          "p-462fe2df36fa"
+          "p-462fe2df36fa",
+          "p-2538a56a7b44",
+          "p-c2936ca5e912",
+          "p-b8faf202749e",
+          "p-92308f46461a",
+          "p-6cef0652b340",
+          "p-b9b6d9a30b7c",
+          "p-e108337a0bfd",
+          "p-1d82c08d671a"
         ]
       },
       {
         "category": "mail",
         "cards": [
           "p-b82ed41cc757",
-          "p-2538a56a7b44",
           "p-0a547b7b5d30"
         ]
       },
@@ -141,7 +148,9 @@
         "cards": [
           "p-71325cc22203",
           "p-2563ea396a63",
-          "p-b4b3b997e582"
+          "p-b4b3b997e582",
+          "p-1f28820bf95d",
+          "p-271217a00e4a"
         ]
       },
       {
@@ -163,10 +172,24 @@
         ]
       },
       {
+        "category": "meetings",
+        "cards": [
+          "p-e37dccbeadd3"
+        ]
+      },
+      {
+        "category": "design",
+        "cards": [
+          "p-6895c8555ea0"
+        ]
+      },
+      {
         "category": "other",
         "cards": [
           "p-c77dd2891b51",
-          "p-09b1b59dab38"
+          "p-09b1b59dab38",
+          "p-466bddc132d7",
+          "p-80b4b56afb45"
         ]
       }
     ]

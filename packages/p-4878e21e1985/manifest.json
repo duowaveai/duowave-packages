@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "set",
   "id": "p-4878e21e1985",
-  "version": "1.35.4",
+  "version": "1.35.5",
   "api": "^1",
   "minGateway": "0.38.0",
   "title": "Малый бизнес: деньги и дела",
@@ -114,24 +114,15 @@
     ],
     "worksWith": [
       {
-        "category": "other",
-        "cards": [
-          "p-55747f96c79d",
-          "p-e1eb33ba4333",
-          "p-9873a9e70edc",
-          "p-6f3fb33ebc30",
-          "p-d32e4f13ca07",
-          "p-c77dd2891b51"
-        ]
-      },
-      {
         "category": "sales",
         "cards": [
           "p-65fffdcdb4dc",
           "p-462fe2df36fa",
           "p-86984b22da46",
           "p-bb898ba980d8",
-          "p-d6e87415c902"
+          "p-d6e87415c902",
+          "p-c2936ca5e912",
+          "p-d88dbbecb021"
         ]
       },
       {
@@ -177,6 +168,20 @@
         "cards": [
           "p-a332c02eb495",
           "p-2ee41c2836f6"
+        ]
+      },
+      {
+        "category": "other",
+        "cards": [
+          "p-55747f96c79d",
+          "p-e1eb33ba4333",
+          "p-9873a9e70edc",
+          "p-6f3fb33ebc30",
+          "p-d32e4f13ca07",
+          "p-c77dd2891b51",
+          "p-2959ce4dbda3",
+          "p-9d0605ae4e71",
+          "p-e5593960bf6b"
         ]
       }
     ],

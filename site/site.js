@@ -370,7 +370,9 @@
     if (pkg.kind === 'connection' && pkg.connection && typeof pkg.connection === 'object') {
       const c = pkg.connection;
       if (CATEGORY_WORDS[c.category]) facts.push(['Раздел', [CATEGORY_WORDS[c.category]]]);
-      if (typeof c.url === 'string') facts.push(['Адрес', [el('code', { text: c.url })]]);
+      // The card asks for the person's own address: there is none to show, so its example.
+      if (c.address && typeof c.address.placeholder === 'string') facts.push(['Адрес', ['ваш, например ', el('code', { text: c.address.placeholder })]]);
+      else if (typeof c.url === 'string') facts.push(['Адрес', [el('code', { text: c.url })]]);
       facts.push(['Вход', [signInWords(c)]]);
       const on = enabledWords(c.enable);
       if (on) facts.push(['Включено', [on]]);

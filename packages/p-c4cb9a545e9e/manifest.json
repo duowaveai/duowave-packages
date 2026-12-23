@@ -2,11 +2,11 @@
   "schema": 1,
   "kind": "connection",
   "id": "p-c4cb9a545e9e",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "api": "^1",
-  "minGateway": "0.38.0",
+  "minGateway": "0.42.0",
   "title": "Coda",
-  "description": "Документы, страницы и таблицы в Coda: найти, прочитать, посчитать формулу. Нужен токен API из настроек Coda с ограничением MCP. Для чтения выберите при создании доступ только на чтение. Сервер Coda пока в бете.",
+  "description": "Документы, страницы и таблицы в Coda: найти, прочитать, посчитать формулу. Вход вашим аккаунтом Coda. Сервер Coda пока в бете. Сначала агенту доступно только чтение.",
   "languages": [
     "ru",
     "en",
@@ -26,55 +26,55 @@
   "locales": {
     "en": {
       "title": "Coda",
-      "description": "Docs, pages and tables in Coda: find, read, evaluate a formula. You need an API token from your Coda settings, restricted to MCP. For reading, give it read-only access when you make it. Coda’s server is in beta."
+      "description": "Docs, pages and tables in Coda: find, read, evaluate a formula. You sign in with your Coda account. Coda’s server is in beta. At first the agent can only read."
     },
     "de": {
       "title": "Coda",
-      "description": "Docs, Seiten und Tabellen in Coda: finden, lesen, eine Formel auswerten. Sie brauchen einen API-Token aus Ihren Coda-Einstellungen, beschränkt auf MCP. Geben Sie ihm zum Lesen beim Erstellen nur Lesezugriff. Der Server von Coda ist in der Beta."
+      "description": "Dokumente, Seiten und Tabellen in Coda: finden, lesen, eine Formel berechnen. Sie melden sich mit Ihrem Coda-Konto an. Der Server von Coda ist in der Beta. Anfangs kann der Agent nur lesen."
     },
     "es": {
       "title": "Coda",
-      "description": "Docs, páginas y tablas en Coda: encontrar, leer, evaluar una fórmula. Necesitas un token de API de los ajustes de Coda, restringido a MCP. Para leer, dale acceso de solo lectura al crearlo. El servidor de Coda está en beta."
+      "description": "Documentos, páginas y tablas en Coda: encontrar, leer, calcular una fórmula. Inicias sesión con tu cuenta de Coda. El servidor de Coda está en beta. Al principio el agente solo puede leer."
     },
     "fr": {
       "title": "Coda",
-      "description": "Docs, pages et tableaux dans Coda : trouver, lire, évaluer une formule. Il vous faut un jeton d’API depuis vos réglages Coda, limité à MCP. Pour la lecture, donnez-lui un accès en lecture seule en le créant. Le serveur de Coda est en bêta."
+      "description": "Documents, pages et tableaux dans Coda : trouver, lire, calculer une formule. Vous vous connectez avec votre compte Coda. Le serveur de Coda est en bêta. Au début, l’agent peut seulement lire."
     },
     "pt": {
       "title": "Coda",
-      "description": "Docs, páginas e tabelas no Coda: encontrar, ler, calcular uma fórmula. Você precisa de um token de API das configurações do Coda, restrito a MCP. Para leitura, dê a ele acesso somente leitura ao criá-lo. O servidor do Coda está em beta."
+      "description": "Documentos, páginas e tabelas no Coda: encontrar, ler, calcular uma fórmula. Você entra com sua conta do Coda. O servidor do Coda está em beta. No início, o agente só pode ler."
     },
     "uk": {
       "title": "Coda",
-      "description": "Документи, сторінки й таблиці в Coda: знайти, прочитати, обчислити формулу. Потрібен API-токен із налаштувань Coda, обмежений до MCP. Для читання дайте йому доступ лише на читання, коли створюєте. Сервер Coda у беті."
+      "description": "Документи, сторінки й таблиці в Coda: знайти, прочитати, обчислити формулу. Ви входите через свій акаунт Coda. Сервер Coda у беті. Спершу агент може лише читати."
     },
     "tr": {
       "title": "Coda",
-      "description": "Coda'daki belgeler, sayfalar ve tablolar: bulma, okuma, bir formülü hesaplama. Coda ayarlarınızdan alınmış, MCP ile sınırlı bir API token'ı gerekir. Okuma için, oluştururken ona salt okunur erişim verin. Coda'nın sunucusu beta aşamasındadır."
+      "description": "Coda'daki belgeler, sayfalar ve tablolar: bulma, okuma, formül hesaplama. Coda hesabınızla giriş yaparsınız. Coda'nın sunucusu beta aşamasındadır. Başlangıçta ajan yalnızca okuyabilir."
     },
     "bn": {
       "title": "Coda",
-      "description": "Coda-র ডক, পাতা ও টেবিল: খুঁজে বের করা, পড়া, ফর্মুলা চালানো। আপনার লাগবে Coda-র সেটিংস থেকে একটি API টোকেন, যা MCP-তে সীমিত। পড়ার জন্য টোকেন বানানোর সময় তাকে শুধু পড়ার অ্যাক্সেস দিন। Coda-র সার্ভার এখনও বিটায়।"
+      "description": "Coda-র ডকুমেন্ট, পাতা ও টেবিল: খুঁজে বের করা, পড়া, ফর্মুলার ফল বের করা। আপনি নিজের Coda অ্যাকাউন্ট দিয়ে সাইন ইন করেন। Coda-র সার্ভার এখনও বিটায়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
     },
     "hi": {
       "title": "Coda",
-      "description": "Coda में डॉक, पेज और टेबल: ढूँढना, पढ़ना, फ़ॉर्मूला चलाना। आपको Coda की सेटिंग से API टोकन चाहिए, जो MCP तक सीमित हो। पढ़ने के लिए टोकन बनाते समय उसे सिर्फ़ पढ़ने का एक्सेस दें। Coda का सर्वर अभी बीटा में है।"
+      "description": "Coda में डॉक्यूमेंट, पेज और टेबल: ढूँढना, पढ़ना, फ़ॉर्मूले का नतीजा निकालना। आप अपने Coda अकाउंट से साइन इन करते हैं। Coda का सर्वर अभी बीटा में है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
     },
     "id": {
       "title": "Coda",
-      "description": "Dokumen, halaman, dan tabel di Coda: mencari, membaca, menghitung formula. Anda perlu token API dari pengaturan Coda Anda, yang dibatasi untuk MCP. Untuk membaca, beri akses hanya baca saat membuatnya. Server Coda masih beta."
+      "description": "Dokumen, halaman, dan tabel di Coda: mencari, membaca, menghitung formula. Anda masuk dengan akun Coda Anda. Server Coda masih beta. Awalnya agen hanya bisa membaca."
     },
     "tl": {
       "title": "Coda",
-      "description": "Mga doc, pahina at table sa Coda: maghanap, magbasa, mag-evaluate ng formula. Kailangan mo ng API token mula sa iyong Coda settings, na limitado sa MCP. Para sa pagbasa, bigyan ito ng read-only na access kapag ginawa mo ito. Nasa beta pa ang server ng Coda."
+      "description": "Mga doc, pahina at table sa Coda: maghanap, magbasa, magkalkula ng formula. Magsa-sign in ka gamit ang iyong Coda account. Nasa beta pa ang server ng Coda. Sa simula, pagbasa lang ang magagawa ng agent."
     },
     "ur": {
       "title": "Coda",
-      "description": "Coda میں ڈاکس، صفحات اور ٹیبلز: ڈھونڈنا، پڑھنا، فارمولا چلانا۔ آپ کو Coda کی سیٹنگز سے API ٹوکن چاہیے، جو MCP تک محدود ہو۔ پڑھنے کے لیے ٹوکن بناتے وقت اسے صرف پڑھنے کی رسائی دیں۔ Coda کا سرور ابھی بیٹا میں ہے۔"
+      "description": "Coda میں دستاویزات، صفحات اور ٹیبلز: ڈھونڈنا، پڑھنا، فارمولے کا نتیجہ نکالنا۔ آپ اپنے Coda اکاؤنٹ سے سائن ان کرتے ہیں۔ Coda کا سرور ابھی بیٹا میں ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
     },
     "vi": {
       "title": "Coda",
-      "description": "Tài liệu, trang và bảng trong Coda: tìm, đọc, tính công thức. Bạn cần một API token từ phần cài đặt Coda của mình, giới hạn cho MCP. Để đọc, hãy cấp cho nó quyền chỉ đọc khi tạo. Máy chủ của Coda đang ở bản beta."
+      "description": "Tài liệu, trang và bảng trong Coda: tìm, đọc, tính một công thức. Bạn đăng nhập bằng tài khoản Coda của mình. Máy chủ của Coda đang ở bản beta. Lúc đầu agent chỉ có quyền đọc."
     }
   },
   "runs": [
@@ -88,15 +88,7 @@
     "category": "notes",
     "transport": "http",
     "url": "https://coda.io/apis/mcp",
-    "auth": "token",
-    "fields": [
-      {
-        "name": "token",
-        "title": "Токен Coda API",
-        "secret": true,
-        "url": "https://coda.io/account"
-      }
-    ],
+    "auth": "oauth",
     "enable": {
       "names": [
         "search",
@@ -119,82 +111,43 @@
     "note": "Документы общие для команды. Удаление документа, страницы, таблицы и строк не отменить, перед ним спроси человека. Не снимай блокировку страниц без его просьбы.",
     "locales": {
       "en": {
-        "note": "Docs are shared with the team. Deleting a doc, page, table or rows cannot be undone, so ask the person first. Do not lift a page lock unless they ask.",
-        "fields": {
-          "token": "Coda API token"
-        }
+        "note": "Docs are shared with the team. Deleting a doc, page, table or rows cannot be undone, so ask the person first. Do not lift a page lock unless they ask."
       },
       "de": {
-        "note": "Docs werden mit dem Team geteilt. Das Löschen eines Docs, einer Seite, einer Tabelle oder von Zeilen lässt sich nicht rückgängig machen, frag deshalb vorher die Person. Heb eine Seitensperre nur auf, wenn sie darum bittet.",
-        "fields": {
-          "token": "Coda-API-Token"
-        }
+        "note": "Die Dokumente teilt sich das ganze Team. Das Löschen eines Dokuments, einer Seite, einer Tabelle oder von Zeilen lässt sich nicht rückgängig machen, frag deshalb vorher die Person. Heb die Sperre einer Seite nur auf, wenn die Person darum bittet."
       },
       "es": {
-        "note": "Los docs se comparten con el equipo. Borrar un doc, una página, una tabla o filas no se puede deshacer, así que pregunta antes a la persona. No quites el bloqueo de una página a menos que lo pida.",
-        "fields": {
-          "token": "Token de API de Coda"
-        }
+        "note": "Los documentos los comparte todo el equipo. Borrar un documento, una página, una tabla o filas no se puede deshacer, así que pregunta antes a la persona. No quites el bloqueo de una página si la persona no lo pide."
       },
       "fr": {
-        "note": "Les docs sont partagés avec l’équipe. Supprimer un doc, une page, un tableau ou des lignes ne peut pas être annulé, alors demande d’abord à la personne. Ne lève pas le verrouillage d’une page sauf si elle le demande.",
-        "fields": {
-          "token": "Jeton d’API Coda"
-        }
+        "note": "Les documents sont partagés avec l’équipe. La suppression d’un document, d’une page, d’un tableau ou de lignes ne peut pas être annulée, alors demande d’abord à la personne. Ne déverrouille pas une page si la personne ne le demande pas."
       },
       "pt": {
-        "note": "Os docs são compartilhados com a equipe. Excluir um doc, uma página, uma tabela ou linhas não pode ser desfeito, então pergunte antes à pessoa. Não tire o bloqueio de uma página a menos que a pessoa peça.",
-        "fields": {
-          "token": "Token de API do Coda"
-        }
+        "note": "Os documentos são compartilhados com a equipe. A exclusão de um documento, página, tabela ou linhas não pode ser desfeita, então pergunte antes à pessoa. Não tire o bloqueio de uma página, a não ser que a pessoa peça."
       },
       "uk": {
-        "note": "Документи спільні з командою. Видалення документа, сторінки, таблиці чи рядків не можна скасувати, тож спершу спитай людину. Не знімай блокування сторінки, якщо людина не просить.",
-        "fields": {
-          "token": "API-токен Coda"
-        }
+        "note": "Документи спільні для команди. Видалення документа, сторінки, таблиці чи рядків не можна скасувати, тож спершу спитай людину. Не знімай блокування сторінки, якщо людина не просить."
       },
       "tr": {
-        "note": "Belgeler ekiple paylaşılır. Bir belgeyi, sayfayı, tabloyu ya da satırları silmek geri alınamaz, bu yüzden önce kişiye sor. Kişi istemedikçe bir sayfanın kilidini kaldırma.",
-        "fields": {
-          "token": "Coda API token'ı"
-        }
+        "note": "Belgeler ekiple paylaşılır. Bir belgeyi, sayfayı, tabloyu ya da satırları silmek geri alınamaz, bu yüzden önce kişiye sor. Kişi istemedikçe bir sayfanın kilidini kaldırma."
       },
       "bn": {
-        "note": "ডক টিমের সঙ্গে শেয়ার করা থাকে। ডক, পাতা, টেবিল বা সারি মুছলে তা ফেরানো যায় না, তাই আগে মানুষটিকে জিজ্ঞেস করো। মানুষটি না বললে পাতার লক তুলো না।",
-        "fields": {
-          "token": "Coda API টোকেন"
-        }
+        "note": "ডকুমেন্টগুলো পুরো টিমের। ডকুমেন্ট, পাতা, টেবিল বা সারি মুছলে তা ফেরানো যায় না, তাই আগে মানুষটিকে জিজ্ঞেস করো। মানুষটি না বললে পাতার লক খুলো না।"
       },
       "hi": {
-        "note": "डॉक टीम के साथ शेयर होते हैं। डॉक, पेज, टेबल या पंक्तियाँ डिलीट करने को पलटा नहीं जा सकता, इसलिए पहले व्यक्ति से पूछो। पेज का लॉक तभी हटाओ जब व्यक्ति कहे।",
-        "fields": {
-          "token": "Coda API टोकन"
-        }
+        "note": "डॉक्यूमेंट पूरी टीम के साथ साझा हैं। डॉक्यूमेंट, पेज, टेबल या पंक्तियाँ डिलीट करना पलटा नहीं जा सकता, इसलिए पहले व्यक्ति से पूछो। जब तक वह न कहे, पेज का लॉक मत हटाओ।"
       },
       "id": {
-        "note": "Dokumen dibagikan dengan tim. Menghapus dokumen, halaman, tabel, atau baris tidak bisa dibatalkan, jadi tanyakan dulu kepada orang itu. Jangan buka kunci halaman kecuali orang itu memintanya.",
-        "fields": {
-          "token": "Token API Coda"
-        }
+        "note": "Dokumen dipakai bersama tim. Menghapus dokumen, halaman, tabel, atau baris tidak bisa dibatalkan, jadi tanyakan dulu kepada orang itu. Jangan membuka kunci halaman kecuali diminta."
       },
       "tl": {
-        "note": "Naka-share sa team ang mga doc. Hindi na mababawi ang pagbura ng doc, pahina, table o mga row, kaya tanungin muna ang tao. Huwag alisin ang lock ng pahina maliban kung hilingin nila.",
-        "fields": {
-          "token": "Coda API token"
-        }
+        "note": "Naka-share sa team ang mga doc. Hindi na mababawi ang pagbura ng doc, pahina, table o mga row, kaya tanungin muna ang tao. Huwag alisin ang lock ng pahina maliban kung hilingin niya."
       },
       "ur": {
-        "note": "ڈاکس ٹیم کے ساتھ شیئر ہوتے ہیں۔ ڈاک، صفحہ، ٹیبل یا قطاریں ڈیلیٹ کرنا واپس نہیں ہو سکتا، اس لیے پہلے اس شخص سے پوچھو۔ صفحے کا لاک تبھی ہٹاؤ جب یہ شخص کہے۔",
-        "fields": {
-          "token": "Coda API ٹوکن"
-        }
+        "note": "دستاویزات پوری ٹیم کے ساتھ شیئر ہوتی ہیں۔ دستاویز، صفحہ، ٹیبل یا قطاریں ڈیلیٹ کرنا واپس نہیں ہو سکتا، اس لیے پہلے اس شخص سے پوچھو۔ جب تک وہ نہ کہے، صفحے کا لاک نہ ہٹاؤ۔"
       },
       "vi": {
-        "note": "Tài liệu được chia sẻ với cả nhóm. Xóa tài liệu, trang, bảng hoặc hàng thì không thể hoàn tác, nên hãy hỏi người dùng trước. Đừng gỡ khóa trang trừ khi họ yêu cầu.",
-        "fields": {
-          "token": "API token Coda"
-        }
+        "note": "Tài liệu được dùng chung trong nhóm. Xóa tài liệu, trang, bảng hoặc hàng không thể hoàn tác, vì vậy hãy hỏi người dùng trước. Đừng mở khóa trang trừ khi người dùng yêu cầu."
       }
     },
     "icon": {

@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "set",
   "id": "p-47ddd6c34de5",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "api": "^1",
   "title": "Продуктивность",
   "description": "Задачи, план дня и память о важном в работе. Сверяется с календарём, почтой и чатом, чтобы ничего не терялось. Скиллы Anthropic для агентов дома.",
@@ -122,42 +122,43 @@
     ],
     "worksWith": [
       {
+        "category": "chat",
         "cards": [
           "p-425becf4b6aa"
-        ],
-        "category": "chat"
+        ]
       },
       {
+        "category": "mail",
         "cards": [
           "p-b82ed41cc757"
-        ],
-        "category": "mail"
+        ]
       },
       {
+        "category": "calendar",
         "cards": [
           "p-192ff2419059"
-        ],
-        "category": "calendar"
+        ]
       },
       {
+        "category": "notes",
         "cards": [
-          "p-1619444c0c30"
-        ],
-        "category": "notes"
+          "p-1619444c0c30",
+          "p-c4cb9a545e9e"
+        ]
       },
       {
+        "category": "tasks",
         "cards": [
           "p-5fce898df8a8",
           "p-aad291fb278a",
           "p-02ef1e1af8ea",
           "p-2d5b61016f21",
           "p-2ee41c2836f6"
-        ],
-        "category": "tasks"
+        ]
       },
       {
-        "cards": [],
-        "category": "files"
+        "category": "files",
+        "cards": []
       }
     ]
   },

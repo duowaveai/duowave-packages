@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-c36da272c54a",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Epidemic Sound",
+  "description": "Музыка и звуки для видео из Epidemic Sound: спокойное пианино без слов на две минуты, скрип двери, что-то похожее на эту мелодию. Нужен ключ из настроек аккаунта, он действует год. Искать и слушать можно бесплатно, скачивать можно с подпиской. Сервер пока в бете. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Epidemic Sound",
+      "description": "Music and sounds for video from Epidemic Sound: calm piano without vocals for two minutes, a door creak, something like this tune. Needs a key from your account settings, valid for a year. Searching and listening are free, downloading takes a subscription. The server is in beta. At first the agent can only read."
+    },
+    "de": {
+      "title": "Epidemic Sound",
+      "description": "Musik und Geräusche von Epidemic Sound für Ihre Videos: zwei Minuten ruhiges Klavier ohne Gesang, eine knarrende Tür, etwas Ähnliches wie dieses Stück. Benötigt einen Schlüssel aus Ihren Kontoeinstellungen, der ein Jahr gilt. Suchen und Anhören ist kostenlos, zum Herunterladen brauchen Sie ein Abo. Der Server ist in der Beta. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Epidemic Sound",
+      "description": "Música y sonidos de Epidemic Sound para tus vídeos: dos minutos de piano tranquilo sin voz, el chirrido de una puerta, algo parecido a esta melodía. Necesita una clave de la configuración de tu cuenta, válida durante un año. Buscar y escuchar es gratis, para descargar hace falta una suscripción. El servidor está en beta. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Epidemic Sound",
+      "description": "Musique et sons d’Epidemic Sound pour vos vidéos : deux minutes de piano calme sans voix, le grincement d’une porte, quelque chose qui ressemble à cette mélodie. Nécessite une clé prise dans les paramètres de votre compte, valable un an. Chercher et écouter est gratuit, télécharger demande un abonnement. Le serveur est en bêta. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Epidemic Sound",
+      "description": "Música e sons da Epidemic Sound para seus vídeos: dois minutos de piano calmo sem vocais, um rangido de porta, algo parecido com esta música. Precisa de uma chave das configurações da sua conta, válida por um ano. Buscar e ouvir é de graça, baixar exige uma assinatura. O servidor está em beta. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Epidemic Sound",
+      "description": "Музика й звуки для відео з Epidemic Sound: спокійне піаніно без вокалу на дві хвилини, скрип дверей, щось схоже на цю мелодію. Потрібен ключ із налаштувань вашого акаунта, він діє рік. Шукати й слухати можна безкоштовно, а для завантаження потрібна підписка. Сервер у беті. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Epidemic Sound",
+      "description": "Epidemic Sound'dan videolar için müzik ve sesler: iki dakikalık vokalsiz sakin bir piyano, kapı gıcırtısı, bu melodiye benzeyen bir şey. Hesap ayarlarınızdan alınan bir anahtar gerekir, bir yıl geçerlidir. Aramak ve dinlemek ücretsizdir, indirmek için abonelik gerekir. Sunucu beta aşamasındadır. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Epidemic Sound",
+      "description": "Epidemic Sound থেকে ভিডিওর জন্য মিউজিক ও সাউন্ড ইফেক্ট: গানের কথা ছাড়া দুই মিনিটের শান্ত পিয়ানো, দরজার ক্যাঁচক্যাঁচ শব্দ, এই সুরটার মতো কিছু। আপনার অ্যাকাউন্টের সেটিংস থেকে একটি কী লাগবে, সেটা এক বছর চলে। খোঁজা আর শোনা ফ্রি, ডাউনলোড করতে সাবস্ক্রিপশন লাগে। সার্ভারটি এখনও বিটায়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Epidemic Sound",
+      "description": "Epidemic Sound से वीडियो के लिए संगीत और साउंड इफ़ेक्ट: दो मिनट का बिना बोल वाला शांत पियानो, दरवाज़े की चरमराहट, इस धुन जैसा कुछ। आपके अकाउंट की सेटिंग्स से एक कुंजी चाहिए, जो एक साल चलती है। ढूँढना और सुनना फ़्री है, डाउनलोड के लिए सब्सक्रिप्शन चाहिए। सर्वर अभी बीटा में है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Epidemic Sound",
+      "description": "Musik dan suara untuk video dari Epidemic Sound: piano tenang tanpa vokal selama dua menit, derit pintu, sesuatu yang mirip lagu ini. Perlu kunci dari pengaturan akun Anda, yang berlaku satu tahun. Mencari dan mendengarkan gratis, mengunduh perlu langganan. Servernya masih beta. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Epidemic Sound",
+      "description": "Musika at mga tunog para sa video mula sa Epidemic Sound: dalawang minutong kalmadong piano na walang kumakanta, langitngit ng pinto, musikang katulad ng tugtog na ito. Kailangan ng key mula sa settings ng iyong account, na may bisa nang isang taon. Libre ang paghahanap at pakikinig, kailangan ng subscription para mag-download. Nasa beta pa ang server. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Epidemic Sound",
+      "description": "Epidemic Sound سے ویڈیو کے لیے موسیقی اور ساؤنڈ ایفیکٹس: دو منٹ کا پرسکون پیانو جس میں بول نہ ہوں، دروازے کی چرچراہٹ، اس دھن جیسا کچھ۔ آپ کے اکاؤنٹ کی سیٹنگز سے ایک کلید چاہیے، جو ایک سال چلتی ہے۔ ڈھونڈنا اور سننا فری ہے، ڈاؤن لوڈ کے لیے سبسکرپشن چاہیے۔ سرور ابھی بیٹا میں ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Epidemic Sound",
+      "description": "Nhạc và âm thanh cho video từ Epidemic Sound: hai phút piano êm dịu không lời, tiếng cửa cọt kẹt, thứ gì đó giống giai điệu này. Cần một khóa từ phần cài đặt tài khoản của bạn, có hiệu lực một năm. Tìm và nghe thì miễn phí, tải xuống cần gói đăng ký. Máy chủ đang ở bản beta. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "epidemicsound",
+    "category": "music",
+    "transport": "http",
+    "url": "https://mcp.epidemicsound.com/mcp-service/mcp",
+    "auth": "token",
+    "fields": [
+      {
+        "name": "token",
+        "title": "Ключ MCP из Epidemic Sound",
+        "secret": true,
+        "url": "https://developers.epidemicsound.com/docs/mcp/"
+      }
+    ],
+    "enable": {
+      "names": [
+        "SearchRecordings",
+        "SearchSimilarToRecording",
+        "SearchExternalReferences",
+        "SearchSoundEffects",
+        "SearchSimilarToSoundEffect",
+        "PollEditRecordingJob",
+        "GetAdaptationEntitlements",
+        "GetAdaptationSession",
+        "ListAdaptationSessions",
+        "GetAdaptationVersion",
+        "ListAdaptationVersions",
+        "ListVoices",
+        "ListUserGeneratedVoices",
+        "PollVoiceoverGenerationStatus",
+        "GetVoiceover"
+      ]
+    },
+    "paid": [
+      "FinalizeAdaptationVersion",
+      "GenerateVoiceover"
+    ],
+    "outside": true,
+    "note": "Ищи по настроению, темпу, длине и наличию слов. Называй исполнителя и название. Скачивание работает только с подпиской, а где можно использовать музыку, решает лицензия человека. EditRecording и GenerateVoiceover запускают работу, готовность покажут PollEditRecordingJob и PollVoiceoverGenerationStatus.",
+    "locales": {
+      "en": {
+        "note": "Search by mood, tempo, length and whether there are vocals. Name the artist and the title. Downloading works only with a subscription, and where the music may be used is decided by the person’s licence. EditRecording and GenerateVoiceover start a job, and PollEditRecordingJob and PollVoiceoverGenerationStatus show when it is ready.",
+        "fields": {
+          "token": "MCP key from Epidemic Sound"
+        }
+      },
+      "de": {
+        "note": "Such nach Stimmung, Tempo und Länge, mit oder ohne Gesang. Nenne den Künstler und den Titel. Herunterladen geht nur mit Abo, und wo die Musik verwendet werden darf, bestimmt die Lizenz der Person. EditRecording und GenerateVoiceover starten einen Auftrag, und PollEditRecordingJob und PollVoiceoverGenerationStatus zeigen, wann er fertig ist.",
+        "fields": {
+          "token": "MCP-Schlüssel von Epidemic Sound"
+        }
+      },
+      "es": {
+        "note": "Busca por estado de ánimo, tempo y duración, con voz o sin ella. Di el artista y el título. Descargar solo funciona con una suscripción, y dónde se puede usar la música lo decide la licencia de la persona. EditRecording y GenerateVoiceover inician un trabajo, y PollEditRecordingJob y PollVoiceoverGenerationStatus muestran cuándo está listo.",
+        "fields": {
+          "token": "Clave MCP de Epidemic Sound"
+        }
+      },
+      "fr": {
+        "note": "Cherche par ambiance, tempo et durée, avec ou sans voix. Cite l’artiste et le titre. Le téléchargement fonctionne seulement avec un abonnement, et c’est la licence de la personne qui décide où la musique peut être utilisée. EditRecording et GenerateVoiceover lancent une tâche, et PollEditRecordingJob et PollVoiceoverGenerationStatus montrent quand elle est prête.",
+        "fields": {
+          "token": "Clé MCP d’Epidemic Sound"
+        }
+      },
+      "pt": {
+        "note": "Busque por clima, andamento, duração e presença de vocais. Diga o artista e o título. O download só funciona com uma assinatura, e onde a música pode ser usada depende da licença da pessoa. EditRecording e GenerateVoiceover iniciam uma tarefa, e PollEditRecordingJob e PollVoiceoverGenerationStatus mostram quando ela está pronta.",
+        "fields": {
+          "token": "Chave MCP da Epidemic Sound"
+        }
+      },
+      "uk": {
+        "note": "Шукай за настроєм, темпом, тривалістю й тим, чи є вокал. Називай виконавця й назву. Завантаження працює лише з підпискою, а де можна використовувати музику, визначає ліцензія людини. EditRecording і GenerateVoiceover запускають завдання, а PollEditRecordingJob і PollVoiceoverGenerationStatus показують, коли воно готове.",
+        "fields": {
+          "token": "MCP-ключ Epidemic Sound"
+        }
+      },
+      "tr": {
+        "note": "Ruh hâline, tempoya, süreye ve vokal olup olmadığına göre ara. Sanatçıyı ve parçanın adını söyle. İndirme yalnızca abonelikle çalışır, müziğin nerede kullanılabileceğini de kişinin lisansı belirler. EditRecording ve GenerateVoiceover bir iş başlatır, işin ne zaman hazır olduğunu PollEditRecordingJob ve PollVoiceoverGenerationStatus gösterir.",
+        "fields": {
+          "token": "Epidemic Sound MCP anahtarı"
+        }
+      },
+      "bn": {
+        "note": "মুড, গতি, দৈর্ঘ্য আর গানের কথা আছে কি না, এসব দিয়ে খোঁজো। শিল্পী আর ট্র্যাকের নাম বলো। ডাউনলোড হয় শুধু সাবস্ক্রিপশন থাকলে, আর মিউজিকটা কোথায় ব্যবহার করা যাবে, তা ঠিক করে মানুষটির লাইসেন্স। EditRecording আর GenerateVoiceover কাজ শুরু করে, আর সেটা কখন তৈরি হলো, তা দেখায় PollEditRecordingJob আর PollVoiceoverGenerationStatus।",
+        "fields": {
+          "token": "Epidemic Sound থেকে নেওয়া MCP কী"
+        }
+      },
+      "hi": {
+        "note": "मूड, रफ़्तार, लंबाई और बोल होने या न होने के हिसाब से ढूँढो। कलाकार और ट्रैक का नाम बताओ। डाउनलोड सिर्फ़ सब्सक्रिप्शन के साथ होता है, और संगीत कहाँ इस्तेमाल हो सकता है, यह व्यक्ति के लाइसेंस से तय होता है। EditRecording और GenerateVoiceover काम शुरू करते हैं, और वह कब तैयार हुआ, यह PollEditRecordingJob और PollVoiceoverGenerationStatus बताते हैं।",
+        "fields": {
+          "token": "Epidemic Sound से ली गई MCP कुंजी"
+        }
+      },
+      "id": {
+        "note": "Cari berdasarkan suasana, tempo, durasi, dan ada tidaknya vokal. Sebutkan artis dan judulnya. Mengunduh hanya bisa dengan langganan, dan di mana musiknya boleh dipakai ditentukan oleh lisensi orang itu. EditRecording dan GenerateVoiceover memulai pekerjaan, sedangkan PollEditRecordingJob dan PollVoiceoverGenerationStatus menunjukkan kapan hasilnya siap.",
+        "fields": {
+          "token": "Kunci MCP dari Epidemic Sound"
+        }
+      },
+      "tl": {
+        "note": "Maghanap ayon sa mood, tempo, haba at kung may kumakanta o wala. Banggitin ang artist at ang pamagat. Gumagana lang ang pag-download kapag may subscription, at ang lisensya ng tao ang nagsasabi kung saan puwedeng gamitin ang musika. Nagsisimula ng trabaho ang EditRecording at GenerateVoiceover, at ipinapakita ng PollEditRecordingJob at PollVoiceoverGenerationStatus kung tapos na ito.",
+        "fields": {
+          "token": "MCP key mula sa Epidemic Sound"
+        }
+      },
+      "ur": {
+        "note": "موڈ، رفتار، لمبائی اور بول ہونے یا نہ ہونے کے حساب سے ڈھونڈو۔ فنکار اور ٹریک کا نام بتاؤ۔ ڈاؤن لوڈ صرف سبسکرپشن کے ساتھ ہوتا ہے، اور موسیقی کہاں استعمال ہو سکتی ہے، یہ اس شخص کے لائسنس سے طے ہوتا ہے۔ EditRecording اور GenerateVoiceover کام شروع کرتے ہیں، اور وہ کب تیار ہوا، یہ PollEditRecordingJob اور PollVoiceoverGenerationStatus بتاتے ہیں۔",
+        "fields": {
+          "token": "Epidemic Sound سے لی گئی MCP کلید"
+        }
+      },
+      "vi": {
+        "note": "Hãy tìm theo tâm trạng, nhịp độ, độ dài và có lời hát hay không. Hãy nêu tên nghệ sĩ và tên bài. Chỉ tải xuống được khi có gói đăng ký, còn nhạc được dùng ở đâu thì do giấy phép của người dùng quyết định. EditRecording và GenerateVoiceover bắt đầu một công việc, còn PollEditRecordingJob và PollVoiceoverGenerationStatus cho biết khi nào xong.",
+        "fields": {
+          "token": "Khóa MCP từ Epidemic Sound"
+        }
+      }
+    },
+    "icon": {
+      "path": "M12.052 18.216L21.866 8.387V18.216H12.052ZM6.249 4.121C.77 9.61 .762 18.502 6.224 24H14.743L10.509 19.76C7.373 16.62 7.373 11.528 10.509 8.387 13.645 5.247 18.729 5.247 21.866 8.386V1.196C16.713-1.081 10.472-.107 6.249 4.121Z",
+      "viewBox": "0 0 24 24",
+      "light": "#000000",
+      "source": "epidemicsound.com, the symbol SVG in the page header"
+    }
+  }
+}

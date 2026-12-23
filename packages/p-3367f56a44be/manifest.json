@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-3367f56a44be",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Svelte",
+  "description": "Документация Svelte и SvelteKit: как работают руны, как загрузить данные, проверить свой компонент. Без входа и бесплатно.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Svelte",
+      "description": "Documentation of Svelte and SvelteKit: how runes work, how to load data, check your own component. No sign-in and free."
+    },
+    "de": {
+      "title": "Svelte",
+      "description": "Die Dokumentation von Svelte und SvelteKit: wie Runes funktionieren, wie man Daten lädt, die eigene Komponente prüfen. Ohne Anmeldung und kostenlos."
+    },
+    "es": {
+      "title": "Svelte",
+      "description": "La documentación de Svelte y SvelteKit: cómo funcionan las runas, cómo cargar datos, revisar tu propio componente. Sin iniciar sesión y gratis."
+    },
+    "fr": {
+      "title": "Svelte",
+      "description": "La documentation de Svelte et SvelteKit : comment marchent les runes, comment charger des données, vérifier votre propre composant. Sans connexion et gratuit."
+    },
+    "pt": {
+      "title": "Svelte",
+      "description": "A documentação do Svelte e do SvelteKit: como funcionam as runes, como carregar dados, verificar seu próprio componente. Sem login e grátis."
+    },
+    "uk": {
+      "title": "Svelte",
+      "description": "Документація Svelte і SvelteKit: як працюють руни, як завантажити дані, перевірити власний компонент. Без входу й безкоштовно."
+    },
+    "tr": {
+      "title": "Svelte",
+      "description": "Svelte ve SvelteKit belgeleri: rune'lar nasıl çalışır, veriler nasıl yüklenir, kendi bileşeninizi kontrol etme. Giriş gerekmez ve ücretsizdir."
+    },
+    "bn": {
+      "title": "Svelte",
+      "description": "Svelte ও SvelteKit-এর ডকুমেন্টেশন: runes কীভাবে কাজ করে, ডেটা কীভাবে লোড করতে হয়, নিজের কম্পোনেন্ট যাচাই করে দেখা। সাইন ইন লাগে না, আর এটা ফ্রি।"
+    },
+    "hi": {
+      "title": "Svelte",
+      "description": "Svelte और SvelteKit का डॉक्यूमेंटेशन: runes कैसे काम करते हैं, डेटा कैसे लोड करें, अपना कंपोनेंट जाँचना। साइन इन की ज़रूरत नहीं, और यह फ़्री है।"
+    },
+    "id": {
+      "title": "Svelte",
+      "description": "Dokumentasi Svelte dan SvelteKit: cara kerja runes, cara memuat data, memeriksa komponen buatan sendiri. Gratis dan tidak perlu masuk."
+    },
+    "tl": {
+      "title": "Svelte",
+      "description": "Dokumentasyon ng Svelte at SvelteKit: paano gumagana ang runes, paano mag-load ng data, i-check ang sarili mong component. Libre at hindi kailangang mag-sign in."
+    },
+    "ur": {
+      "title": "Svelte",
+      "description": "Svelte اور SvelteKit کی ڈاکیومنٹیشن: runes کیسے کام کرتے ہیں، ڈیٹا کیسے لوڈ کریں، اپنا کمپوننٹ چیک کرنا۔ سائن ان کی ضرورت نہیں، اور یہ فری ہے۔"
+    },
+    "vi": {
+      "title": "Svelte",
+      "description": "Tài liệu của Svelte và SvelteKit: runes hoạt động thế nào, cách tải dữ liệu, kiểm tra component của chính bạn. Miễn phí và không cần đăng nhập."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "svelte",
+    "category": "code",
+    "transport": "http",
+    "url": "https://mcp.svelte.dev/mcp",
+    "auth": "none",
+    "enable": {
+      "names": [
+        "get-documentation",
+        "list-sections",
+        "playground-link",
+        "svelte-autofixer"
+      ]
+    },
+    "outside": true,
+    "note": "Сначала возьми список разделов, потом нужный раздел. svelte-autofixer и playground-link отправляют код человека на сервер Svelte, а ссылка на песочницу содержит весь код: секретов туда не клади.",
+    "locales": {
+      "en": {
+        "note": "First take the list of sections, then the section you need. svelte-autofixer and playground-link send the person’s code to Svelte’s server, and a playground link holds the whole code: do not put secrets there."
+      },
+      "de": {
+        "note": "Hol zuerst die Liste der Abschnitte, dann den Abschnitt, den du brauchst. svelte-autofixer und playground-link schicken den Code der Person an den Server von Svelte, und ein Playground-Link enthält den ganzen Code: Schreib keine Secrets hinein."
+      },
+      "es": {
+        "note": "Primero toma la lista de secciones y después la sección que necesites. svelte-autofixer y playground-link envían el código de la persona al servidor de Svelte, y un enlace al playground contiene todo el código: no pongas secretos ahí."
+      },
+      "fr": {
+        "note": "Prends d’abord la liste des sections, puis la section dont tu as besoin. svelte-autofixer et playground-link envoient le code de la personne au serveur de Svelte, et un lien vers le playground contient tout le code : n’y mets pas de secrets."
+      },
+      "pt": {
+        "note": "Primeiro pegue a lista de seções, depois a seção de que precisa. svelte-autofixer e playground-link enviam o código da pessoa ao servidor do Svelte, e um link do playground contém o código inteiro: não coloque segredos ali."
+      },
+      "uk": {
+        "note": "Спершу візьми список розділів, потім потрібний розділ. svelte-autofixer і playground-link надсилають код людини на сервер Svelte, а посилання на пісочницю містить увесь код: секретів туди не клади."
+      },
+      "tr": {
+        "note": "Önce bölümlerin listesini al, sonra gereken bölümü. svelte-autofixer ve playground-link kişinin kodunu Svelte sunucusuna gönderir, playground bağlantısı da kodun tamamını içerir: oraya gizli bilgi koyma."
+      },
+      "bn": {
+        "note": "আগে সেকশনগুলোর তালিকা নাও, তারপর দরকারি সেকশনটা। svelte-autofixer আর playground-link মানুষটির কোড Svelte-এর সার্ভারে পাঠায়, আর প্লেগ্রাউন্ডের লিংকে পুরো কোডটাই থাকে: এগুলোতে গোপন কিছু দিয়ো না।"
+      },
+      "hi": {
+        "note": "पहले सेक्शन की सूची लो, फिर वह सेक्शन जो चाहिए। svelte-autofixer और playground-link व्यक्ति का कोड Svelte के सर्वर पर भेजते हैं, और प्लेग्राउंड के लिंक में पूरा कोड होता है: इनमें कोई गोपनीय चीज़ मत डालो।"
+      },
+      "id": {
+        "note": "Ambil dulu daftar bagiannya, lalu bagian yang kamu perlukan. svelte-autofixer dan playground-link mengirim kode orang itu ke server Svelte, dan tautan playground memuat seluruh kodenya: jangan taruh data rahasia di sana."
+      },
+      "tl": {
+        "note": "Kunin muna ang listahan ng mga seksyon, saka ang seksyong kailangan mo. Ipinapadala ng svelte-autofixer at playground-link ang code ng tao sa server ng Svelte, at nasa playground link ang buong code: huwag maglagay roon ng mga secret."
+      },
+      "ur": {
+        "note": "پہلے سیکشنز کی فہرست لو، پھر وہ سیکشن جو چاہیے۔ svelte-autofixer اور playground-link اس شخص کا کوڈ Svelte کے سرور پر بھیجتے ہیں، اور پلے گراؤنڈ کے لنک میں پورا کوڈ ہوتا ہے: ان میں کوئی خفیہ چیز نہ ڈالو۔"
+      },
+      "vi": {
+        "note": "Trước tiên hãy lấy danh sách các mục, rồi lấy mục bạn cần. svelte-autofixer và playground-link gửi mã của người dùng đến máy chủ của Svelte, và liên kết playground chứa toàn bộ mã: đừng để thông tin bí mật ở đó."
+      }
+    },
+    "icon": {
+      "path": "M10.354 21.125a4.44 4.44 0 0 1-4.765-1.767 4.109 4.109 0 0 1-.703-3.107 3.898 3.898 0 0 1 .134-.522l.105-.321.287.21a7.21 7.21 0 0 0 2.186 1.092l.208.063-.02.208a1.253 1.253 0 0 0 .226.83 1.337 1.337 0 0 0 1.435.533 1.231 1.231 0 0 0 .343-.15l5.59-3.562a1.164 1.164 0 0 0 .524-.778 1.242 1.242 0 0 0-.211-.937 1.338 1.338 0 0 0-1.435-.533 1.23 1.23 0 0 0-.343.15l-2.133 1.36a4.078 4.078 0 0 1-1.135.499 4.44 4.44 0 0 1-4.765-1.766 4.108 4.108 0 0 1-.702-3.108 3.855 3.855 0 0 1 1.742-2.582l5.589-3.563a4.072 4.072 0 0 1 1.135-.499 4.44 4.44 0 0 1 4.765 1.767 4.109 4.109 0 0 1 .703 3.107 3.943 3.943 0 0 1-.134.522l-.105.321-.286-.21a7.204 7.204 0 0 0-2.187-1.093l-.208-.063.02-.207a1.255 1.255 0 0 0-.226-.831 1.337 1.337 0 0 0-1.435-.532 1.231 1.231 0 0 0-.343.15L8.62 9.368a1.162 1.162 0 0 0-.524.778 1.24 1.24 0 0 0 .211.937 1.338 1.338 0 0 0 1.435.533 1.235 1.235 0 0 0 .344-.151l2.132-1.36a4.067 4.067 0 0 1 1.135-.498 4.44 4.44 0 0 1 4.765 1.766 4.108 4.108 0 0 1 .702 3.108 3.857 3.857 0 0 1-1.742 2.583l-5.589 3.562a4.072 4.072 0 0 1-1.135.499m10.358-17.95C18.484-.015 14.082-.96 10.9 1.068L5.31 4.63a6.412 6.412 0 0 0-2.896 4.295 6.753 6.753 0 0 0 .666 4.336 6.43 6.43 0 0 0-.96 2.396 6.833 6.833 0 0 0 1.168 5.167c2.229 3.19 6.63 4.135 9.812 2.108l5.59-3.562a6.41 6.41 0 0 0 2.896-4.295 6.756 6.756 0 0 0-.665-4.336 6.429 6.429 0 0 0 .958-2.396 6.831 6.831 0 0 0-1.167-5.168Z",
+      "dark": "#FF3E00",
+      "light": "#FF3E00",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

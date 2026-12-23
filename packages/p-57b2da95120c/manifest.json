@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "kind": "set",
+  "id": "p-57b2da95120c",
+  "version": "1.1.1",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Данные",
+  "description": "SQL-запросы, разбор таблиц и файлов, графики, дашборды и проверка выводов. Можно научить агентов вашим таблицам и показателям. Скиллы Anthropic для агентов дома.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Data",
+      "description": "SQL queries, a first look at tables and files, charts, dashboards and a check of the conclusions. You can teach the agents your own tables and metrics."
+    },
+    "de": {
+      "title": "Daten",
+      "description": "SQL-Abfragen, ein erster Blick auf Tabellen und Dateien, Diagramme, Dashboards und eine Prüfung der Schlussfolgerungen. Sie können den Agenten Ihre eigenen Tabellen und Kennzahlen beibringen."
+    },
+    "es": {
+      "title": "Datos",
+      "description": "Consultas SQL, un primer vistazo a tablas y archivos, gráficos, paneles y una revisión de las conclusiones. Puedes enseñar a los agentes tus propias tablas y métricas."
+    },
+    "fr": {
+      "title": "Données",
+      "description": "Requêtes SQL, premier examen des tables et des fichiers, graphiques, tableaux de bord et vérification des conclusions. Vous pouvez apprendre aux agents à utiliser vos propres tables et indicateurs."
+    },
+    "pt": {
+      "title": "Dados",
+      "description": "Consultas SQL, uma primeira olhada em tabelas e arquivos, gráficos, painéis e a verificação das conclusões. Você pode ensinar aos agentes as suas próprias tabelas e métricas."
+    },
+    "uk": {
+      "title": "Дані",
+      "description": "SQL-запити, перший погляд на таблиці й файли, графіки, дашборди й перевірка висновків. Агентів можна познайомити з вашими таблицями й метриками."
+    },
+    "tr": {
+      "title": "Veri",
+      "description": "SQL sorguları, tablolara ve dosyalara ilk bakış, grafikler, panolar ve sonuçların kontrolü. Ajanlara kendi tablolarınızı ve metriklerinizi öğretebilirsiniz."
+    },
+    "bn": {
+      "title": "ডেটা",
+      "description": "SQL কোয়েরি, টেবিল ও ফাইলের প্রাথমিক বিশ্লেষণ, চার্ট, ড্যাশবোর্ড আর সিদ্ধান্তগুলো যাচাই। এজেন্টদের আপনার নিজের টেবিল আর মেট্রিক চিনিয়ে দিতে পারেন।"
+    },
+    "hi": {
+      "title": "डेटा",
+      "description": "SQL क्वेरी, टेबल और फ़ाइलों की शुरुआती पड़ताल, चार्ट, डैशबोर्ड और निष्कर्षों की जाँच। आप एजेंट को अपनी टेबल और मेट्रिक सिखा सकते हैं।"
+    },
+    "id": {
+      "title": "Data",
+      "description": "Kueri SQL, tinjauan awal tabel dan file, grafik, dasbor, dan pemeriksaan kesimpulan. Anda bisa mengajari agen tentang tabel dan metrik Anda sendiri."
+    },
+    "tl": {
+      "title": "Data",
+      "description": "Mga SQL query, unang tingin sa mga table at file, mga chart, dashboard at pagsusuri ng mga konklusyon. Puwede mong ituro sa mga agent ang sarili mong mga table at metric."
+    },
+    "ur": {
+      "title": "ڈیٹا",
+      "description": "SQL کوئریز، ٹیبلز اور فائلوں کا ابتدائی جائزہ، چارٹس، ڈیش بورڈز اور نتائج کی جانچ۔ آپ ایجنٹس کو اپنی ٹیبلز اور میٹرکس سکھا سکتے ہیں۔"
+    },
+    "vi": {
+      "title": "Dữ liệu",
+      "description": "Truy vấn SQL, xem qua các bảng và tệp, biểu đồ, bảng điều khiển và kiểm tra lại kết luận. Bạn có thể dạy các agent về bảng và chỉ số của riêng mình."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Anthropic"
+  },
+  "icon": "avatar.webp",
+  "set": {
+    "apps": [],
+    "connectors": [
+      {
+        "category": "code",
+        "placeholder": "~~data warehouse"
+      },
+      {
+        "category": "code",
+        "placeholder": "~~notebook"
+      },
+      {
+        "category": "code",
+        "placeholder": "~~product analytics"
+      },
+      {
+        "category": "tasks",
+        "placeholder": "~~project tracker"
+      }
+    ],
+    "skills": [
+      "analyze",
+      "build-dashboard",
+      "create-viz",
+      "data-context-extractor",
+      "data-sql-queries",
+      "data-visualization",
+      "explore-data",
+      "statistical-analysis",
+      "validate-data",
+      "write-query"
+    ],
+    "worksWith": [
+      {
+        "category": "code",
+        "cards": [
+          "p-f98c85030631",
+          "p-2871082c5467",
+          "p-c0651e718a3d",
+          "p-9c884e824750",
+          "p-dc49e6dabf60",
+          "p-61cfe1c7d36a",
+          "p-34b10ff87781",
+          "p-e7da6defec5c",
+          "p-cf5f5e40700e",
+          "p-1f28820bf95d",
+          "p-271217a00e4a",
+          "p-b4b3b997e582",
+          "p-2563ea396a63",
+          "p-ff57104d3b63"
+        ]
+      },
+      {
+        "category": "files",
+        "cards": [
+          "p-ba02fe44ef59",
+          "p-41de51cc31d8"
+        ]
+      },
+      {
+        "category": "tasks",
+        "cards": [
+          "p-aad291fb278a",
+          "p-2d5b61016f21",
+          "p-5fce898df8a8"
+        ]
+      }
+    ]
+  },
+  "imported": {
+    "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+    "from": "github",
+    "path": "data",
+    "repo": "anthropics/knowledge-work-plugins"
+  }
+}

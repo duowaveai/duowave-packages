@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-43c0cf03797e",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Kit",
+  "description": "Рассылка в Kit: как прочитали последнее письмо, кто подписался за неделю, у какого тега больше людей, набросать следующее письмо. Вход вашим аккаунтом Kit, нужен платный план. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Kit",
+      "description": "Your newsletter in Kit: how the last email was read, who joined this week, which tag has the most people, draft the next email. You sign in with your Kit account, with a paid plan. At first the agent can only read."
+    },
+    "de": {
+      "title": "Kit",
+      "description": "Ihr Newsletter in Kit: wie viele die letzte E-Mail gelesen haben, wer sich diese Woche angemeldet hat, welche Tags die meisten Kontakte haben, die nächste E-Mail entwerfen. Sie melden sich mit Ihrem Kit-Konto an und brauchen einen bezahlten Tarif. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Kit",
+      "description": "Tu boletín en Kit: cuánta gente leyó el último correo, quién se ha suscrito esta semana, qué etiqueta tiene más gente, preparar el borrador del próximo correo. Inicias sesión con tu cuenta de Kit y necesitas un plan de pago. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Kit",
+      "description": "Votre newsletter dans Kit : combien de personnes ont lu le dernier e-mail, qui s’est inscrit cette semaine, quel tag compte le plus de monde, rédiger le brouillon du prochain e-mail. Vous vous connectez avec votre compte Kit, et il vous faut un forfait payant. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Kit",
+      "description": "Sua newsletter no Kit: quantas pessoas leram o último e-mail, quem se inscreveu esta semana, qual tag tem mais gente, escrever o rascunho do próximo e-mail. Você entra com sua conta do Kit, com um plano pago. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Kit",
+      "description": "Ваша розсилка в Kit: скільки людей прочитало останній лист, хто підписався за тиждень, під яким тегом найбільше людей, підготувати чернетку наступного листа. Ви входите через свій акаунт Kit, потрібен платний тариф. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Kit",
+      "description": "Kit'teki bülteniniz: son e-postayı kaç kişi okudu, bu hafta kimler abone oldu, en çok kişi hangi etikette, bir sonraki e-postanın taslağını hazırlama. Kit hesabınızla giriş yaparsınız, ücretli bir plan gerekir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Kit",
+      "description": "Kit-এ আপনার নিউজলেটার: শেষ ইমেলটা কতজন পড়েছে, এই সপ্তাহে কারা যোগ দিয়েছে, কোন ট্যাগে সবচেয়ে বেশি মানুষ, পরের ইমেলের খসড়া লেখা। আপনি পেইড প্ল্যানসহ নিজের Kit অ্যাকাউন্ট দিয়ে সাইন ইন করেন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Kit",
+      "description": "Kit में आपका न्यूज़लेटर: पिछला ईमेल कितने लोगों ने पढ़ा, इस हफ़्ते कौन-कौन जुड़ा, किस टैग में सबसे ज़्यादा लोग हैं, अगले ईमेल का ड्राफ़्ट बनाना। आप पेड प्लान के साथ अपने Kit अकाउंट से साइन इन करते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Kit",
+      "description": "Newsletter Anda di Kit: berapa banyak yang membaca email terakhir, siapa yang bergabung minggu ini, tag mana yang orangnya paling banyak, membuat draf email berikutnya. Anda masuk dengan akun Kit Anda, dan perlu paket berbayar. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Kit",
+      "description": "Ang newsletter mo sa Kit: ilan ang nagbasa ng huling email, sino ang sumali ngayong linggo, aling tag ang may pinakamaraming tao, gumawa ng draft ng susunod na email. Magsa-sign in ka gamit ang iyong Kit account, at kailangan ng bayad na plan. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Kit",
+      "description": "Kit میں آپ کا نیوز لیٹر: پچھلی ای میل کتنے لوگوں نے پڑھی، اس ہفتے کون کون شامل ہوا، کس ٹیگ میں سب سے زیادہ لوگ ہیں، اگلی ای میل کا ڈرافٹ بنانا۔ آپ پیڈ پلان کے ساتھ اپنے Kit اکاؤنٹ سے سائن ان کرتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Kit",
+      "description": "Bản tin của bạn trong Kit: có bao nhiêu người đọc email gần nhất, tuần này ai đã đăng ký, thẻ nào có nhiều người nhất, soạn nháp email tiếp theo. Bạn đăng nhập bằng tài khoản Kit của mình, và cần gói trả phí. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "kit",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://app.kit.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "filter_subscribers",
+        "get_broadcast",
+        "get_current_account",
+        "get_email_stats",
+        "get_growth_stats",
+        "get_link_clicks_for_a_broadcast",
+        "get_sequence",
+        "get_stats_for_a_broadcast",
+        "get_stats_for_a_list_of_broadcasts",
+        "get_subscriber",
+        "list_automations",
+        "list_broadcasts",
+        "list_custom_fields",
+        "list_email_templates",
+        "list_landing_pages",
+        "list_products",
+        "list_purchases",
+        "list_segments",
+        "list_sequence_emails",
+        "list_sequences",
+        "list_stats_for_a_subscriber",
+        "list_subscribers",
+        "list_subscribers_for_tag",
+        "list_tags",
+        "list_tags_for_a_subscriber"
+      ]
+    },
+    "outside": true,
+    "note": "Письмо отсюда не уходит: create_broadcast делает черновик и даёт ссылку, по которой человек сам подтверждает отправку в Kit. Но запись в форму, в серию писем и новый тег сами отправляют людям письма, а страница выходит в интернет сразу: перед этим спроси человека. Адреса и покупки подписчиков не пересказывай посторонним.",
+    "locales": {
+      "en": {
+        "note": "An email is not sent from here: create_broadcast makes a draft and gives a link where the person confirms the sending in Kit. But adding someone to a form, a sequence or a tag sends people emails by itself, and a page goes online at once: ask the person first. Do not pass subscribers’ addresses and purchases on to outsiders."
+      },
+      "de": {
+        "note": "Von hier aus wird keine E-Mail verschickt: create_broadcast legt einen Entwurf an und liefert einen Link, über den die Person den Versand in Kit bestätigt. Wer aber in ein Formular oder eine Sequenz eingetragen oder mit einem Tag versehen wird, bekommt automatisch E-Mails, und eine Seite geht sofort online: Frag vorher die Person. Gib Adressen und Kaufdaten von Abonnenten nicht an Außenstehende weiter."
+      },
+      "es": {
+        "note": "Desde aquí no se envía ningún correo: create_broadcast crea un borrador y da un enlace donde la persona confirma el envío en Kit. Pero si añades a alguien a un formulario, a una secuencia o a una etiqueta, recibe correos automáticamente, y una página se publica al momento: pregunta antes a la persona. No compartas con terceros las direcciones ni las compras de los suscriptores."
+      },
+      "fr": {
+        "note": "Aucun e-mail ne part d’ici : create_broadcast crée un brouillon et donne un lien où la personne confirme l’envoi dans Kit. Mais si tu ajoutes quelqu’un à un formulaire, à une séquence ou à un tag, il reçoit des e-mails automatiquement, et une page est mise en ligne tout de suite : demande d’abord à la personne. Ne transmets pas à des tiers les adresses des abonnés ni les détails de leurs achats."
+      },
+      "pt": {
+        "note": "Nenhum e-mail é enviado daqui: create_broadcast cria um rascunho e dá um link onde a própria pessoa confirma o envio no Kit. Mas adicionar alguém a um formulário, a uma sequência ou a uma tag já dispara e-mails automaticamente, e uma página vai ao ar na hora: pergunte antes à pessoa. Não repasse a terceiros os endereços nem as compras dos assinantes."
+      },
+      "uk": {
+        "note": "Листи звідси не надсилаються: create_broadcast створює чернетку й дає посилання, за яким людина сама підтверджує надсилання в Kit. Але якщо додати когось до форми, серії листів чи тегу, листи підуть самі, а сторінка одразу з’являється в інтернеті: спершу спитай людину. Адреси й покупки підписників не переказуй стороннім."
+      },
+      "tr": {
+        "note": "Buradan e-posta gönderilmez: create_broadcast bir taslak oluşturur ve kişinin gönderimi Kit'te onaylayacağı bir bağlantı verir. Ama birini bir forma, e-posta dizisine ya da etikete eklemek kendiliğinden e-posta gönderilmesine yol açar, bir sayfa da hemen internette yayınlanır: önce kişiye sor. Abonelerin adreslerini ve satın aldıklarını dışarıdan kimseyle paylaşma."
+      },
+      "bn": {
+        "note": "এখান থেকে ইমেল পাঠানো হয় না: create_broadcast একটা খসড়া তৈরি করে আর একটা লিংক দেয়, সেখানে মানুষটি নিজে Kit-এ পাঠানো নিশ্চিত করে। কিন্তু কাউকে ফর্ম, সিকোয়েন্স বা ট্যাগে যোগ করলে মানুষের কাছে নিজে থেকেই ইমেল যায়, আর পেজ সঙ্গে সঙ্গে ইন্টারনেটে চলে আসে: আগে মানুষটিকে জিজ্ঞেস করো। সাবস্ক্রাইবারদের ঠিকানা আর কেনাকাটার কথা বাইরের কাউকে জানিয়ো না।"
+      },
+      "hi": {
+        "note": "ईमेल यहाँ से नहीं भेजा जाता: create_broadcast ड्राफ़्ट बनाता है और एक लिंक देता है, जहाँ व्यक्ति ख़ुद Kit में भेजने की पुष्टि करता है। लेकिन किसी को फ़ॉर्म, सीक्वेंस या टैग में जोड़ने पर लोगों को अपने आप ईमेल जाते हैं, और पेज तुरंत इंटरनेट पर आ जाता है: पहले व्यक्ति से पूछो। सब्सक्राइबर के पते और ख़रीदारी की बातें बाहर किसी को मत बताओ।"
+      },
+      "id": {
+        "note": "Email tidak dikirim dari sini: create_broadcast membuat draf dan memberi tautan tempat orang itu mengonfirmasi pengirimannya di Kit. Namun, menambahkan orang ke formulir, rangkaian email, atau tag akan otomatis mengirim email kepada mereka, dan halaman langsung tayang di internet: tanyakan dulu kepada orang itu. Jangan bagikan alamat dan riwayat pembelian subscriber kepada orang luar."
+      },
+      "tl": {
+        "note": "Hindi ipinapadala ang email mula rito: gumagawa ng draft ang create_broadcast at nagbibigay ng link kung saan kinukumpirma ng tao ang pagpapadala sa Kit. Pero kusang nagpapadala ng email sa mga tao ang pagdagdag sa kanila sa isang form, sequence o tag, at agad na lumalabas online ang isang pahina: tanungin muna ang tao. Huwag ibahagi sa mga tagalabas ang mga address at mga binili ng mga subscriber."
+      },
+      "ur": {
+        "note": "ای میل یہاں سے نہیں بھیجی جاتی: create_broadcast ڈرافٹ بناتا ہے اور ایک لنک دیتا ہے، جہاں یہ شخص خود Kit میں بھیجنے کی تصدیق کرتا ہے۔ لیکن کسی کو فارم، سیکوینس یا ٹیگ میں شامل کرنے پر لوگوں کو خود بخود ای میلز جاتی ہیں، اور صفحہ فوراً انٹرنیٹ پر آ جاتا ہے: پہلے اس شخص سے پوچھو۔ سبسکرائبرز کے پتے اور خریداری کی باتیں باہر کسی کو نہ بتاؤ۔"
+      },
+      "vi": {
+        "note": "Email không được gửi từ đây: create_broadcast tạo bản nháp và đưa ra liên kết để người dùng xác nhận việc gửi trong Kit. Nhưng thêm ai đó vào biểu mẫu, chuỗi email hoặc thẻ thì họ sẽ tự động nhận được email, và một trang mới thì lên mạng ngay: hãy hỏi người dùng trước. Đừng tiết lộ địa chỉ và lịch sử mua hàng của người đăng ký cho người ngoài."
+      }
+    },
+    "icon": {
+      "path": "m3.5 11.633-2.434 2.408V8.687a.53.53 0 0 0-.533-.527.53.53 0 0 0-.533.527v6.624a.528.528 0 0 0 .532.526.533.533 0 0 0 .377-.153l2.974-2.939 2.974 2.94a.535.535 0 0 0 .754 0 .522.522 0 0 0 0-.746l-2.974-2.938L7.61 9.06a.522.522 0 0 0 0-.745.538.538 0 0 0-.753 0l-3.344 3.307c-.003 0-.005.003-.007.005l-.007.006v-.001zm8.826 4.206a.53.53 0 0 1-.533-.526V8.688a.53.53 0 0 1 .533-.528.53.53 0 0 1 .533.528v6.624a.53.53 0 0 1-.533.526v.001zm7.257-6.624v6.098c0 .29.238.526.532.526a.53.53 0 0 0 .533-.526V9.215h2.818A.53.53 0 0 0 24 8.688a.53.53 0 0 0-.533-.527h-6.702a.53.53 0 0 0-.533.527.53.53 0 0 0 .533.527h2.819-.001z",
+      "light": "#000000",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

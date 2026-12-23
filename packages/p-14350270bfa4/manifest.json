@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-14350270bfa4",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Metricool",
+  "description": "Соцсети в Metricool: как прошла неделя в Instagram, что выйдет завтра, в какое время лучше публиковать, поставить пост на пятницу. Вход вашим аккаунтом Metricool, подходит и бесплатный план. Сети сначала подключите в самом Metricool. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Metricool",
+      "description": "Social media in Metricool: how the week went on Instagram, what goes out tomorrow, the best time to post, plan a post for Friday. You sign in with your Metricool account, and the free plan works too. First connect the networks in Metricool itself. At first the agent can only read."
+    },
+    "de": {
+      "title": "Metricool",
+      "description": "Social Media in Metricool: wie die Woche auf Instagram lief, was morgen erscheint, wann die beste Zeit zum Posten ist, einen Beitrag für Freitag einplanen. Sie melden sich mit Ihrem Metricool-Konto an, und auch der kostenlose Tarif reicht. Verbinden Sie die Netzwerke zuerst in Metricool selbst. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Metricool",
+      "description": "Redes sociales en Metricool: cómo fue la semana en Instagram, qué sale mañana, la mejor hora para publicar, programar una publicación para el viernes. Inicias sesión con tu cuenta de Metricool, y también sirve el plan gratuito. Primero conecta las redes en el propio Metricool. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Metricool",
+      "description": "Réseaux sociaux dans Metricool : comment s’est passée la semaine sur Instagram, ce qui sort demain, la meilleure heure pour publier, programmer une publication pour vendredi. Vous vous connectez avec votre compte Metricool, et le forfait gratuit convient aussi. Connectez d’abord les réseaux dans Metricool. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Metricool",
+      "description": "Redes sociais no Metricool: como foi a semana no Instagram, o que sai amanhã, qual é o melhor horário para postar, programar um post para sexta. Você entra com sua conta do Metricool, e o plano gratuito também serve. Antes, conecte as redes no próprio Metricool. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Metricool",
+      "description": "Соцмережі в Metricool: як минув тиждень в Instagram, що вийде завтра, коли найкраще публікувати, запланувати пост на п’ятницю. Ви входите через свій акаунт Metricool, підходить і безкоштовний тариф. Спочатку підключіть соцмережі в самому Metricool. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Metricool",
+      "description": "Metricool'da sosyal medya: Instagram'da hafta nasıl geçti, yarın ne yayınlanacak, paylaşım için en iyi saat hangisi, cumaya bir gönderi planlama. Metricool hesabınızla giriş yaparsınız, ücretsiz planla da çalışır. Önce sosyal ağlarınızı Metricool'un kendisinde bağlayın. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Metricool",
+      "description": "Metricool-এ সোশ্যাল মিডিয়া: Instagram-এ এই সপ্তাহটা কেমন গেল, কাল কী পোস্ট হবে, কখন পোস্ট করা সবচেয়ে ভালো, শুক্রবারের জন্য একটা পোস্ট শিডিউল করা। আপনি নিজের Metricool অ্যাকাউন্ট দিয়ে সাইন ইন করেন, আর ফ্রি প্ল্যানেও চলে। আগে Metricool-এই নেটওয়ার্কগুলো যুক্ত করে নিন। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Metricool",
+      "description": "Metricool में सोशल मीडिया: Instagram पर यह हफ़्ता कैसा रहा, कल क्या पोस्ट होगा, पोस्ट करने का सबसे अच्छा समय, शुक्रवार के लिए पोस्ट शेड्यूल करना। आप अपने Metricool अकाउंट से साइन इन करते हैं, और फ़्री प्लान भी चलता है। पहले Metricool में ही अपने नेटवर्क जोड़ें। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Metricool",
+      "description": "Media sosial di Metricool: bagaimana hasil minggu ini di Instagram, apa yang tayang besok, kapan waktu terbaik untuk memposting, menjadwalkan postingan untuk hari Jumat. Anda masuk dengan akun Metricool Anda, dan paket gratis juga bisa. Hubungkan dulu akun media sosialnya langsung di Metricool. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Metricool",
+      "description": "Social media sa Metricool: kumusta ang linggong ito sa Instagram, ano ang lalabas bukas, kailan pinakamagandang mag-post, mag-iskedyul ng post para sa Biyernes. Magsa-sign in ka gamit ang iyong Metricool account, at puwede rin ang libreng plan. Ikonekta muna ang mga social network sa mismong Metricool. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Metricool",
+      "description": "Metricool میں سوشل میڈیا: Instagram پر یہ ہفتہ کیسا رہا، کل کیا پوسٹ ہوگا، پوسٹ کرنے کا سب سے اچھا وقت، جمعے کے لیے پوسٹ شیڈول کرنا۔ آپ اپنے Metricool اکاؤنٹ سے سائن ان کرتے ہیں، اور فری پلان بھی چلتا ہے۔ پہلے Metricool میں ہی اپنے نیٹ ورکس جوڑیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Metricool",
+      "description": "Mạng xã hội trong Metricool: tuần này trên Instagram ra sao, ngày mai đăng gì, đăng giờ nào là tốt nhất, lên lịch một bài cho thứ Sáu. Bạn đăng nhập bằng tài khoản Metricool của mình, và gói miễn phí cũng dùng được. Trước tiên hãy kết nối các mạng xã hội ngay trong Metricool. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "metricool",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://ai.metricool.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "getAnalyticsAvailableMetrics",
+        "getAnalyticsDataByMetrics",
+        "getBestTimeToPostByNetwork",
+        "getBrandSettings",
+        "getScheduledPosts"
+      ]
+    },
+    "outside": true,
+    "note": "createScheduledPost ставит пост в план, и если время близко, он выйдет почти сразу: прочитай человеку текст, сеть и время и дождись «да». Пост на проверку уходит коллегам. В бесплатном плане 20 постов в месяц. Пост, написанный с ИИ, так и отметь в его настройках.",
+    "scopes": [
+      "mcp:read",
+      "mcp:write"
+    ],
+    "locales": {
+      "en": {
+        "note": "createScheduledPost puts a post into the plan, and if the time is near it goes out almost at once: read the person the text, the network and the time, and wait for a yes. A post for review goes to colleagues. The free plan has 20 posts a month. Mark a post written with AI as such in its settings."
+      },
+      "de": {
+        "note": "createScheduledPost plant einen Beitrag ein, und wenn der Zeitpunkt nah ist, erscheint er fast sofort: Lies der Person den Text, das Netzwerk und die Uhrzeit vor und warte auf ihr Ja. Ein Beitrag zur Prüfung geht an die Kollegen. Im kostenlosen Tarif sind 20 Beiträge im Monat enthalten. Kennzeichne einen mit KI geschriebenen Beitrag in seinen Einstellungen als solchen."
+      },
+      "es": {
+        "note": "createScheduledPost programa una publicación, y si falta poco para la hora, sale casi al momento: léele a la persona el texto, la red y la hora, y espera su sí. Una publicación para revisar les llega a los compañeros. El plan gratuito incluye 20 publicaciones al mes. Si una publicación está escrita con IA, indícalo en su configuración."
+      },
+      "fr": {
+        "note": "createScheduledPost programme une publication, et si l’heure est proche, elle sort presque tout de suite : lis à la personne le texte, le réseau et l’heure, et attends son accord. Une publication à valider est envoyée aux collègues. Le forfait gratuit comprend 20 publications par mois. Si une publication est écrite avec l’IA, indique-le dans ses paramètres."
+      },
+      "pt": {
+        "note": "createScheduledPost coloca um post na programação e, se o horário estiver próximo, ele sai quase na hora: leia para a pessoa o texto, a rede e o horário e espere um sim. Um post para revisão vai para os colegas. O plano gratuito tem 20 posts por mês. Se um post foi escrito com IA, marque isso nas configurações dele."
+      },
+      "uk": {
+        "note": "createScheduledPost ставить пост у план, і якщо час близько, він вийде майже одразу: прочитай людині текст, мережу й час і дочекайся «так». Пост на перевірку йде колегам. У безкоштовному тарифі 20 постів на місяць. Якщо пост написано за допомогою ШІ, познач це в його налаштуваннях."
+      },
+      "tr": {
+        "note": "createScheduledPost bir gönderiyi plana ekler, saati yakınsa gönderi neredeyse hemen yayınlanır: kişiye metni, ağı ve saati oku ve “evet” demesini bekle. İncelemeye bırakılan bir gönderi iş arkadaşlarına gider. Ücretsiz planda ayda 20 gönderi hakkı vardır. Bir gönderi yapay zekâ ile yazıldıysa bunu ayarlarında işaretle."
+      },
+      "bn": {
+        "note": "createScheduledPost পোস্টটা শিডিউলে বসায়, আর সময়টা কাছাকাছি হলে তা প্রায় সঙ্গে সঙ্গেই পাবলিশ হয়ে যায়: মানুষটিকে লেখাটা পড়ে শোনাও, কোন নেটওয়ার্কে আর কখন যাবে তা বলো, আর হ্যাঁ-র জন্য অপেক্ষা করো। রিভিউয়ের জন্য দেওয়া পোস্ট সহকর্মীদের কাছে যায়। ফ্রি প্ল্যানে মাসে ২০টি পোস্ট করা যায়। AI দিয়ে লেখা পোস্ট হলে তার সেটিংসে সেটা জানিয়ে দাও।"
+      },
+      "hi": {
+        "note": "createScheduledPost पोस्ट को शेड्यूल में डालता है, और समय पास हो तो वह लगभग तुरंत पब्लिश हो जाती है: व्यक्ति को टेक्स्ट पढ़कर सुनाओ, नेटवर्क और समय बताओ, और हाँ का इंतज़ार करो। रिव्यू वाली पोस्ट साथ काम करने वालों के पास जाती है। फ़्री प्लान में महीने में 20 पोस्ट मिलती हैं। AI से लिखी पोस्ट की सेटिंग्स में यह बात दर्ज करो।"
+      },
+      "id": {
+        "note": "createScheduledPost memasukkan postingan ke jadwal, dan jika waktunya sudah dekat, postingan itu hampir langsung tayang: bacakan kepada orang itu teks, media sosial, dan waktunya, lalu tunggu jawaban “ya”. Postingan yang perlu ditinjau dikirim ke rekan kerja. Paket gratis memberi 20 postingan per bulan. Jika postingan ditulis dengan AI, beri tanda di pengaturannya."
+      },
+      "tl": {
+        "note": "Inilalagay ng createScheduledPost ang post sa schedule, at kung malapit na ang oras, halos agad itong lalabas: basahin sa tao ang text, ang network at ang oras, at hintayin ang “oo” niya. Napupunta sa mga katrabaho ang post na kailangang i-review. May 20 post bawat buwan ang libreng plan. Kung isinulat gamit ang AI ang isang post, markahan ito sa settings nito bilang gawa ng AI."
+      },
+      "ur": {
+        "note": "createScheduledPost پوسٹ کو شیڈول میں ڈالتا ہے، اور وقت قریب ہو تو وہ تقریباً فوراً پبلش ہو جاتی ہے: اس شخص کو متن پڑھ کر سناؤ، نیٹ ورک اور وقت بتاؤ، اور ہاں کا انتظار کرو۔ ریویو والی پوسٹ ساتھ کام کرنے والوں کے پاس جاتی ہے۔ فری پلان میں مہینے میں 20 پوسٹس ملتی ہیں۔ AI سے لکھی گئی پوسٹ کی سیٹنگز میں یہ بات درج کرو۔"
+      },
+      "vi": {
+        "note": "createScheduledPost đưa bài vào lịch đăng, và nếu đã gần đến giờ thì bài sẽ lên gần như ngay lập tức: hãy đọc cho người dùng nghe nội dung, mạng xã hội và giờ đăng, rồi chờ người dùng đồng ý. Bài cần duyệt được gửi cho đồng nghiệp. Gói miễn phí có 20 bài mỗi tháng. Bài viết bằng AI thì hãy đánh dấu là do AI viết trong cài đặt của bài."
+      }
+    },
+    "icon": {
+      "path": "M0 12C0 8.858 2.397 6.501 5.518 6.501 8.306 6.501 10.517 8.359 11.002 11.101L14.689 7.924C15.807 6.961 16.996 6.501 18.482 6.501 21.603 6.501 24 8.858 24 12 24 15.142 21.603 17.499 18.482 17.499 15.694 17.499 13.483 15.641 12.998 12.899L9.311 16.076C8.193 17.039 7.004 17.499 5.518 17.499 2.397 17.499 0 15.142 0 12ZM2.609 11.996C2.609 13.737 3.763 15.181 5.511 15.181 7.259 15.181 8.412 13.737 8.412 11.996 8.412 10.256 7.259 8.812 5.511 8.812 3.763 8.812 2.609 10.256 2.609 11.996ZM15.581 11.996C15.581 13.737 16.734 15.181 18.482 15.181 20.23 15.181 21.384 13.737 21.384 11.996 21.384 10.256 20.23 8.812 18.482 8.812 16.734 8.812 15.581 10.256 15.581 11.996Z",
+      "viewBox": "0 0 24 24",
+      "dark": "#E7FF56",
+      "light": "#2D1A29",
+      "source": "metricool.com, site icon (raster only, 512 px), its infinity sign redrawn from it"
+    }
+  }
+}

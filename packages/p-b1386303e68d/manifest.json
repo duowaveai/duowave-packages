@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-b1386303e68d",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "MailerLite",
+  "description": "Рассылки в MailerLite: как сработало последнее письмо, кто нажал на ссылку, сколько людей подписалось за месяц, проверить тему письма. Вход вашим аккаунтом MailerLite. Раз в 30 дней придётся войти заново, а при входе MailerLite предупредит, что сам эту программу не проверял. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "MailerLite",
+      "description": "Newsletters in MailerLite: how the last email did, who clicked the link, how many people joined this month, check a subject line. You sign in with your MailerLite account. You sign in again every 30 days, and at sign-in MailerLite warns that it has not verified this app itself. At first the agent can only read."
+    },
+    "de": {
+      "title": "MailerLite",
+      "description": "Newsletter in MailerLite: wie die letzte E-Mail gelaufen ist, wer auf den Link geklickt hat, wie viele Leute sich diesen Monat angemeldet haben, eine Betreffzeile prüfen. Sie melden sich mit Ihrem MailerLite-Konto an. Alle 30 Tage müssen Sie sich neu anmelden, und dabei warnt MailerLite, dass es diese App nicht selbst geprüft hat. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "MailerLite",
+      "description": "Boletines en MailerLite: qué tal fue el último correo, quién hizo clic en el enlace, cuánta gente se ha suscrito este mes, revisar el asunto de un correo. Inicias sesión con tu cuenta de MailerLite. Cada 30 días tienes que volver a iniciar sesión, y al hacerlo MailerLite avisa de que no ha verificado esta app. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "MailerLite",
+      "description": "Newsletters dans MailerLite : comment a marché le dernier e-mail, qui a cliqué sur le lien, combien de personnes se sont inscrites ce mois-ci, vérifier l’objet d’un e-mail. Vous vous connectez avec votre compte MailerLite. Vous devez vous reconnecter tous les 30 jours, et à chaque connexion, MailerLite avertit qu’il n’a pas vérifié lui-même cette application. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "MailerLite",
+      "description": "Newsletters no MailerLite: como foi o último e-mail, quem clicou no link, quantas pessoas se inscreveram este mês, avaliar o assunto de um e-mail. Você entra com sua conta do MailerLite. É preciso entrar de novo a cada 30 dias, e no login o MailerLite avisa que ele mesmo não verificou este app. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "MailerLite",
+      "description": "Розсилки в MailerLite: як спрацював останній лист, хто натиснув на посилання, скільки людей підписалося за місяць, перевірити тему листа. Ви входите через свій акаунт MailerLite. Раз на 30 днів потрібно входити знову, а під час входу MailerLite попереджає, що не перевіряв цей застосунок. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "MailerLite",
+      "description": "MailerLite'taki bültenler: son e-posta nasıl gitti, bağlantıya kim tıkladı, bu ay kaç kişi abone oldu, bir konu satırını kontrol etme. MailerLite hesabınızla giriş yaparsınız. 30 günde bir yeniden giriş yapmanız gerekir, giriş sırasında MailerLite bu uygulamayı kendisinin doğrulamadığı konusunda uyarır. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "MailerLite",
+      "description": "MailerLite-এ নিউজলেটার: শেষ ইমেলটা কেমন চলল, লিংকে কারা ক্লিক করেছে, এই মাসে কতজন যোগ দিয়েছে, ইমেলের সাবজেক্ট লাইনটা দেখে দেওয়া। আপনি নিজের MailerLite অ্যাকাউন্ট দিয়ে সাইন ইন করেন। প্রতি ৩০ দিনে আবার সাইন ইন করতে হবে, আর সাইন ইনের সময় MailerLite সতর্ক করে যে এই অ্যাপ তারা নিজেরা যাচাই করেনি। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "MailerLite",
+      "description": "MailerLite में न्यूज़लेटर: पिछला ईमेल कैसा रहा, लिंक पर किसने क्लिक किया, इस महीने कितने लोग जुड़े, ईमेल की सब्जेक्ट लाइन जाँचना। आप अपने MailerLite अकाउंट से साइन इन करते हैं। हर 30 दिन में आपको फिर से साइन इन करना होगा, और साइन इन के समय MailerLite चेतावनी देता है कि उसने इस ऐप को ख़ुद नहीं जाँचा है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "MailerLite",
+      "description": "Newsletter di MailerLite: bagaimana hasil email terakhir, siapa yang mengklik tautannya, berapa orang yang bergabung bulan ini, memeriksa subjek email. Anda masuk dengan akun MailerLite Anda. Anda perlu masuk lagi setiap 30 hari, dan saat masuk, MailerLite memperingatkan bahwa mereka belum memverifikasi aplikasi ini. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "MailerLite",
+      "description": "Mga newsletter sa MailerLite: kumusta ang resulta ng huling email, sino ang nag-click sa link, ilang tao ang sumali ngayong buwan, suriin ang isang subject line. Magsa-sign in ka gamit ang iyong MailerLite account. Kailangan mong mag-sign in ulit kada 30 araw, at sa pag-sign in, magbababala ang MailerLite na hindi pa nila nave-verify ang app na ito. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "MailerLite",
+      "description": "MailerLite میں نیوز لیٹرز: پچھلی ای میل کیسی رہی، لنک پر کس نے کلک کیا، اس مہینے کتنے لوگ شامل ہوئے، ای میل کی سبجیکٹ لائن جانچنا۔ آپ اپنے MailerLite اکاؤنٹ سے سائن ان کرتے ہیں۔ ہر 30 دن بعد آپ کو دوبارہ سائن ان کرنا ہوگا، اور سائن ان کے وقت MailerLite خبردار کرتا ہے کہ اس نے اس ایپ کی خود جانچ نہیں کی۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "MailerLite",
+      "description": "Bản tin trong MailerLite: email gần nhất hiệu quả ra sao, ai đã bấm vào liên kết, tháng này có bao nhiêu người đăng ký, kiểm tra tiêu đề email. Bạn đăng nhập bằng tài khoản MailerLite của mình. Cứ 30 ngày bạn phải đăng nhập lại, và khi đăng nhập, MailerLite cảnh báo rằng họ chưa xác minh ứng dụng này. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "mailerlite",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://mcp.mailerlite.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "count_segment_subscribers",
+        "get_automation_activity",
+        "get_automation_stats",
+        "get_campaign",
+        "get_campaign_link_recipients",
+        "get_campaign_links",
+        "get_campaign_subscribers",
+        "get_deliverability_check",
+        "get_ecommerce_report",
+        "get_email",
+        "get_form",
+        "get_group_subscribers",
+        "get_segment",
+        "get_segment_subscribers",
+        "get_subscriber",
+        "get_subscriber_activity",
+        "get_subscriber_count",
+        "list_automations",
+        "list_campaigns",
+        "list_fields",
+        "list_forms",
+        "list_resources",
+        "list_segments",
+        "list_sending_domains",
+        "list_subscribers",
+        "read_help_article",
+        "search_help_articles",
+        "validate_email_content",
+        "validate_subject_lines"
+      ]
+    },
+    "paid": [
+      "create_deliverability_check"
+    ],
+    "outside": true,
+    "note": "schedule_campaign может отправить письмо всем сразу. Новый подписчик, группа или включённая автоматизация тоже сами пишут людям: перед этим спроси человека. delete_segment_subscribers удаляет всех людей сегмента. batch_requests делает до 50 любых действий за раз: без прямой просьбы его не зови. Адреса и заказы людей не пересказывай посторонним.",
+    "locales": {
+      "en": {
+        "note": "schedule_campaign can send an email to everyone at once. A new subscriber, a group or an automation turned on also write to people by themselves: ask the person first. delete_segment_subscribers removes everyone in a segment. batch_requests does up to 50 actions of any kind at once: do not call it without a direct request. Do not pass people’s addresses and orders on to outsiders."
+      },
+      "de": {
+        "note": "schedule_campaign kann eine E-Mail an alle auf einmal schicken. Auch ein neuer Abonnent, eine Gruppe oder eine eingeschaltete Automatisierung löst automatisch E-Mails aus: Frag vorher die Person. delete_segment_subscribers löscht alle Leute in einem Segment. batch_requests führt bis zu 50 beliebige Aktionen auf einmal aus: Ruf es nicht ohne ausdrückliche Bitte auf. Gib Adressen und Bestelldaten der Leute nicht an Außenstehende weiter."
+      },
+      "es": {
+        "note": "schedule_campaign puede enviar un correo a todos a la vez. Un suscriptor nuevo, un grupo o una automatización activada también hacen que salgan correos automáticamente: pregunta antes a la persona. delete_segment_subscribers borra a todas las personas de un segmento. batch_requests hace hasta 50 acciones de cualquier tipo a la vez: no la llames sin una petición directa. No compartas con terceros las direcciones ni los pedidos de la gente."
+      },
+      "fr": {
+        "note": "schedule_campaign peut envoyer un e-mail à tout le monde d’un coup. Un nouvel abonné, un groupe ou une automatisation activée déclenchent aussi des e-mails automatiques : demande d’abord à la personne. delete_segment_subscribers supprime toutes les personnes d’un segment. batch_requests effectue jusqu’à 50 actions de n’importe quel type à la fois : ne l’appelle pas sans demande explicite. Ne transmets pas à des tiers les adresses des gens ni les détails de leurs commandes."
+      },
+      "pt": {
+        "note": "schedule_campaign pode enviar um e-mail a todos de uma vez. Um assinante novo, um grupo ou uma automação ativada também disparam e-mails sozinhos: pergunte antes à pessoa. delete_segment_subscribers remove todas as pessoas de um segmento. batch_requests faz até 50 ações de qualquer tipo de uma vez: não chame essa ferramenta sem um pedido direto. Não repasse a terceiros os endereços nem os pedidos das pessoas."
+      },
+      "uk": {
+        "note": "schedule_campaign може надіслати лист усім одразу. Новий підписник, група чи ввімкнена автоматизація теж самі запускають листи: спершу спитай людину. delete_segment_subscribers видаляє всіх, хто є в сегменті. batch_requests виконує до 50 будь-яких дій за раз: без прямого прохання його не викликай. Адреси й замовлення людей не переказуй стороннім."
+      },
+      "tr": {
+        "note": "schedule_campaign tek seferde herkese e-posta gönderebilir. Yeni bir abone, bir grup ya da açılan bir otomasyon da kendiliğinden e-posta gönderilmesine yol açar: önce kişiye sor. delete_segment_subscribers bir segmentteki herkesi siler. batch_requests tek seferde her türden en fazla 50 işlem yapar: açıkça istenmedikçe onu çağırma. İnsanların adreslerini ve siparişlerini dışarıdan kimseyle paylaşma."
+      },
+      "bn": {
+        "note": "schedule_campaign একবারে সবার কাছে ইমেল পাঠিয়ে দিতে পারে। নতুন সাবস্ক্রাইবার যোগ করলে, কাউকে গ্রুপে দিলে বা অটোমেশন চালু করলেও মানুষের কাছে নিজে থেকেই ইমেল যায়: আগে মানুষটিকে জিজ্ঞেস করো। delete_segment_subscribers সেগমেন্টের সবাইকে মুছে দেয়। batch_requests একবারে যেকোনো ধরনের ৫০টি পর্যন্ত কাজ করে: মানুষটি সরাসরি না বললে এটা কল কোরো না। মানুষের ঠিকানা আর অর্ডারের কথা বাইরের কাউকে জানিয়ো না।"
+      },
+      "hi": {
+        "note": "schedule_campaign सबको एक साथ ईमेल भेज सकता है। नया सब्सक्राइबर जोड़ने, किसी को ग्रुप में डालने या ऑटोमेशन चालू करने पर भी लोगों को अपने आप ईमेल जाता है: पहले व्यक्ति से पूछो। delete_segment_subscribers सेगमेंट के सारे लोगों को हटा देता है। batch_requests एक बार में किसी भी तरह के 50 तक काम कर देता है: जब तक व्यक्ति सीधे न कहे, इसे कॉल मत करो। लोगों के पते और ऑर्डर बाहर किसी को मत बताओ।"
+      },
+      "id": {
+        "note": "schedule_campaign bisa mengirim email ke semua orang sekaligus. Menambah subscriber baru atau grup dan mengaktifkan otomatisasi juga mengirim email ke orang-orang dengan sendirinya: tanyakan dulu kepada orang itu. delete_segment_subscribers menghapus semua orang dalam satu segmen. batch_requests menjalankan hingga 50 tindakan apa saja sekaligus: jangan panggil alat ini tanpa permintaan langsung. Jangan bagikan alamat dan pesanan orang-orang kepada orang luar."
+      },
+      "tl": {
+        "note": "Kaya ng schedule_campaign na magpadala ng email sa lahat nang sabay-sabay. Kusa ring nagpapadala ng email sa mga tao ang pagdagdag ng bagong subscriber o grupo at ang pag-on ng automation: tanungin muna ang tao. Inaalis ng delete_segment_subscribers ang lahat ng tao sa isang segment. Gumagawa ang batch_requests ng hanggang 50 aksyon ng kahit anong uri nang sabay-sabay: huwag itong tawagin kung walang direktang hiling. Huwag ibahagi sa mga tagalabas ang mga address at order ng mga tao."
+      },
+      "ur": {
+        "note": "schedule_campaign سب کو ایک ساتھ ای میل بھیج سکتا ہے۔ نیا سبسکرائبر شامل کرنے، کسی کو گروپ میں ڈالنے یا آٹومیشن آن کرنے پر بھی لوگوں کو خود بخود ای میل جاتی ہے: پہلے اس شخص سے پوچھو۔ delete_segment_subscribers سیگمنٹ کے سارے لوگوں کو ہٹا دیتا ہے۔ batch_requests ایک بار میں کسی بھی طرح کے 50 تک کام کر دیتا ہے: جب تک یہ شخص براہ راست نہ کہے، اسے کال نہ کرو۔ لوگوں کے پتے اور آرڈرز باہر کسی کو نہ بتاؤ۔"
+      },
+      "vi": {
+        "note": "schedule_campaign có thể gửi email cho tất cả mọi người cùng lúc. Thêm người đăng ký mới, thêm nhóm hoặc bật một quy trình tự động cũng tự gửi email cho mọi người: hãy hỏi người dùng trước. delete_segment_subscribers xóa tất cả những người trong một phân khúc. batch_requests thực hiện tới 50 thao tác bất kỳ cùng lúc: đừng gọi nó khi người dùng không yêu cầu trực tiếp. Đừng tiết lộ địa chỉ và đơn hàng của mọi người cho người ngoài."
+      }
+    },
+    "icon": {
+      "path": "M21.345 2.398C22.804 2.398 23.982 3.565 24 5.01V15.421C24 16.849 22.804 18.033 21.363 18.033H3.64L0 21.602V15.421V13.715V5.01C0 3.582 1.196 2.398 2.637 2.398H21.345ZM17.899 8.457C16.545 8.457 14.963 9.31 14.963 11.66 14.963 13.663 16.158 14.864 18.127 14.864 19.218 14.864 19.745 14.62 20.237 14.342 20.484 14.202 20.624 13.994 20.624 13.767 20.624 13.419 20.343 13.14 19.991 13.14 19.886 13.14 19.798 13.158 19.71 13.21 19.358 13.384 18.954 13.541 18.233 13.541 17.231 13.541 16.598 13.071 16.422 12.183H20.114C20.519 12.183 20.818 11.904 20.818 11.504 20.818 10.041 19.903 8.457 17.899 8.457ZM12.026 7.43C11.868 7.43 11.745 7.552 11.71 7.586L10.163 9.101C10.057 9.188 10.004 9.31 10.004 9.432 10.004 9.641 10.163 9.815 10.391 9.815H11.024V13.175C11.024 14.272 11.675 14.847 12.888 14.847 13.257 14.847 13.591 14.777 13.925 14.62 14.154 14.516 14.277 14.307 14.295 14.081 14.295 13.715 13.978 13.489 13.697 13.489 13.591 13.489 13.503 13.523 13.415 13.541 13.31 13.558 13.204 13.593 13.011 13.593 12.677 13.593 12.431 13.558 12.431 13.088V9.815H13.538C13.89 9.815 14.171 9.536 14.171 9.188 14.171 8.84 13.89 8.561 13.538 8.561H12.413V7.83C12.413 7.604 12.255 7.43 12.026 7.43ZM4.905 6.002C4.519 6.002 4.22 6.315 4.22 6.699V14.098C4.22 14.464 4.519 14.777 4.905 14.777 5.292 14.777 5.609 14.481 5.609 14.098V6.699C5.609 6.315 5.292 6.002 4.905 6.002ZM8.176 8.509C7.789 8.509 7.49 8.823 7.49 9.206V14.098C7.49 14.464 7.789 14.777 8.176 14.777 8.563 14.777 8.879 14.481 8.879 14.098V9.206C8.879 8.823 8.563 8.509 8.176 8.509ZM17.916 9.693C18.585 9.693 19.288 10.094 19.429 11.016H16.422C16.545 10.094 17.248 9.693 17.916 9.693ZM8.211 6.176H8.141C7.719 6.176 7.385 6.507 7.385 6.925V6.977C7.385 7.395 7.719 7.726 8.141 7.726H8.211C8.633 7.726 8.967 7.395 8.967 6.977V6.925C8.967 6.507 8.633 6.176 8.211 6.176Z",
+      "viewBox": "0 0 24 24",
+      "dark": "#09C269",
+      "light": "#03A154",
+      "source": "mailerlite.com, the speech bubble of the logo SVG in the page, its letters cut out, as in its touch icon"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Данные: хранилище и график</title>
+  <!-- Drawn for DuoWave (CC0): a data store with a chart in front of it. Dark tile as the panel's icons. -->
+  <rect width="512" height="512" fill="#2B2C31"/>
+  <path d="M 104 300 L 104 358 C 104 394 296 394 296 358 L 296 300 Z" fill="#2F6B7A"/>
+  <ellipse cx="200" cy="300" rx="96" ry="28" fill="#3F8DA0"/>
+  <path d="M 104 222 L 104 280 C 104 316 296 316 296 280 L 296 222 Z" fill="#2F6B7A"/>
+  <ellipse cx="200" cy="222" rx="96" ry="28" fill="#3F8DA0"/>
+  <path d="M 104 144 L 104 202 C 104 238 296 238 296 202 L 296 144 Z" fill="#3F8DA0"/>
+  <ellipse cx="200" cy="144" rx="96" ry="28" fill="#9BE7F5"/>
+  <rect x="236" y="284" width="184" height="132" rx="26" fill="#2B2C31"/>
+  <rect x="258" y="332" width="40" height="68" rx="12" fill="#5FD0E6"/>
+  <rect x="312" y="276" width="40" height="124" rx="12" fill="#5FD0E6"/>
+  <rect x="366" y="212" width="40" height="188" rx="12" fill="#C9F4FC"/>
+</svg>

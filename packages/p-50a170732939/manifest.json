@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "set",
   "id": "p-50a170732939",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "api": "^1",
   "title": "Управление продуктом",
   "description": "Описания функций, дорожные карты и выводы из исследований пользователей. Помогает держать команду в курсе и следить за конкурентами. Скиллы Anthropic для агентов дома.",
@@ -157,60 +157,68 @@
     ],
     "worksWith": [
       {
+        "category": "calendar",
         "cards": [
           "p-192ff2419059"
-        ],
-        "category": "calendar"
+        ]
       },
       {
+        "category": "chat",
         "cards": [
           "p-425becf4b6aa",
           "p-6199fb51b88c"
-        ],
-        "category": "chat"
+        ]
       },
       {
-        "cards": [],
-        "category": "search"
+        "category": "search",
+        "cards": []
       },
       {
-        "cards": [],
-        "category": "design"
+        "category": "design",
+        "cards": []
       },
       {
+        "category": "mail",
         "cards": [
           "p-b82ed41cc757"
-        ],
-        "category": "mail"
+        ]
       },
       {
+        "category": "notes",
         "cards": [
-          "p-1619444c0c30"
-        ],
-        "category": "notes"
+          "p-1619444c0c30",
+          "p-f40edd23f126",
+          "p-c4cb9a545e9e"
+        ]
       },
       {
+        "category": "meetings",
         "cards": [
-          "p-8eac6df715f9"
-        ],
-        "category": "meetings"
+          "p-8eac6df715f9",
+          "p-e37dccbeadd3",
+          "p-45ac335ce6c4",
+          "p-b89d1f7ad790"
+        ]
       },
       {
+        "category": "tasks",
         "cards": [
           "p-5fce898df8a8",
           "p-aad291fb278a",
           "p-02ef1e1af8ea",
           "p-2d5b61016f21",
-          "p-2ee41c2836f6"
-        ],
-        "category": "tasks"
+          "p-2ee41c2836f6",
+          "p-65afaca8c6b2",
+          "p-21b4da5874cf"
+        ]
       },
       {
+        "category": "code",
         "cards": [
           "p-b4b3b997e582",
-          "p-8194736e3fcc"
-        ],
-        "category": "code"
+          "p-8194736e3fcc",
+          "p-2563ea396a63"
+        ]
       }
     ]
   },

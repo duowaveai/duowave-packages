@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-0e656911ea77",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Higgsfield",
+  "description": "Картинки и видео в Higgsfield: сделать из фотографии видео на пять секунд, вырезать фон, поменять голос. Вход вашим аккаунтом Higgsfield. Нужна платная подписка: каждое создание тратит кредиты, бесплатные создания с сайта здесь не действуют. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Higgsfield",
+      "description": "Pictures and video in Higgsfield: turn a photo into a five-second video, cut out the background, change a voice. You sign in with your Higgsfield account. Needs a paid subscription: everything you make spends credits, and the website’s free generations do not count here. At first the agent can only read."
+    },
+    "de": {
+      "title": "Higgsfield",
+      "description": "Bilder und Videos in Higgsfield: aus einem Foto ein Video von fünf Sekunden machen, den Hintergrund entfernen, eine Stimme verändern. Sie melden sich mit Ihrem Higgsfield-Konto an. Benötigt ein bezahltes Abo: Alles, was Sie erstellen, verbraucht Credits, und die kostenlosen Generierungen der Website gelten hier nicht. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Higgsfield",
+      "description": "Imágenes y vídeos en Higgsfield: convertir una foto en un vídeo de cinco segundos, quitar el fondo, cambiar una voz. Inicias sesión con tu cuenta de Higgsfield. Necesita una suscripción de pago: todo lo que creas consume créditos, y las creaciones gratuitas de la web no valen aquí. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Higgsfield",
+      "description": "Images et vidéos dans Higgsfield : transformer une photo en vidéo de cinq secondes, retirer l’arrière-plan, changer une voix. Vous vous connectez avec votre compte Higgsfield. Nécessite un abonnement payant : tout ce que vous créez consomme des crédits, et les créations gratuites du site ne comptent pas ici. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Higgsfield",
+      "description": "Imagens e vídeo no Higgsfield: transformar uma foto num vídeo de cinco segundos, remover o fundo, trocar uma voz. Você entra com sua conta do Higgsfield. Precisa de uma assinatura paga: tudo o que você cria consome créditos, e as gerações gratuitas do site não valem aqui. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Higgsfield",
+      "description": "Зображення й відео в Higgsfield: зробити з фотографії відео на п’ять секунд, прибрати фон, змінити голос. Ви входите через свій акаунт Higgsfield. Потрібна платна підписка: усе, що ви створюєте, витрачає кредити, а безкоштовні генерації з сайту тут не діють. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Higgsfield",
+      "description": "Higgsfield'de görseller ve video: bir fotoğrafı beş saniyelik videoya dönüştürme, arka planı kaldırma, bir sesi değiştirme. Higgsfield hesabınızla giriş yaparsınız. Ücretli bir abonelik gerekir: oluşturduğunuz her şey kredi harcar, sitedeki ücretsiz üretimler burada geçerli değildir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Higgsfield",
+      "description": "Higgsfield-এ ছবি ও ভিডিও: ফটো থেকে পাঁচ সেকেন্ডের ভিডিও বানানো, ব্যাকগ্রাউন্ড সরানো, কণ্ঠ বদলানো। আপনি নিজের Higgsfield অ্যাকাউন্ট দিয়ে সাইন ইন করেন। পেইড সাবস্ক্রিপশন লাগবে: কিছু বানালেই ক্রেডিট খরচ হয়, আর ওয়েবসাইটে ফ্রি বানানোর সুযোগ এখানে চলে না। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Higgsfield",
+      "description": "Higgsfield में तस्वीरें और वीडियो: फ़ोटो से पाँच सेकंड का वीडियो बनाना, बैकग्राउंड हटाना, आवाज़ बदलना। आप अपने Higgsfield अकाउंट से साइन इन करते हैं। पेड सब्सक्रिप्शन चाहिए: कुछ भी बनाने में क्रेडिट ख़र्च होते हैं, और वेबसाइट पर फ़्री में बनाने की सुविधा यहाँ लागू नहीं होती। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Higgsfield",
+      "description": "Gambar dan video di Higgsfield: mengubah foto menjadi video lima detik, menghapus latar belakang, mengganti suara. Anda masuk dengan akun Higgsfield Anda. Perlu langganan berbayar: semua yang dibuat memakai kredit, dan jatah gratis dari situs webnya tidak berlaku di sini. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Higgsfield",
+      "description": "Mga larawan at video sa Higgsfield: gawing limang segundong video ang isang litrato, alisin ang background, palitan ang isang boses. Magsa-sign in ka gamit ang iyong Higgsfield account. Kailangan ng bayad na subscription: gumagamit ng credits ang lahat ng ginagawa mo, at hindi magagamit dito ang mga libreng generation ng website. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Higgsfield",
+      "description": "Higgsfield میں تصویریں اور ویڈیو: تصویر سے پانچ سیکنڈ کی ویڈیو بنانا، بیک گراؤنڈ ہٹانا، آواز بدلنا۔ آپ اپنے Higgsfield اکاؤنٹ سے سائن ان کرتے ہیں۔ پیڈ سبسکرپشن چاہیے: کچھ بھی بنانے میں کریڈٹس خرچ ہوتے ہیں، اور ویب سائٹ پر فری میں بنانے کی سہولت یہاں لاگو نہیں ہوتی۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Higgsfield",
+      "description": "Hình ảnh và video trong Higgsfield: biến ảnh thành video năm giây, xóa phông nền, đổi giọng nói. Bạn đăng nhập bằng tài khoản Higgsfield của mình. Cần gói đăng ký trả phí: mọi thứ bạn tạo đều tốn credit, và lượt tạo miễn phí trên trang web không dùng được ở đây. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "higgsfield",
+    "category": "design",
+    "transport": "http",
+    "url": "https://mcp.higgsfield.ai/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "balance",
+        "get_explainer_presets",
+        "get_workflow_bundle_file",
+        "get_workflow_instructions",
+        "jobs_wait",
+        "job_display",
+        "job_status",
+        "list_voices",
+        "list_workspaces",
+        "models_explore",
+        "personal_clipper_jobs",
+        "personal_clipper_status",
+        "presets_show",
+        "shorts_studio_list_presets",
+        "shorts_studio_list_sessions",
+        "shorts_studio_status",
+        "show_generations",
+        "show_generation_by_ids",
+        "show_medias",
+        "transactions",
+        "video_analysis_jobs",
+        "video_analysis_status"
+      ]
+    },
+    "long": [
+      "jobs_wait"
+    ],
+    "paid": [
+      "apps_invoke",
+      "confirm_billing_purchase",
+      "create_voice",
+      "create_voice_from_confirmed_audio",
+      "dubbing",
+      "generate_3d",
+      "generate_audio",
+      "generate_audio_batch",
+      "generate_image",
+      "generate_image_batch",
+      "generate_video",
+      "generate_video_batch",
+      "marketing_studio_v2_create",
+      "motion_control",
+      "outpaint_image",
+      "personal_clipper_create",
+      "reframe",
+      "remove_background",
+      "shorts_studio_create",
+      "upscale_image",
+      "upscale_video",
+      "video_analysis_create",
+      "voice_change",
+      "show_characters",
+      "virality_predictor"
+    ],
+    "outside": true,
+    "note": "Каждое создание и каждый повтор тратят кредиты: сначала узнай цену с get_cost и назови её человеку. Жди готовое через jobs_wait и не запускай заново, если исход неясен. confirm_billing_purchase списывает деньги с карты, website_secrets показывает секреты сайта, tiktok_publish выкладывает видео всем: без прямой просьбы их не зови. Лицо и голос живого человека бери только с его согласия.",
+    "locales": {
+      "en": {
+        "note": "Everything you make and every repeat spends credits: first learn the price with get_cost and tell it to the person. Wait for the result with jobs_wait and do not start again if the outcome is unclear. confirm_billing_purchase charges the card, website_secrets shows a site’s secrets, tiktok_publish posts a video to everyone: do not call them without a direct request. Use a real person’s face and voice only with their consent."
+      },
+      "de": {
+        "note": "Alles, was du erstellst, und jede Wiederholung verbraucht Credits: Frag zuerst mit get_cost den Preis ab und nenne ihn der Person. Warte mit jobs_wait auf das Ergebnis und starte nicht noch einmal, wenn der Ausgang unklar ist. confirm_billing_purchase belastet die Karte, website_secrets zeigt die geheimen Daten einer Website, tiktok_publish veröffentlicht ein Video für alle: Ruf sie nicht ohne ausdrückliche Bitte auf. Nutze Gesicht und Stimme eines echten Menschen nur mit seiner Einwilligung."
+      },
+      "es": {
+        "note": "Todo lo que creas y cada repetición consumen créditos: consulta primero el precio con get_cost y díselo a la persona. Espera el resultado con jobs_wait y no lo vuelvas a lanzar si no está claro cómo acabó. confirm_billing_purchase cobra en la tarjeta, website_secrets muestra los secretos de un sitio, tiktok_publish publica un vídeo para todo el mundo: no las llames sin una petición directa. Usa la cara y la voz de una persona real solo con su consentimiento."
+      },
+      "fr": {
+        "note": "Chaque création et chaque répétition consomment des crédits : vérifie d’abord le prix avec get_cost et indique-le à la personne. Attends le résultat avec jobs_wait et ne relance pas si l’issue n’est pas claire. confirm_billing_purchase débite la carte, website_secrets montre les secrets d’un site, tiktok_publish publie une vidéo visible par tous : ne les appelle pas sans demande explicite. N’utilise le visage et la voix d’une personne réelle qu’avec son consentement."
+      },
+      "pt": {
+        "note": "Tudo o que você cria e cada repetição consomem créditos: primeiro veja o preço com get_cost e diga à pessoa. Espere o resultado com jobs_wait e não inicie de novo se não souber no que deu. confirm_billing_purchase cobra no cartão, website_secrets mostra os segredos de um site, tiktok_publish publica um vídeo para todos: não chame essas ferramentas sem um pedido direto. Só use o rosto e a voz de uma pessoa real com o consentimento dela."
+      },
+      "uk": {
+        "note": "Кожне створення й кожен повтор витрачають кредити: спершу дізнайся ціну через get_cost і назви її людині. Чекай на результат через jobs_wait і не запускай знову, якщо незрозуміло, чим усе скінчилося. confirm_billing_purchase списує гроші з картки, website_secrets показує секрети сайту, tiktok_publish викладає відео для всіх: без прямого прохання їх не викликай. Обличчя й голос справжньої людини бери лише за її згодою."
+      },
+      "tr": {
+        "note": "Oluşturduğun her şey ve her tekrar kredi harcar: önce fiyatı get_cost ile öğren ve kişiye söyle. Sonucu jobs_wait ile bekle ve ne olduğu belli değilse yeniden başlatma. confirm_billing_purchase karttan para çeker, website_secrets bir sitenin gizli bilgilerini gösterir, tiktok_publish bir videoyu herkese açık yayınlar: bunları açıkça istenmedikçe çağırma. Gerçek bir insanın yüzünü ve sesini yalnızca onun izniyle kullan."
+      },
+      "bn": {
+        "note": "কিছু বানালে বা আবার চালালে প্রতিবারই ক্রেডিট খরচ হয়: আগে get_cost দিয়ে দাম জেনে নাও আর মানুষটিকে বলো। ফলাফলের জন্য jobs_wait দিয়ে অপেক্ষা করো, আর কী হলো তা পরিষ্কার না হলে আবার শুরু কোরো না। confirm_billing_purchase কার্ড থেকে টাকা কাটে, website_secrets সাইটের সিক্রেট দেখায়, tiktok_publish ভিডিওটা সবার জন্য পোস্ট করে: মানুষটি স্পষ্ট করে না বললে এগুলো কল কোরো না। আসল কোনো মানুষের মুখ আর কণ্ঠ শুধু তার সম্মতি নিয়েই ব্যবহার করো।"
+      },
+      "hi": {
+        "note": "कुछ भी बनाने में और हर बार दोहराने में क्रेडिट ख़र्च होते हैं: पहले get_cost से क़ीमत पता करो और व्यक्ति को बताओ। नतीजे का इंतज़ार jobs_wait से करो, और अगर साफ़ न हो कि क्या हुआ, तो दोबारा शुरू मत करो। confirm_billing_purchase कार्ड से पैसे काटता है, website_secrets साइट के सीक्रेट दिखाता है, tiktok_publish वीडियो को सबके लिए पोस्ट करता है: जब तक व्यक्ति साफ़-साफ़ न कहे, इन्हें कॉल मत करो। किसी असली इंसान का चेहरा और आवाज़ उसकी सहमति से ही इस्तेमाल करो।"
+      },
+      "id": {
+        "note": "Setiap pembuatan dan setiap pengulangan memakai kredit: cari tahu dulu biayanya dengan get_cost dan beri tahu orang itu. Tunggu hasilnya dengan jobs_wait dan jangan mulai lagi jika hasilnya belum jelas. confirm_billing_purchase menarik uang dari kartu, website_secrets menampilkan rahasia sebuah situs, tiktok_publish memposting video untuk semua orang: jangan panggil alat-alat itu tanpa permintaan langsung. Gunakan wajah dan suara orang sungguhan hanya dengan persetujuannya."
+      },
+      "tl": {
+        "note": "Gumagamit ng credits ang lahat ng ginagawa mo at ang bawat pag-uulit: alamin muna ang presyo gamit ang get_cost at sabihin ito sa tao. Hintayin ang resulta gamit ang jobs_wait at huwag nang simulan ulit kung hindi malinaw ang kinalabasan. Naniningil sa card ang confirm_billing_purchase, ipinapakita ng website_secrets ang mga secret ng isang site, at nagpo-post ang tiktok_publish ng video para sa lahat: huwag tawagin ang mga ito kung walang direktang hiling. Gamitin lang ang mukha at boses ng totoong tao kung may pahintulot niya."
+      },
+      "ur": {
+        "note": "کچھ بھی بنانے میں اور ہر بار دہرانے میں کریڈٹس خرچ ہوتے ہیں: پہلے get_cost سے قیمت معلوم کرو اور اس شخص کو بتاؤ۔ نتیجے کا انتظار jobs_wait سے کرو، اور اگر واضح نہ ہو کہ کیا ہوا تو دوبارہ شروع نہ کرو۔ confirm_billing_purchase کارڈ سے پیسے کاٹتا ہے، website_secrets سائٹ کے سیکرٹس دکھاتا ہے، tiktok_publish ویڈیو کو سب کے لیے پوسٹ کرتا ہے: جب تک وہ شخص صاف صاف نہ کہے، انہیں کال نہ کرو۔ کسی اصلی انسان کا چہرہ اور آواز صرف اس کی رضامندی سے استعمال کرو۔"
+      },
+      "vi": {
+        "note": "Mọi thứ bạn tạo và mỗi lần làm lại đều tốn credit: trước tiên hãy xem giá bằng get_cost và cho người dùng biết. Hãy chờ kết quả bằng jobs_wait và đừng chạy lại nếu chưa rõ kết quả ra sao. confirm_billing_purchase trừ tiền từ thẻ, website_secrets hiển thị các bí mật của một trang web, tiktok_publish đăng video cho tất cả mọi người: đừng gọi chúng khi người dùng không yêu cầu trực tiếp. Chỉ dùng khuôn mặt và giọng của người thật khi người đó đồng ý."
+      }
+    },
+    "icon": {
+      "path": "M22.02 11.805L22.001 11.589C21.82 9.521 20.516 5.631 16.898 5.631 14.213 5.631 12.185 8.365 10.396 10.776 8.968 12.706 7.73 14.362 6.369 14.362 6.007 14.323 5.541 14.137 5.255 13.715 4.998 13.333 4.931 12.843 5.065 12.255 5.274 11.324 6.474 10.462 7.74 9.541 8.434 9.051 9.149 8.531 9.644 8.032 11.072 6.611 11.795 5.582 11.795 3.926 11.795 2.27 10.91 1.447 10.167 1.094 8.682 .389 6.502 .8 5.112 2.035 4.903 2.231 4.693 2.417 4.503 2.593 3.103 3.877 2.161 4.749 0 4.083V6.768C2.865 8.071 5.274 5.582 6.188 4.436 6.893 3.681 7.635 3.24 8.187 3.24H8.216C8.464 3.25 8.673 3.348 8.825 3.524 9.073 3.818 9.168 4.161 9.12 4.543 9.016 5.347 8.207 6.288 6.721 7.317 4.979 8.522 2.066 10.54 1.838 13.078 1.666 14.901 2.58 16.724 4.008 17.429 7.34 19.056 9.368 16.253 11.519 13.294 13.166 11.011 14.728 8.845 16.898 8.845 18.85 8.845 19.573 10.511 19.573 11.56V11.766L19.383 11.805C14.651 12.667 12.071 17.233 12.071 19.34 12.071 21.447 13.804 23.25 15.936 23.25 18.431 23.25 21.515 21.055 22.01 14.882L22.029 14.656H24V11.805H22.02ZM19.44 14.97C19.059 18.664 17.222 20.388 16.108 20.388 15.603 20.388 14.899 19.957 14.899 19.154 14.899 18.252 16.203 15.518 19.135 14.705L19.478 14.617 19.44 14.97Z",
+      "viewBox": "0 0 24 24",
+      "dark": "#D1FE17",
+      "source": "SVG Logos (Iconify) 1.2.21, logos:higgsfield; colour from higgsfield.ai/icon.png"
+    }
+  }
+}

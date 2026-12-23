@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "set",
   "id": "p-8cf90c15526e",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "api": "^1",
   "minGateway": "0.38.0",
   "title": "Продукт: от идеи до релиза",
@@ -134,6 +134,19 @@
       "triage-requests",
       "write-prd",
       "write-stories"
+    ],
+    "worksWith": [
+      {
+        "category": "code",
+        "cards": [
+          "p-b4b3b997e582",
+          "p-2563ea396a63",
+          "p-ff57104d3b63",
+          "p-271217a00e4a",
+          "p-f98c85030631",
+          "p-2871082c5467"
+        ]
+      }
     ]
   },
   "imported": {

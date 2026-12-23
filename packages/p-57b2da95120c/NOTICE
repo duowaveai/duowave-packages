@@ -1,0 +1,10 @@
+This set is made from the Claude plugin "Data" 1.1.1 by Anthropic,
+https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/data
+under Apache-2.0 (see LICENSE).
+
+DuoWave changed it to fit DuoWave's skills:
+- Each skill's description is a short line of ours, up to 60 characters. The author's own description opens the skill's text as "When to use".
+- sql-queries is named data-sql-queries here, so that it does not meet a skill of another set.
+- data-context-extractor keeps what it writes as a skill of the home instead of a zip file, and finds it there again. Its script package_data_skill.py is not taken.
+- Where a text said what Claude will do, it says "the agent".
+- The rest is not taken: hooks, agents, scripts, tests, and the sign-in settings of servers.

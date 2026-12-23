@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-969f5f008d72",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Mobbin",
+  "description": "Экраны настоящих приложений из Mobbin: как у других сделаны вход, оплата и пустые экраны, целый путь по шагам. Вход вашим аккаунтом Mobbin, нужен платный план. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Mobbin",
+      "description": "Screens of real apps from Mobbin: how others do sign-in, payment and empty screens, a whole flow step by step. You sign in with your Mobbin account, with a paid plan. At first the agent can only read."
+    },
+    "de": {
+      "title": "Mobbin",
+      "description": "Screens echter Apps aus Mobbin: wie andere Anmeldung, Bezahlung und leere Screens gestalten, ein ganzer Ablauf Schritt für Schritt. Sie melden sich mit Ihrem Mobbin-Konto an und brauchen einen bezahlten Tarif. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Mobbin",
+      "description": "Pantallas de apps reales en Mobbin: cómo hacen otros el inicio de sesión, el pago y las pantallas vacías, un flujo completo paso a paso. Inicias sesión con tu cuenta de Mobbin y necesitas un plan de pago. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Mobbin",
+      "description": "Écrans de vraies applications dans Mobbin : comment les autres conçoivent la connexion, le paiement et les écrans vides, un parcours entier étape par étape. Vous vous connectez avec votre compte Mobbin, et il vous faut un forfait payant. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Mobbin",
+      "description": "Telas de apps reais no Mobbin: como outros apps resolvem o login, o pagamento e as telas vazias, um fluxo inteiro passo a passo. Você entra com sua conta do Mobbin, com um plano pago. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Mobbin",
+      "description": "Екрани справжніх застосунків із Mobbin: як в інших зроблено вхід, оплату й порожні екрани, цілий шлях крок за кроком. Ви входите через свій акаунт Mobbin, потрібен платний тариф. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Mobbin",
+      "description": "Mobbin'den gerçek uygulamaların ekranları: başkaları girişi, ödemeyi ve boş ekranları nasıl yapıyor, bütün bir akış adım adım. Mobbin hesabınızla giriş yaparsınız, ücretli bir plan gerekir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Mobbin",
+      "description": "Mobbin থেকে আসল অ্যাপের স্ক্রিন: অন্যরা সাইন ইন, পেমেন্ট আর খালি স্ক্রিন কীভাবে বানিয়েছে, পুরো একটা ফ্লো ধাপে ধাপে দেখা। আপনি নিজের Mobbin অ্যাকাউন্ট দিয়ে সাইন ইন করেন, আর এর জন্য পেইড প্ল্যান লাগে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Mobbin",
+      "description": "Mobbin से असली ऐप की स्क्रीन: दूसरों ने साइन इन, पेमेंट और ख़ाली स्क्रीन कैसे बनाई हैं, कोई पूरा फ़्लो स्टेप-बाय-स्टेप देखना। आप अपने Mobbin अकाउंट से साइन इन करते हैं, और इसके लिए पेड प्लान चाहिए। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Mobbin",
+      "description": "Tampilan aplikasi sungguhan dari Mobbin: bagaimana aplikasi lain membuat layar masuk, pembayaran, dan layar kosong, satu alur lengkap langkah demi langkah. Anda masuk dengan akun Mobbin Anda, dan perlu paket berbayar. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Mobbin",
+      "description": "Mga screen ng mga totoong app mula sa Mobbin: paano ginagawa ng iba ang sign-in, pagbabayad at mga screen na walang laman, isang buong flow nang hakbang-hakbang. Magsa-sign in ka gamit ang iyong Mobbin account, at kailangan ng bayad na plan. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Mobbin",
+      "description": "Mobbin سے اصلی ایپس کی اسکرینیں: دوسروں نے سائن ان، ادائیگی اور خالی اسکرینیں کیسے بنائی ہیں، کوئی پورا فلو مرحلہ وار دیکھنا۔ آپ اپنے Mobbin اکاؤنٹ سے سائن ان کرتے ہیں، اور اس کے لیے پیڈ پلان چاہیے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Mobbin",
+      "description": "Màn hình của các ứng dụng thật từ Mobbin: các ứng dụng khác làm màn hình đăng nhập, thanh toán và màn hình trống ra sao, trọn một luồng theo từng bước. Bạn đăng nhập bằng tài khoản Mobbin của mình, và cần gói trả phí. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "mobbin",
+    "category": "design",
+    "transport": "http",
+    "url": "https://api.mobbin.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "search_screens",
+        "search_flows",
+        "search_sections",
+        "list_collections",
+        "get_collection_contents"
+      ]
+    },
+    "outside": true,
+    "note": "Рядом с картинкой называй приложение и давай ссылку на Mobbin: копировать чужой дизайн нельзя. Ссылки на картинки действуют 30 дней. Не больше 60 вызовов в минуту. Слова поиска Mobbin сохраняет у себя: личное туда не пиши.",
+    "locales": {
+      "en": {
+        "note": "Next to a picture name the app and give the Mobbin link: copying someone’s design is not allowed. Picture links work for 30 days. No more than 60 calls a minute. Mobbin keeps the words of a search: do not put anything private there."
+      },
+      "de": {
+        "note": "Nenne zu einem Bild die App und gib den Mobbin-Link an: Fremdes Design zu kopieren ist nicht erlaubt. Links zu Bildern funktionieren 30 Tage. Höchstens 60 Aufrufe pro Minute. Mobbin speichert die Suchbegriffe: Schreib nichts Privates hinein."
+      },
+      "es": {
+        "note": "Junto a una imagen, di el nombre de la app y da el enlace de Mobbin: copiar el diseño de otros no está permitido. Los enlaces a las imágenes funcionan 30 días. No más de 60 llamadas por minuto. Mobbin guarda los términos de búsqueda: no pongas ahí nada privado."
+      },
+      "fr": {
+        "note": "À côté d’une image, cite l’application et donne le lien Mobbin : copier le design des autres n’est pas permis. Les liens des images fonctionnent 30 jours. Pas plus de 60 appels par minute. Mobbin conserve les termes de recherche : n’y mets rien de privé."
+      },
+      "pt": {
+        "note": "Junto de uma imagem, diga qual é o app e dê o link do Mobbin: copiar o design de outra pessoa não é permitido. Os links das imagens funcionam por 30 dias. No máximo 60 chamadas por minuto. O Mobbin guarda as palavras de uma busca: não coloque nada particular nela."
+      },
+      "uk": {
+        "note": "Поруч із зображенням називай застосунок і давай посилання на Mobbin: копіювати чужий дизайн не можна. Посилання на зображення діють 30 днів. Не більше 60 викликів за хвилину. Mobbin зберігає слова пошуку: не пиши туди нічого особистого."
+      },
+      "tr": {
+        "note": "Bir görselin yanında uygulamanın adını söyle ve Mobbin bağlantısını ver: başkasının tasarımını kopyalamak yasaktır. Görsel bağlantıları 30 gün çalışır. Dakikada en fazla 60 çağrı yap. Mobbin arama kelimelerini saklar: oraya özel bir şey yazma."
+      },
+      "bn": {
+        "note": "ছবির সঙ্গে অ্যাপের নাম বলো আর Mobbin-এর লিংক দাও: অন্যের ডিজাইন নকল করা নিষেধ। ছবির লিংক ৩০ দিন কাজ করে। মিনিটে ৬০টির বেশি কল কোরো না। Mobbin সার্চের শব্দগুলো জমা রাখে: সেখানে ব্যক্তিগত কিছু লিখো না।"
+      },
+      "hi": {
+        "note": "तस्वीर के साथ ऐप का नाम बताओ और Mobbin का लिंक दो: किसी और का डिज़ाइन कॉपी करना मना है। तस्वीरों के लिंक 30 दिन चलते हैं। एक मिनट में 60 से ज़्यादा कॉल मत करो। Mobbin सर्च के शब्द सेव रखता है: उनमें कुछ भी निजी मत लिखो।"
+      },
+      "id": {
+        "note": "Di samping gambar, sebutkan nama aplikasinya dan berikan tautan Mobbin: menyalin desain orang lain tidak diperbolehkan. Tautan gambar berlaku 30 hari. Paling banyak 60 panggilan per menit. Mobbin menyimpan kata-kata pencarian: jangan masukkan hal pribadi di sana."
+      },
+      "tl": {
+        "note": "Sa tabi ng larawan, banggitin ang pangalan ng app at ibigay ang link sa Mobbin: hindi pinapayagan ang pagkopya ng design ng iba. Gumagana nang 30 araw ang mga link ng larawan. Huwag lumampas sa 60 tawag bawat minuto. Iniimbak ng Mobbin ang mga salitang ginamit sa paghahanap: huwag maglagay roon ng anumang pribado."
+      },
+      "ur": {
+        "note": "تصویر کے ساتھ ایپ کا نام بتاؤ اور Mobbin کا لنک دو: کسی اور کا ڈیزائن کاپی کرنا منع ہے۔ تصویروں کے لنکس 30 دن چلتے ہیں۔ ایک منٹ میں 60 سے زیادہ کالز نہ کرو۔ Mobbin سرچ کے الفاظ محفوظ رکھتا ہے: ان میں کوئی ذاتی بات نہ لکھو۔"
+      },
+      "vi": {
+        "note": "Bên cạnh hình ảnh, hãy nêu tên ứng dụng và đưa liên kết Mobbin: không được sao chép thiết kế của người khác. Liên kết hình ảnh dùng được trong 30 ngày. Không quá 60 lần gọi mỗi phút. Mobbin lưu lại các từ tìm kiếm: đừng đưa điều gì riêng tư vào đó."
+      }
+    },
+    "icon": {
+      "path": "M14.564 17.525H8.317V14.644L5.623 17.525 0 17.522V11.646L4.888 6.475H11.645V9.224L14.277 6.475H20.131V10.996H24V17.525H17.114V14.799L14.564 17.525Z",
+      "viewBox": "0 0 24 24",
+      "light": "#000000",
+      "source": "Mobbin's own logo.svg for Claude (storage.googleapis.com/assets.mobbin.com), the symbol without its square"
+    }
+  }
+}

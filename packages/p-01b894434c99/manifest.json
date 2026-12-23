@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-01b894434c99",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "ElevenLabs",
+  "description": "Голос, музыка и звуки в ElevenLabs: озвучить текст тёплым голосом, сделать полминуты спокойной музыки, шум дождя по палатке, превратить запись в текст. Вход вашим аккаунтом ElevenLabs. Создание тратит кредиты аккаунта, для видео нужен платный план. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "ElevenLabs",
+      "description": "Voice, music and sounds in ElevenLabs: read a text aloud in a warm voice, make half a minute of calm music, rain on a tent, turn a recording into text. You sign in with your ElevenLabs account. Making things spends the account’s credits, and video needs a paid plan. At first the agent can only read."
+    },
+    "de": {
+      "title": "ElevenLabs",
+      "description": "Stimmen, Musik und Geräusche in ElevenLabs: einen Text mit warmer Stimme vorlesen, eine halbe Minute ruhige Musik machen, Regen auf einem Zelt, eine Aufnahme in Text umwandeln. Sie melden sich mit Ihrem ElevenLabs-Konto an. Das Erstellen verbraucht Credits des Kontos, und für Videos brauchen Sie einen bezahlten Tarif. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "ElevenLabs",
+      "description": "Voz, música y sonidos en ElevenLabs: leer un texto con una voz cálida, hacer medio minuto de música tranquila, lluvia sobre una tienda de campaña, convertir una grabación en texto. Inicias sesión con tu cuenta de ElevenLabs. Crear consume los créditos de la cuenta, y para los vídeos necesitas un plan de pago. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "ElevenLabs",
+      "description": "Voix, musique et sons dans ElevenLabs : lire un texte d’une voix chaleureuse, faire une demi-minute de musique calme, la pluie sur une tente, transformer un enregistrement en texte. Vous vous connectez avec votre compte ElevenLabs. La création consomme les crédits du compte, et la vidéo demande un forfait payant. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "ElevenLabs",
+      "description": "Voz, música e sons na ElevenLabs: ler um texto em voz alta com uma voz calorosa, criar meio minuto de música calma, som de chuva numa barraca de camping, transformar uma gravação em texto. Você entra com sua conta da ElevenLabs. Criar consome os créditos da conta, e para vídeo é preciso um plano pago. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "ElevenLabs",
+      "description": "Голос, музика й звуки в ElevenLabs: озвучити текст теплим голосом, зробити пів хвилини спокійної музики, шум дощу по намету, перетворити запис на текст. Ви входите через свій акаунт ElevenLabs. Створення витрачає кредити акаунта, а для відео потрібен платний тариф. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "ElevenLabs",
+      "description": "ElevenLabs'te seslendirme, müzik ve ses efektleri: bir metni sıcak bir sesle okuma, yarım dakikalık sakin bir müzik yapma, çadıra yağan yağmur sesi, bir kaydı metne dönüştürme. ElevenLabs hesabınızla giriş yaparsınız. Bir şey oluşturmak hesabın kredilerini harcar, video için ücretli bir plan gerekir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "ElevenLabs",
+      "description": "ElevenLabs-এ কণ্ঠ, মিউজিক ও সাউন্ড ইফেক্ট: কোনো লেখা উষ্ণ কণ্ঠে পড়ে শোনানো, আধ মিনিটের শান্ত মিউজিক বানানো, তাঁবুর ওপর বৃষ্টির শব্দ, রেকর্ডিং থেকে লেখা তৈরি করা। আপনি নিজের ElevenLabs অ্যাকাউন্ট দিয়ে সাইন ইন করেন। কিছু বানালে অ্যাকাউন্টের ক্রেডিট খরচ হয়, আর ভিডিওর জন্য পেইড প্ল্যান লাগে। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "ElevenLabs",
+      "description": "ElevenLabs में आवाज़, संगीत और साउंड इफ़ेक्ट: कोई टेक्स्ट अपनेपन भरी आवाज़ में सुनाना, आधे मिनट का शांत संगीत बनाना, टेंट पर गिरती बारिश की आवाज़, रिकॉर्डिंग को टेक्स्ट में बदलना। आप अपने ElevenLabs अकाउंट से साइन इन करते हैं। कुछ भी बनाने में अकाउंट के क्रेडिट ख़र्च होते हैं, और वीडियो के लिए पेड प्लान चाहिए। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "ElevenLabs",
+      "description": "Suara, musik, dan efek suara di ElevenLabs: membacakan teks dengan suara yang hangat, membuat musik tenang setengah menit, suara hujan di atas tenda, mengubah rekaman menjadi teks. Anda masuk dengan akun ElevenLabs Anda. Pembuatan memakai kredit akun, dan video perlu paket berbayar. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "ElevenLabs",
+      "description": "Boses, musika at mga tunog sa ElevenLabs: basahin ang isang text sa malambing na boses, gumawa ng kalahating minutong kalmadong musika, tunog ng ulan sa tolda, gawing text ang isang recording. Magsa-sign in ka gamit ang iyong ElevenLabs account. Gumagamit ng credits ng account ang paggawa, at kailangan ng bayad na plan para sa video. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "ElevenLabs",
+      "description": "ElevenLabs میں آواز، موسیقی اور ساؤنڈ ایفیکٹس: کوئی تحریر اپنائیت بھری آواز میں سنانا، آدھے منٹ کی پرسکون موسیقی بنانا، خیمے پر گرتی بارش کی آواز، ریکارڈنگ کو تحریر میں بدلنا۔ آپ اپنے ElevenLabs اکاؤنٹ سے سائن ان کرتے ہیں۔ کچھ بھی بنانے میں اکاؤنٹ کے کریڈٹس خرچ ہوتے ہیں، اور ویڈیو کے لیے پیڈ پلان چاہیے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "ElevenLabs",
+      "description": "Giọng nói, nhạc và âm thanh trong ElevenLabs: đọc một văn bản bằng giọng ấm áp, tạo nửa phút nhạc êm dịu, tiếng mưa rơi trên lều, chuyển bản ghi âm thành văn bản. Bạn đăng nhập bằng tài khoản ElevenLabs của mình. Mỗi lần tạo đều tốn credit của tài khoản, và video cần gói trả phí. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "elevenlabs",
+    "category": "design",
+    "transport": "http",
+    "url": "https://api.elevenlabs.io/v1/mcp-creative",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "creative_list_voices",
+        "creative_get_voice_design_previews",
+        "creative_list_flows",
+        "creative_get_flow",
+        "creative_get_flow_node",
+        "creative_get_flow_run_status",
+        "creative_show_flow_results",
+        "creative_get_generations",
+        "creative_get_available_assets",
+        "creative_list_brand_kits",
+        "creative_get_brand_kit",
+        "creative_get_flow_node_types",
+        "creative_get_model_guide",
+        "creative_get_model_schema"
+      ]
+    },
+    "paid": [
+      "creative_design_voice",
+      "creative_edit_image",
+      "creative_generate_image",
+      "creative_generate_in_flow",
+      "creative_generate_speech",
+      "creative_generate_video",
+      "creative_run_flow_nodes",
+      "creative_transcribe_audio"
+    ],
+    "outside": true,
+    "note": "Каждый вариант тратит кредиты отдельно: сначала узнай цену с estimate_only и назови её человеку. Вызов сразу даёт номер работы: проверяй её через creative_get_flow_run_status и не запускай заново, повтор тоже стоит кредитов. Ссылка на готовый файл действует около двух часов. Голос живого человека бери только с его согласия.",
+    "scopes": [
+      "text_to_speech",
+      "speech_history_read",
+      "flows",
+      "image_video_generation",
+      "voice_generation",
+      "user_read"
+    ],
+    "locales": {
+      "en": {
+        "note": "Every variant spends credits of its own: first learn the price with estimate_only and tell it to the person. The call gives a job number at once: check it with creative_get_flow_run_status and do not start it again, a repeat costs credits too. The link to a finished file works for about two hours. Use a real person’s voice only with their consent."
+      },
+      "de": {
+        "note": "Jede Variante verbraucht eigene Credits: Frag zuerst mit estimate_only den Preis ab und nenne ihn der Person. Der Aufruf liefert sofort eine Auftragsnummer: Prüfe den Auftrag mit creative_get_flow_run_status und starte ihn nicht noch einmal, auch eine Wiederholung kostet Credits. Der Link zur fertigen Datei funktioniert etwa zwei Stunden. Nutze die Stimme eines echten Menschen nur mit seiner Einwilligung."
+      },
+      "es": {
+        "note": "Cada variante consume sus propios créditos: consulta primero el precio con estimate_only y díselo a la persona. La llamada da al momento un número de trabajo: consúltalo con creative_get_flow_run_status y no lo vuelvas a lanzar, repetirlo también cuesta créditos. El enlace al archivo terminado funciona unas dos horas. Usa la voz de una persona real solo con su consentimiento."
+      },
+      "fr": {
+        "note": "Chaque variante consomme ses propres crédits : vérifie d’abord le prix avec estimate_only et indique-le à la personne. L’appel donne tout de suite un numéro de tâche : suis la tâche avec creative_get_flow_run_status et ne la relance pas, la répéter coûte aussi des crédits. Le lien vers le fichier terminé fonctionne environ deux heures. N’utilise la voix d’une personne réelle qu’avec son consentement."
+      },
+      "pt": {
+        "note": "Cada variante consome créditos à parte: primeiro veja o preço com estimate_only e diga à pessoa. A chamada dá na hora o número da tarefa: acompanhe com creative_get_flow_run_status e não inicie de novo, uma repetição também custa créditos. O link de um arquivo pronto funciona por cerca de duas horas. Só use a voz de uma pessoa real com o consentimento dela."
+      },
+      "uk": {
+        "note": "Кожен варіант витрачає кредити окремо: спершу дізнайся ціну з estimate_only і назви її людині. Виклик одразу дає номер завдання: перевіряй його через creative_get_flow_run_status і не запускай знову, повтор теж коштує кредитів. Посилання на готовий файл діє близько двох годин. Голос справжньої людини бери лише за її згодою."
+      },
+      "tr": {
+        "note": "Her seçenek için ayrı kredi harcanır: önce fiyatı estimate_only ile öğren ve kişiye söyle. Çağrı hemen bir iş numarası verir: işi creative_get_flow_run_status ile takip et ve yeniden başlatma, tekrar da kredi harcar. Hazır bir dosyanın bağlantısı yaklaşık iki saat çalışır. Gerçek bir insanın sesini yalnızca onun izniyle kullan."
+      },
+      "bn": {
+        "note": "প্রতিটি ভ্যারিয়েন্টে আলাদা করে ক্রেডিট খরচ হয়: আগে estimate_only দিয়ে দাম জেনে নাও আর মানুষটিকে বলো। কল করলে সঙ্গে সঙ্গে একটা জব নম্বর পাওয়া যায়: creative_get_flow_run_status দিয়ে সেটার অবস্থা দেখো, কিন্তু আবার শুরু কোরো না, দ্বিতীয়বার চালালেও ক্রেডিট খরচ হয়। তৈরি ফাইলের লিংক প্রায় দুই ঘণ্টা কাজ করে। আসল কোনো মানুষের কণ্ঠ শুধু তার সম্মতি নিয়েই ব্যবহার করো।"
+      },
+      "hi": {
+        "note": "हर वेरिएंट में अलग से क्रेडिट ख़र्च होते हैं: पहले estimate_only से क़ीमत पता करो और व्यक्ति को बताओ। कॉल करते ही एक जॉब नंबर मिलता है: creative_get_flow_run_status से उसकी स्थिति देखो और दोबारा शुरू मत करो, दोहराने में भी क्रेडिट ख़र्च होते हैं। तैयार फ़ाइल का लिंक क़रीब दो घंटे चलता है। किसी असली इंसान की आवाज़ उसकी सहमति से ही इस्तेमाल करो।"
+      },
+      "id": {
+        "note": "Setiap varian memakai kreditnya sendiri: cari tahu dulu biayanya dengan estimate_only dan beri tahu orang itu. Panggilan itu langsung memberi nomor pekerjaan: periksa dengan creative_get_flow_run_status dan jangan mulai lagi, karena pengulangan juga memakai kredit. Tautan ke file yang sudah jadi berlaku sekitar dua jam. Gunakan suara orang sungguhan hanya dengan persetujuannya."
+      },
+      "tl": {
+        "note": "Gumagamit ng sarili nitong credits ang bawat variant: alamin muna ang presyo gamit ang estimate_only at sabihin ito sa tao. Nagbibigay agad ng job number ang tawag: tingnan ito gamit ang creative_get_flow_run_status at huwag nang simulan ulit, dahil gumagamit din ng credits ang pag-uulit. Gumagana nang mga dalawang oras ang link sa tapos na file. Gamitin lang ang boses ng totoong tao kung may pahintulot niya."
+      },
+      "ur": {
+        "note": "ہر ویریئنٹ میں الگ سے کریڈٹس خرچ ہوتے ہیں: پہلے estimate_only سے قیمت معلوم کرو اور اس شخص کو بتاؤ۔ کال کرتے ہی ایک جاب نمبر ملتا ہے: creative_get_flow_run_status سے اس کی صورتحال دیکھو اور دوبارہ شروع نہ کرو، دہرانے میں بھی کریڈٹس خرچ ہوتے ہیں۔ تیار فائل کا لنک تقریباً دو گھنٹے چلتا ہے۔ کسی اصلی انسان کی آواز صرف اس کی رضامندی سے استعمال کرو۔"
+      },
+      "vi": {
+        "note": "Mỗi phiên bản tốn credit riêng: trước tiên hãy xem giá bằng estimate_only và cho người dùng biết. Lệnh gọi trả về ngay một mã công việc: hãy kiểm tra bằng creative_get_flow_run_status và đừng chạy lại, vì chạy lại cũng tốn credit. Liên kết tới tệp đã xong dùng được khoảng hai giờ. Chỉ dùng giọng của người thật khi người đó đồng ý."
+      }
+    },
+    "icon": {
+      "path": "M4.6035 0v24h4.9317V0zm9.8613 0v24h4.9317V0z",
+      "light": "#000000",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

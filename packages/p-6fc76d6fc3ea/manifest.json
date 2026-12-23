@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-6fc76d6fc3ea",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Harvest",
+  "description": "Время, расходы и счета в Harvest: что сейчас на таймере, сколько осталось от бюджета проекта, сколько часов набралось за неделю. Вход вашим аккаунтом Harvest, видно то же, что и вам в самом Harvest. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Harvest",
+      "description": "Time, expenses and invoices in Harvest: what the timer is on now, how much of a project’s budget is left, how many hours the week has so far. You sign in with your Harvest account and see what you see in Harvest itself. At first the agent can only read."
+    },
+    "de": {
+      "title": "Harvest",
+      "description": "Zeiten, Ausgaben und Rechnungen in Harvest: wofür der Timer gerade läuft, wie viel vom Budget eines Projekts noch übrig ist, wie viele Stunden diese Woche schon zusammengekommen sind. Sie melden sich mit Ihrem Harvest-Konto an und sehen dasselbe wie in Harvest selbst. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Harvest",
+      "description": "Horas, gastos y facturas en Harvest: en qué está puesto ahora el cronómetro, cuánto queda del presupuesto de un proyecto, cuántas horas van ya esta semana. Inicias sesión con tu cuenta de Harvest y ves lo mismo que en el propio Harvest. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Harvest",
+      "description": "Temps, dépenses et factures dans Harvest : sur quoi tourne le chronomètre en ce moment, ce qu’il reste du budget d’un projet, combien d’heures sont déjà notées cette semaine. Vous vous connectez avec votre compte Harvest et vous voyez la même chose que dans Harvest. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Harvest",
+      "description": "Horas, despesas e faturas no Harvest: em que tarefa o cronômetro está rodando agora, quanto resta do orçamento de um projeto, quantas horas já fiz esta semana. Você entra com sua conta do Harvest e vê o mesmo que vê no próprio Harvest. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Harvest",
+      "description": "Час, витрати й рахунки в Harvest: на якому завданні зараз іде таймер, скільки лишилося від бюджету проєкту, скільки годин набралося за тиждень. Ви входите через свій акаунт Harvest і бачите те саме, що й у самому Harvest. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Harvest",
+      "description": "Harvest'teki zaman kayıtları, giderler ve faturalar: zamanlayıcı şu an hangi işte çalışıyor, bir projenin bütçesinden ne kadar kaldı, bu hafta şimdiye kadar kaç saat oldu. Harvest hesabınızla giriş yaparsınız ve Harvest'in kendisinde ne görüyorsanız onu görürsünüz. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Harvest",
+      "description": "Harvest-এর সময়, খরচ ও ইনভয়েস: টাইমার এখন কোন কাজে চলছে, প্রজেক্টের বাজেটের কতটা বাকি আছে, এই সপ্তাহে এ পর্যন্ত কত ঘণ্টা হলো। আপনি নিজের Harvest অ্যাকাউন্ট দিয়ে সাইন ইন করেন, আর Harvest-এ আপনি যা দেখেন, এখানেও তা-ই দেখা যায়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Harvest",
+      "description": "Harvest में समय, ख़र्च और इनवॉइस: टाइमर अभी किस काम पर चल रहा है, प्रोजेक्ट का कितना बजट बचा है, इस हफ़्ते अब तक कितने घंटे हुए। आप अपने Harvest अकाउंट से साइन इन करते हैं, और यहाँ वही दिखता है जो आपको Harvest में दिखता है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Harvest",
+      "description": "Waktu, pengeluaran, dan faktur di Harvest: timer sekarang berjalan untuk apa, berapa sisa anggaran sebuah proyek, sudah berapa jam minggu ini. Anda masuk dengan akun Harvest Anda dan melihat hal yang sama seperti di Harvest. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Harvest",
+      "description": "Oras, gastos at mga invoice sa Harvest: para saan ang tumatakbong timer ngayon, magkano pa ang natitira sa budget ng isang project, ilang oras na ngayong linggo. Magsa-sign in ka gamit ang iyong Harvest account, at makikita mo rito ang nakikita mo sa mismong Harvest. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Harvest",
+      "description": "Harvest میں وقت، اخراجات اور انوائسز: ٹائمر ابھی کس کام پر چل رہا ہے، پروجیکٹ کا کتنا بجٹ بچا ہے، اس ہفتے اب تک کتنے گھنٹے ہوئے۔ آپ اپنے Harvest اکاؤنٹ سے سائن ان کرتے ہیں، اور یہاں وہی نظر آتا ہے جو آپ کو Harvest میں نظر آتا ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Harvest",
+      "description": "Thời gian, chi phí và hóa đơn trong Harvest: đồng hồ đang tính giờ cho việc gì, ngân sách của dự án còn bao nhiêu, tuần này đã được bao nhiêu giờ. Bạn đăng nhập bằng tài khoản Harvest của mình và thấy ở đây đúng những gì bạn xem được trong Harvest. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "harvest",
+    "category": "tasks",
+    "transport": "http",
+    "url": "https://api.harvestapp.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "get_account_settings",
+        "get_expense",
+        "get_invoice",
+        "get_project_budget",
+        "get_running_timer",
+        "get_time_report",
+        "list_clients",
+        "list_expense_categories",
+        "list_expenses",
+        "list_invoices",
+        "list_project_assignments",
+        "list_projects",
+        "list_tasks",
+        "list_time_entries",
+        "list_users",
+        "search_help_center"
+      ]
+    },
+    "outside": true,
+    "note": "Таймер один: новый останавливает тот, что идёт. submit_timesheet отправляет часы на утверждение, submit_feedback пишет сотрудникам Harvest. Счёт создаётся черновиком, отправляют его в самом Harvest. Часы коллег, ставки и бюджеты не пересказывай посторонним. Перед удалением записи назови её и дождись «да».",
+    "locales": {
+      "en": {
+        "note": "There is one timer: a new one stops the one that runs. submit_timesheet sends the hours for approval, submit_feedback writes to Harvest’s staff. An invoice is made as a draft and is sent in Harvest itself. Do not pass colleagues’ hours, the rates or the budgets on to outsiders. Before deleting an entry, name it and wait for a yes."
+      },
+      "de": {
+        "note": "Es gibt nur einen Timer: Ein neuer stoppt den laufenden. submit_timesheet reicht die Stunden zur Freigabe ein, submit_feedback schreibt an die Mitarbeiter von Harvest. Eine Rechnung wird als Entwurf angelegt und in Harvest selbst verschickt. Gib Stunden von Kollegen, Stundensätze und Budgets nicht an Außenstehende weiter. Sag der Person vor dem Löschen, um welchen Eintrag es geht, und warte auf ihr Ja."
+      },
+      "es": {
+        "note": "Solo hay un cronómetro: si pones uno nuevo, se detiene el que estaba en marcha. submit_timesheet envía las horas para su aprobación, submit_feedback escribe al personal de Harvest. Una factura se crea como borrador y se envía desde el propio Harvest. No compartas con terceros las horas de los compañeros, las tarifas ni los presupuestos. Antes de borrar un registro, dile a la persona cuál es y espera su sí."
+      },
+      "fr": {
+        "note": "Il n’y a qu’un chronomètre : en lancer un nouveau arrête celui qui tourne. submit_timesheet envoie les heures pour validation, submit_feedback écrit à l’équipe de Harvest. Une facture est créée en brouillon et s’envoie depuis Harvest. Ne transmets pas à des tiers les heures des collègues, les tarifs ni les budgets. Avant de supprimer une entrée, dis à la personne de laquelle il s’agit et attends son accord."
+      },
+      "pt": {
+        "note": "Só existe um cronômetro: iniciar um novo interrompe o que está rodando. submit_timesheet envia as horas para aprovação, submit_feedback escreve para a equipe do Harvest. A fatura é criada como rascunho e enviada no próprio Harvest. Não repasse a terceiros as horas dos colegas, o valor da hora nem os orçamentos. Antes de excluir um registro, diga qual é e espere um sim."
+      },
+      "uk": {
+        "note": "Таймер один: новий зупиняє той, що йде. submit_timesheet надсилає години на затвердження, submit_feedback пише співробітникам Harvest. Рахунок створюється як чернетка, а надсилають його в самому Harvest. Години колег, ставки й бюджети не переказуй стороннім. Перед видаленням запису назви його й дочекайся «так»."
+      },
+      "tr": {
+        "note": "Tek bir zamanlayıcı var: yenisi başlayınca o sırada çalışan durur. submit_timesheet saatleri onaya gönderir, submit_feedback Harvest çalışanlarına yazar. Fatura taslak olarak oluşturulur, gönderme işi Harvest'in kendisinde yapılır. İş arkadaşlarının saatlerini, saatlik ücretlerini ve bütçeleri dışarıdan kimseyle paylaşma. Bir kaydı silmeden önce kişiye hangisi olduğunu söyle ve “evet” demesini bekle."
+      },
+      "bn": {
+        "note": "টাইমার একটাই: নতুনটা চালু করলে চলতিটা থেমে যায়। submit_timesheet কাজের ঘণ্টা অনুমোদনের জন্য পাঠায়, submit_feedback Harvest কোম্পানির কর্মীদের কাছে মেসেজ পাঠায়। ইনভয়েস তৈরি হয় খসড়া হিসেবে, আর সেটা পাঠাতে হয় Harvest থেকেই। সহকর্মীদের কাজের ঘণ্টা, রেট আর বাজেটের কথা বাইরের কাউকে জানিয়ো না। কোনো এন্ট্রি মোছার আগে বলো কোনটা মুছতে যাচ্ছ, আর হ্যাঁ-র জন্য অপেক্ষা করো।"
+      },
+      "hi": {
+        "note": "टाइमर एक ही है: नया चालू करने पर पहले से चल रहा टाइमर रुक जाता है। submit_timesheet घंटों को मंज़ूरी के लिए भेजता है, submit_feedback Harvest कंपनी के स्टाफ़ को मैसेज भेजता है। इनवॉइस ड्राफ़्ट के रूप में बनता है और उसे Harvest में ही भेजा जाता है। साथ काम करने वालों के घंटे, रेट और बजट बाहर किसी को मत बताओ। कोई एंट्री डिलीट करने से पहले बताओ कि कौन-सी डिलीट करोगे और हाँ का इंतज़ार करो।"
+      },
+      "id": {
+        "note": "Timer hanya ada satu: timer baru menghentikan yang sedang berjalan. submit_timesheet mengirim catatan jam untuk disetujui, submit_feedback mengirim pesan ke staf Harvest. Faktur dibuat sebagai draf, dan pengirimannya dilakukan di Harvest sendiri. Jangan bagikan jumlah jam rekan kerja, tarif, dan anggaran kepada orang luar. Sebelum menghapus entri, sebutkan entri yang mana, lalu tunggu jawaban “ya”."
+      },
+      "tl": {
+        "note": "Iisa lang ang timer: pinahihinto ng bago ang tumatakbo. Ipinapadala ng submit_timesheet ang mga oras para maaprubahan, at sumusulat ang submit_feedback sa staff ng Harvest. Ginagawa ang invoice bilang draft, at sa loob mismo ng Harvest ito ipinapadala. Huwag ibahagi sa mga tagalabas ang mga oras ng mga katrabaho, mga rate at budget. Bago magbura ng entry, sabihin sa tao kung alin ito at hintayin ang “oo” niya."
+      },
+      "ur": {
+        "note": "ٹائمر ایک ہی ہے: نیا چلانے پر پہلے سے چلتا ہوا ٹائمر رک جاتا ہے۔ submit_timesheet گھنٹوں کو منظوری کے لیے بھیجتا ہے، submit_feedback سے پیغام Harvest کمپنی کے عملے کو جاتا ہے۔ انوائس ڈرافٹ کے طور پر بنتا ہے اور اسے Harvest میں ہی بھیجا جاتا ہے۔ ساتھ کام کرنے والوں کے گھنٹے، ریٹس اور بجٹ باہر کسی کو نہ بتاؤ۔ کوئی اندراج ڈیلیٹ کرنے سے پہلے بتاؤ کہ کون سا ڈیلیٹ کرو گے اور ہاں کا انتظار کرو۔"
+      },
+      "vi": {
+        "note": "Chỉ có một đồng hồ tính giờ: bật cái mới thì cái đang chạy sẽ dừng. submit_timesheet gửi số giờ đi duyệt, submit_feedback gửi tin cho nhân viên của Harvest. Hóa đơn được tạo dưới dạng bản nháp và phải gửi từ chính Harvest. Đừng tiết lộ số giờ của đồng nghiệp, đơn giá và ngân sách cho người ngoài. Trước khi xóa một mục, hãy nói rõ đó là mục nào, rồi chờ người dùng đồng ý."
+      }
+    },
+    "icon": {
+      "path": "M22.566 22.611C22.566 23.378 21.944 24 21.176 24H19.329C18.562 24 17.94 23.378 17.94 22.611V1.389C17.94 .622 18.562 0 19.329 0H21.176C21.944 0 22.566 .622 22.566 1.389V22.611ZM14.298 8.156C14.298 9.183 13.594 10.077 12.595 10.317L9.679 11.019V3.237C9.679 2.47 10.301 1.847 11.068 1.847H12.909C13.676 1.847 14.298 2.47 14.298 3.237V8.156ZM6.054 18.309C6.054 19.076 5.432 19.698 4.664 19.698H2.824C2.056 19.698 1.434 19.076 1.434 18.309L1.435 7.021C1.435 6.254 2.057 5.632 2.825 5.632H4.665C5.433 5.632 6.055 6.254 6.055 7.022L6.054 18.309ZM14.3 21.276C14.3 22.043 13.678 22.666 12.91 22.666H11.069C10.302 22.666 9.68 22.044 9.68 21.277L9.678 15.98C9.678 14.952 10.382 14.058 11.381 13.818L14.297 13.116 14.3 21.276Z",
+      "viewBox": "0 0 24 24",
+      "dark": "#FA5D00",
+      "light": "#FA5D00",
+      "source": "getharvest.com, favicon.svg, its four bars without the orange tile"
+    }
+  }
+}

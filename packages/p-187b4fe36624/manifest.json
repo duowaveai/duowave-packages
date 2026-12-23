@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "set",
   "id": "p-187b4fe36624",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "api": "^1",
   "minGateway": "0.38.0",
   "title": "Финансы",
@@ -91,7 +91,7 @@
     "apps": [],
     "connectors": [
       {
-        "category": "other",
+        "category": "code",
         "placeholder": "~~data warehouse"
       },
       {
@@ -111,7 +111,7 @@
         "placeholder": "~~erp"
       },
       {
-        "category": "other",
+        "category": "code",
         "placeholder": "~~analytics"
       }
     ],
@@ -153,17 +153,23 @@
         ]
       },
       {
+        "category": "code",
+        "cards": [
+          "p-f98c85030631",
+          "p-2871082c5467",
+          "p-c0651e718a3d",
+          "p-9c884e824750",
+          "p-271217a00e4a",
+          "p-1f28820bf95d"
+        ]
+      },
+      {
         "category": "other",
         "cards": [
           "p-55747f96c79d",
-          "p-e1eb33ba4333"
+          "p-e1eb33ba4333",
+          "p-9d0605ae4e71"
         ]
-      }
-    ],
-    "servers": [
-      {
-        "name": "bigquery",
-        "url": "https://bigquery.googleapis.com/mcp"
       }
     ]
   },

@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-ca2581ef5d4a",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Mermaid",
+  "description": "Схемы в Mermaid: нарисовать, как заказ идёт от магазина к клиенту, найти сохранённую схему и поправить её. Вход вашим аккаунтом Mermaid, бесплатного хватает. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Mermaid",
+      "description": "Diagrams in Mermaid: draw how an order goes from the shop to the customer, find a saved diagram and correct it. You sign in with your Mermaid account, and the free one is enough. At first the agent can only read."
+    },
+    "de": {
+      "title": "Mermaid",
+      "description": "Diagramme in Mermaid: zeichnen, wie eine Bestellung vom Laden zum Kunden kommt, ein gespeichertes Diagramm finden und korrigieren. Sie melden sich mit Ihrem Mermaid-Konto an, und ein kostenloses reicht. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Mermaid",
+      "description": "Diagramas en Mermaid: dibujar cómo va un pedido de la tienda al cliente, encontrar un diagrama guardado y corregirlo. Inicias sesión con tu cuenta de Mermaid, y basta con una gratuita. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Mermaid",
+      "description": "Diagrammes dans Mermaid : dessiner le trajet d’une commande de la boutique au client, trouver un diagramme enregistré et le corriger. Vous vous connectez avec votre compte Mermaid, et un compte gratuit suffit. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Mermaid",
+      "description": "Diagramas no Mermaid: desenhar como um pedido vai da loja até o cliente, encontrar um diagrama salvo e corrigi-lo. Você entra com sua conta do Mermaid, e a conta gratuita basta. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Mermaid",
+      "description": "Схеми в Mermaid: намалювати, як замовлення йде від магазину до клієнта, знайти збережену схему й виправити її. Ви входите через свій акаунт Mermaid, вистачає безкоштовного. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Mermaid",
+      "description": "Mermaid'deki diyagramlar: bir siparişin mağazadan müşteriye nasıl gittiğini çizme, kayıtlı bir diyagramı bulma ve düzeltme. Mermaid hesabınızla giriş yaparsınız, ücretsiz hesap yeterlidir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Mermaid",
+      "description": "Mermaid-এ ডায়াগ্রাম: অর্ডার দোকান থেকে গ্রাহকের কাছে কীভাবে পৌঁছায় তা এঁকে দেখানো, সেভ করা ডায়াগ্রাম খুঁজে বের করে ঠিক করা। আপনি নিজের Mermaid অ্যাকাউন্ট দিয়ে সাইন ইন করেন, ফ্রি অ্যাকাউন্টই যথেষ্ট। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Mermaid",
+      "description": "Mermaid में डायग्राम: ऑर्डर दुकान से ग्राहक तक कैसे पहुँचता है, यह बनाकर दिखाना, सेव किया हुआ डायग्राम ढूँढकर ठीक करना। आप अपने Mermaid अकाउंट से साइन इन करते हैं, और फ़्री अकाउंट काफ़ी है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Mermaid",
+      "description": "Diagram di Mermaid: menggambar perjalanan pesanan dari toko ke pelanggan, mencari diagram yang tersimpan dan memperbaikinya. Anda masuk dengan akun Mermaid Anda, dan akun gratis sudah cukup. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Mermaid",
+      "description": "Mga diagram sa Mermaid: iguhit kung paano napupunta ang order mula sa tindahan hanggang sa customer, hanapin ang isang na-save na diagram at itama ito. Magsa-sign in ka gamit ang iyong Mermaid account, at sapat na ang libreng account. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Mermaid",
+      "description": "Mermaid میں ڈایاگرامز: آرڈر دکان سے کسٹمر تک کیسے پہنچتا ہے، یہ بنا کر دکھانا، محفوظ کیا ہوا ڈایاگرام ڈھونڈ کر ٹھیک کرنا۔ آپ اپنے Mermaid اکاؤنٹ سے سائن ان کرتے ہیں، اور فری اکاؤنٹ کافی ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Mermaid",
+      "description": "Sơ đồ trong Mermaid: vẽ đường đi của đơn hàng từ cửa hàng đến khách, tìm một sơ đồ đã lưu và sửa lại. Bạn đăng nhập bằng tài khoản Mermaid của mình, và tài khoản miễn phí là đủ. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "mermaid",
+    "category": "design",
+    "transport": "http",
+    "url": "https://mcp.mermaid.ai/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "validate_and_render_mermaid_diagram",
+        "get_diagram_title",
+        "get_diagram_summary",
+        "list_mermaid_chart_projects",
+        "list_mermaid_chart_diagrams",
+        "get_mermaid_chart_diagram"
+      ]
+    },
+    "outside": true,
+    "note": "Схему напиши сам в разметке Mermaid и проверь через validate_and_render_mermaid_diagram: он вернёт картинку и ссылку на редактор. update_mermaid_chart_diagram меняет сохранённую схему, прежняя может не сохраниться: сначала скажи человеку, что изменится.",
+    "locales": {
+      "en": {
+        "note": "Write the diagram yourself in Mermaid’s own notation and check it with validate_and_render_mermaid_diagram: it returns a picture and a link to the editor. update_mermaid_chart_diagram changes a saved diagram, and the old one may be lost: first tell the person what will change."
+      },
+      "de": {
+        "note": "Schreib das Diagramm selbst in der Notation von Mermaid und prüfe es mit validate_and_render_mermaid_diagram: Du bekommst ein Bild und einen Link zum Editor zurück. update_mermaid_chart_diagram ändert ein gespeichertes Diagramm, und die alte Fassung kann verloren gehen: Sag der Person vorher, was sich ändert."
+      },
+      "es": {
+        "note": "Escribe tú el diagrama en la notación de Mermaid y compruébalo con validate_and_render_mermaid_diagram: devuelve una imagen y un enlace al editor. update_mermaid_chart_diagram cambia un diagrama guardado, y la versión anterior puede perderse: antes, dile a la persona qué va a cambiar."
+      },
+      "fr": {
+        "note": "Écris toi-même le diagramme dans la notation de Mermaid et vérifie-le avec validate_and_render_mermaid_diagram : il renvoie une image et un lien vers l’éditeur. update_mermaid_chart_diagram modifie un diagramme enregistré, et l’ancienne version peut être perdue : dis d’abord à la personne ce qui va changer."
+      },
+      "pt": {
+        "note": "Escreva você mesmo o diagrama na notação do Mermaid e confira com validate_and_render_mermaid_diagram: a ferramenta devolve uma imagem e um link para o editor. update_mermaid_chart_diagram altera um diagrama salvo, e o antigo pode se perder: antes, diga à pessoa o que vai mudar."
+      },
+      "uk": {
+        "note": "Напиши схему сам у розмітці Mermaid і перевір через validate_and_render_mermaid_diagram: він повертає зображення й посилання на редактор. update_mermaid_chart_diagram змінює збережену схему, і попередня може не зберегтися: спершу скажи людині, що зміниться."
+      },
+      "tr": {
+        "note": "Diyagramı Mermaid söz dizimiyle kendin yaz ve validate_and_render_mermaid_diagram ile kontrol et: sana bir görsel ve düzenleyicinin bağlantısını verir. update_mermaid_chart_diagram kayıtlı bir diyagramı değiştirir, eskisi kaybolabilir: önce kişiye neyin değişeceğini söyle."
+      },
+      "bn": {
+        "note": "ডায়াগ্রামটা Mermaid-এর নিজের সিনট্যাক্সে তুমিই লেখো আর validate_and_render_mermaid_diagram দিয়ে যাচাই করো: এটা একটা ছবি আর এডিটরের লিংক দেয়। update_mermaid_chart_diagram সেভ করা ডায়াগ্রাম বদলে দেয়, আর আগেরটা হারিয়ে যেতে পারে: কী বদলাবে তা আগে মানুষটিকে বলো।"
+      },
+      "hi": {
+        "note": "डायग्राम ख़ुद Mermaid के अपने सिंटैक्स में लिखो और validate_and_render_mermaid_diagram से जाँचो: यह तस्वीर और एडिटर का लिंक देता है। update_mermaid_chart_diagram सेव किए हुए डायग्राम को बदल देता है, और पुराना खो सकता है: पहले व्यक्ति को बताओ कि क्या बदलेगा।"
+      },
+      "id": {
+        "note": "Tulis sendiri diagramnya dalam notasi Mermaid dan periksa dengan validate_and_render_mermaid_diagram: alat ini memberi gambar dan tautan ke editor. update_mermaid_chart_diagram mengubah diagram yang tersimpan, dan versi lamanya bisa hilang: beri tahu dulu orang itu apa yang akan berubah."
+      },
+      "tl": {
+        "note": "Ikaw mismo ang magsulat ng diagram sa sariling notation ng Mermaid at suriin ito gamit ang validate_and_render_mermaid_diagram: nagbibigay ito ng larawan at link sa editor. Binabago ng update_mermaid_chart_diagram ang isang na-save na diagram, at posibleng mawala ang dati: sabihin muna sa tao kung ano ang magbabago."
+      },
+      "ur": {
+        "note": "ڈایاگرام خود Mermaid کے اپنے سنٹیکس میں لکھو اور validate_and_render_mermaid_diagram سے جانچو: یہ تصویر اور ایڈیٹر کا لنک دیتا ہے۔ update_mermaid_chart_diagram محفوظ کیے ہوئے ڈایاگرام کو بدل دیتا ہے، اور پرانا ضائع ہو سکتا ہے: پہلے اس شخص کو بتاؤ کہ کیا بدلے گا۔"
+      },
+      "vi": {
+        "note": "Hãy tự viết sơ đồ bằng cú pháp của Mermaid và kiểm tra bằng validate_and_render_mermaid_diagram: công cụ này trả về một hình ảnh và liên kết tới trình chỉnh sửa. update_mermaid_chart_diagram thay đổi sơ đồ đã lưu, và bản cũ có thể bị mất: trước tiên hãy cho người dùng biết điều gì sẽ thay đổi."
+      }
+    },
+    "icon": {
+      "path": "M23.99 2.115A12.223 12.223 0 0 0 12 10.149 12.223 12.223 0 0 0 .01 2.115a12.23 12.23 0 0 0 5.32 10.604 6.562 6.562 0 0 1 2.845 5.423v3.754h7.65v-3.754a6.561 6.561 0 0 1 2.844-5.423 12.223 12.223 0 0 0 5.32-10.604Z",
+      "dark": "#FF3670",
+      "light": "#FF3670",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

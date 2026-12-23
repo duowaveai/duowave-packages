@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-72e7249e1ae6",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Turkish Airlines",
+  "description": "Рейсы Turkish Airlines: вовремя ли самолёт, в какую неделю дешевле лететь в Стамбул, сколько багажа в моей брони, сколько у меня миль. Вход аккаунтом Miles&Smiles, раз в 30 дней заново. Купить билет отсюда нельзя, только открыть ссылку. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Turkish Airlines",
+      "description": "Turkish Airlines flights: whether the plane is on time, the cheapest week to fly to Istanbul, how much baggage my booking allows, how many miles I have. You sign in with a Miles&Smiles account, again every 30 days. You cannot buy a ticket from here, only open the link. At first the agent can only read."
+    },
+    "de": {
+      "title": "Turkish Airlines",
+      "description": "Flüge von Turkish Airlines: ob das Flugzeug pünktlich ist, in welcher Woche ein Flug nach Istanbul am günstigsten ist, wie viel Gepäck bei meiner Buchung dabei ist, wie viele Meilen ich habe. Sie melden sich mit einem Miles&Smiles-Konto an. Alle 30 Tage müssen Sie sich neu anmelden. Von hier aus können Sie kein Ticket kaufen, nur den Link öffnen. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Turkish Airlines",
+      "description": "Vuelos de Turkish Airlines: si el avión va a tiempo, en qué semana sale más barato volar a Estambul, cuánto equipaje incluye mi reserva, cuántas millas tengo. Inicias sesión con una cuenta de Miles&Smiles. Cada 30 días tienes que volver a iniciar sesión. Desde aquí no puedes comprar un billete, solo abrir el enlace. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Turkish Airlines",
+      "description": "Vols Turkish Airlines : si l’avion est à l’heure, quelle semaine est la moins chère pour aller à Istanbul, combien de bagages comprend ma réservation, combien de miles j’ai. Vous vous connectez avec un compte Miles&Smiles. Vous devez vous reconnecter tous les 30 jours. Vous ne pouvez pas acheter de billet d’ici, seulement ouvrir le lien. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Turkish Airlines",
+      "description": "Voos da Turkish Airlines: se o avião está no horário, a semana mais barata para voar para Istambul, quanta bagagem minha reserva permite, quantas milhas eu tenho. Você entra com uma conta Miles&Smiles, e a cada 30 dias precisa entrar de novo. Daqui não dá para comprar passagem, só abrir o link. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Turkish Airlines",
+      "description": "Рейси Turkish Airlines: чи літак летить за розкладом, якого тижня найдешевше летіти до Стамбула, скільки багажу в моєму бронюванні, скільки в мене миль. Ви входите через акаунт Miles&Smiles, і кожні 30 днів треба входити знову. Купити квиток звідси не можна, лише відкрити посилання. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Turkish Airlines",
+      "description": "Turkish Airlines uçuşları: uçak zamanında mı, İstanbul'a en ucuz hangi hafta uçulur, rezervasyonumda ne kadar bagaj hakkı var, hesabımda kaç mil var. Miles&Smiles hesabıyla giriş yaparsınız, her 30 günde bir yeniden giriş yapmanız gerekir. Buradan bilet alınamaz, yalnızca bağlantı açılabilir. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Turkish Airlines",
+      "description": "Turkish Airlines-এর ফ্লাইট: ফ্লাইট ঠিক সময়ে আছে কি না, কোন সপ্তাহে ইস্তাম্বুল যাওয়া সবচেয়ে সস্তা, আমার বুকিংয়ে কতটা লাগেজ নেওয়া যায়, আমার কত মাইল আছে। আপনি Miles&Smiles অ্যাকাউন্ট দিয়ে সাইন ইন করেন, আর প্রতি ৩০ দিনে আবার সাইন ইন করতে হয়। এখান থেকে টিকিট কেনা যায় না, শুধু লিংক খোলা যায়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Turkish Airlines",
+      "description": "Turkish Airlines की फ़्लाइट: फ़्लाइट समय पर है या नहीं, इस्तांबुल जाना किस हफ़्ते सबसे सस्ता है, मेरी बुकिंग में कितना सामान ले जाने की छूट है, मेरे पास कितने माइल्स हैं। आप Miles&Smiles अकाउंट से साइन इन करते हैं, और हर 30 दिन में फिर से साइन इन करना होता है। यहाँ से टिकट नहीं ख़रीदा जा सकता, सिर्फ़ लिंक खोला जा सकता है। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Turkish Airlines",
+      "description": "Penerbangan Turkish Airlines: apakah pesawatnya tepat waktu, minggu mana yang paling murah untuk terbang ke Istanbul, berapa jatah bagasi di pemesanan saya, berapa miles yang saya punya. Anda masuk dengan akun Miles&Smiles, dan perlu masuk lagi setiap 30 hari. Anda tidak bisa membeli tiket dari sini, hanya membuka tautannya. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Turkish Airlines",
+      "description": "Mga flight ng Turkish Airlines: on time ba ang eroplano, aling linggo ang pinakamurang lumipad papuntang Istanbul, gaano karaming bagahe ang puwede sa booking ko, ilan ang miles ko. Magsa-sign in ka gamit ang isang Miles&Smiles account, at kailangang mag-sign in ulit tuwing 30 araw. Hindi ka makakabili ng ticket mula rito, mabubuksan mo lang ang link. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Turkish Airlines",
+      "description": "Turkish Airlines کی فلائٹس: فلائٹ وقت پر ہے یا نہیں، استنبول جانا کس ہفتے سب سے سستا ہے، میری بکنگ میں کتنا سامان لے جانے کی اجازت ہے، میرے پاس کتنے مائلز ہیں۔ آپ Miles&Smiles اکاؤنٹ سے سائن ان کرتے ہیں، اور ہر 30 دن بعد دوبارہ سائن ان کرنا ہوتا ہے۔ یہاں سے ٹکٹ نہیں خریدا جا سکتا، صرف لنک کھولا جا سکتا ہے۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Turkish Airlines",
+      "description": "Chuyến bay của Turkish Airlines: máy bay có đúng giờ không, tuần nào bay đến Istanbul rẻ nhất, đặt chỗ của tôi được mang bao nhiêu hành lý, tôi có bao nhiêu dặm thưởng. Bạn đăng nhập bằng tài khoản Miles&Smiles, và cứ 30 ngày phải đăng nhập lại. Không thể mua vé từ đây, chỉ mở được liên kết. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "turkishairlines",
+    "category": "other",
+    "transport": "http",
+    "url": "https://mcp.turkishtechlab.com/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "flight-status",
+        "flight-status-by-route",
+        "search_flights",
+        "search_inbound_flights",
+        "find_flight_price_calendar",
+        "get_booking_details",
+        "get_booking_baggage_allowance",
+        "calculate_baggage_allowance",
+        "manage_booking_link",
+        "pnr_finder",
+        "get_baggage_case_details",
+        "get_airline_promotions",
+        "get_business_upgrade_offers",
+        "check_stopover_eligibility",
+        "check_stopover_routes",
+        "get_city_guide",
+        "get_airport_map",
+        "search_hotel_packages",
+        "generate_holidays_search_link",
+        "list_destinations",
+        "get_contact_info",
+        "search_thy_faq",
+        "get_member_profile"
+      ]
+    },
+    "outside": true,
+    "note": "Цену называй в той валюте, в которой она пришла, и не пересчитывай. Для брони нужны её код и фамилия: спроси их у человека и не называй вслух при других. add_message_to_baggage_case пишет сотрудникам авиакомпании, create_business_upgrade_payment_link заявляет о повышении класса и даёт ссылку на оплату: перед ними дождись «да».",
+    "scopes": [
+      "flights:search",
+      "bookings:read",
+      "profile:read"
+    ],
+    "locales": {
+      "en": {
+        "note": "Say a price in the currency it came in and do not convert it. A booking needs its code and the surname: ask the person for them and do not say them aloud in front of others. add_message_to_baggage_case writes to the airline’s staff, create_business_upgrade_payment_link registers an upgrade and gives a payment link: wait for a yes first."
+      },
+      "de": {
+        "note": "Nenne einen Preis in der Währung, in der er angegeben ist, und rechne ihn nicht um. Für eine Buchung brauchst du ihren Code und den Nachnamen: Frag die Person danach und sag beides nicht laut vor anderen. add_message_to_baggage_case schreibt an Mitarbeiter der Fluggesellschaft, create_business_upgrade_payment_link meldet ein Upgrade an und liefert einen Zahlungslink: Warte vorher auf ein Ja."
+      },
+      "es": {
+        "note": "Di el precio en la moneda en la que viene y no lo conviertas. Para una reserva hacen falta su código y el apellido: pídeselos a la persona y no los digas en voz alta delante de otros. add_message_to_baggage_case escribe al personal de la aerolínea, create_business_upgrade_payment_link registra un cambio a una clase superior y da un enlace de pago: antes, espera un sí."
+      },
+      "fr": {
+        "note": "Donne le prix dans la devise indiquée et ne le convertis pas. Pour une réservation, il faut son code et le nom de famille : demande-les à la personne et ne les dis pas à voix haute devant d’autres personnes. add_message_to_baggage_case écrit au personnel de la compagnie, create_business_upgrade_payment_link enregistre un surclassement et donne un lien de paiement : attends d’abord l’accord de la personne."
+      },
+      "pt": {
+        "note": "Diga o preço na moeda em que ele veio e não o converta. Para uma reserva são necessários o código e o sobrenome: peça os dois à pessoa e não os diga em voz alta na frente dos outros. add_message_to_baggage_case escreve para a equipe da companhia aérea, create_business_upgrade_payment_link registra um upgrade e dá um link de pagamento: antes, espere um sim."
+      },
+      "uk": {
+        "note": "Називай ціну в тій валюті, у якій вона прийшла, і не перераховуй. Для бронювання потрібні його код і прізвище: спитай їх у людини й не називай уголос при інших. add_message_to_baggage_case пише працівникам авіакомпанії, create_business_upgrade_payment_link оформлює підвищення класу й дає посилання на оплату: спершу дочекайся «так»."
+      },
+      "tr": {
+        "note": "Fiyatı geldiği para biriminde söyle, başka bir para birimine çevirme. Rezervasyon için rezervasyon kodu ve soyadı gerekir: bunları kişiye sor ve başkalarının yanında yüksek sesle söyleme. add_message_to_baggage_case havayolu çalışanlarına yazar, create_business_upgrade_payment_link sınıf yükseltme kaydı açar ve ödeme bağlantısı verir: önce kişinin “evet” demesini bekle."
+      },
+      "bn": {
+        "note": "দাম যে মুদ্রায় এসেছে, সেই মুদ্রাতেই বলো, অন্য মুদ্রায় হিসাব কোরো না। বুকিং দেখতে তার কোড আর পদবি লাগে: মানুষটির কাছ থেকে জেনে নাও, আর অন্যদের সামনে জোরে বোলো না। add_message_to_baggage_case দিয়ে মেসেজ যায় এয়ারলাইনের কর্মীদের কাছে, create_business_upgrade_payment_link আপগ্রেডের আবেদন করে আর পেমেন্টের লিংক দেয়: এগুলোর আগে হ্যাঁ-র জন্য অপেক্ষা করো।"
+      },
+      "hi": {
+        "note": "क़ीमत उसी मुद्रा में बताओ जिसमें वह आई है, उसे दूसरी मुद्रा में मत बदलो। बुकिंग के लिए उसका कोड और सरनेम चाहिए: ये व्यक्ति से पूछो और दूसरों के सामने ज़ोर से मत बोलो। add_message_to_baggage_case से मैसेज एयरलाइन के कर्मचारियों को जाता है, create_business_upgrade_payment_link अपग्रेड दर्ज करता है और पेमेंट का लिंक देता है: इनसे पहले हाँ का इंतज़ार करो।"
+      },
+      "id": {
+        "note": "Sebutkan harga dalam mata uang aslinya dan jangan dikonversi. Untuk melihat pemesanan perlu kode dan nama belakangnya: tanyakan kepada orang itu dan jangan sebut keras-keras di depan orang lain. add_message_to_baggage_case mengirim pesan ke staf maskapai, create_business_upgrade_payment_link mengajukan upgrade kelas dan memberi tautan pembayaran: tunggu dulu jawaban “ya”."
+      },
+      "tl": {
+        "note": "Sabihin ang presyo sa orihinal na currency nito at huwag itong i-convert. Kailangan ng booking ang code nito at ang apelyido: hingin ang mga ito sa tao at huwag sabihin nang malakas sa harap ng iba. Nagpapadala ng mensahe sa staff ng airline ang add_message_to_baggage_case, at nagrerehistro ng upgrade at nagbibigay ng payment link ang create_business_upgrade_payment_link: hintayin muna ang “oo”."
+      },
+      "ur": {
+        "note": "قیمت اسی کرنسی میں بتاؤ جس میں وہ آئی ہے، اسے دوسری کرنسی میں نہ بدلو۔ بکنگ کے لیے اس کا کوڈ اور خاندانی نام چاہیے: یہ اس شخص سے پوچھو اور دوسروں کے سامنے بلند آواز میں نہ بولو۔ add_message_to_baggage_case سے پیغام ایئرلائن کے عملے کو جاتا ہے، create_business_upgrade_payment_link اپ گریڈ درج کرتا ہے اور ادائیگی کا لنک دیتا ہے: ان سے پہلے ہاں کا انتظار کرو۔"
+      },
+      "vi": {
+        "note": "Hãy nói giá theo đúng loại tiền nhận được và đừng quy đổi. Muốn xem đặt chỗ thì cần mã đặt chỗ và họ của hành khách: hãy hỏi người dùng và đừng nói to trước mặt người khác. add_message_to_baggage_case gửi tin cho nhân viên hãng bay, create_business_upgrade_payment_link đăng ký nâng hạng và đưa liên kết thanh toán: hãy chờ người dùng đồng ý trước."
+      }
+    },
+    "icon": {
+      "path": "M.168 13.988c.272 1.623.86 3.115 1.69 4.423 3.095-.863 5.817-2.495 6.785-6.132 1.065-4.003-.15-8.199-3.057-10.422C1.626 4.364-.657 9.077.168 13.988m23.664-3.975c1.098 6.534-3.308 12.722-9.844 13.819-1.1.185-2.19.214-3.245.103a12.023 12.023 0 0 1-8.46-4.892l19.428-5.57c.279-.08.207-.349-.024-.333l-8.145.569c1.148-1.108 2.021-2.467 1.915-4.345-.214-3.043-3.311-6.013-9.071-7.967a12.016 12.016 0 0 1 6.87-1.333c5.228.548 9.663 4.512 10.576 9.95",
+      "light": "#C70A0C",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

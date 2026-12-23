@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-9cfba220b77f",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "TomTom Maps",
+  "description": "Дорога и места от TomTom: сколько сейчас ехать до аэропорта, где зарядить машину по пути, какие кафе рядом открыты. Вход бесплатным аккаунтом TomTom, в нём тысячи запросов в месяц. Агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "TomTom Maps",
+      "description": "Roads and places from TomTom: how long the drive to the airport takes now, where to charge the car on the way, which cafes nearby are open. You sign in with a free TomTom account, with thousands of requests a month. The agent can only read."
+    },
+    "de": {
+      "title": "TomTom Maps",
+      "description": "Straßen und Orte von TomTom: wie lange die Fahrt zum Flughafen gerade dauert, wo ich das Auto unterwegs laden kann, welche Cafés in der Nähe geöffnet haben. Sie melden sich mit einem kostenlosen TomTom-Konto an, und darin sind Tausende Anfragen im Monat enthalten. Der Agent kann nur lesen."
+    },
+    "es": {
+      "title": "TomTom Maps",
+      "description": "Carreteras y lugares de TomTom: cuánto se tarda ahora en coche hasta el aeropuerto, dónde cargar el coche por el camino, qué cafeterías cercanas están abiertas. Inicias sesión con una cuenta gratuita de TomTom, con miles de solicitudes al mes. El agente solo puede leer."
+    },
+    "fr": {
+      "title": "TomTom Maps",
+      "description": "Routes et lieux avec TomTom : combien de temps il faut en ce moment pour aller à l’aéroport, où recharger la voiture en route, quels cafés à côté sont ouverts. Vous vous connectez avec un compte TomTom gratuit, avec des milliers de requêtes par mois. L’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "TomTom Maps",
+      "description": "Trajetos e lugares da TomTom: quanto tempo leva agora para ir de carro até o aeroporto, onde carregar o carro no caminho, quais cafés por perto estão abertos. Você entra com uma conta gratuita da TomTom, com milhares de consultas por mês. O agente só pode ler."
+    },
+    "uk": {
+      "title": "TomTom Maps",
+      "description": "Дороги й місця від TomTom: скільки зараз їхати до аеропорту, де зарядити машину дорогою, які кав’ярні поруч відчинені. Ви входите через безкоштовний акаунт TomTom, у ньому тисячі запитів на місяць. Агент може лише читати."
+    },
+    "tr": {
+      "title": "TomTom Maps",
+      "description": "TomTom'dan yollar ve yerler: havaalanına arabayla şu an ne kadar sürer, yolda arabayı nerede şarj edebilirim, yakındaki hangi kafeler açık. Ücretsiz bir TomTom hesabıyla giriş yaparsınız, hesap ayda binlerce istek içerir. Ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "TomTom Maps",
+      "description": "TomTom থেকে রাস্তা ও জায়গা: এখন গাড়িতে এয়ারপোর্ট যেতে কতক্ষণ লাগবে, পথে গাড়ি কোথায় চার্জ দেওয়া যায়, কাছের কোন ক্যাফেগুলো খোলা আছে। আপনি ফ্রি TomTom অ্যাকাউন্ট দিয়ে সাইন ইন করেন, তাতে মাসে হাজার হাজার রিকোয়েস্ট পাওয়া যায়। এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "TomTom Maps",
+      "description": "TomTom से रास्ते और जगहें: अभी गाड़ी से एयरपोर्ट पहुँचने में कितना समय लगेगा, रास्ते में गाड़ी कहाँ चार्ज करें, आस-पास कौन-से कैफ़े खुले हैं। आप फ़्री TomTom अकाउंट से साइन इन करते हैं, जिसमें हर महीने हज़ारों रिक्वेस्ट मिलती हैं। एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "TomTom Maps",
+      "description": "Rute dan tempat dari TomTom: berapa lama naik mobil ke bandara sekarang, di mana bisa mengecas mobil di perjalanan, kafe mana di sekitar sini yang buka. Anda masuk dengan akun TomTom gratis, dengan ribuan permintaan per bulan. Agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "TomTom Maps",
+      "description": "Mga ruta at lugar mula sa TomTom: gaano katagal ang biyahe papuntang airport ngayon, saan puwedeng mag-charge ng sasakyan sa daan, aling mga café sa malapit ang bukas. Magsa-sign in ka gamit ang libreng TomTom account, na may libo-libong request bawat buwan. Pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "TomTom Maps",
+      "description": "TomTom سے راستے اور جگہیں: ابھی گاڑی سے ایئرپورٹ پہنچنے میں کتنا وقت لگے گا، راستے میں گاڑی کہاں چارج کریں، آس پاس کون سے کیفے کھلے ہیں۔ آپ فری TomTom اکاؤنٹ سے سائن ان کرتے ہیں، جس میں ہر مہینے ہزاروں ریکویسٹس ملتی ہیں۔ ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "TomTom Maps",
+      "description": "Đường đi và địa điểm từ TomTom: bây giờ lái xe ra sân bay mất bao lâu, dọc đường sạc xe ở đâu, quán cà phê nào gần đây đang mở. Bạn đăng nhập bằng tài khoản TomTom miễn phí, với hàng nghìn yêu cầu mỗi tháng. Agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "tomtom",
+    "category": "other",
+    "transport": "http",
+    "url": "https://mcp.tomtom.com/maps?apps=false",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "tomtom-discover-places",
+        "tomtom-locate-place",
+        "tomtom-reverse-geocode",
+        "tomtom-poi-categories",
+        "tomtom-plan-route",
+        "tomtom-get-traffic"
+      ]
+    },
+    "outside": true,
+    "note": "Адреса и поездки уходят в TomTom. Один вопрос может потратить несколько запросов из бесплатного месячного запаса. Зарядки по пути он находит, но свободны ли они сейчас, не знает: так и скажи.",
+    "locales": {
+      "en": {
+        "note": "Addresses and trips go to TomTom. One question may use several requests of the free monthly allowance. It finds chargers on the way but does not know whether they are available right now: say so."
+      },
+      "de": {
+        "note": "Adressen und Fahrten gehen an TomTom. Eine Frage kann mehrere Anfragen aus dem kostenlosen Monatskontingent verbrauchen. TomTom findet Ladestationen unterwegs, weiß aber nicht, ob sie gerade frei sind: Sag das dazu."
+      },
+      "es": {
+        "note": "Las direcciones y los trayectos se envían a TomTom. Una pregunta puede consumir varias solicitudes del cupo mensual gratuito. TomTom encuentra puntos de carga por el camino, pero no sabe si están libres en ese momento: acláralo."
+      },
+      "fr": {
+        "note": "Les adresses et les trajets sont envoyés à TomTom. Une question peut consommer plusieurs requêtes du quota mensuel gratuit. TomTom trouve des bornes de recharge en route, mais ne sait pas si elles sont libres à ce moment-là : précise-le."
+      },
+      "pt": {
+        "note": "Endereços e trajetos vão para a TomTom. Uma pergunta pode gastar várias consultas da cota mensal gratuita. A TomTom encontra carregadores no caminho, mas não sabe se estão livres agora: diga isso."
+      },
+      "uk": {
+        "note": "Адреси й поїздки йдуть до TomTom. Одне запитання може витратити кілька запитів із безкоштовного місячного ліміту. Зарядні станції дорогою він знаходить, але чи вільні вони зараз, не знає: так і кажи."
+      },
+      "tr": {
+        "note": "Adresler ve yolculuklar TomTom'a gider. Tek bir soru, aylık ücretsiz kotadan birkaç istek harcayabilir. TomTom yol üzerindeki şarj istasyonlarını bulur ama şu an boş olup olmadıklarını bilmez: bunu söyle."
+      },
+      "bn": {
+        "note": "ঠিকানা আর যাত্রার তথ্য TomTom-এর কাছে যায়। একটা প্রশ্নেই মাসিক ফ্রি বরাদ্দ থেকে কয়েকটা রিকোয়েস্ট খরচ হতে পারে। এটা পথে চার্জার খুঁজে দেয়, কিন্তু সেগুলো এখন খালি আছে কি না তা জানে না: সেটাও বলে দাও।"
+      },
+      "hi": {
+        "note": "पते और सफ़र की जानकारी TomTom के पास जाती है। एक ही सवाल में महीने की फ़्री सीमा से कई रिक्वेस्ट ख़र्च हो सकती हैं। यह रास्ते में चार्जर ढूँढ देता है, लेकिन यह नहीं जानता कि वे अभी ख़ाली हैं या नहीं: यह भी बताओ।"
+      },
+      "id": {
+        "note": "Alamat dan perjalanan dikirim ke TomTom. Satu pertanyaan bisa memakai beberapa permintaan dari jatah gratis bulanan. TomTom bisa menemukan tempat mengecas di perjalanan, tetapi tidak tahu apakah sekarang sedang kosong: sampaikan hal itu."
+      },
+      "tl": {
+        "note": "Napupunta sa TomTom ang mga address at biyahe. Puwedeng gumamit ng ilang request mula sa libreng buwanang allowance ang isang tanong. Nakakahanap ito ng mga charger sa daan, pero hindi nito alam kung bakante ang mga ito ngayon: linawin ito."
+      },
+      "ur": {
+        "note": "پتے اور سفر کی معلومات TomTom کے پاس جاتی ہیں۔ ایک ہی سوال میں مہینے کی فری حد سے کئی ریکویسٹس خرچ ہو سکتی ہیں۔ یہ راستے میں چارجرز ڈھونڈ دیتا ہے، لیکن یہ نہیں جانتا کہ وہ ابھی خالی ہیں یا نہیں: یہ بھی بتاؤ۔"
+      },
+      "vi": {
+        "note": "Địa chỉ và chuyến đi được gửi đến TomTom. Một câu hỏi có thể dùng vài yêu cầu trong hạn mức miễn phí hằng tháng. Nó tìm được trạm sạc dọc đường nhưng không biết lúc này trạm có còn chỗ trống không: hãy nói rõ điều đó."
+      }
+    },
+    "icon": {
+      "path": "M12 12.584a4.325 4.325 0 0 1-4.32-4.32A4.325 4.325 0 0 1 12 3.944a4.325 4.325 0 0 1 4.32 4.32 4.325 4.325 0 0 1-4.32 4.32zM12 0C7.443 0 3.736 3.707 3.736 8.264c0 4.557 3.707 8.264 8.264 8.264 4.557 0 8.264-3.707 8.264-8.264C20.264 3.707 16.557 0 12 0m0 24 3.167-5.486H8.833Z",
+      "light": "#DF1B12",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}

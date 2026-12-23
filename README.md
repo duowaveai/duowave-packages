@@ -202,6 +202,10 @@ packages/<id>/
   `oauth`), `enable` (что включено сразу), `outside`. Для «Своего ключа» ещё `register: false` и `ownKey`: где
   человек заводит своё приложение у сервиса, до 8 шагов по 300 знаков и нужен ли секрет. Шаги и другие тексты на
   других языках лежат в `connection.locales`.
+- У сервиса каждой фирме дают свой адрес, или сервер держит сам человек: `url` начинается с `{ADDRESS}`, а `address`
+  говорит, что спросить: `title`, пример `placeholder`, где взять `hint`, окончания адресов сервиса `hosts` (без них
+  годится любой адрес) и `path`, если человек даёт адрес целиком. Такой карточке нужен `minGateway` не ниже 0.42.0
+  (`ADDRESS_GATEWAY` в `tools/check.mjs`): старые шлюзы такой адрес не читают и карточку не поставят.
 - Правила те же, что у шлюза (`Card::check` в `mcp_cards.rs`), их повторяет `tools/check.mjs` и проверяет строже:
   полей только те, что шлюз читает, раздел обязателен, адрес https, программа закреплена по версии.
 - Своя лента (`feed.config.json` с `own`) не несёт `client`, `replaces`, `capability`, `{HA_URL}` и программ
@@ -211,7 +215,8 @@ packages/<id>/
   убрал, их знаки из наборов Iconify CoreUI Brands 1.2.3 и Logos 1.2.21 (CC0). Знаки Granola и Context7 из набора
   Iconify theSVG Color 1.2.38 (MIT): из цветного знака скрипт берёт один контур (`part`), у Context7 без поля плитки
   (`viewBox`). Цвет бренда остаётся для темы, где он даёт на значке строки пульта не меньше 3:1, иначе пульт рисует знак
-  цветом текста. Бренда нет в библиотеках: знака нет, и пульт показывает первую букву названия.
+  цветом текста. Бренда нет в библиотеках: контур берут с сайта или из пресс-кита сервиса и кладут в манифест руками,
+  `source` говорит, откуда и что изменено. Нет и его: пульт показывает первую букву названия.
 
 ```bash
 node tools/connection-icons.mjs --cache work/icons   # записать знаки, скачанное держать в work/icons
@@ -249,10 +254,12 @@ packages/<id>/
 - `skills` называет все папки в `skills/`, от 1 до 64. `apps` до 16 id приложений, `worksWith` до 14 разделов, в
   каждом до 16 id карточек. `connectors` связывает слова вроде `~~project tracker` в тексте скиллов с разделом.
   Раздел слова тот же, что у карточки сервиса, который плагин для него называет: по нему шлюз находит подключение дома.
-  `~~product analytics` это `code`, там Amplitude, `~~SEO` это `sales`, там Ahrefs.
+  `~~product analytics` это `code`, там Amplitude, `~~data warehouse` тоже `code`, там BigQuery, `~~SEO` это `sales`, там
+  Ahrefs. Сервисы рассылок (Mailchimp, Brevo, Kit) стоят в `sales`: `mail` это почтовый ящик человека, его и ищет `~~email`.
 - `servers` до 24 серверов `{name, url}`, которых нет ни в одной карточке (из `.mcp.json` плагина Claude). Шлюз
   предлагает их «Своим сервером», человек видит каждый и добавляет или нет. В каталоге только адреса https, программ
-  в наборе нет. Появилась карточка такого сервиса: сервер убирают, а карточку называют в `worksWith`.
+  в наборе нет. Появилась карточка такого сервиса: сервер убирают, а карточку называют в `worksWith`. Карточка пока
+  только для следующего шлюза: сервер оставляют, шлюз новее 0.41.0 сам покажет вместо него карточку с тем же адресом.
 - Кода в наборе нет: `hooks/`, `agents/`, `scripts/` и любые другие файлы проверка не пропускает. Скилл проходит те же
   правила, что у шлюза (`check_package` в `agent_skills.rs`): до 40 файлов и 512 КБ, пути из латинских букв и цифр.
 - Если приложение или карточка набора есть в этой же ленте, проверка смотрит, что это приложение и карточка.
@@ -280,7 +287,7 @@ duowave set-from-plugin <папка плагина> <папка набора> --
 «Малый бизнес» оттуда же, коммит `cda82fc85302`; четыре набора «Маркетинг: …» из
 [marketingskills](https://github.com/coreyhaines31/marketingskills) Кори Хейнса, MIT, коммит `52e78c716af7`; два набора
 «Продукт: …» из [pm-skills](https://github.com/phuryn/pm-skills) Павла Хурина, MIT, коммит `9af7bfd0bc47`. «Дом и быт»
-написан в DuoWave.
+написан в DuoWave. Седьмая волна: «Данные», тоже из knowledge-work-plugins, коммит `cda82fc85302`.
 
 Два набора с одним скиллом внутри не спорят: шлюз берёт первый, второй молча прячет. Поэтому имя скилла, которое уже есть в
 другом наборе, меняют в наборе новом (`smb-…`, `marketing-…`, `product-…`), а общий скилл двух частей одного плагина
@@ -290,26 +297,27 @@ duowave set-from-plugin <папка плагина> <папка набора> --
 |---|---|---|---|---|
 | `p-47ddd6c34de5` | Продуктивность | 4 | chat, mail, calendar, notes, tasks, files | 0 |
 | `p-50a170732939` | Управление продуктом | 9 | calendar, chat, search, design, mail, notes, meetings, tasks, code | 3 |
-| `p-9fc5ed6e2d2a` | Маркетинг | 8 | chat, design, notes, mail, calendar, sales, code | 3 |
-| `p-95b21e0b618c` | Продажи | 36 | sales, mail, calendar, chat, notes, meetings, search, tasks, files | 8 |
+| `p-9fc5ed6e2d2a` | Маркетинг | 8 | chat, design, notes, mail, calendar, sales, code | 2 |
+| `p-95b21e0b618c` | Продажи | 36 | sales, mail, calendar, chat, notes, meetings, search, tasks, files | 6 |
 | `p-309c0c14ae7f` | Разработка | 10 | chat, code, tasks, notes, calendar, mail | 0 |
 | `p-5642680b9e3d` | Поддержка клиентов | 5 | chat, mail, files, sales, notes, tasks, calendar | 0 |
-| `p-1b794cf663fe` | Дизайн | 7 | chat, design, notes, tasks, calendar, mail | 0 |
+| `p-1b794cf663fe` | Дизайн | 7 | chat, design, notes, tasks, calendar, mail, code | 0 |
 | `p-9a2fbd37fe54` | Юристы | 9 | calendar, chat, files, sales, mail, tasks | 0 |
-| `p-9d7e2045b14d` | Кадры | 9 | calendar, chat, mail, notes, tasks | 0 |
+| `p-9d7e2045b14d` | Кадры | 9 | calendar, chat, mail, notes, tasks, other | 0 |
 | `p-614081ab0908` | Операции | 9 | calendar, chat, mail, tasks, notes, files | 0 |
-| `p-187b4fe36624` | Финансы | 8 | mail, files, chat, calendar, other | 1 |
+| `p-187b4fe36624` | Финансы | 8 | mail, files, chat, calendar, code, other | 0 |
 | `p-f28dc2f4e323` | Поиск по рабочим данным | 5 | chat, mail, files, notes, tasks, sales, calendar | 0 |
-| `p-51aad93f0349` | Голос бренда | 3 | notes, files, tasks, mail, chat, meetings, design | 1 |
-| `p-4878e21e1985` | Малый бизнес: деньги и дела | 21 | other, sales, mail, calendar, chat, files, notes, design, tasks | 1 |
+| `p-51aad93f0349` | Голос бренда | 3 | notes, files, tasks, mail, chat, meetings, design | 0 |
+| `p-4878e21e1985` | Малый бизнес: деньги и дела | 21 | sales, mail, calendar, chat, files, notes, design, tasks, other | 1 |
 | `p-18ef36884e4a` | Малый бизнес: клиенты и реклама | 21 | sales, design, mail, calendar, chat, notes, tasks, meetings, files, other | 0 |
-| `p-269b32f9c682` | Маркетинг: тексты и соцсети | 14 | sales, mail, design, notes, files | 0 |
+| `p-269b32f9c682` | Маркетинг: тексты и соцсети | 14 | sales, mail, design, notes, files, code | 0 |
 | `p-23ba6bf4b528` | Маркетинг: сайт и поиск | 18 | sales, design, notes, code, search, tasks, other | 0 |
 | `p-b893755e0bb4` | Маркетинг: реклама и рост | 12 | sales, calendar, code, chat, design, notes, other | 0 |
-| `p-0047b9399c21` | Маркетинг: план и продажи | 10 | sales, mail, calendar, search, code, chat, tasks, notes, other | 0 |
+| `p-0047b9399c21` | Маркетинг: план и продажи | 10 | sales, mail, calendar, search, code, chat, tasks, notes, meetings, design, other | 0 |
 | `p-e1a95ca13df3` | Продукт: стратегия и рынок | 38 | нет | 0 |
-| `p-8cf90c15526e` | Продукт: от идеи до релиза | 44 | нет | 0 |
+| `p-8cf90c15526e` | Продукт: от идеи до релиза | 44 | code | 0 |
 | `p-bbb620028a11` | Дом и быт | 4 | calendar, tasks, notes, files, home, search, other | 0 |
+| `p-57b2da95120c` | Данные | 10 | code, files, tasks | 0 |
 
 ## Голоса персонажей: `tools/design.py`
 

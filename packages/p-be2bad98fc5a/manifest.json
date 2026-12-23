@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-be2bad98fc5a",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Omnisend",
+  "description": "Рассылки интернет-магазина в Omnisend: как сработали письма за месяц, какая автоматизация приносит больше денег, сколько людей в сегменте. Вход вашим аккаунтом Omnisend, роль Owner, Admin, Manager или Partner. Агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Omnisend",
+      "description": "Your shop’s newsletters in Omnisend: how the emails did this month, which automation brings the most money, how many people are in a segment. You sign in with your Omnisend account, as an Owner, Admin, Manager or Partner. The agent can only read."
+    },
+    "de": {
+      "title": "Omnisend",
+      "description": "Die Newsletter Ihres Shops in Omnisend: wie die E-Mails diesen Monat gelaufen sind, welche Automatisierung das meiste Geld bringt, wie viele Leute in einem Segment sind. Sie melden sich mit Ihrem Omnisend-Konto an und brauchen die Rolle Owner, Admin, Manager oder Partner. Der Agent kann nur lesen."
+    },
+    "es": {
+      "title": "Omnisend",
+      "description": "Los boletines de tu tienda en Omnisend: qué tal fueron los correos este mes, qué automatización da más dinero, cuánta gente hay en un segmento. Inicias sesión con tu cuenta de Omnisend y necesitas el rol Owner, Admin, Manager o Partner. El agente solo puede leer."
+    },
+    "fr": {
+      "title": "Omnisend",
+      "description": "Les newsletters de votre boutique dans Omnisend : comment ont marché les e-mails ce mois-ci, quelle automatisation rapporte le plus, combien de personnes il y a dans un segment. Vous vous connectez avec votre compte Omnisend, et il vous faut le rôle Owner, Admin, Manager ou Partner. L’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Omnisend",
+      "description": "As newsletters da sua loja no Omnisend: como foram os e-mails deste mês, qual automação traz mais dinheiro, quantas pessoas há num segmento. Você entra com sua conta do Omnisend, com a função Owner, Admin, Manager ou Partner. O agente só pode ler."
+    },
+    "uk": {
+      "title": "Omnisend",
+      "description": "Розсилки вашого магазину в Omnisend: як спрацювали листи за місяць, яка автоматизація приносить найбільше грошей, скільки людей у сегменті. Ви входите через свій акаунт Omnisend, потрібна роль Owner, Admin, Manager або Partner. Агент може лише читати."
+    },
+    "tr": {
+      "title": "Omnisend",
+      "description": "Mağazanızın Omnisend'deki bültenleri: bu ay e-postalar nasıl gitti, en çok parayı hangi otomasyon getiriyor, bir segmentte kaç kişi var. Omnisend hesabınızla giriş yaparsınız, rolünüz Owner, Admin, Manager ya da Partner olmalıdır. Ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Omnisend",
+      "description": "Omnisend-এ আপনার অনলাইন দোকানের নিউজলেটার: এই মাসে ইমেলগুলো কেমন চলল, কোন অটোমেশন থেকে সবচেয়ে বেশি টাকা আসে, সেগমেন্টে কতজন আছে। আপনি নিজের Omnisend অ্যাকাউন্ট দিয়ে সাইন ইন করেন, আর আপনার রোল হতে হবে Owner, Admin, Manager বা Partner। এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Omnisend",
+      "description": "Omnisend में आपकी ऑनलाइन दुकान के न्यूज़लेटर: इस महीने ईमेल कैसे रहे, कौन-सा ऑटोमेशन सबसे ज़्यादा पैसे लाता है, सेगमेंट में कितने लोग हैं। आप अपने Omnisend अकाउंट से साइन इन करते हैं, और आपका रोल Owner, Admin, Manager या Partner होना चाहिए। एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Omnisend",
+      "description": "Newsletter toko Anda di Omnisend: bagaimana hasil email bulan ini, otomatisasi mana yang paling banyak menghasilkan uang, berapa orang di sebuah segmen. Anda masuk dengan akun Omnisend Anda, sebagai Owner, Admin, Manager, atau Partner. Agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Omnisend",
+      "description": "Mga newsletter ng tindahan mo sa Omnisend: kumusta ang resulta ng mga email ngayong buwan, aling automation ang may pinakamalaking kita, ilang tao ang nasa isang segment. Magsa-sign in ka gamit ang iyong Omnisend account, bilang Owner, Admin, Manager o Partner. Pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Omnisend",
+      "description": "Omnisend میں آپ کی آن لائن دکان کے نیوز لیٹرز: اس مہینے ای میلز کیسی رہیں، کون سی آٹومیشن سب سے زیادہ پیسے لاتی ہے، سیگمنٹ میں کتنے لوگ ہیں۔ آپ اپنے Omnisend اکاؤنٹ سے سائن ان کرتے ہیں، اور آپ کا رول Owner، Admin، Manager یا Partner ہونا چاہیے۔ ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Omnisend",
+      "description": "Bản tin của cửa hàng bạn trong Omnisend: tháng này email hiệu quả ra sao, quy trình tự động nào mang về nhiều tiền nhất, một phân khúc có bao nhiêu người. Bạn đăng nhập bằng tài khoản Omnisend của mình, với vai trò Owner, Admin, Manager hoặc Partner. Agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "omnisend",
+    "category": "sales",
+    "transport": "http",
+    "url": "https://mcp.omnisend.com/v2/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "omnisend_search",
+        "omnisend_tool_schema",
+        "omnisend_reference",
+        "omnisend_query"
+      ]
+    },
+    "paid": [
+      "omnisend_update"
+    ],
+    "outside": true,
+    "note": "Сначала найди нужное действие через omnisend_search и посмотри его параметры в omnisend_tool_schema, потом спроси данные через omnisend_query. Доступ дан только на чтение. Контакты и заказы покупателей не пересказывай посторонним.",
+    "scopes": [
+      "contacts.read",
+      "products.read",
+      "events.read",
+      "brands.read",
+      "automations.read",
+      "campaigns.read",
+      "analytics.read",
+      "segments.read",
+      "email-templates.read",
+      "images.read",
+      "forms.read",
+      "brand-assets.read"
+    ],
+    "locales": {
+      "en": {
+        "note": "First find the right action with omnisend_search and see its parameters in omnisend_tool_schema, then ask for the data with omnisend_query. The access is for reading only. Do not pass shoppers’ contacts and orders on to outsiders."
+      },
+      "de": {
+        "note": "Such zuerst mit omnisend_search die passende Aktion und sieh dir in omnisend_tool_schema ihre Parameter an, dann frag die Daten mit omnisend_query ab. Du hast nur Lesezugriff. Gib Kontakt- und Bestelldaten von Käufern nicht an Außenstehende weiter."
+      },
+      "es": {
+        "note": "Primero busca la acción adecuada con omnisend_search y mira sus parámetros en omnisend_tool_schema, después pide los datos con omnisend_query. El acceso es solo de lectura. No compartas con terceros los datos de contacto ni los pedidos de los compradores."
+      },
+      "fr": {
+        "note": "Trouve d’abord la bonne action avec omnisend_search et regarde ses paramètres dans omnisend_tool_schema, puis demande les données avec omnisend_query. L’accès est en lecture seule. Ne transmets pas à des tiers les coordonnées des acheteurs ni les détails de leurs commandes."
+      },
+      "pt": {
+        "note": "Primeiro encontre a ação certa com omnisend_search e veja os parâmetros dela em omnisend_tool_schema, depois peça os dados com omnisend_query. O acesso é só de leitura. Não repasse a terceiros os contatos nem os pedidos dos compradores."
+      },
+      "uk": {
+        "note": "Спершу знайди потрібну дію через omnisend_search і подивися її параметри в omnisend_tool_schema, потім отримай дані через omnisend_query. Доступ лише для читання. Контакти й замовлення покупців не переказуй стороннім."
+      },
+      "tr": {
+        "note": "Önce doğru işlemi omnisend_search ile bul ve parametrelerine omnisend_tool_schema ile bak, sonra verileri omnisend_query ile iste. Erişim yalnızca okuma içindir. Müşterilerin iletişim bilgilerini ve siparişlerini dışarıdan kimseyle paylaşma."
+      },
+      "bn": {
+        "note": "আগে omnisend_search দিয়ে সঠিক অ্যাকশনটা খুঁজে বের করো আর omnisend_tool_schema-তে তার প্যারামিটারগুলো দেখো, তারপর omnisend_query দিয়ে ডেটা চাও। এই অ্যাক্সেস শুধু পড়ার জন্য। ক্রেতাদের কন্টাক্ট আর অর্ডারের কথা বাইরের কাউকে জানিয়ো না।"
+      },
+      "hi": {
+        "note": "पहले omnisend_search से सही एक्शन ढूँढो और omnisend_tool_schema में उसके पैरामीटर देखो, फिर omnisend_query से डेटा माँगो। यह एक्सेस सिर्फ़ पढ़ने के लिए है। ख़रीदारों के कॉन्टैक्ट और ऑर्डर बाहर किसी को मत बताओ।"
+      },
+      "id": {
+        "note": "Cari dulu tindakan yang tepat dengan omnisend_search dan lihat parameternya di omnisend_tool_schema, lalu minta datanya dengan omnisend_query. Aksesnya hanya untuk membaca. Jangan bagikan kontak dan pesanan pembeli kepada orang luar."
+      },
+      "tl": {
+        "note": "Hanapin muna ang tamang aksyon gamit ang omnisend_search at tingnan ang mga parameter nito sa omnisend_tool_schema, saka hingin ang data gamit ang omnisend_query. Para sa pagbasa lang ang access. Huwag ibahagi sa mga tagalabas ang mga contact at order ng mga mamimili."
+      },
+      "ur": {
+        "note": "پہلے omnisend_search سے صحیح ایکشن ڈھونڈو اور omnisend_tool_schema میں اس کے پیرامیٹرز دیکھو، پھر omnisend_query سے ڈیٹا مانگو۔ یہ رسائی صرف پڑھنے کے لیے ہے۔ خریداروں کے کانٹیکٹس اور آرڈرز باہر کسی کو نہ بتاؤ۔"
+      },
+      "vi": {
+        "note": "Trước tiên hãy tìm đúng thao tác bằng omnisend_search và xem các tham số của nó trong omnisend_tool_schema, rồi lấy dữ liệu bằng omnisend_query. Quyền truy cập chỉ để đọc. Đừng tiết lộ thông tin liên hệ và đơn hàng của người mua cho người ngoài."
+      }
+    },
+    "icon": {
+      "path": "M19.847 0C20.949 0 22.005 .438 22.784 1.216 23.562 1.995 24 3.051 24 4.153V19.847C24 20.949 23.562 22.005 22.784 22.784 22.005 23.562 20.949 24 19.847 24H14.418V19.486C14.418 14.592 12.432 11.613 8.428 11.252V13.967C10.891 14.702 11.304 17.242 11.304 20.557V23.994H4.159C3.613 23.994 3.072 23.888 2.568 23.679 2.063 23.471 1.605 23.165 1.219 22.78 .832 22.394 .526 21.936 .317 21.432 .108 20.927 0 20.387 0 19.841V4.153C0 3.607 .108 3.066 .317 2.562 .526 2.058 .832 1.6 1.219 1.214 1.605 .828 2.063 .523 2.568 .314 3.072 .106 3.613-.001 4.159 0H19.847ZM12.11 8.666C12.719 8.665 13.303 8.421 13.733 7.99 14.163 7.558 14.405 6.974 14.405 6.364 14.405 5.909 14.27 5.463 14.017 5.085 13.764 4.706 13.404 4.411 12.983 4.237 12.562 4.063 12.098 4.018 11.652 4.107 11.205 4.196 10.795 4.416 10.473 4.739 10.151 5.061 9.933 5.472 9.845 5.919 9.757 6.366 9.803 6.829 9.978 7.25 10.153 7.67 10.45 8.029 10.829 8.281 11.208 8.534 11.654 8.668 12.11 8.666Z",
+      "viewBox": "0 0 24 24",
+      "light": "#1E2423",
+      "source": "omnisend.com, omnisend_logo_dark.svg, the square symbol before the word"
+    }
+  }
+}

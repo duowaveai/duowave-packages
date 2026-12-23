@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "connection",
   "id": "p-2538a56a7b44",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "api": "^1",
   "minGateway": "0.38.0",
   "title": "Mailchimp",
@@ -85,7 +85,7 @@
   "license": "Apache-2.0 (карточка)",
   "connection": {
     "brand": "mailchimp",
-    "category": "mail",
+    "category": "sales",
     "transport": "http",
     "url": "https://mcp.mailchimp.com/mcp",
     "auth": "oauth",

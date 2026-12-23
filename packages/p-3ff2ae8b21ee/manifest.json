@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "kind": "connection",
+  "id": "p-3ff2ae8b21ee",
+  "version": "1.0.0",
+  "api": "^1",
+  "minGateway": "0.38.0",
+  "title": "Picsart",
+  "description": "Картинки в Picsart: убрать фон с фотографии, сделать её чётче, нарисовать афишу, собрать комикс. Вход вашим аккаунтом Picsart, создание и правка тратят его кредиты. Сначала агенту доступно только чтение.",
+  "languages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "uk",
+    "tr",
+    "bn",
+    "hi",
+    "id",
+    "tl",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Picsart",
+      "description": "Pictures in Picsart: remove the background from a photo, make it sharper, draw a poster, build a comic. You sign in with your Picsart account, and making and editing spend its credits. At first the agent can only read."
+    },
+    "de": {
+      "title": "Picsart",
+      "description": "Bilder in Picsart: den Hintergrund eines Fotos entfernen, es schärfer machen, ein Plakat gestalten, einen Comic zusammenstellen. Sie melden sich mit Ihrem Picsart-Konto an, und das Erstellen und Bearbeiten verbraucht dessen Credits. Anfangs kann der Agent nur lesen."
+    },
+    "es": {
+      "title": "Picsart",
+      "description": "Imágenes en Picsart: quitar el fondo de una foto, hacerla más nítida, dibujar un cartel, montar un cómic. Inicias sesión con tu cuenta de Picsart, y crear y editar consume sus créditos. Al principio el agente solo puede leer."
+    },
+    "fr": {
+      "title": "Picsart",
+      "description": "Images dans Picsart : retirer l’arrière-plan d’une photo, la rendre plus nette, dessiner une affiche, créer une BD. Vous vous connectez avec votre compte Picsart, et la création et la retouche consomment ses crédits. Au début, l’agent peut seulement lire."
+    },
+    "pt": {
+      "title": "Picsart",
+      "description": "Imagens no Picsart: remover o fundo de uma foto, deixá-la mais nítida, desenhar um cartaz, montar uma história em quadrinhos. Você entra com sua conta do Picsart, e criar e editar consomem os créditos dela. No início, o agente só pode ler."
+    },
+    "uk": {
+      "title": "Picsart",
+      "description": "Зображення в Picsart: прибрати фон із фотографії, зробити її чіткішою, намалювати афішу, зібрати комікс. Ви входите через свій акаунт Picsart, а створення й редагування витрачають його кредити. Спершу агент може лише читати."
+    },
+    "tr": {
+      "title": "Picsart",
+      "description": "Picsart'ta görseller: bir fotoğrafın arka planını kaldırma, fotoğrafı netleştirme, afiş çizme, çizgi roman hazırlama. Picsart hesabınızla giriş yaparsınız, oluşturma ve düzenleme hesabın kredilerini harcar. Başlangıçta ajan yalnızca okuyabilir."
+    },
+    "bn": {
+      "title": "Picsart",
+      "description": "Picsart-এ ছবি: ফটো থেকে ব্যাকগ্রাউন্ড সরানো, ফটো আরও স্পষ্ট করা, পোস্টার আঁকা, কমিক বানানো। আপনি নিজের Picsart অ্যাকাউন্ট দিয়ে সাইন ইন করেন, আর কিছু বানালে বা এডিট করলে তার ক্রেডিট খরচ হয়। শুরুতে এজেন্ট শুধু পড়তে পারে।"
+    },
+    "hi": {
+      "title": "Picsart",
+      "description": "Picsart में तस्वीरें: फ़ोटो से बैकग्राउंड हटाना, उसे और साफ़ करना, पोस्टर बनाना, कॉमिक तैयार करना। आप अपने Picsart अकाउंट से साइन इन करते हैं, और बनाने और एडिट करने में उसके क्रेडिट ख़र्च होते हैं। शुरू में एजेंट सिर्फ़ पढ़ सकता है।"
+    },
+    "id": {
+      "title": "Picsart",
+      "description": "Gambar di Picsart: menghapus latar belakang foto, membuatnya lebih tajam, menggambar poster, menyusun komik. Anda masuk dengan akun Picsart Anda, dan membuat serta mengedit gambar memakai kredit akun itu. Awalnya agen hanya bisa membaca."
+    },
+    "tl": {
+      "title": "Picsart",
+      "description": "Mga larawan sa Picsart: alisin ang background ng isang litrato, gawin itong mas malinaw, gumuhit ng poster, bumuo ng komiks. Magsa-sign in ka gamit ang iyong Picsart account, at gumagamit ng credits nito ang paggawa at pag-edit. Sa simula, pagbasa lang ang magagawa ng agent."
+    },
+    "ur": {
+      "title": "Picsart",
+      "description": "Picsart میں تصویریں: تصویر سے بیک گراؤنڈ ہٹانا، اسے اور صاف کرنا، پوسٹر بنانا، کامک تیار کرنا۔ آپ اپنے Picsart اکاؤنٹ سے سائن ان کرتے ہیں، اور بنانے اور ایڈٹ کرنے میں اس کے کریڈٹس خرچ ہوتے ہیں۔ شروع میں ایجنٹ صرف پڑھ سکتا ہے۔"
+    },
+    "vi": {
+      "title": "Picsart",
+      "description": "Hình ảnh trong Picsart: xóa phông nền khỏi ảnh, làm ảnh nét hơn, vẽ áp phích, dựng truyện tranh. Bạn đăng nhập bằng tài khoản Picsart của mình, và việc tạo, chỉnh sửa đều tốn credit của tài khoản đó. Lúc đầu agent chỉ có quyền đọc."
+    }
+  },
+  "runs": [
+    "pc",
+    "station",
+    "stationServer"
+  ],
+  "license": "Apache-2.0 (карточка)",
+  "connection": {
+    "brand": "picsart",
+    "category": "design",
+    "transport": "http",
+    "url": "https://api.picsart.com/gen-ai/mcp",
+    "auth": "oauth",
+    "enable": {
+      "names": [
+        "picsart_asset_list",
+        "picsart_balance",
+        "picsart_brandkit_get",
+        "picsart_brandkit_list",
+        "picsart_drive_list",
+        "picsart_drive_find",
+        "picsart_job_status",
+        "picsart_media_probe",
+        "picsart_model_catalog",
+        "picsart_model_params",
+        "picsart_preflight",
+        "picsart_scene_fonts",
+        "picsart_scene_templates",
+        "picsart_settings_read",
+        "picsart_social_accounts"
+      ]
+    },
+    "paid": [
+      "picsart_comic_add_page",
+      "picsart_comic_continue_series",
+      "picsart_comic_create",
+      "picsart_comic_create_aphorism",
+      "picsart_comic_create_episode",
+      "picsart_comic_create_reel",
+      "picsart_comic_create_series",
+      "picsart_comic_create_tale",
+      "picsart_comic_create_video",
+      "picsart_comic_retry_episode",
+      "picsart_comic_rewrite_page",
+      "picsart_generate",
+      "picsart_image_change_bg",
+      "picsart_image_enhance",
+      "picsart_image_remove_bg",
+      "picsart_image_vectorize",
+      "picsart_media_apply_video_effect",
+      "picsart_recast_setup",
+      "picsart_media_analyze_audio",
+      "picsart_media_describe_video",
+      "picsart_media_flow_diff",
+      "picsart_media_inventory_diff",
+      "picsart_media_reframe_video",
+      "picsart_media_screen_moments",
+      "picsart_media_screen_stages",
+      "picsart_media_segment_shots",
+      "picsart_media_track_motion",
+      "picsart_media_track_motion_diff",
+      "picsart_media_transcribe",
+      "picsart_media_video_stills"
+    ],
+    "outside": true,
+    "note": "Перед созданием узнай цену через picsart_preflight и назови её человеку. Работа идёт в фоне: проверяй picsart_job_status и не запускай заново, повтор тоже стоит кредитов. Комикс стоит кредитов за каждую страницу. Готовое само сохраняется в Picsart Drive. picsart_social_publish выкладывает пост всем, а picsart_drive_delete с permanent стирает файл навсегда: перед ними спроси человека.",
+    "locales": {
+      "en": {
+        "note": "Before making anything, learn the price with picsart_preflight and tell it to the person. The work goes on in the background: check picsart_job_status and do not start again, a repeat costs credits too. A comic costs credits for every page. Results are saved to Picsart Drive by themselves. picsart_social_publish posts to everyone, and picsart_drive_delete with permanent erases a file for good: ask the person before these."
+      },
+      "de": {
+        "note": "Frag vor dem Erstellen mit picsart_preflight den Preis ab und nenne ihn der Person. Die Arbeit läuft im Hintergrund: Prüfe picsart_job_status und starte nicht noch einmal, auch eine Wiederholung kostet Credits. Ein Comic kostet für jede Seite Credits. Ergebnisse werden automatisch in Picsart Drive gespeichert. picsart_social_publish veröffentlicht für alle, und picsart_drive_delete mit permanent löscht eine Datei endgültig: Frag vorher die Person."
+      },
+      "es": {
+        "note": "Antes de crear nada, consulta el precio con picsart_preflight y díselo a la persona. El trabajo se hace en segundo plano: consulta picsart_job_status y no lo vuelvas a lanzar, repetirlo también cuesta créditos. Un cómic cuesta créditos por cada página. Los resultados se guardan solos en Picsart Drive. picsart_social_publish publica para todo el mundo, y picsart_drive_delete con permanent borra un archivo para siempre: pregunta antes a la persona."
+      },
+      "fr": {
+        "note": "Avant toute création, vérifie le prix avec picsart_preflight et indique-le à la personne. Le travail se fait en arrière-plan : vérifie picsart_job_status et ne relance pas, une répétition coûte aussi des crédits. Une BD coûte des crédits pour chaque page. Les résultats sont enregistrés automatiquement dans Picsart Drive. picsart_social_publish publie pour tout le monde, et picsart_drive_delete avec permanent efface un fichier définitivement : demande d’abord à la personne."
+      },
+      "pt": {
+        "note": "Antes de criar qualquer coisa, veja o preço com picsart_preflight e diga à pessoa. O trabalho roda em segundo plano: acompanhe com picsart_job_status e não inicie de novo, uma repetição também custa créditos. Uma história em quadrinhos custa créditos por página. Os resultados são salvos automaticamente no Picsart Drive. picsart_social_publish publica para todos, e picsart_drive_delete com permanent apaga um arquivo de vez: pergunte à pessoa antes dessas ações."
+      },
+      "uk": {
+        "note": "Перш ніж щось створювати, дізнайся ціну через picsart_preflight і назви її людині. Робота йде у фоні: перевіряй picsart_job_status і не запускай знову, повтор теж коштує кредитів. Комікс коштує кредитів за кожну сторінку. Результати самі зберігаються в Picsart Drive. picsart_social_publish публікує для всіх, а picsart_drive_delete з permanent стирає файл назавжди: перед цими діями спитай людину."
+      },
+      "tr": {
+        "note": "Bir şey oluşturmadan önce fiyatı picsart_preflight ile öğren ve kişiye söyle. İş arka planda sürer: picsart_job_status ile takip et ve yeniden başlatma, tekrar da kredi harcar. Çizgi roman her sayfa için kredi harcar. Sonuçlar Picsart Drive'a kendiliğinden kaydedilir. picsart_social_publish herkese açık yayınlar, permanent ile çağrılan picsart_drive_delete de bir dosyayı kalıcı olarak siler: bunlardan önce kişiye sor."
+      },
+      "bn": {
+        "note": "কিছু বানানোর আগে picsart_preflight দিয়ে দাম জেনে নাও আর মানুষটিকে বলো। কাজটা ব্যাকগ্রাউন্ডে চলে: picsart_job_status দেখো, কিন্তু আবার শুরু কোরো না, দ্বিতীয়বার চালালেও ক্রেডিট খরচ হয়। কমিকের প্রতিটি পাতায় ক্রেডিট লাগে। ফলাফল নিজে থেকেই Picsart Drive-এ সেভ হয়ে যায়। picsart_social_publish সবার জন্য পোস্ট করে, আর permanent দিলে picsart_drive_delete ফাইল চিরতরে মুছে ফেলে: এগুলোর আগে মানুষটিকে জিজ্ঞেস করো।"
+      },
+      "hi": {
+        "note": "कुछ भी बनाने से पहले picsart_preflight से क़ीमत पता करो और व्यक्ति को बताओ। काम बैकग्राउंड में चलता है: picsart_job_status देखो और दोबारा शुरू मत करो, दोहराने में भी क्रेडिट ख़र्च होते हैं। कॉमिक के हर पेज के क्रेडिट लगते हैं। नतीजे अपने-आप Picsart Drive में सेव हो जाते हैं। picsart_social_publish सबके लिए पोस्ट करता है, और permanent के साथ picsart_drive_delete फ़ाइल को हमेशा के लिए मिटा देता है: इनसे पहले व्यक्ति से पूछो।"
+      },
+      "id": {
+        "note": "Sebelum membuat apa pun, cari tahu dulu biayanya dengan picsart_preflight dan beri tahu orang itu. Pekerjaan berjalan di latar belakang: periksa picsart_job_status dan jangan mulai lagi, karena pengulangan juga memakai kredit. Komik memakai kredit untuk setiap halaman. Hasilnya tersimpan sendiri di Picsart Drive. picsart_social_publish memposting untuk semua orang, dan picsart_drive_delete dengan permanent menghapus file secara permanen: sebelum keduanya, tanyakan dulu kepada orang itu."
+      },
+      "tl": {
+        "note": "Bago gumawa ng kahit ano, alamin muna ang presyo gamit ang picsart_preflight at sabihin ito sa tao. Tumatakbo sa background ang trabaho: tingnan ang picsart_job_status at huwag nang simulan ulit, dahil gumagamit din ng credits ang pag-uulit. Gumagamit ng credits ang bawat pahina ng komiks. Kusang nase-save ang mga resulta sa Picsart Drive. Nagpo-post ang picsart_social_publish para sa lahat, at permanenteng binubura ng picsart_drive_delete na may permanent ang isang file: tanungin muna ang tao bago ang mga ito."
+      },
+      "ur": {
+        "note": "کچھ بھی بنانے سے پہلے picsart_preflight سے قیمت معلوم کرو اور اس شخص کو بتاؤ۔ کام بیک گراؤنڈ میں چلتا ہے: picsart_job_status دیکھو اور دوبارہ شروع نہ کرو، دہرانے میں بھی کریڈٹس خرچ ہوتے ہیں۔ کامک کے ہر صفحے کے کریڈٹس لگتے ہیں۔ نتائج خود بخود Picsart Drive میں محفوظ ہو جاتے ہیں۔ picsart_social_publish سب کے لیے پوسٹ کرتا ہے، اور permanent کے ساتھ picsart_drive_delete فائل کو ہمیشہ کے لیے مٹا دیتا ہے: ان سے پہلے اس شخص سے پوچھو۔"
+      },
+      "vi": {
+        "note": "Trước khi tạo bất cứ thứ gì, hãy xem giá bằng picsart_preflight và cho người dùng biết. Công việc chạy ngầm: hãy kiểm tra picsart_job_status và đừng chạy lại, vì chạy lại cũng tốn credit. Truyện tranh tốn credit cho từng trang. Kết quả tự động được lưu vào Picsart Drive. picsart_social_publish đăng bài cho tất cả mọi người, còn picsart_drive_delete với permanent xóa tệp vĩnh viễn: trước mỗi việc như vậy, hãy hỏi người dùng."
+      }
+    },
+    "icon": {
+      "path": "M11.999 0h-.012c-2.21 0-4.3.863-5.888 2.432-.15.148-.428.458-.428.458-.096.11-.188.22-.276.334l-.036.047a8.683 8.683 0 0 0-1.836 5.016v15.41a.32.32 0 0 0 .05.17.304.304 0 0 0 .254.133h2.881a.303.303 0 0 0 .305-.304v-7.843c0-.054.037-.08.053-.087a.1.1 0 0 1 .104.008 8.293 8.293 0 0 0 4.815 1.525c1.32 0 2.547-.305 3.68-.86 2.847-1.392 4.812-4.356 4.812-7.793 0-4.78-3.796-8.645-8.478-8.645zm-.013 13.994c-2.841 0-5.152-2.396-5.152-5.34 0-2.946 2.31-5.342 5.152-5.342 2.841 0 5.152 2.396 5.152 5.341 0 2.945-2.31 5.341-5.152 5.341z",
+      "light": "#C209C1",
+      "source": "simple-icons@16.36.0"
+    }
+  }
+}
