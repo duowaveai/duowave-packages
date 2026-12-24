@@ -3,6 +3,7 @@
 
 import React from 'react';
 import { fonts } from '../../lib/kit';
+import { Say, Written } from '../../lib/say';
 import { H, W, rng } from '../../looks/scene';
 import { Defs, Finish, INK, Plate } from './ship';
 
@@ -65,31 +66,23 @@ export const BayChart: React.FC<{ pass: number; around: number; table: number; n
       {/* надписи: ризограф печатает их той же краской */}
       <g style={{ fontFamily: fonts.display, fontWeight: 900, letterSpacing: '0.05em', mixBlendMode: 'multiply' }}>
         <text x={wreck.x} y={wreck.y + 90} textAnchor="middle" fontSize={34} fill={INK.orange}>
-          ПАРОХОД
+          <Say ru="ПАРОХОД" en="STEAMER" />
         </text>
         <text x={200} y={960} textAnchor="middle" fontSize={34} fill={INK.orange}>
-          РИФЫ
+          <Say ru="РИФЫ" en="REEFS" />
         </text>
         <text x={820} y={800} textAnchor="middle" fontSize={34} fill={INK.paper}>
-          ОСТРОВ
+          <Say ru="ОСТРОВ" en="ISLAND" />
         </text>
         <text x={ship.x + 54} y={ship.y + 90} fontSize={30} fill={INK.teal}>
-          МЫ
+          <Say ru="МЫ" en="US" />
         </text>
-        <text x={t.x + 22} y={t.y + 52} fontSize={30} fill={INK.teal}>
-          ПРИЛИВЫ
-        </text>
-        <text x={t.x + 22} y={t.y + 112} fontSize={36} fill={INK.teal}>
-          ОТЛИВ · 07:00
-        </text>
-        <text x={t.x + 22} y={t.y + 164} fontSize={36} fill={INK.teal}>
-          ПРИЛИВ · 13:10
-        </text>
-        <text x={t.x + 22} y={t.y + 216} fontSize={36} fill={INK.teal} opacity={night}>
-          ПРИЛИВ · 01:30
-        </text>
+        <Written x={t.x + 22} y={t.y + 52} w={t.w - 44} size={30} even={0.86} fill={INK.teal} ru="ПРИЛИВЫ" en="TIDES" />
+        {([['ОТЛИВ', 'EBB', '07:00', 1], ['ПРИЛИВ', 'FLOOD', '13:10', 1], ['ПРИЛИВ', 'FLOOD', '01:30', night]] as const).map(([ru, en, hour, o], i) => (
+          <Written key={i} x={t.x + 22} y={t.y + 112 + i * 52} w={t.w - 40} line={52} size={36} even={0.78} fill={INK.teal} opacity={o} ru={ru} en={en} after={` · ${hour}`} />
+        ))}
       </g>
-      <Finish p={p} />
+      <Finish />
     </svg>
   );
 };

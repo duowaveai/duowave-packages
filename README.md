@@ -183,6 +183,22 @@ Simple Icons, CC0, на тёмной стеклянной плитке; у Facto
 работу делает компьютер, а не колонка. Данные для неё — в записи ленты: `runtime`, `runs`, `budget`, `permissions`;
 саму страницу рисуют пульт шлюза и сайт каталога (этап 9 плана «Ленты» в шлюзе — `docs/plans/feed.md`).
 
+## Texts that update apart from their app — `kind: "content"`
+
+An app that works by texts (stories, rules, lists) may keep them in a package of their own: a new text then weighs
+kilobytes, and nobody has to update the app. Such a package holds a `manifest.json` and text files under `content/`,
+no code (`packages/p-aa8f8b11480e` is one: the stories of «Лента»). The app names it in its manifest:
+`"content": { "id": "p-<12 hex>", "version": "^1" }`.
+
+- Only for the signed feed, only `verified`, no `place`, no pictures: people see the app, never its texts.
+- Files: json, md, txt, csv, tsv, yaml, yml; up to 400 of them, 1 MB each, 8 MB together (`tools/check.mjs`).
+- `minGateway` is at least 0.43.0: an older DuoWave does not know the kind and leaves the entry out. The app must
+  therefore carry a copy of its own and work by it where nobody brings a newer one.
+- A new version: change `content/`, raise `version` (a minor one while the app in people's homes can still read it, a
+  major one when it cannot), and refresh the app's own copy.
+- How a DuoWave takes it, and how an app asks where it lies: «Тексты, которые обновляются сами» in the gateway's
+  `docs/plugins/AUTHORING.md`.
+
 ## Подключения и наборы
 
 Замысел и формат описаны в `docs/plans/connections.md` шлюза, §1, §2, §4 и §9. Шлюз читает оба вида с 0.35.3,

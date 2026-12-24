@@ -17,7 +17,7 @@ export const SETS: Record<string, SetDef> = { ...STOROZH_SETS, ...KOMPAS_SETS, .
 /** Состояние декорации: значения по умолчанию, поверх — заданные. */
 export function fullState(id: string, state: SetState = {}): SetState {
   const set = SETS[id];
-  if (!set) throw new Error(`нет декорации ${id}; есть: ${Object.keys(SETS).join(', ')}`);
+  if (!set) throw new Error(`there is no scene ${id}; there are: ${Object.keys(SETS).join(', ')}`);
   const out: SetState = {};
   for (const [k, v] of Object.entries(set.states)) out[k] = v.default;
   for (const [k, v] of Object.entries(state)) if (typeof v === 'number' && Number.isFinite(v)) out[k] = v;
@@ -27,6 +27,6 @@ export function fullState(id: string, state: SetState = {}): SetState {
 /** Нарисовать декорацию по id: недостающие числа состояния — по умолчанию. */
 export const SetView: React.FC<{ id: string; state?: SetState; t: number; p?: string }> = ({ id, state, t, p }) => {
   const set = SETS[id];
-  if (!set) throw new Error(`нет декорации ${id}`);
+  if (!set) throw new Error(`there is no scene ${id}`);
   return React.createElement(set.Component, { state: fullState(id, state), t, p });
 };

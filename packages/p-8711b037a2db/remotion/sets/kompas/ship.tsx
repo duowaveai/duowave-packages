@@ -3,6 +3,8 @@
 
 import React from 'react';
 import { fonts } from '../../lib/kit';
+import { Say } from '../../lib/say';
+import { Texture } from '../../lib/texture';
 import { H, W, rng } from '../../looks/scene';
 
 // Сериал «Компас», облик «ризограф» (reference/looks.md, src/looks/Riso.tsx): три краски на тёплой бумаге —
@@ -36,22 +38,14 @@ export const Defs: React.FC<{ p: string }> = ({ p }) => (
     <Dots id={`${p}-o60`} ink={INK.orange} r={5.1} angle={75} />
     <Dots id={`${p}-y30`} ink={INK.yellow} r={3.6} angle={45} />
     <Dots id={`${p}-y60`} ink={INK.yellow} r={5.3} angle={45} />
-    <filter id={`${p}-grain`} x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves={2} seed={8} />
-      <feColorMatrix values="0 0 0 0 0.96  0 0 0 0 0.93  0 0 0 0 0.89  0 0 0 1.5 -0.82" />
-    </filter>
-    <filter id={`${p}-streak`} x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.002 0.09" numOctaves={2} seed={3} />
-      <feColorMatrix values="0 0 0 0 0.96  0 0 0 0 0.93  0 0 0 0 0.89  0 0 0 0.9 -0.42" />
-    </filter>
   </defs>
 );
 
 /** Несовершенство печати поверх всего: проколы в заливках и полосы по ходу листа. */
-export const Finish: React.FC<{ p: string }> = ({ p }) => (
+export const Finish: React.FC = () => (
   <>
-    <rect width={W} height={H} filter={`url(#${p}-grain)`} opacity={0.5} />
-    <rect width={W} height={H} filter={`url(#${p}-streak)`} opacity={0.3} />
+    <Texture name="grain" opacity={0.5} />
+    <Texture name="stripes" opacity={0.3} />
   </>
 );
 
@@ -161,7 +155,7 @@ export const Deck: React.FC<DeckState> = ({ clear, barrels = 7, mark = 0, dawn =
           <path d={`M ${40 + (i % 4) * 92} ${1555 + Math.floor(i / 4) * 150} h 80 M ${40 + (i % 4) * 92} ${1605 + Math.floor(i / 4) * 150} h 80`} />
         </g>
       ))}
-      <Finish p={p} />
+      <Finish />
     </svg>
   );
 };
@@ -263,7 +257,7 @@ export const Wheelhouse: React.FC<WheelhouseState> = ({ needle, chest, captain, 
           return <path key={i} d={`M ${cx + r0 * Math.sin(a)} ${cy - r0 * Math.cos(a)} L ${cx + 144 * Math.sin(a)} ${cy - 144 * Math.cos(a)}`} stroke={INK.teal} strokeWidth={i % 4 ? 4 : 8} />;
         })}
         <text x={cx} y={cy - 74} textAnchor="middle" style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: 34 }} fill={INK.teal}>
-          С
+          <Say ru="С" en="N" />
         </text>
         <g transform={`rotate(${n} ${cx} ${cy})`}>
           <path d={`M ${cx} ${cy - 120} L ${cx + 18} ${cy} L ${cx - 18} ${cy} Z`} fill={INK.orange} style={plate} />
@@ -282,7 +276,7 @@ export const Wheelhouse: React.FC<WheelhouseState> = ({ needle, chest, captain, 
           {[0, 1, 2].flatMap((i) => [340, 420, 660, 740].map((x) => <circle key={`${i}-${x}`} cx={x} cy={1613 + i * 80} r={6} />))}
         </g>
       </g>
-      <Finish p={p} />
+      <Finish />
     </svg>
   );
 };
@@ -343,16 +337,16 @@ export const Chart: React.FC<{ route: number; alt: number; reefs: number; p?: st
       </Plate>
       <g style={{ fontFamily: fonts.display, fontWeight: 900, letterSpacing: '0.06em' }}>
         <text x={540} y={500} textAnchor="middle" fontSize={44} fill={INK.orange} opacity={reefs} style={plate}>
-          РИФЫ
+          <Say ru="РИФЫ" en="REEFS" />
         </text>
         <text x={860} y={210} textAnchor="middle" fontSize={34} fill={INK.teal} style={plate}>
-          С
+          <Say ru="С" en="N" />
         </text>
         <text x={ship.x + 60} y={ship.y + 90} fontSize={30} fill={INK.teal} style={plate}>
-          МЫ
+          <Say ru="МЫ" en="US" />
         </text>
       </g>
-      <Finish p={p} />
+      <Finish />
     </svg>
   );
 };

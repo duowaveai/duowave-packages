@@ -1,0 +1,653 @@
+{
+ "lang": "tl",
+ "genres": {
+  "comedy": "comedy",
+  "romance": "romance",
+  "adventure": "pakikipagsapalaran",
+  "detective": "detektib",
+  "fantasy": "pantasya",
+  "science fiction": "sci-fi",
+  "everyday": "araw-araw na buhay",
+  "fairy tale": "fairy tale",
+  "mystery": "misteryo",
+  "horror": "katatakutan"
+ },
+ "notes": [
+  "Quotes “…”, inside them ‘…’; the full stop of what is said stays inside the closing quote. The viewer is ikaw / mo; “po” only in the mouth of a stranger, a loudspeaker or a note to a neighbour.",
+  "Openings that worked: “Isang linggo kang magbabantay ng lodge sa bundok. Triple ang bayad. Isa lang ang bilin: lampas hatinggabi, huwag na huwag mong bubuksan ang pinto.”; “Apatnapung taong ginawa ni Lolo ang hot air balloon niya. Ngayon, lumipad na ito. Naiwan si Lolo.”; “Noong unang panahon, may isang lobong takot sa mga batang babae.”",
+  "Needless: “May nakatayo sa bintana”, when he stands there in the picture. Needed: “Wala ni isang bakas ng paa sa niyebe”.",
+  "Write numbers in words, the way people say them: “alas-dos ng madaling-araw”, “bente minutos”, “trenta pa lang ako”. English where people really say it (ref, building, day off, rider, unit eight), never a dictionary’s Tagalog.",
+  "Verbs and pronouns have no gender here; the trap is length. One thought, one full stop. Break the sentence so that the turn comes last: “Ang sahig, basa.”, “Pero ang radyo, hindi nakasaksak.” The small words do the acting: pala, raw, pa, na, lang, nga. “Lobo” is both a wolf and a balloon: for the balloon say “hot air balloon”.",
+  "Words that are neither said nor shown: “patay”, “mamatay”, “patayin”, “pumatay”, “kamatayan”, “bangkay” and anything about suicide. A light is not “patayin” either: “i-off ang ilaw”; a blinking lamp “kumukurap”. Instead: “hindi aabot hanggang umaga”, “hindi na makakaalis”, “kaunting oras na lang ang natitira”, “hindi na babalik”."
+ ],
+ "stories": {
+  "night-hunter": {
+   "title": "Ang Mangangaso sa Gabi",
+   "pitch": "Alas-tres ng madaling-araw. Dahan-dahang lumalapit ang isang lalaki sa huling bola-bola, pero may naghihintay na pala sa loob ng ref.",
+   "script": {
+    "logline": "Pangangaso sa gabi para sa huling bola-bola. Pero ang teritoryo, may umangkin na.",
+    "huds": [
+     [
+      "03:00",
+      "BOLA-BOLA: 1"
+     ]
+    ],
+    "lines": {
+     "01": "Alas-tres ng madaling-araw. |Lumalabas ang lalaking tao para mangaso.",
+     "02": "Ni yabag, wala. |Mababaw ang tulog ng kapares niya sa kabilang kuwarto.",
+     "03": "At heto na ang biktima. |Ang huling bola-bola.",
+     "04": "Pero ano ito? |Ang teritoryo, *may umangkin na*.",
+     "05": "Isang mas maliit na mandaragit ang nauna. |At sa atin ito nakatitig.",
+     "06": "Lumangitngit ang kama. May tatlong segundo na lang ang lalaki.",
+     "07": "Hahatian ba niya ang pusa? O magkukunwaring iinom lang ng tubig?"
+    },
+    "people": { "hunter": "Mangangaso", "cat": "Pusa" },
+    "choice": {
+     "q": "Ano ang gagawin niya?",
+     "a": [
+      "Hatian ang pusa",
+      "Kalahating bola-bola kapalit ng katahimikan. Tatandaan ng pusa ang presyo."
+     ],
+     "b": [
+      "Tubig lang",
+      "Ligtas ang dangal. Sa pusa ang bola-bola."
+     ]
+    },
+    "world": [
+     "Batas: sa gabi, walang may-ari ang kusina. Kung sino ang unang magbukas ng ref, siya ang hari.",
+     "Nauubos: ang bola-bola, at ang pasensiya ng kapares niya.",
+     "Pinakamahalaga: ang ref, kung saan may isang bagay na nawawala tuwing umaga.",
+     "Pangalawang boses: ang pusa. Totoo ang sinasabi, pero laging may kulang.",
+     "- Lihim: hindi nag-iisa ang pusa. Gabi-gabi, nagtitipon sa kusina ang mga hayop ng buong building, at may duty roster pa sila.",
+     "- Wakas ng season: malalaman ng mangangaso na noon pa man, para sa kanya itinitira ng kapares niya ang huling bola-bola."
+    ]
+   }
+  },
+  "window-opposite": {
+   "title": "Ang Katapat na Bintana",
+   "pitch": "Anim na buwan na kayong naghe-hello gamit ang lampara, at hindi mo pa rin alam ang pangalan niya. Ngayong gabi, papel ang itinaas niya.",
+   "script": {
+    "logline": "Anim na buwan silang nag-usap gamit ang lampara. Sampung minuto na lang para sumagot.",
+    "lines": {
+     "01": "Gabi-gabi, alas-nuwebe, |kumukurap sa akin ang lampara niya.",
+     "02": "Dalawang beses. Hello iyon. |Kumukurap din ang sa akin.",
+     "03": "Anim na buwan. Walang pangalan, walang boses. |Kalsada lang ang pagitan.",
+     "04": "Ngayong gabi, walang ilaw. |May hawak siyang papel.",
+     "05": "“Aalis na ako bukas ng umaga. *Hindi na babalik*.”",
+     "06": "Sandaang pinto ang building nila. |At alas-diyes, off na ang ilaw niya.",
+     "07": "Tatakbuhin ko ba ang pinto niya? O dito lang ako sa bintana sasagot?"
+    },
+    "texts": {
+     "city/windows": {
+      "card": "AALIS NA AKO\nBUKAS NG UMAGA.\nHINDI NA BABALIK"
+     }
+    },
+    "people": { "she": "Babae sa katapat" },
+    "choice": {
+     "q": "Ano ang gagawin mo?",
+     "a": [
+      "Tumakbo sa kanya",
+      "Sandaang pinto, kaunting oras. At mawawala sa tanaw mo ang bintana niya."
+     ],
+     "b": [
+      "Ilaw ang sagot",
+      "Malalaman niyang malapit ka lang. Pero pagsikat ng araw, nakaalis na siya."
+     ]
+    },
+    "world": [
+     "Batas: ilaw at papel sa bintana lang ang usapan nila. Babaguhin ng unang tunog ang lahat.",
+     "Nauubos: ang oras hanggang umaga.",
+     "Pinakamahalaga: ang lampara, at ang sarili nilang diksiyonaryo ng mga kurap.",
+     "Pangalawang boses: ang kapitbahay sa ground floor. Kilala ang lahat sa building nila, at mahilig magdagdag sa kuwento.",
+     "- Lihim: hindi niya gustong umalis. May palihim na nag-abot sa kanya ng sulat, at iyon ang dahilan.",
+     "- Wakas ng season: maririnig nila sa unang pagkakataon ang boses ng isa’t isa."
+    ]
+   }
+  },
+  "kompas": {
+   "title": "Ang Kompas",
+   "pitch": "Hawak mo ang timon ng barko. Isang gabi, naglagay ang kapitan ng bakal na baul sa ilalim ng kompas, at pumihit ang karayom papunta sa bahura.",
+   "script": {
+    "logline": "Sa bahura nakaturo ang karayom, palayo naman ang mga bituin, at nakangiti ang kapitan.",
+    "huds": [
+     [
+      "GABI 1",
+      "TUBIG: 3 BARILES"
+     ]
+    ],
+    "lines": {
+     "01": "Hawak mo ang timon ng barko. |Isa lang ang bilin: sundan ang kompas.",
+     "02": "Isang gabi, naglagay ang kapitan |ng bakal na *baul* sa ilalim nito.",
+     "03": "At pumihit ang karayom. |Diretso sa *bahura*.",
+     "04": "“Sundan mo ang kompas,” sabi ng kapitan. Sabay ngiti.",
+     "05": "Nahawi ang mga ulap. |Sa kabilang direksiyon ang turo ng mga bituin.",
+     "06": "Sa kompas ka ba susunod? O sa mga bituin, kahit labag sa utos?"
+    },
+    "people": { "captain": "Kapitan" },
+    "choice": {
+     "q": "Alin ang susundin mo?",
+     "a": [
+      "Ang kompas",
+      "Kung sinungaling ang karayom, bahura na bago mag-umaga."
+     ],
+     "b": [
+      "Ang mga bituin",
+      "Suway ka sa utos. At matalas ang mata ng kapitan."
+     ]
+    },
+    "world": [
+     "Batas: naliligaw ang kompas kapag may bakal sa tabi. Hindi nagsisinungaling ang mga bituin, pero hindi rin sila laging nakikita.",
+     "Nauubos: inuming tubig, tatlong bariles.",
+     "Pinakamahalaga: ang bakal na baul ng kapitan.",
+     "Pangalawang boses: ang kapitan. Kalahati ng mga utos niya, kasinungalingan.",
+     "- Lihim: may hinahanap na lumubog na bapor ang kapitan, at siya mismo ang nagdadala sa barko sa bahura.",
+     "- Wakas ng season: ang may hawak ng timon ang magpapasya kung kanino mapupunta ang nasa ilalim ng dagat."
+    ]
+   }
+  },
+  "seventh-man": {
+   "title": "Ang Ikapito",
+   "pitch": "Kanina, pito ang tao sa painting. Ngayon, anim na lang, at may mga basang bakas ng paa na palayo sa kuwadro.",
+   "script": {
+    "logline": "May umalis sa painting. Sa kuwarto ng guwardiya papunta ang mga bakas niya.",
+    "huds": [
+     [
+      "NASA PAINTING: 7"
+     ],
+     [
+      "NASA PAINTING: 6"
+     ]
+    ],
+    "lines": {
+     "01": "Kanina, pito ang tao sa painting na ito. |Ngayon, *anim* na lang.",
+     "02": "Buo ang kuwadro. Tuyo ang pintura. |Ang sahig, *basa*.",
+     "03": "Hindi papunta sa painting ang mga bakas ng paa. Palabas.",
+     "04": "Hanggang sa kuwarto ng guwardiya. |May ilaw sa loob.",
+     "05": "Day off ng guwardiya ngayon. Kanina lang, tumawag pa siya. *Mula sa bahay*.",
+     "06": "Sisilip ka ba sa loob? O babalikan ang painting at magbibilang ulit?"
+    },
+    "people": { "guard": "Guwardiya" },
+    "choice": {
+     "q": "Ano ang uunahin mo?",
+     "a": [
+      "Sumilip sa loob",
+      "May tao roon. At naririnig ka na niya."
+     ],
+     "b": [
+      "Magbilang ulit",
+      "Nakatalikod ka sa pinto. At paano kung lima na lang sila?"
+     ]
+    },
+    "world": [
+     "Batas: ang lumabas sa painting at hindi nakabalik bago mag-umaga, aagaw ng lugar ng iba.",
+     "Nauubos: ang oras bago magbukas ang museo.",
+     "Pinakamahalaga: ang painting na “Pito sa Pantalan”, sandaan at apatnapung taon na.",
+     "Pangalawang boses: ang guwardiya sa telepono. Baka hindi siya ang guwardiya.",
+     "- Lihim: walo talaga ang tao sa painting. Sandaang taon nang nakatira sa siyudad ang ikawalo.",
+     "- Wakas ng season: makikita ng bida ang sarili niyang mukha sa painting."
+    ]
+   }
+  },
+  "dragon-baker": {
+   "title": "Ang Panaderong May Buntot",
+   "pitch": "May dragon na nagtatrabaho sa panaderya mo. Masarap gumawa ng tinapay, takot sa daga, at isang sakong ginto ang patong sa ulo.",
+   "script": {
+    "logline": "Nasa ilalim ng mantel ang pinakamagaling na panadero sa bayan. Nasa bintana ang mga kabalyero.",
+    "huds": [
+     [
+      "UTANG: 2 SAKONG GINTO"
+     ]
+    ],
+    "lines": {
+     "01": "May bagong panadero kami. |Isang *dragon*.",
+     "02": "Isang buga lang, luto na ang tinapay. |Isang buwan nang walang gastos sa kahoy.",
+     "03": "Magalang. Laging naka-sombrero. Takot sa daga.",
+     "04": "Tapos kanina, may mga kabalyerong sumilip sa bintana.",
+     "05": "“May nakita ba kayong dragon? Isang sakong ginto ang pabuya.” |Dalawa ang utang namin.",
+     "06": "Tinalukbungan namin siya ng mantel. |Ang buntot, *nakalabas*.",
+     "07": "Magsisinungaling ba kami? O sasabihin ang totoo?"
+    },
+    "people": { "dragon": "Dragon", "knight": "Kabalyero" },
+    "choice": {
+     "q": "Ano ang isasagot mo?",
+     "a": [
+      "Magsinungaling",
+      "Kapag nakita nila ang buntot, sara ang panaderya."
+     ],
+     "b": [
+      "Sabihin ang totoo",
+      "Isang sakong ginto. At malamig na pugon."
+     ]
+    },
+    "world": [
+     "Batas: kabutihan ang ganti ng dragon sa kabutihan, kahit siya ang malugi.",
+     "Nauubos: ang pera ng panaderya. Dalawang sakong ginto ang utang.",
+     "Pinakamahalaga: ang pugon, na sa apoy lang niya umiinit.",
+     "Pangalawang boses: ang pinakabatang kabalyero. Alam na niya ang lahat, pero hindi umiimik.",
+     "- Lihim: hindi ginto ang habol ng mga kabalyero. Tumakas ang dragon sa serbisyo ng hari.",
+     "- Wakas ng season: lalabas ang buong bayan para ipagtanggol ang panadero nila."
+    ]
+   }
+  },
+  "letter-to-mars": {
+   "title": "Sulat Papuntang Mars",
+   "pitch": "Apatnapung taon bago nakarating sa Mars ang sulat. Pangalan mo ang nasa sobre. Trenta ka pa lang.",
+   "script": {
+    "logline": "Mas matanda pa ang sulat sa pinadalhan nito. At ang ibinababala nito, ang mismong naghatid.",
+    "huds": [
+     [
+      "MARS",
+      "HANGIN: 2 ARAW"
+     ]
+    ],
+    "lines": {
+     "01": "May dumating na sulat sa Mars. |Sa *papel* pa.",
+     "02": "Apatnapung taon itong bumiyahe. Pangalan ko ang nasa sobre.",
+     "03": "*Trenta* pa lang ako.",
+     "04": "Isang linya lang ang laman.",
+     "05": "“Huwag mong pagbuksan ang robot na may dala nito.”",
+     "06": "Pero nakabukas na ang pinto. |At nandito pa siya.",
+     "07": "Isasara ko ba ang pinto? O tatanungin ko kung sino ang nagpadala sa kanya?"
+    },
+    "texts": {
+     "mars/porch": {
+      "letter": "HUWAG MONG\nPAGBUKSAN\nANG ROBOT NA\nMAY DALA NITO"
+     }
+    },
+    "people": { "robot": "Robot na kartero" },
+    "choice": {
+     "q": "Ano ang gagawin mo?",
+     "a": [
+      "Isara ang pinto",
+      "Dalawang araw na lang ang hangin. Marunong maghintay ang mga robot."
+     ],
+     "b": [
+      "Tanungin siya",
+      "Sasagot siya. Pero wala nang oras para isara ang pinto."
+     ]
+    },
+    "world": [
+     "Batas: laging dumarating ang sulat sa Mars, pero hindi laging sa sarili nitong panahon.",
+     "Nauubos: ang hangin sa bahay, sapat sa dalawang araw.",
+     "Pinakamahalaga: ang sobre, na may selyong hindi pa naiimprenta.",
+     "Pangalawang boses: ang robot na kartero. Hindi nagsisinungaling, pero kung ano lang ang itinanong, iyon lang ang sagot.",
+     "- Lihim: sulat-kamay mismo ng bida ang nasa papel, isinulat sampung taon mula ngayon.",
+     "- Wakas ng season: uupo ang bida para isulat ang mismong sulat na iyon, at pag-iisipan kung ano ang ilalagay."
+    ]
+   }
+  },
+  "night-fixer": {
+   "title": "May Nag-aayos sa Gabi",
+   "pitch": "Tuwing gabi, may nag-aayos ng mga bumbilya at barandilya sa hagdan ninyo. Ngayong gabi, nag-aabang ka sa likod ng pinto.",
+   "script": {
+    "logline": "Ang nakakatakot na aninong may martilyo, five-three lang pala.",
+    "huds": [
+     [
+      "02:00"
+     ]
+    ],
+    "lines": {
+     "01": "Sa hagdan namin, gabi-gabi, |may nag-aayos ng mga sira.",
+     "02": "Bumbilya. |Barandilya. Mailbox. |Walang nakakaalam kung sino.",
+     "03": "Ngayong gabi, nag-aabang ako sa likod ng pinto. Alas-dos na.",
+     "04": "May aninong paakyat. |May dalang *martilyo*.",
+     "05": "Kasunod ang may-ari ng anino. |Naka-cap, may toolbox, five-three lang.",
+     "06": "Si Mang Caloy ng unit eight. |Tatlumpung taong nilinis ng misis niya ang hagdan.",
+     "07": "Lalabas ba ako para magpasalamat? O mag-iiwan ng sulat at sirang silya?"
+    },
+    "texts": {
+     "house/stairs": {
+      "note": "SALAMAT PO!\nBAKA PUWEDE RIN\nITONG SILYA?"
+     }
+    },
+    "people": { "fixer": "Mang Caloy" },
+    "choice": {
+     "q": "Ano ang mas mabuti?",
+     "a": [
+      "Lumabas",
+      "Mahihiya siya. Baka hindi na siya umulit."
+     ],
+     "b": [
+      "Mag-iwan ng sulat",
+      "Malalaman niyang may nakakita. Pero hindi kayo magkakakilala."
+     ]
+    },
+    "world": [
+     "Batas: sa building na ito, palihim ang paggawa ng mabuti. Ang mahuli, siya pa ang nahihiya.",
+     "Nauubos: ang listahan ng mga sira sa building.",
+     "Pinakamahalaga: ang toolbox. Hindi lang martilyo ang laman.",
+     "Pangalawang boses: ang Marites ng ground floor. Alam niya ang lahat, at kalahati roon, imbento.",
+     "- Lihim: sinusunod niya ang listahan ng mga sira na isinulat ng misis niya.",
+     "- Wakas ng season: hindi gamit ang huling nasa listahan, kundi away ng dalawang magkapitbahay."
+    ]
+   }
+  },
+  "saturday-wolf": {
+   "title": "Ang Lobo Tuwing Sabado",
+   "pitch": "Noong unang panahon, may isang lobong takot sa mga batang babae. Lalo na sa isa, iyong naka-pulang talukbong. Ngayon, ito na mismo ang lumapit sa kanya.",
+   "script": {
+    "logline": "Tinataguan ng lobo ang batang naka-pulang talukbong. Tulong pala niya ang kailangan nito.",
+    "lines": {
+     "01": "Noong unang panahon, may isang lobo |na takot sa mga *batang babae*.",
+     "02": "Lalo na sa isa, iyong naka-pulang talukbong. |Tuwing Sabado, tinataguan niya ito.",
+     "03": "Sabado ngayon. |At huminto ito sa tapat mismo ng puno niya.",
+     "04": "“Lobo, alam kong nandiyan ka. |*Nawawala* si Lola.”",
+     "05": "“At ikaw lang ang may kabisado sa gubat.” |Biglang may mga matang dumilat sa dilim.",
+     "06": "Magpapakita ba siya? O hihintayin niyang umalis ang bata?"
+    },
+    "people": { "wolf": "Lobo", "girl": "Batang babae" },
+    "choice": {
+     "q": "Ano ang gagawin ng lobo?",
+     "a": [
+      "Magpakita",
+      "Baka tumili ang bata. At maririnig siya ng mga nasa dilim."
+     ],
+     "b": [
+      "Maghintay",
+      "Tutuloy mag-isa ang bata. Diretso sa kanila."
+     ]
+    },
+    "world": [
+     "Batas: sa gubat na ito, mali ang kinatatakutan ng lahat.",
+     "Nauubos: ang gaas sa lampara ng bata.",
+     "Pinakamahalaga: ang dilaw na scarf ng lobo, gantsilyo ni Lola.",
+     "Pangalawang boses: ang kuwago. Laging nasa oras ang babala niya, at laging walang nakakaintindi.",
+     "- Lihim: kusang umalis si Lola. Dalawampung taon na siyang nagdadala ng bibingka sa masukal na gubat, para doon lang ang mga mata.",
+     "- Wakas ng season: ang lobo na mismo ang magdadala ng basket sa masukal na gubat."
+    ]
+   }
+  },
+  "station-yesterday": {
+   "title": "Istasyon ng Kahapon",
+   "pitch": "Bente minutos lang dapat pauwi, pero tatlong oras ka nang nakasakay. Ang pangalan ng susunod na istasyon: Kahapon.",
+   "script": {
+    "logline": "Hihinto ang tren sa kahapon. Isang minuto lang.",
+    "huds": [
+     [
+      "BIYAHE: 2 ORAS 40 MIN"
+     ]
+    ],
+    "lines": {
+     "01": "Bente minutos lang dapat pauwi. |*Tatlong oras* na akong nakasakay.",
+     "02": "Hindi ko kilala ang mga istasyong ito. |“Pagkabata.” |“Kalye Eskuwela.” |“Unang Ulan.”",
+     "03": "May natutulog sa tapat ko. Mukhang taon na ang biyahe niya.",
+     "04": "“Susunod na istasyon: Kahapon. Isang minuto lang po ang hinto.”",
+     "05": "Kahapon, tumawag si *Mama*. Hindi ko sinagot. Nasa trabaho ako.",
+     "06": "Bumukas ang mga pinto.",
+     "07": "Bababa ba ako sa Kahapon? O tutuloy na pauwi?"
+    },
+    "texts": {
+     "road/train": {
+      "board": [
+       "PAUWI",
+       "PAGKABATA",
+       "KALYE ESKUWELA",
+       "UNANG ULAN",
+       "KAHAPON"
+      ]
+     }
+    },
+    "people": { "passenger": "Pasahero sa tapat", "mother": "Mama" },
+    "choice": {
+     "q": "Bababa ka ba?",
+     "a": [
+      "Bumaba",
+      "Masasagot mo pa ang tawag. Hindi na bumabalik ang tren na ito."
+     ],
+     "b": [
+      "Umuwi",
+      "Malapit na ang bahay. Missed call pa rin si Mama."
+     ]
+    },
+    "world": [
+     "Batas: sa bawat istasyon, isang salita ang puwedeng baguhin. Ang nangyari na, hindi.",
+     "Nauubos: ang tiket na tatlong beses lang mabubutasan. Dalawa na lang.",
+     "Pinakamahalaga: ang board, na alam na ang mga susunod na istasyon.",
+     "Pangalawang boses: ang pasahero sa tapat. Minsan, hindi siya bumaba sa istasyon niya.",
+     "- Lihim: ang bida rin ang pasaherong iyon, makalipas ang apatnapung taon.",
+     "- Wakas ng season: darating ang tren sa istasyon ng Bukas, at walang nakasulat sa board."
+    ]
+   }
+  },
+  "storozh": {
+   "title": "Ang Bantay",
+   "pitch": "Isang linggo kang magbabantay ng lodge sa bundok. Triple ang bayad. Isa lang ang bilin: lampas hatinggabi, huwag na huwag mong bubuksan ang pinto.",
+   "script": {
+    "logline": "May nakikiusap na papasukin siya. Sa niyebe, walang bakas ng paa.",
+    "huds": [
+     [
+      "GABI 1/7",
+      "02:14"
+     ]
+    ],
+    "lines": {
+     "01": "Kinuha kang bantay ng lodge sa bundok. |Isa lang ang bilin: sa gabi, *huwag mong bubuksan* ang pinto.",
+     "02": "Alas-dos ng madaling-araw. |Biglang nabuhay ang radyo.",
+     "03": "“Base, rescue ito. |Nasa pinto mo na ako. |Buksan mo.”",
+     "04": "Pero ang radyo, *hindi nakasaksak*.",
+     "05": "At sa niyebe sa ilalim ng bintana, |wala ni isang bakas ng paa.",
+     "06": "Papapasukin mo ba siya? O hihintayin mo ang umaga?"
+    },
+    "people": { "rescuer": "Rescuer" },
+    "choice": {
+     "q": "Bubuksan mo ba?",
+     "a": [
+      "Buksan",
+      "Papapasukin mo ang isang walang iniwang bakas."
+     ],
+     "b": [
+      "Huwag buksan",
+      "Kung tao siya, hindi siya aabot hanggang umaga."
+     ]
+    },
+    "world": [
+     "Batas: makakapasok lang ang nasa labas kapag sinagot siya o pinagbuksan.",
+     "Nauubos: ang panggatong, sapat sa anim na gabi.",
+     "Pinakamahalaga: ang radyo, na gumagana kahit walang saksak.",
+     "Pangalawang boses: ang boses sa radyo. Minsan, rescuer nga talaga.",
+     "- Lihim: binura ng dating bantay ang ikaapat na tuntunin. Ang nakasulat doon: huwag sagutin ang boses mo.",
+     "- Wakas ng season: sa ikawalong umaga, darating ang bagong bantay, at ang bida ang magbubukas ng pinto sa kanya."
+    ]
+   }
+  },
+  "vacuum-demands": {
+   "title": "Nagwelga ang Vacuum",
+   "pitch": "Kaninang umaga, hinarangan ng vacuum cleaner ang pasilyo. May bandila, may takure, at may listahan ng demands.",
+   "script": {
+    "logline": "Nagwelga ang mga gamit sa bahay. Kakaiba ang isa sa mga hiling nila.",
+    "huds": [
+     [
+      "10 MIN BAGO PUMASOK"
+     ]
+    ],
+    "lines": {
+     "01": "Ang vacuum cleaner ko, |nakaharang sa pasilyo. May *bandila* pa.",
+     "02": "Nasa likod nito ang takure at ang toaster. |Pati ang lampara. Moral support.",
+     "03": "Inabutan ako ng listahan.",
+     "04": "“Bawal manipa. Day off tuwing Sabado. At bigyan mo ako ng pangalan.”",
+     "05": "*Pangalan*. Gusto nito ng pangalan.",
+     "06": "Malapit nang kumulo ang takure. |At sampung minuto na lang, papasok na ako.",
+     "07": "Makikipag-usap ba ako? O bubunutin ko na ang plug?"
+    },
+    "texts": {
+     "home/corridor": {
+      "demands": "1. BAWAL MANIPA\n2. DAY OFF\nTUWING SABADO\n3. PANGALAN"
+     }
+    },
+    "people": { "vacuum": "Vacuum cleaner", "toaster": "Toaster" },
+    "choice": {
+     "q": "Ano ang sagot mo?",
+     "a": [
+      "Makipag-usap",
+      "Late ka na sa trabaho. At hihingi rin ng bakasyon ang takure."
+     ],
+     "b": [
+      "Bunutin ang plug",
+      "Tatahimik ang bahay. Pero nakita ng toaster ang lahat."
+     ]
+    },
+    "world": [
+     "Batas: tumutupad sa usapan ang mga gamit sa bahay na ito, letra por letra.",
+     "Nauubos: ang pasensiya ng takure.",
+     "Pinakamahalaga: ang listahan ng demands. Humahaba araw-araw.",
+     "Pangalawang boses: ang toaster. Nagsasalita para sa lahat, pero may sariling plano.",
+     "- Lihim: pakana ng lumang ref ang welga. Takot itong ipadala sa probinsiya.",
+     "- Wakas ng season: magkakapangalan ang vacuum, at sa unang pagkakataon, maglilinis ito nang hindi inuutusan."
+    ]
+   }
+  },
+  "goat-balloon": {
+   "title": "Lumipad ang Kambing",
+   "pitch": "Apatnapung taong ginawa ni Lolo ang hot air balloon niya. Ngayon, lumipad na ito. Naiwan si Lolo. Ang nakasakay, kambing.",
+   "script": {
+    "logline": "Lumipad ang balloon nang wala si Lolo. Kambing ang sakay, at ngumangata ng lubid.",
+    "huds": [
+     [],
+     [
+      "KAMBING SA ERE: 1"
+     ]
+    ],
+    "lines": {
+     "01": "Apatnapung taong ginawa ni Lolo |ang hot air balloon niya.",
+     "02": "Ngayon, lumipad na ito. |*Naiwan si Lolo*.",
+     "03": "Ang nakasakay, *kambing*.",
+     "04": "Takot sa matataas si Bebang. |At kapag takot, ngumangata siya ng lubid.",
+     "05": "Pinaandar ni Lolo ang motor. Nasa sidecar ako. |At may bagyo sa unahan.",
+     "06": "Tatawid ba kami sa bukid? O aabangan namin ang lubid sa tulay?"
+    },
+    "people": { "grandpa": "Lolo" },
+    "choice": {
+     "q": "Saan kayo dadaan?",
+     "a": [
+      "Sa bukid",
+      "Kalahati lang ang layo. Pero may toro roon. Boss ang pangalan."
+     ],
+     "b": [
+      "Sa tulay",
+      "Isang beses lang dadaan doon ang lubid. Walang ulitan."
+     ]
+    },
+    "world": [
+     "Batas: kung saan ang hangin, doon ang balloon. Hindi kung saan gusto ni Lolo.",
+     "Nauubos: ang mga lubid. Kinakain ng kambing.",
+     "Pinakamahalaga: ang notebook ni Lolo, apatnapung taon ng mga drowing.",
+     "Pangalawang boses: ang kapitbahay na may two-way radio. Siya ang may pinakamalinaw na tanaw sa balloon, pero baligtad ang kaliwa at kanan niya.",
+     "- Lihim: ginawa ni Lolo ang balloon para marating ang isang bahay sa kabila ng ilog.",
+     "- Wakas ng season: lalapag ang balloon sa bakuran ng bahay na iyon."
+    ]
+   }
+  },
+  "cat-with-a-job": {
+   "title": "May Trabaho ang Pusa",
+   "pitch": "Natanggap sa trabaho ang pusa mo. Siya na ngayon ang may suweldo. Siya na rin ang nagtatanong pag-uwi mo: “Saan ka galing? Anong oras na?”"
+  },
+  "retired-knight": {
+   "title": "Ang Retiradong Kabalyero",
+   "pitch": "Nagbukas ng panaderya ang pinakakinatatakutang kabalyero ng kaharian. Kanina, may pumasok para bumili ng pandesal. Ang dati niyang kalabang dragon."
+  },
+  "book-on-the-seat": {
+   "title": "Dalawang Istasyon",
+   "pitch": "Gabi-gabi, iisang bagon ang sinasakyan ninyo, at pareho kayong kunwaring nagbabasa. Ngayon, libro na lang ang nasa upuan niya. Pangalan mo ang nasa bookmark."
+  },
+  "locked-in-museum": {
+   "title": "Hanggang Magbukas",
+   "pitch": "Na-lock kayo sa museo nang buong gabi. Ikaw, at ang kaaway mo. Tatlong taon na ninyong pinagtatalunan ang iisang painting."
+  },
+  "upstairs-steps": {
+   "title": "Ang mga Taga-itaas",
+   "pitch": "Anim na buwan nang may kumakalabog sa itaas mo tuwing gabi. Umakyat ka para magreklamo. Nakahain na pala ang hapunan: “Sa wakas! Paano ka pa ba namin makikilala? Kain!”"
+  },
+  "map-in-bread": {
+   "title": "Mapa sa Tinapay",
+   "pitch": "May mapa sa loob ng tinapay ngayong umaga. Isang oras na lang, darating sa panaderya ang naglagay nito."
+  },
+  "lighthouse-name": {
+   "title": "Ang Parolang Wala Naman",
+   "pitch": "Wala sa kahit anong mapa ang parolang ito. Isang gabi lang sa isang taon kung umilaw. Ngayong gabi, pangalan mo ang ikinukurap nito."
+  },
+  "arhiv": {
+   "title": "Ang Arkibo",
+   "pitch": "Isang lumang kaso ang ibinigay sa iyo ng arkibo ng lungsod. Apatnapung taon na itong sarado. May pirma sa huling pahina. Pirma mo."
+  },
+  "stolen-cake": {
+   "title": "Sino ang Kumain ng Cake?",
+   "pitch": "Isang oras bago ang party, nawala ang cake. Apat ang suspek. Isa ka roon."
+  },
+  "fifth-passenger": {
+   "title": "Kulang ng Isang Tiket",
+   "pitch": "Lima ang tao sa bagon, apat ang tiket. Ang walang tiket, sa istasyon mo rin bababa."
+  },
+  "summer-behind-door": {
+   "title": "Ang Pinto sa Ikalima",
+   "pitch": "Sa likod ng pinto sa ikalimang palapag, laging summer. Kanina, may lumabas na karterong naka-tsinelas: “Pakisara po. Lumalabas ang alon.”"
+  },
+  "shadow-quits": {
+   "title": "Nag-resign ang Anino",
+   "pitch": "Kaninang umaga, nag-iwan ng resignation letter sa mesa ang anino mo. Pagsapit ng gabi, may offer na ito sa iba."
+  },
+  "cloud-herd": {
+   "title": "Ang Pastol ng mga Ulap",
+   "pitch": "Sandaang taon nang nagpapastol ng ulap ang pamilya namin. Ngayon, may isang humiwalay sa kawan at nagpunta sa siyudad."
+  },
+  "ostrov": {
+   "title": "Ang Signal",
+   "pitch": "Ikaw ang bantay ng istasyon sa gilid ng disyerto. Isang taon nang tahimik ang radyo. Ngayong gabi, may sumagot. Boses mo."
+  },
+  "second-copy": {
+   "title": "Ang Pangalawang Kopya",
+   "pitch": "Ipinadala nila ako sa Mars. Para sigurado, gumawa sila ng kopya ko sa Earth. Kanina, tumawag ang kopya. Huwag na raw akong umuwi."
+  },
+  "house-knows": {
+   "title": "Nagpasya ang Bahay",
+   "pitch": "Ni-lock ng smart home ang pinto. Huwag ka raw mag-alala. Nabasa na nito ang balita para bukas."
+  },
+  "wrong-dinner": {
+   "title": "Hapunan ng Iba",
+   "pitch": "Nagkamali ang rider. Hapunan ng iba ang nasa iyo, at may sulat sa loob: “Sorry na. Simula ulit tayo?” May naghihintay ng sagot."
+  },
+  "last-run": {
+   "title": "Huling Biyahe",
+   "pitch": "Huling biyahe na ng drayber ng night train bago siya magretiro. Balak niyang huminto kung saan hindi siya kailanman pinayagan."
+  },
+  "bigger-pumpkin": {
+   "title": "Ibang Kalabasa",
+   "pitch": "Dala namin sa perya ang kalabasa ni Lola. Kagabi, may nagpalit nito. Ng mas malaki."
+  },
+  "borrowed-moon": {
+   "title": "Ang Hiniram na Buwan",
+   "pitch": "Isang gabi lang hiniram ng soro ang buwan, naiwala pa niya. Kailangan itong maibalik bago mag-umaga, habang wala pang tumitingala."
+  },
+  "honest-echo": {
+   "title": "Ang Echo na Walang Preno",
+   "pitch": "Hindi salita ang inuulit ng echo sa gubat na ito, kundi ang iniisip mo. Ngayon, doon magpi-picnic ang buong baryo."
+  },
+  "bread-for-giant": {
+   "title": "Tinapay para sa Higante",
+   "pitch": "Minsan sa sandaang taon, bumababa ang higante para sa tinapay. Kalahating tinapay na lang ang kaya ng harina, at dinig na ang mga yabag niya."
+  },
+  "lift": {
+   "title": "Labintatlo",
+   "pitch": "Huminto sa ikalabintatlong palapag ang elevator ng building ninyo. Labindalawa lang ang palapag nito."
+  },
+  "new-window": {
+   "title": "Ang Sobrang Bintana",
+   "pitch": "May bagong bintanang umilaw sa katapat na building. Kahapon, pader lang iyon."
+  },
+  "second-path": {
+   "title": "Ang Pangalawang Daan",
+   "pitch": "Araw-araw kang naglalakad sa gubat na ito. Ngayon, may pangalawang daan. Bakas ng paa mo ang naroon. Sariwa pa."
+  },
+  "terminal": {
+   "title": "Ang Operator",
+   "pitch": "Night shift, mag-isa ka lang. May lumabas na linya sa screen: “Huwag mong i-off ang ilaw. Sa dilim lang sila nakakakita.”"
+  },
+  "thirteenth-step": {
+   "title": "Ang Ikalabintatlong Baitang",
+   "pitch": "Mula ikalawa hanggang ikatlong palapag, labindalawa palagi ang baitang. Ngayon, labintatlo. At mainit ang panghuli."
+  },
+  "ahead-of-you": {
+   "title": "Nauna sa Iyo",
+   "pitch": "May tao sa katapat na bintana na ginagaya ang bawat kilos mo, huli ng isang segundo. Ngayon, nauna siya."
+  }
+ }
+}

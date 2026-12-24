@@ -1,42 +1,43 @@
-// Звук серии без кредитов и без полного ffmpeg (docs: series-feed tools/sound.sh, перенесено на JS): базовый набор
-// синтезом — шумы, фильтры, тремоло, огибающие — и обработка голоса «через рацию» и «угроза». ffmpeg Remotion
-// умеет только громкость и склейку, поэтому всё остальное считается здесь, на PCM.
-
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-
-import { decodeToWav, run } from './ffmpeg.mjs';
+// Звук на PCM без кредитов и без полного ffmpeg (docs: series-feed tools/sound.sh, перенесено на JS): WAV, шумы,
+// фильтры, огибающие и обработка голоса «через рацию» и «угроза». ffmpeg Remotion умеет только склейку и замер, поэтому
+// всё остальное считается здесь. Сами звуки серии — effects.mjs, музыка — music.mjs, громкость готовой серии — master.mjs.
 
 export const RATE = 48000;
 
 // ——— WAV ———
 
-/** PCM 16 бит моно → WAV. */
-export function encodeWav(samples, rate = RATE) {
-    const data = Buffer.alloc(44 + samples.length * 2);
+/** PCM 16 бит → WAV: один канал или, с `right`, два. */
+export function encodeWav(samples, rate = RATE, right = null) {
+    const channels = right ? 2 : 1;
+    const size = samples.length * 2 * channels;
+    const data = Buffer.alloc(44 + size);
     data.write('RIFF', 0, 'ascii');
-    data.writeUInt32LE(36 + samples.length * 2, 4);
+    data.writeUInt32LE(36 + size, 4);
     data.write('WAVE', 8, 'ascii');
     data.write('fmt ', 12, 'ascii');
     data.writeUInt32LE(16, 16);
     data.writeUInt16LE(1, 20);
-    data.writeUInt16LE(1, 22);
+    data.writeUInt16LE(channels, 22);
     data.writeUInt32LE(rate, 24);
-    data.writeUInt32LE(rate * 2, 28);
-    data.writeUInt16LE(2, 32);
+    data.writeUInt32LE(rate * 2 * channels, 28);
+    data.writeUInt16LE(2 * channels, 32);
     data.writeUInt16LE(16, 34);
     data.write('data', 36, 'ascii');
-    data.writeUInt32LE(samples.length * 2, 40);
+    data.writeUInt32LE(size, 40);
+    const put = (sample, at) => {
+        const value = Math.max(-1, Math.min(1, sample));
+        data.writeInt16LE(Math.round(value < 0 ? value * 32768 : value * 32767), 44 + at * 2);
+    };
     for (let i = 0; i < samples.length; i++) {
-        const value = Math.max(-1, Math.min(1, samples[i]));
-        data.writeInt16LE(Math.round(value < 0 ? value * 32768 : value * 32767), 44 + i * 2);
+        put(samples[i], i * channels);
+        if (right) put(right[i], i * 2 + 1);
     }
     return data;
 }
 
-/** WAV 16 бит (моно или стерео — каналы смешиваются) → {samples: Float32Array, rate}. */
+/** WAV 16 бит → {channels: [Float32Array, …], samples, rate}; `samples` — все каналы, смешанные в один. */
 export function decodeWav(buffer) {
-    if (buffer.toString('ascii', 0, 4) !== 'RIFF' || buffer.toString('ascii', 8, 12) !== 'WAVE') throw new Error('не WAV');
+    if (buffer.toString('ascii', 0, 4) !== 'RIFF' || buffer.toString('ascii', 8, 12) !== 'WAVE') throw new Error('not a WAV');
     let offset = 12;
     let channels = 1;
     let rate = RATE;
@@ -52,25 +53,22 @@ export function decodeWav(buffer) {
         } else if (id === 'data') {
             // Поток из pipe: размер не известен заранее — до конца файла.
             if (size === 0 || size === 0xffffffff || body + size > buffer.length) size = buffer.length - body;
-            if (bits !== 16) throw new Error(`WAV ${bits} бит — нужен 16`);
+            if (bits !== 16) throw new Error(`a WAV of ${bits} bits, 16 are needed`);
             const frames = Math.floor(size / (2 * channels));
-            const samples = new Float32Array(frames);
-            for (let i = 0; i < frames; i++) {
-                let sum = 0;
-                for (let c = 0; c < channels; c++) sum += buffer.readInt16LE(body + (i * channels + c) * 2) / 32768;
-                samples[i] = sum / channels;
-            }
-            return { samples, rate };
+            const apart = Array.from({ length: channels }, () => new Float32Array(frames));
+            for (let i = 0; i < frames; i++) for (let c = 0; c < channels; c++) apart[c][i] = buffer.readInt16LE(body + (i * channels + c) * 2) / 32768;
+            const samples = channels === 1 ? apart[0] : apart[0].map((_, i) => apart.reduce((sum, one) => sum + one[i], 0) / channels);
+            return { channels: apart, samples, rate };
         }
         offset = body + size + (size % 2);
     }
-    throw new Error('в WAV нет данных');
+    throw new Error('the WAV has no data');
 }
 
 // ——— Источники и фильтры ———
 
 /** Случайные числа по зерну: звук один и тот же от сборки к сборке. */
-function random(seed) {
+export function random(seed) {
     let state = seed >>> 0 || 1;
     return () => {
         state ^= state << 13;
@@ -135,15 +133,15 @@ export function biquad(samples, type, frequency, rate = RATE, q = Math.SQRT1_2) 
     return out;
 }
 
-const band = (samples, low, high, rate = RATE) => biquad(biquad(samples, 'highpass', low, rate), 'lowpass', high, rate);
+export const band = (samples, low, high, rate = RATE) => biquad(biquad(samples, 'highpass', low, rate), 'lowpass', high, rate);
 
 /** Тремоло: громкость качается с частотой f и глубиной d (как у ffmpeg tremolo). */
-function tremolo(samples, f, d, rate = RATE) {
+export function tremolo(samples, f, d, rate = RATE) {
     for (let i = 0; i < samples.length; i++) samples[i] *= 1 - d / 2 + (d / 2) * Math.sin((2 * Math.PI * f * i) / rate);
     return samples;
 }
 
-function fade(samples, { inFor = 0, outAt, outFor = 0, curve = 'linear' } = {}, rate = RATE) {
+export function fade(samples, { inFor = 0, outAt, outFor = 0, curve = 'linear' } = {}, rate = RATE) {
     const n = samples.length;
     const inN = Math.round(inFor * rate);
     for (let i = 0; i < Math.min(inN, n); i++) {
@@ -158,74 +156,31 @@ function fade(samples, { inFor = 0, outAt, outFor = 0, curve = 'linear' } = {}, 
     return samples;
 }
 
-function gain(samples, k) {
+export function gain(samples, k) {
     for (let i = 0; i < samples.length; i++) samples[i] *= k;
     return samples;
 }
 
 /** Самый громкий отсчёт — к пределу (без перегруза при сохранении). */
-function peakTo(samples, peak = 0.89) {
+export function peakTo(samples, peak = 0.89) {
     let max = 0;
     for (const value of samples) max = Math.max(max, Math.abs(value));
     return max > 0 ? gain(samples, peak / max) : samples;
 }
 
-function mix(a, b, kb = 1) {
+export function mix(a, b, kb = 1) {
     const out = new Float32Array(Math.max(a.length, b.length));
     for (let i = 0; i < out.length; i++) out[i] = (a[i] ?? 0) + kb * (b[i] ?? 0);
     return out;
 }
 
-function sine(f, seconds, envelope, rate = RATE) {
+export function sine(f, seconds, envelope, rate = RATE) {
     const out = new Float32Array(Math.round(seconds * rate));
     for (let i = 0; i < out.length; i++) {
         const t = i / rate;
         out[i] = Math.sin(2 * Math.PI * f * t) * envelope(t);
     }
     return out;
-}
-
-// ——— Базовый набор ———
-
-const BASE = {
-    wind: () => fade(tremolo(tremolo(band(noise('pink', 64, 3, 0.8), 180, 1400), 0.13, 0.7), 0.31, 0.4), { inFor: 1.5 }),
-    low: () => peakTo(band(noise('brown', 64, 5, 0.9), 28, 110), 0.7),
-    hit: () => {
-        const body = sine(52 * 0.9, 1.4, (t) => Math.exp(-4 * t));
-        const click = fade(biquad(noise('brown', 0.08, 7, 1), 'lowpass', 900), { outFor: 0.08 });
-        return peakTo(mix(body, click));
-    },
-    radio_on: () => fade(tremolo(band(noise('white', 0.9, 9, 0.7), 1200, 5200), 19, 0.9), { inFor: 0.03, outAt: 0.35, outFor: 0.55 }),
-    static: () => fade(tremolo(band(noise('white', 8, 11, 0.5), 1500, 4500), 7, 0.5), { inFor: 0.1 }),
-    heart: () => peakTo(sine(46, 0.6, (t) => Math.exp(-22 * t) + (t > 0.17 ? 0.7 * Math.exp(-22 * Math.abs(t - 0.17)) : 0))),
-    rise: () => fade(band(noise('pink', 3, 2, 0.8), 300, 2600), { inFor: 2.9, curve: 'exp', outAt: 2.95, outFor: 0.05 }),
-    crunch: () => fade(tremolo(tremolo(band(noise('white', 2.4, 17, 0.9), 1400, 5200), 2.1, 1), 23, 0.5), { inFor: 0.2, outAt: 1.9, outFor: 0.5 }),
-    rewind: () => {
-        // Перемотка: свист, что качается и уходит вверх, и шорох ленты.
-        const whistle = new Float32Array(Math.round(1.3 * RATE));
-        let phase = 0;
-        for (let i = 0; i < whistle.length; i++) {
-            const t = i / RATE;
-            phase += (2 * Math.PI * (1440 + 600 * t + 120 * Math.sin(2 * Math.PI * 11 * t))) / RATE;
-            whistle[i] = 0.5 * Math.sin(phase) * (0.6 + 0.4 * Math.sin(2 * Math.PI * 26 * t));
-        }
-        const tape = tremolo(band(noise('pink', 1.3, 4, 0.6), 900, 5000), 31, 0.9);
-        return fade(peakTo(mix(whistle, tape)), { inFor: 0.05, outAt: 0.6, outFor: 0.2 });
-    },
-    sea: () => fade(peakTo(tremolo(tremolo(band(noise('brown', 64, 23, 0.9), 60, 700), 0.11, 0.85), 0.23, 0.5), 0.8), { inFor: 1.5 }),
-};
-
-export const BASE_SOUNDS = Object.keys(BASE);
-
-/** Базовый набор звуков серии в `<папка>/sfx/*.wav`; готовые не трогает. */
-export function baseSounds(dir) {
-    const sfx = join(dir, 'sfx');
-    mkdirSync(sfx, { recursive: true });
-    for (const [name, make] of Object.entries(BASE)) {
-        const file = join(sfx, `${name}.wav`);
-        if (!existsSync(file)) writeFileSync(file, encodeWav(peakTo(make(), 0.89)));
-    }
-    return sfx;
 }
 
 // ——— Голос: рация и угроза ———
@@ -291,13 +246,5 @@ export function deep(samples, rate) {
     return peakTo(biquad(voice, 'lowpass', 5200, rate), 0.9);
 }
 
-/** Реплика через обработку (`radio` или `deep`): вход любой (mp3, wav), выход — WAV с громкостью рассказчика. */
-export async function treatVoice(kind, input, output, lufs = kind === 'radio' ? -24 : -22) {
-    const { samples, rate } = decodeWav(await decodeToWav(input, 44100));
-    const treated = kind === 'radio' ? radio(samples, rate) : deep(samples, rate);
-    const raw = `${output}.raw.wav`;
-    writeFileSync(raw, encodeWav(peakTo(treated, 0.9), rate));
-    await run(['-y', '-loglevel', 'error', '-i', raw, '-af', `loudnorm=I=${lufs}:TP=-2:LRA=7`, '-ar', '44100', '-c:a', 'pcm_s16le', output]);
-    const { rmSync } = await import('node:fs');
-    rmSync(raw, { force: true });
-}
+/** Somebody's words as they are heard over a radio (`radio`) or as a threat (`deep`). */
+export const treated = (kind, samples, rate) => (kind === 'radio' ? radio(samples, rate) : deep(samples, rate));

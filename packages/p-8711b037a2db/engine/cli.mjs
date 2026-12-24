@@ -1,7 +1,7 @@
 // Разработчику «Ленты» — то же, что делает программа, из терминала (папка приложения — DUOWAVE_APP_FILES):
 //
 //   node engine/cli.mjs import <папка series-feed>   серии эксперимента в ленту, без трат
-//   node engine/cli.mjs sounds <папка серии>         базовый набор звуков серии
+//   node engine/cli.mjs sounds <папка серии>         звуки, что нужны серии
 //   node engine/cli.mjs check <ролик.mp4>            автопроверка ролика
 //   node engine/cli.mjs status                       что в ленте
 //   node engine/cli.mjs render <id>                  отрендерить серию из её файлов (без модели и голоса)
@@ -12,7 +12,7 @@ import { check } from './checks.mjs';
 import { shareCard, shareCopy } from './share.mjs';
 import { findEpisode } from './state.mjs';
 import { importSeriesFeed } from './importer.mjs';
-import { baseSounds } from './sound.mjs';
+import { episodeSounds } from './effects.mjs';
 import { load, taste } from './state.mjs';
 
 const [command, arg] = process.argv.slice(2);
@@ -20,7 +20,7 @@ const [command, arg] = process.argv.slice(2);
 if (command === 'import' && arg) {
     console.log(await importSeriesFeed(arg));
 } else if (command === 'sounds' && arg) {
-    console.log(baseSounds(arg));
+    console.log(episodeSounds(arg).join('\n'));
 } else if (command === 'check' && arg) {
     console.log(JSON.stringify(await check(arg), null, 1));
 } else if (command === 'render' && arg) {

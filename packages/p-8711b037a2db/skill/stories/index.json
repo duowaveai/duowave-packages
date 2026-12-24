@@ -1,0 +1,790 @@
+{
+  "about": "Every story once: its marks for the choice, the looks it suits (best first) and, when it has one, the trial's picture. The words are in <language>.json: title, sentence, lines. In a line «|» is a place for a cut or an event (mark 1, 2, …), *word* is said large. `people`, `speakers`, `things` and `happened` are the first part of the series’ record (writing/record.md), the names of the people are in <language>.json.",
+  "stories": [
+    {
+      "id": "night-hunter",
+      "genre": "comedy",
+      "tone": "funny",
+      "place": "home",
+      "hero": "couple",
+      "drive": "secret",
+      "tempo": "slow",
+      "reads": "nature film",
+      "looks": ["papercut", "puppet", "tape", "night", "island", "station", "toon", "pixel", "riso", "ink"],
+      "scenes": ["home/kitchen"],
+      "script": {
+        "music": "sneaky",
+        "beds": ["night"],
+        "shots": [
+          { "at": "01", "set": "home/kitchen", "spot": "clock", "s": [1.6, 2.4], "state": { "man": 0 } },
+          { "at": "01", "mark": 1, "set": "home/kitchen", "spot": "man", "s": [1.2, 1.4], "state": { "man": 1 } },
+          { "at": "02", "mark": 1, "set": "home/kitchen", "spot": "window", "s": [1.8, 2.1] }, { "at": "03", "set": "home/kitchen", "spot": "fridge", "s": [1.3, 1.45] },
+          { "at": "03", "mark": 1, "set": "home/kitchen", "spot": "cat", "s": [2.2, 2.6] },
+          { "at": "04", "mark": 1, "set": "home/kitchen", "spot": "cat", "s": [2.5, 2.4], "state": { "cat": 1 } },
+          { "at": "05", "mark": 1, "set": "home/kitchen", "spot": "cat", "s": [3, 3.4] }, { "at": "06", "set": "home/kitchen", "spot": "all", "s": [1.02, 1.12] }
+        ],
+        "events": [
+          { "at": "01", "sfx": "tick", "volume": 0.5 }, { "at": "02", "change": { "near": 1 }, "over": 2.2, "sfx": "steps", "volume": 0.35 },
+          { "at": "03", "shift": 0.15, "change": { "open": 1 }, "over": 0.45, "sfx": "door" }, { "at": "04", "mark": 1, "shift": -0.1, "sfx": "sting" },
+          { "at": "06", "shift": 0.3, "sfx": "creak" }
+        ],
+        "choice": { "a": { "set": "home/kitchen", "spot": "cat", "state": { "open": 1, "cat": 1 } }, "b": { "set": "home/kitchen", "spot": "man", "state": { "lamp": 1, "open": 0 } } },
+        "people": { "hunter": { "sex": "m", "age": "grown", "temper": ["proud", "timid"] }, "cat": { "sex": "m", "age": "grown", "temper": ["sly", "calm"] } },
+        "things": [{ "name": "the last cutlet", "with": "the fridge" }],
+        "happened": [
+          { "at": "05", "who": "cat", "goes": "inside the open fridge" },
+          { "at": "05", "who": "hunter", "learns": "the cat got to the fridge first" }
+        ]
+      }
+    },
+    {
+      "id": "window-opposite",
+      "genre": "romance",
+      "tone": "tender",
+      "place": "city",
+      "hero": "you",
+      "drive": "love",
+      "tempo": "slow",
+      "reads": "you",
+      "looks": ["night", "island", "puppet", "glass", "ink", "papercut"],
+      "scenes": ["city/windows"],
+      "script": {
+        "music": "tender",
+        "beds": [],
+        "shots": [
+          { "at": "01", "set": "city/windows", "spot": "all", "s": [1, 1.35] }, { "at": "01", "mark": 1, "set": "city/windows", "spot": "her", "s": [1.9, 2.2] },
+          { "at": "02", "mark": 1, "set": "city/windows", "spot": "sill", "s": [1.35, 1.5] }, { "at": "03", "set": "city/windows", "spot": "house", "s": [1.6, 1.4] },
+          { "at": "03", "mark": 1, "set": "city/windows", "spot": "all", "s": [1.2, 1.02] }, { "at": "04", "set": "city/windows", "spot": "her", "s": [1.9, 2.1], "state": { "lamp": 0 } },
+          { "at": "04", "mark": 1, "set": "city/windows", "spot": "her", "s": [2.4, 2.6] }, { "at": "06", "set": "city/windows", "spot": "house", "s": [1.3, 1.45], "state": { "read": 0 } }
+        ],
+        "events": [
+          { "at": "01", "mark": 1, "shift": 0.2, "change": { "lamp": 0 }, "over": 0.06, "sfx": "click", "volume": 0.4 },
+          { "at": "01", "mark": 1, "shift": 0.5, "change": { "lamp": 1 }, "over": 0.06 },
+          { "at": "01", "mark": 1, "shift": 0.85, "change": { "lamp": 0 }, "over": 0.06, "sfx": "click", "volume": 0.4 },
+          { "at": "01", "mark": 1, "shift": 1.15, "change": { "lamp": 1 }, "over": 0.06 },
+          { "at": "02", "mark": 1, "shift": 0.15, "change": { "mine": 1 }, "over": 0.06, "sfx": "click", "volume": 0.5 },
+          { "at": "02", "mark": 1, "shift": 0.5, "change": { "mine": 0 }, "over": 0.06 },
+          { "at": "02", "mark": 1, "shift": 0.8, "change": { "mine": 1 }, "over": 0.06, "sfx": "click", "volume": 0.5 },
+          { "at": "04", "mark": 1, "change": { "card": 1 }, "over": 0.5, "sfx": "paper" }, { "at": "05", "shift": -0.1, "change": { "read": 1 }, "over": 0.35 },
+          { "at": "06", "mark": 1, "change": { "lights": 0 }, "over": 1.4 }
+        ],
+        "choice": { "a": { "set": "city/windows", "spot": "house", "state": { "lamp": 1, "lights": 0 } }, "b": { "set": "city/windows", "spot": "sill", "state": { "mine": 1 } } },
+        "people": { "she": { "sex": "f", "age": "young", "temper": ["warm", "sad"] } },
+        "speakers": { "05": "narrator" },
+        "happened": [
+          { "at": "05", "who": "she", "tells": "she leaves in the morning for good", "to": "hero" },
+          { "at": "06", "who": "hero", "learns": "the light in her window goes out at ten" }
+        ]
+      }
+    },
+    {
+      "id": "kompas",
+      "was": ["compass"],
+      "genre": "adventure",
+      "tone": "brave",
+      "place": "sea",
+      "hero": "you",
+      "drive": "rule",
+      "tempo": "even",
+      "reads": "you",
+      "looks": ["riso"],
+      "scenes": ["kompas/deck", "kompas/wheelhouse", "kompas/chart"],
+      "script": {
+        "music": "brave",
+        "beds": ["sea"],
+        "fork": "dark",
+        "shots": [
+          { "at": "01", "set": "kompas/deck", "spot": "bow", "s": [1, 1.4] },
+          { "at": "01", "mark": 1, "set": "kompas/wheelhouse", "spot": "compass", "s": [2.2, 2.5], "state": { "captain": 0, "needle": 62 } },
+          { "at": "02", "set": "kompas/wheelhouse", "spot": "room", "s": [1.05, 1.2], "state": { "captain": 1 } },
+          { "at": "02", "mark": 1, "set": "kompas/wheelhouse", "spot": "chest", "s": [1.7, 1.95] }, { "at": "03", "set": "kompas/chart", "spot": "chart", "s": [1.2, 1.35] },
+          { "at": "03", "mark": 1, "set": "kompas/chart", "spot": "reefs", "s": [1.7, 1.95] }, { "at": "04", "set": "kompas/wheelhouse", "spot": "captain", "s": [2.1, 2.4] },
+          { "at": "05", "set": "kompas/deck", "spot": "star", "s": [1.3, 1.65] }
+        ],
+        "events": [
+          { "at": "02", "mark": 1, "change": { "chest": 1 }, "over": 0.5, "sfx": "thud" }, { "at": "02", "mark": 1, "shift": 0.6, "change": { "needle": 0 }, "over": 1.2 },
+          { "at": "03", "change": { "route": 1 }, "over": 1.4 }, { "at": "03", "mark": 1, "change": { "reefs": 1 }, "over": 0.4, "sfx": "hit", "volume": 0.6 },
+          { "at": "05", "change": { "clear": 1 }, "over": 1.1 }, { "at": "05", "mark": 1, "change": { "mark": 1 }, "over": 0.4, "sfx": "ding", "volume": 0.4 }
+        ],
+        "choice": { "a": { "set": "kompas/wheelhouse", "spot": "compass", "state": { "needle": 0, "chest": 1 } }, "b": { "set": "kompas/deck", "spot": "star", "state": { "clear": 1, "mark": 1 } } },
+        "people": { "captain": { "sex": "m", "age": "old", "temper": ["sly", "cold"] } },
+        "speakers": { "04": "captain" },
+        "things": [{ "name": "the iron chest", "with": "under the compass" }],
+        "happened": [
+          { "at": "03", "who": "hero", "learns": "the iron chest turns the needle of the compass towards the reefs" },
+          { "at": "05", "who": "hero", "learns": "the stars point another way than the compass" }
+        ]
+      }
+    },
+    {
+      "id": "seventh-man",
+      "genre": "detective",
+      "tone": "tense",
+      "place": "museum",
+      "hero": "you",
+      "drive": "mystery",
+      "tempo": "even",
+      "reads": "you",
+      "looks": ["ink", "papercut", "ascii"],
+      "scenes": ["museum/hall", "city/office"],
+      "script": {
+        "music": "cold",
+        "beds": ["room"],
+        "fork": "dark",
+        "shots": [
+          { "at": "01", "set": "museum/hall", "spot": "painting", "s": [1.1, 1.5] },
+          { "at": "01", "mark": 1, "set": "museum/hall", "spot": "gap", "s": [2.2, 2.6], "state": { "gone": 1, "night": 1 } },
+          { "at": "02", "set": "museum/hall", "spot": "faces", "s": [2, 2.3] }, { "at": "02", "mark": 1, "set": "museum/hall", "spot": "prints", "s": [1.5, 1.8] },
+          { "at": "03", "set": "museum/hall", "spot": "all", "s": [1.3, 1.1] }, { "at": "04", "set": "museum/hall", "spot": "door", "s": [1.6, 1.9] },
+          { "at": "05", "set": "museum/hall", "spot": "door", "s": [1.35, 1.75], "cy": 900 }
+        ],
+        "events": [
+          { "at": "01", "mark": 1, "shift": -0.1, "sfx": "hit", "volume": 0.8, "hud": 1 }, { "at": "02", "mark": 1, "change": { "wet": 1 }, "over": 0.9, "sfx": "drop" },
+          { "at": "04", "mark": 1, "change": { "door": 1 }, "over": 1.1, "sfx": "creak" },
+          { "at": "05", "shift": 0.9, "change": { "someone": 1 }, "over": 1.2, "sfx": "low_hit", "volume": 0.6 }
+        ],
+        "choice": {
+          "a": { "set": "museum/hall", "spot": "door", "state": { "gone": 1, "wet": 1, "door": 1, "night": 1, "someone": 1 } },
+          "b": { "set": "museum/hall", "spot": "faces", "state": { "gone": 1 } }
+        },
+        "people": { "guard": { "sex": "m", "age": "old", "temper": ["calm", "gruff"] } },
+        "happened": [
+          { "at": "01", "count": "people in the painting", "is": 6 },
+          { "at": "01", "who": "hero", "learns": "one of the people in the painting is gone" },
+          { "at": "03", "who": "hero", "learns": "wet footprints lead out of the painting to the room of the guard" },
+          { "at": "05", "who": "guard", "tells": "he is at home tonight", "to": "hero" }
+        ]
+      }
+    },
+    {
+      "id": "dragon-baker",
+      "genre": "fantasy",
+      "tone": "warm",
+      "place": "town",
+      "hero": "family",
+      "drive": "secret",
+      "tempo": "quick",
+      "reads": "we",
+      "looks": ["riso", "toon", "papercut", "pixel"],
+      "scenes": ["town/bakery", "town/square"],
+      "script": {
+        "music": "warm",
+        "beds": ["fire"],
+        "shots": [
+          { "at": "01", "set": "town/bakery", "spot": "oven", "s": [1.5, 1.9], "state": { "fire": 1 } }, { "at": "01", "mark": 1, "set": "town/bakery", "spot": "dragon", "s": [1.25, 1.45] },
+          { "at": "02", "mark": 1, "set": "town/bakery", "spot": "table", "s": [1.5, 1.7], "state": { "fire": 0 } }, { "at": "03", "set": "town/bakery", "spot": "eyes", "s": [2.2, 2.5] },
+          { "at": "04", "set": "town/bakery", "spot": "window", "s": [1.6, 1.8] }, { "at": "05", "mark": 1, "set": "town/bakery", "spot": "baker", "s": [1.6, 1.8] },
+          { "at": "06", "set": "town/bakery", "spot": "all", "s": [1.02, 1.1], "state": { "hide": 1 } },
+          { "at": "06", "mark": 1, "set": "town/bakery", "spot": "tail", "s": [1.9, 2.15], "cy": 800 }
+        ],
+        "events": [
+          { "at": "01", "sfx": "whoosh" }, { "at": "04", "shift": 0.2, "change": { "knights": 1 }, "over": 0.7, "sfx": "knock" },
+          { "at": "06", "shift": -0.1, "sfx": "whoosh", "volume": 0.4 }, { "at": "06", "mark": 1, "sfx": "pop" }
+        ],
+        "choice": { "a": { "set": "town/bakery", "spot": "dragon", "state": { "hide": 1, "knights": 1 } }, "b": { "set": "town/bakery", "spot": "window", "state": { "knights": 1, "hide": 1 } } },
+        "people": { "dragon": { "sex": "m", "age": "young", "temper": ["warm", "timid"] }, "knight": { "sex": "m", "age": "grown", "temper": ["stern", "proud"] } },
+        "speakers": { "05": "knight" },
+        "happened": [
+          { "at": "05", "who": "knight", "tells": "there is a bag of gold for whoever gives the dragon away", "to": "hero" },
+          { "at": "05", "count": "bags of gold the bakery owes", "is": 2 },
+          { "at": "06", "who": "dragon", "goes": "under a tablecloth, the tail sticks out" }
+        ]
+      }
+    },
+    {
+      "id": "letter-to-mars",
+      "genre": "science fiction",
+      "tone": "strange",
+      "place": "space",
+      "hero": "me",
+      "drive": "warning",
+      "tempo": "even",
+      "reads": "me",
+      "looks": ["station", "puppet", "island", "pixel", "ascii", "toon", "riso"],
+      "scenes": ["mars/porch", "mars/station"],
+      "script": {
+        "music": "strange",
+        "beds": ["wind"],
+        "fork": "dark",
+        "shots": [
+          { "at": "01", "set": "mars/porch", "spot": "sky", "s": [1, 1.4] }, { "at": "01", "mark": 1, "set": "mars/porch", "spot": "robot", "s": [1.3, 1.5] },
+          { "at": "02", "set": "mars/porch", "spot": "letter", "s": [2, 2.4] }, { "at": "03", "set": "mars/porch", "spot": "door", "s": [1.6, 1.75], "state": { "open": 1, "me": 1 } },
+          { "at": "04", "set": "mars/porch", "spot": "letter", "s": [2.4, 2.6] },
+          { "at": "06", "set": "mars/porch", "spot": "all", "s": [1.02, 1.12], "state": { "read": 0, "letter": 0, "near": 1 } },
+          { "at": "06", "mark": 1, "set": "mars/porch", "spot": "eyes", "s": [2.3, 2.7], "state": { "near": 0 } }
+        ],
+        "events": [
+          { "at": "01", "mark": 1, "sfx": "ding", "volume": 0.5 }, { "at": "02", "sfx": "paper", "volume": 0.5 },
+          { "at": "05", "shift": -0.1, "change": { "read": 1 }, "over": 0.35, "sfx": "paper" },
+          { "at": "06", "mark": 1, "shift": 0.15, "change": { "eyes": 1 }, "over": 0.1, "sfx": "hit", "volume": 0.8 }
+        ],
+        "choice": { "a": { "set": "mars/porch", "spot": "door", "state": { "open": 0, "me": 0, "letter": 0 } }, "b": { "set": "mars/porch", "spot": "eyes", "state": { "eyes": 1, "letter": 0 } } },
+        "people": { "robot": { "sex": "m", "age": "grown", "temper": ["calm", "cold"] } },
+        "speakers": { "05": "narrator" },
+        "things": [{ "name": "the paper letter", "with": "hero" }],
+        "happened": [
+          { "at": "03", "who": "hero", "learns": "the letter was sent before the hero was born" },
+          { "at": "05", "who": "hero", "learns": "the letter says not to open the door to the robot who brings it" },
+          { "at": "06", "who": "robot", "goes": "at the open door of the house" }
+        ]
+      }
+    },
+    {
+      "id": "night-fixer",
+      "genre": "everyday",
+      "tone": "warm",
+      "place": "house",
+      "hero": "neighbour",
+      "drive": "secret",
+      "tempo": "slow",
+      "reads": "me",
+      "looks": ["night", "puppet", "tape", "station", "island", "ink", "pixel", "papercut"],
+      "scenes": ["house/stairs"],
+      "script": {
+        "music": "gentle",
+        "beds": ["room"],
+        "shots": [
+          { "at": "01", "set": "house/stairs", "spot": "bulb", "s": [1.6, 2.2], "state": { "blink": 1 } },
+          { "at": "01", "mark": 1, "set": "house/stairs", "spot": "all", "s": [1.15, 1.05], "state": { "blink": 0 } }, { "at": "02", "set": "house/stairs", "spot": "bulb", "s": [2.5, 2.8] },
+          { "at": "02", "mark": 1, "set": "house/stairs", "spot": "steps", "s": [1.5, 1.7] }, { "at": "02", "mark": 2, "set": "house/stairs", "spot": "all", "s": [1, 1.08] },
+          { "at": "03", "set": "house/stairs", "spot": "door", "s": [1.6, 1.9] }, { "at": "04", "set": "house/stairs", "spot": "all", "s": [1.02, 1.15] },
+          { "at": "04", "mark": 1, "set": "house/stairs", "spot": "shadow", "s": [1.35, 1.6] }, { "at": "05", "set": "house/stairs", "spot": "all", "s": [1.2, 1.3], "state": { "fixer": 1 } },
+          { "at": "05", "mark": 1, "set": "house/stairs", "spot": "fixer", "s": [2.2, 2.5] }, { "at": "06", "mark": 1, "set": "house/stairs", "spot": "fixer", "s": [1.9, 1.6] }
+        ],
+        "events": [
+          { "at": "01", "sfx": "buzz", "volume": 0.4 }, { "at": "01", "mark": 1, "sfx": "ding", "volume": 0.4 }, { "at": "02", "sfx": "click", "volume": 0.5 },
+          { "at": "03", "change": { "ajar": 1 }, "over": 0.9, "sfx": "creak", "volume": 0.6 }, { "at": "04", "change": { "shadow": 1 }, "over": 1.6, "sfx": "steps" },
+          { "at": "04", "mark": 1, "sfx": "hit", "volume": 0.7 }, { "at": "05", "sfx": "pop" }
+        ],
+        "choice": { "a": { "set": "house/stairs", "spot": "fixer", "state": { "fixer": 1 } }, "b": { "set": "house/stairs", "spot": "door", "state": { "note": 1 } } },
+        "people": { "fixer": { "sex": "m", "age": "old", "temper": ["warm", "timid"] } },
+        "things": [{ "name": "the toolbox", "with": "fixer" }],
+        "happened": [
+          { "at": "06", "who": "hero", "learns": "who repairs the building at night" },
+          { "at": "06", "who": "hero", "learns": "his wife washed these stairs for thirty years" }
+        ]
+      }
+    },
+    {
+      "id": "saturday-wolf",
+      "genre": "fairy tale",
+      "tone": "wonder",
+      "place": "forest",
+      "hero": "animal",
+      "drive": "fear",
+      "tempo": "even",
+      "reads": "tale",
+      "looks": ["papercut", "toon", "glass", "ink"],
+      "scenes": ["tale/forest", "tale/path"],
+      "script": {
+        "music": "fairy",
+        "beds": ["night"],
+        "shots": [
+          { "at": "01", "set": "tale/forest", "spot": "moon", "s": [1.1, 1.5] }, { "at": "01", "mark": 1, "set": "tale/forest", "spot": "wolf", "s": [1.5, 1.7] },
+          { "at": "02", "set": "tale/forest", "spot": "girl", "s": [1.5, 1.7], "state": { "girl": 1 } }, { "at": "02", "mark": 1, "set": "tale/forest", "spot": "face", "s": [2.2, 2.4] },
+          { "at": "03", "set": "tale/forest", "spot": "all", "s": [1.02, 1.12] }, { "at": "04", "mark": 1, "set": "tale/forest", "spot": "face", "s": [2.4, 2.7] },
+          { "at": "05", "set": "tale/forest", "spot": "all", "s": [1.25, 1.35] }, { "at": "05", "mark": 1, "set": "tale/forest", "spot": "eyes", "s": [1.4, 1.7] }
+        ],
+        "events": [
+          { "at": "01", "sfx": "spark", "volume": 0.4 }, { "at": "01", "mark": 1, "shift": 0.2, "change": { "peek": 1 }, "over": 0.7 },
+          { "at": "02", "mark": 1, "change": { "peek": 0 }, "over": 0.3, "sfx": "whoosh", "volume": 0.3 },
+          { "at": "03", "mark": 1, "change": { "near": 1 }, "over": 1.5, "sfx": "steps", "volume": 0.4 },
+          { "at": "05", "mark": 1, "change": { "eyes": 1 }, "over": 0.8, "sfx": "low_hit", "volume": 0.6 }
+        ],
+        "choice": { "a": { "set": "tale/forest", "spot": "all", "state": { "out": 1, "girl": 1, "near": 1 } }, "b": { "set": "tale/forest", "spot": "face", "state": { "eyes": 1 } } },
+        "people": { "wolf": { "sex": "m", "age": "grown", "temper": ["timid", "warm"] }, "girl": { "sex": "f", "age": "child", "temper": ["brisk", "lively"] } },
+        "speakers": { "04": "girl", "05": "girl" },
+        "things": [{ "name": "the lantern", "with": "girl" }],
+        "happened": [
+          { "at": "04", "who": "girl", "tells": "her grandmother is missing", "to": "wolf" },
+          { "at": "05", "who": "wolf", "learns": "strange eyes watch from the thicket" }
+        ]
+      }
+    },
+    {
+      "id": "station-yesterday",
+      "genre": "mystery",
+      "tone": "strange",
+      "place": "road",
+      "hero": "me",
+      "drive": "loss",
+      "tempo": "slow",
+      "reads": "me",
+      "looks": ["night", "tape", "station", "ascii", "puppet", "ink", "pixel"],
+      "scenes": ["road/train"],
+      "script": {
+        "music": "drift",
+        "beds": ["rails"],
+        "shots": [
+          { "at": "01", "set": "road/train", "spot": "window", "s": [1.2, 1.6] }, { "at": "01", "mark": 1, "set": "road/train", "spot": "all", "s": [1.15, 1.05] },
+          { "at": "02", "set": "road/train", "spot": "board", "s": [1.6, 1.9] }, { "at": "03", "set": "road/train", "spot": "man", "s": [1.5, 1.7] },
+          { "at": "04", "set": "road/train", "spot": "board", "s": [1.9, 2.1], "state": { "board": 4 } }, { "at": "05", "set": "road/train", "spot": "window", "s": [1.5, 1.7] },
+          { "at": "06", "set": "road/train", "spot": "doors", "s": [1.3, 1.5] }
+        ],
+        "events": [
+          { "at": "02", "mark": 1, "change": { "board": 1 }, "over": 0, "sfx": "click", "volume": 0.5 },
+          { "at": "02", "mark": 2, "change": { "board": 2 }, "over": 0, "sfx": "click", "volume": 0.5 },
+          { "at": "02", "mark": 3, "change": { "board": 3 }, "over": 0, "sfx": "click", "volume": 0.5 }, { "at": "04", "shift": -0.45, "sfx": "chime", "volume": 0.6 },
+          { "at": "05", "change": { "speed": 0.15 }, "over": 3 }, { "at": "06", "change": { "speed": 0, "doors": 1 }, "over": 1, "sfx": "whoosh" }
+        ],
+        "radio": ["04"],
+        "choice": { "a": { "set": "road/train", "spot": "doors", "state": { "doors": 1, "speed": 0 } }, "b": { "set": "road/train", "spot": "man", "state": { "speed": 1 } } },
+        "people": { "passenger": { "sex": "m", "age": "old", "temper": ["calm", "sad"] }, "mother": { "sex": "f", "age": "old", "temper": ["warm"] } },
+        "things": [{ "name": "the ticket", "with": "hero" }],
+        "happened": [
+          { "at": "03", "who": "passenger", "goes": "asleep on the seat opposite" },
+          { "at": "05", "who": "hero", "learns": "mother called yesterday and nobody answered" }
+        ]
+      }
+    },
+    {
+      "id": "storozh",
+      "was": ["watchman"],
+      "genre": "horror",
+      "tone": "scary",
+      "place": "mountains",
+      "hero": "you",
+      "drive": "rule",
+      "tempo": "even",
+      "reads": "you",
+      "looks": ["glass"],
+      "scenes": ["storozh/glass-room", "storozh/door-room", "mountains/lodge"],
+      "script": {
+        "music": "dread",
+        "beds": ["low", "wind"],
+        "fork": "dark",
+        "shots": [
+          { "at": "01", "set": "storozh/door-room", "spot": "door", "s": [1, 1.4] }, { "at": "01", "mark": 1, "set": "storozh/door-room", "spot": "note", "s": [1.85, 2.05], "cy": 720 },
+          { "at": "02", "set": "storozh/glass-room", "spot": "room", "s": [1, 1.12], "state": { "there": 0, "eyes": 0 } },
+          { "at": "02", "mark": 1, "set": "storozh/glass-room", "spot": "radio", "s": [1.6, 1.85] }, { "at": "03", "mark": 1, "set": "storozh/door-room", "spot": "door", "s": [1.3, 1.55] },
+          { "at": "03", "mark": 2, "set": "storozh/glass-room", "spot": "radio", "s": [2.2, 2.4] }, { "at": "04", "set": "storozh/glass-room", "spot": "plug", "s": [2, 2.35] },
+          { "at": "05", "set": "storozh/glass-room", "spot": "window", "s": [1.15, 1.3] }, { "at": "05", "mark": 1, "set": "storozh/glass-room", "spot": "figure", "s": [1.6, 1.9] }
+        ],
+        "events": [
+          { "at": "02", "mark": 1, "change": { "dial": 1 }, "over": 0.2, "sfx": "radio_on" }, { "at": "03", "mark": 2, "shift": 0.7, "sfx": "knock", "volume": 0.6 },
+          { "at": "04", "sfx": "low_hit" }, { "at": "05", "change": { "lit": 1, "there": 1 }, "over": 1.2 },
+          { "at": "05", "mark": 1, "change": { "near": 1, "eyes": 1 }, "over": 1, "sfx": "heart", "volume": 0.6 }
+        ],
+        "radio": ["03"],
+        "choice": { "a": { "set": "storozh/door-room", "spot": "door", "state": { "lamp": 1 } }, "b": { "set": "storozh/glass-room", "spot": "figure", "state": { "lit": 1, "near": 1 } } },
+        "people": { "rescuer": { "sex": "m", "age": "grown", "temper": ["calm", "cold"] } },
+        "speakers": { "03": "rescuer" },
+        "things": [{ "name": "the radio", "with": "the lodge" }],
+        "happened": [
+          { "at": "01", "count": "night", "is": 1, "only": "up" },
+          { "at": "03", "who": "rescuer", "tells": "he is a rescuer and stands at the door", "to": "hero" },
+          { "at": "04", "who": "hero", "learns": "the radio is not plugged in" },
+          { "at": "05", "who": "hero", "learns": "there are no footprints in the snow under the window" }
+        ]
+      }
+    },
+    {
+      "id": "vacuum-demands",
+      "genre": "comedy",
+      "tone": "funny",
+      "place": "home",
+      "hero": "machine",
+      "drive": "revolt",
+      "tempo": "quick",
+      "reads": "me",
+      "looks": ["toon", "puppet", "island", "station", "tape", "pixel", "riso", "papercut"],
+      "scenes": ["home/corridor", "home/kitchen"],
+      "script": {
+        "music": "absurd",
+        "beds": [],
+        "shots": [
+          { "at": "01", "set": "home/corridor", "spot": "all", "s": [1, 1.25] }, { "at": "01", "mark": 1, "set": "home/corridor", "spot": "vacuum", "s": [1.6, 1.8] },
+          { "at": "02", "set": "home/corridor", "spot": "kettle", "s": [2.1, 2.3], "state": { "army": 1 } },
+          { "at": "02", "mark": 1, "set": "home/corridor", "spot": "army", "s": [1.2, 1.32] }, { "at": "03", "set": "home/corridor", "spot": "vacuum", "s": [1.5, 1.7] },
+          { "at": "05", "set": "home/corridor", "spot": "vacuum", "s": [1.9, 2.1], "state": { "read": 0 } }, { "at": "06", "set": "home/corridor", "spot": "kettle", "s": [2.3, 2.6] },
+          { "at": "06", "mark": 1, "set": "home/corridor", "spot": "all", "s": [1.1, 1.02], "state": { "man": 1 } }
+        ],
+        "events": [
+          { "at": "01", "mark": 1, "sfx": "sting" }, { "at": "02", "sfx": "thud", "volume": 0.6 }, { "at": "02", "mark": 1, "sfx": "pop", "volume": 0.5 },
+          { "at": "03", "change": { "near": 1 }, "over": 0.9 }, { "at": "04", "shift": -0.1, "change": { "read": 1 }, "over": 0.3, "sfx": "paper" },
+          { "at": "06", "sfx": "whistle", "volume": 0.4, "fx": "shake" }, { "at": "06", "mark": 1, "change": { "gives": 1 }, "over": 0.4 }
+        ],
+        "choice": { "a": { "set": "home/corridor", "spot": "army", "state": { "army": 1 } }, "b": { "set": "home/corridor", "spot": "vacuum", "state": { "plug": 1, "flag": 1 } } },
+        "people": { "vacuum": { "sex": "m", "age": "grown", "temper": ["proud", "stern"] }, "toaster": { "sex": "m", "age": "young", "temper": ["sly", "lively"] } },
+        "speakers": { "04": "vacuum" },
+        "things": [{ "name": "the list of demands", "with": "hero" }],
+        "happened": [
+          { "at": "04", "who": "vacuum", "tells": "the machines want no kicks, a day off and a name for the vacuum cleaner", "to": "hero" }
+        ]
+      }
+    },
+    {
+      "id": "goat-balloon",
+      "genre": "adventure",
+      "tone": "brave",
+      "place": "field",
+      "hero": "family",
+      "drive": "chase",
+      "tempo": "quick",
+      "reads": "we",
+      "looks": ["riso", "toon", "papercut", "pixel"],
+      "scenes": ["field/balloon", "field/farm"],
+      "script": {
+        "music": "bright",
+        "beds": ["birds"],
+        "shots": [
+          { "at": "01", "set": "field/balloon", "spot": "all", "s": [1, 1.2], "state": { "goat": 0 } }, { "at": "01", "mark": 1, "set": "field/balloon", "spot": "balloon", "s": [1.35, 1.5] },
+          { "at": "02", "set": "field/balloon", "spot": "all", "s": [1.1, 1.02] }, { "at": "02", "mark": 1, "set": "field/balloon", "spot": "crew", "s": [1.8, 2] },
+          { "at": "03", "set": "field/balloon", "spot": "sky-goat", "s": [3, 3.6] }, { "at": "05", "set": "field/balloon", "spot": "road", "s": [1.35, 1.5] },
+          { "at": "05", "mark": 1, "set": "field/balloon", "spot": "all", "s": [1.15, 1.05] }
+        ],
+        "events": [
+          { "at": "02", "change": { "up": 1 }, "over": 1.8, "sfx": "whoosh" }, { "at": "03", "shift": 0.1, "sfx": "pop", "change": { "goat": 1 }, "over": 0.25, "hud": 1 },
+          { "at": "04", "mark": 1, "sfx": "sting", "volume": 0.5 }, { "at": "05", "change": { "ride": 1 }, "over": 0.5, "sfx": "motor", "volume": 0.5 },
+          { "at": "05", "mark": 1, "change": { "storm": 1 }, "over": 1.3, "sfx": "thunder" }
+        ],
+        "choice": { "a": { "set": "field/balloon", "spot": "road", "state": { "ride": 1 } }, "b": { "set": "field/balloon", "spot": "balloon", "state": { "up": 0.35 } } },
+        "people": { "grandpa": { "sex": "m", "age": "old", "temper": ["lively", "brisk"] } },
+        "happened": [
+          { "at": "03", "who": "hero", "learns": "the balloon flew away with the goat in it" },
+          { "at": "05", "who": "grandpa", "uses": "grandpa's motorcycle" }
+        ]
+      }
+    },
+    {
+      "id": "cat-with-a-job",
+      "genre": "comedy",
+      "tone": "funny",
+      "place": "home",
+      "hero": "animal",
+      "drive": "revolt",
+      "tempo": "quick",
+      "reads": "you",
+      "looks": ["toon", "papercut", "riso", "pixel"],
+      "scenes": ["city/office", "home/kitchen", "city/street"]
+    },
+    {
+      "id": "retired-knight",
+      "genre": "comedy",
+      "tone": "funny",
+      "place": "town",
+      "hero": "worker",
+      "drive": "debt",
+      "tempo": "even",
+      "reads": "tale",
+      "looks": ["toon", "papercut", "pixel", "glass"],
+      "scenes": ["town/bakery", "town/square"]
+    },
+    {
+      "id": "book-on-the-seat",
+      "genre": "romance",
+      "tone": "tender",
+      "place": "road",
+      "hero": "you",
+      "drive": "love",
+      "tempo": "slow",
+      "reads": "you",
+      "looks": ["night", "puppet", "island", "ink", "papercut", "riso"],
+      "scenes": ["road/train", "city/windows"]
+    },
+    {
+      "id": "locked-in-museum",
+      "genre": "romance",
+      "tone": "warm",
+      "place": "museum",
+      "hero": "couple",
+      "drive": "clock",
+      "tempo": "even",
+      "reads": "you",
+      "looks": ["glass", "papercut", "ink"],
+      "scenes": ["museum/hall", "city/street"]
+    },
+    {
+      "id": "upstairs-steps",
+      "genre": "romance",
+      "tone": "warm",
+      "place": "house",
+      "hero": "neighbour",
+      "drive": "love",
+      "tempo": "quick",
+      "reads": "you",
+      "looks": ["riso", "papercut", "pixel"],
+      "scenes": ["home/table", "house/stairs"]
+    },
+    {
+      "id": "map-in-bread",
+      "genre": "adventure",
+      "tone": "brave",
+      "place": "town",
+      "hero": "you",
+      "drive": "chase",
+      "tempo": "quick",
+      "reads": "you",
+      "looks": ["pixel", "riso", "toon", "papercut"],
+      "scenes": ["town/bakery", "town/square", "tale/path"]
+    },
+    {
+      "id": "lighthouse-name",
+      "genre": "adventure",
+      "tone": "wonder",
+      "place": "sea",
+      "hero": "you",
+      "drive": "mystery",
+      "tempo": "even",
+      "reads": "you",
+      "looks": ["riso", "glass", "papercut", "ink"],
+      "scenes": ["sea/lighthouse", "sea/deck"]
+    },
+    {
+      "id": "arhiv",
+      "was": ["archive"],
+      "genre": "detective",
+      "tone": "tense",
+      "place": "city",
+      "hero": "you",
+      "drive": "mystery",
+      "tempo": "slow",
+      "reads": "you",
+      "looks": ["papercut", "ink", "ascii"],
+      "scenes": ["city/office", "museum/hall", "house/stairs"]
+    },
+    {
+      "id": "stolen-cake",
+      "genre": "detective",
+      "tone": "funny",
+      "place": "home",
+      "hero": "family",
+      "drive": "clock",
+      "tempo": "quick",
+      "reads": "detective",
+      "looks": ["toon", "riso", "pixel", "papercut"],
+      "scenes": ["home/table", "home/kitchen", "home/corridor"]
+    },
+    {
+      "id": "fifth-passenger",
+      "genre": "detective",
+      "tone": "tense",
+      "place": "road",
+      "hero": "you",
+      "drive": "mystery",
+      "tempo": "even",
+      "reads": "detective",
+      "looks": ["tape", "night", "station", "puppet", "island", "ink", "ascii", "pixel"],
+      "scenes": ["road/train"]
+    },
+    {
+      "id": "summer-behind-door",
+      "genre": "fantasy",
+      "tone": "wonder",
+      "place": "house",
+      "hero": "you",
+      "drive": "secret",
+      "tempo": "even",
+      "reads": "you",
+      "looks": ["glass", "papercut", "riso"],
+      "scenes": ["house/lift", "house/stairs", "field/balloon"]
+    },
+    {
+      "id": "shadow-quits",
+      "genre": "fantasy",
+      "tone": "strange",
+      "place": "city",
+      "hero": "you",
+      "drive": "loss",
+      "tempo": "even",
+      "reads": "you",
+      "looks": ["ink", "toon", "papercut", "riso", "glass"],
+      "scenes": ["city/street", "city/office"]
+    },
+    {
+      "id": "cloud-herd",
+      "genre": "fantasy",
+      "tone": "wonder",
+      "place": "field",
+      "hero": "family",
+      "drive": "chase",
+      "tempo": "slow",
+      "reads": "me",
+      "looks": ["papercut", "riso", "glass"],
+      "scenes": ["field/farm", "city/street"]
+    },
+    {
+      "id": "ostrov",
+      "was": ["signal"],
+      "genre": "science fiction",
+      "tone": "tense",
+      "place": "space",
+      "hero": "you",
+      "drive": "mystery",
+      "tempo": "slow",
+      "reads": "you",
+      "looks": ["station", "tape", "puppet", "island", "pixel", "ascii", "riso"],
+      "scenes": ["mars/station", "mars/porch"]
+    },
+    {
+      "id": "second-copy",
+      "genre": "science fiction",
+      "tone": "strange",
+      "place": "space",
+      "hero": "me",
+      "drive": "loss",
+      "tempo": "slow",
+      "reads": "me",
+      "looks": ["station", "puppet", "island", "ascii", "pixel", "papercut"],
+      "scenes": ["mars/station", "home/kitchen"]
+    },
+    {
+      "id": "house-knows",
+      "genre": "science fiction",
+      "tone": "tense",
+      "place": "home",
+      "hero": "machine",
+      "drive": "warning",
+      "tempo": "even",
+      "reads": "you",
+      "looks": ["ascii", "pixel", "riso"],
+      "scenes": ["home/corridor", "home/kitchen", "city/street"]
+    },
+    {
+      "id": "wrong-dinner",
+      "genre": "everyday",
+      "tone": "tender",
+      "place": "home",
+      "hero": "you",
+      "drive": "clock",
+      "tempo": "even",
+      "reads": "you",
+      "looks": ["papercut", "ink", "riso"],
+      "scenes": ["home/table", "house/stairs"]
+    },
+    {
+      "id": "last-run",
+      "genre": "everyday",
+      "tone": "warm",
+      "place": "road",
+      "hero": "worker",
+      "drive": "rule",
+      "tempo": "slow",
+      "reads": "tale",
+      "looks": ["night", "island", "puppet", "ink", "pixel", "papercut"],
+      "scenes": ["road/train"]
+    },
+    {
+      "id": "bigger-pumpkin",
+      "genre": "everyday",
+      "tone": "funny",
+      "place": "field",
+      "hero": "family",
+      "drive": "mystery",
+      "tempo": "quick",
+      "reads": "we",
+      "looks": ["toon", "riso", "papercut", "pixel"],
+      "scenes": ["field/farm", "town/square"]
+    },
+    {
+      "id": "borrowed-moon",
+      "genre": "fairy tale",
+      "tone": "wonder",
+      "place": "forest",
+      "hero": "animal",
+      "drive": "clock",
+      "tempo": "even",
+      "reads": "tale",
+      "looks": ["glass", "papercut", "ink"],
+      "scenes": ["tale/lake", "tale/forest"]
+    },
+    {
+      "id": "honest-echo",
+      "genre": "fairy tale",
+      "tone": "funny",
+      "place": "forest",
+      "hero": "village",
+      "drive": "secret",
+      "tempo": "quick",
+      "reads": "tale",
+      "looks": ["papercut", "toon", "riso", "glass"],
+      "scenes": ["tale/path", "town/square"]
+    },
+    {
+      "id": "bread-for-giant",
+      "genre": "fairy tale",
+      "tone": "brave",
+      "place": "town",
+      "hero": "family",
+      "drive": "clock",
+      "tempo": "quick",
+      "reads": "tale",
+      "looks": ["papercut", "toon", "glass", "riso"],
+      "scenes": ["town/square", "town/bakery"]
+    },
+    {
+      "id": "lift",
+      "was": ["thirteen"],
+      "genre": "mystery",
+      "tone": "tense",
+      "place": "house",
+      "hero": "you",
+      "drive": "rule",
+      "tempo": "even",
+      "reads": "you",
+      "looks": ["ink", "ascii", "pixel"],
+      "scenes": ["house/lift", "house/stairs"]
+    },
+    {
+      "id": "new-window",
+      "genre": "mystery",
+      "tone": "strange",
+      "place": "city",
+      "hero": "you",
+      "drive": "mystery",
+      "tempo": "slow",
+      "reads": "you",
+      "looks": ["night", "tape", "puppet", "island", "glass", "ink", "ascii"],
+      "scenes": ["city/windows"]
+    },
+    {
+      "id": "second-path",
+      "genre": "mystery",
+      "tone": "strange",
+      "place": "forest",
+      "hero": "you",
+      "drive": "mystery",
+      "tempo": "slow",
+      "reads": "you",
+      "looks": ["ink", "papercut", "pixel"],
+      "scenes": ["tale/path", "tale/forest"]
+    },
+    {
+      "id": "terminal",
+      "was": ["operator"],
+      "genre": "horror",
+      "tone": "scary",
+      "place": "city",
+      "hero": "worker",
+      "drive": "rule",
+      "tempo": "even",
+      "reads": "you",
+      "looks": ["ascii", "pixel", "ink"],
+      "scenes": ["city/office", "city/windows"]
+    },
+    {
+      "id": "thirteenth-step",
+      "genre": "horror",
+      "tone": "scary",
+      "place": "house",
+      "hero": "you",
+      "drive": "rule",
+      "tempo": "slow",
+      "reads": "you",
+      "looks": ["ink", "ascii", "glass"],
+      "scenes": ["house/stairs", "house/lift"]
+    },
+    {
+      "id": "ahead-of-you",
+      "genre": "horror",
+      "tone": "scary",
+      "place": "city",
+      "hero": "you",
+      "drive": "mystery",
+      "tempo": "slow",
+      "reads": "you",
+      "looks": ["tape", "night", "ink", "glass", "pixel"],
+      "scenes": ["city/windows"]
+    }
+  ]
+}

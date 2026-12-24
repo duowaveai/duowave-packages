@@ -1,0 +1,227 @@
+{
+  "scenes": [
+    {
+      "id": "field/balloon",
+      "mood": "day",
+      "title": { "ru": "Шар над полем", "en": "A balloon over the field" },
+      "about": "A sunny field with hills, a red barn and a road. A striped balloon with a goat in the basket rises into the sky. On the road is grandpa with a white beard on a green motorcycle with a sidecar, a grandchild sits in the sidecar.",
+      "states": {
+        "up": { "about": "how high the balloon is: 0 just off the ground, 1 high in the sky", "default": 0 },
+        "goat": { "about": "the goat looks out of the basket", "default": 1 },
+        "ride": { "about": "the motorcycle rushes after the balloon, the hills run past", "default": 0 },
+        "storm": { "about": "a black cloud covers the sky", "default": 0 },
+        "rope": { "about": "a rope hangs from the basket", "default": 1 },
+        "crew": { "about": "grandpa and the grandchild are on the motorcycle", "default": 1 },
+        "birds": { "about": "a flock of birds in the sky", "default": 1 }
+      },
+      "spots": {
+        "all": { "about": "the field, the balloon and the motorcycle", "fx": 540, "fy": 960, "s": 1 },
+        "balloon": { "about": "the balloon", "fx": 730, "fy": 700, "s": 1.5 },
+        "goat": { "about": "the goat in the basket (the balloon is low)", "fx": 740, "fy": 1000, "s": 3 },
+        "crew": { "about": "grandpa and the grandchild", "fx": 370, "fy": 1030, "s": 2 },
+        "sky": { "about": "the sky, the balloon is high", "fx": 720, "fy": 470, "s": 1.7 },
+        "road": { "about": "the motorcycle on the road", "fx": 420, "fy": 1170, "s": 1.5 },
+        "sky-goat": { "about": "the goat's face when the balloon is high", "fx": 736, "fy": 556, "s": 3.2 }
+      },
+      "sheets": [
+        { "id": "sky", "z": 0.02, "soft": true, "items": [{ "rect": [-60, -60, 1200, 1400], "c": "cool", "t": 0.6 }, { "rect": [-60, 320, 1200, 1000], "c": "cool", "t": 0.7 }, { "rect": [-60, 680, 1200, 640], "c": "cool", "t": 0.82 }] },
+        { "id": "sun", "z": 0.03, "items": [{ "circle": [210, 330, 92], "c": "light", "t": 0.62 }] },
+        { "id": "cloud1", "z": 0.06, "idle": [{ "k": "drift", "x": 9, "wrap": 1700 }], "items": [{ "blob": [[330, 470], [380, 410], [460, 420], [520, 360], [620, 390], [660, 440], [740, 450], [740, 500], [340, 506]], "c": "grey", "t": 0.99 }] },
+        { "id": "cloud2", "z": 0.06, "idle": [{ "k": "drift", "x": 6, "wrap": 1700 }], "items": [
+          { "blob": [[-20, 640], [40, 590], [120, 600], [190, 560], [260, 610], [330, 620], [330, 660], [-20, 664]], "c": "grey", "t": 0.99 },
+          { "blob": [[800, 250], [850, 200], [930, 210], [990, 170], [1060, 220], [1060, 266], [800, 270]], "c": "grey", "t": 0.99 }
+        ] },
+        { "id": "birds", "z": 0.08, "move": [{ "by": "birds", "a": 1 }], "idle": [{ "k": "drift", "x": 26, "wrap": 1500 }, { "k": "bob", "y": 9, "sec": 2 }], "items": [
+          { "curve": [[300, 760], [324, 740], [344, 758], [366, 738], [392, 756]], "w": 9, "c": "cool", "t": 0.1 },
+          { "curve": [[396, 800], [414, 786], [430, 800], [448, 784], [466, 798]], "w": 8, "c": "cool", "t": 0.1 },
+          { "curve": [[236, 812], [252, 798], [268, 811], [284, 797], [302, 810]], "w": 8, "c": "cool", "t": 0.1 }
+        ] },
+        { "id": "hills-far", "z": 0.12, "idle": [{ "k": "shift", "x": 30, "sec": 9, "by": "ride" }], "items": [{ "blob": [[-200, 1250], [-160, 980], [100, 930], [360, 1010], [620, 940], [900, 1010], [1280, 950], [1280, 1250]], "c": "leaf", "t": 0.66 }] },
+        { "id": "hills", "z": 0.2, "idle": [{ "k": "shift", "x": 60, "sec": 7, "by": "ride" }], "items": [
+          { "blob": [[-240, 1350], [-200, 1090], [60, 1060], [380, 1130], [700, 1070], [1000, 1130], [1320, 1070], [1320, 1350]], "c": "leaf", "t": 0.54 },
+          { "rect": [118, 960, 176, 140], "c": "accent", "t": 0.42 }, { "poly": [[100, 970], [206, 884], [312, 970]], "c": "accent", "t": 0.24 },
+          { "rect": [180, 1020, 52, 80], "c": "warm", "t": 0.2 }, { "circle": [930, 1104, 40], "c": "light", "t": 0.62 }, { "circle": [1010, 1114, 34], "c": "light", "t": 0.62 }
+        ] },
+        { "id": "field", "z": 0.34, "soft": true, "items": [{ "rect": [-60, 1220, 1200, 900], "c": "light", "t": 0.52 }, { "blob": [[-90, 1290], [300, 1240], [760, 1262], [1170, 1230], [1170, 1300], [-90, 1330]], "c": "leaf", "t": 0.62 }] },
+        { "id": "balloon", "z": 0.3, "thing": { "name": "balloon" }, "at": [740, 1130], "h": 720, "pivot": [740, 400], "move": [{ "by": "up", "y": -260, "s": 0.72 }], "idle": [{ "k": "bob", "y": 12, "sec": 3.6 }, { "k": "sway", "deg": 1.6, "sec": 4.4 }], "joints": { "goat": [{ "by": "goat", "a": 1, "to": 0.1 }, { "by": "goat", "from": 1, "to": 0, "y": 95 }] } },
+        { "id": "rope", "z": 0.3, "pivot": [740, 400], "move": [{ "by": "rope", "a": 1 }, { "by": "up", "y": -260, "s": 0.72 }], "idle": [{ "k": "bob", "y": 12, "sec": 3.6 }, { "k": "sway", "deg": 1.6, "sec": 4.4 }], "items": [{ "curve": [[690, 1126], [678, 1190], [696, 1250], [672, 1320]], "w": 9, "c": "warm", "t": 0.32 }] },
+        { "id": "road", "z": 0.42, "soft": true, "items": [{ "blob": [[-90, 1360], [300, 1310], [760, 1330], [1170, 1290], [1170, 1430], [700, 1480], [260, 1460], [-90, 1520]], "c": "warm", "t": 0.78 }] },
+        { "id": "puffs", "z": 0.5, "particles": { "kind": "steam", "n": 12, "box": [600, 1170, 420, 230], "c": "warm", "t": 0.95, "by": "ride", "speed": 3, "size": 1.3 } },
+        { "id": "grandpa", "z": 0.55, "person": { "pose": "sit", "look": "side", "top": "shirt", "hair": "beard", "hat": "cap", "mood": "calm", "paint": { "top": ["cool", 0.3], "legs": ["warm", 0.3], "hair": ["grey", 0.97], "hat": ["warm", 0.34], "shoes": ["grey", 0.1] } }, "at": [414, 1386], "h": 470, "flip": true, "move": [{ "by": "crew", "a": 1 }], "idle": [{ "k": "bob", "y": 7, "sec": 0.24, "by": "ride" }] },
+        { "id": "kid", "z": 0.55, "person": { "pose": "hands", "top": "shirt", "hair": "curly", "child": true, "mood": "happy", "paint": { "top": ["accent", 0.5], "hair": ["warm", 0.3] }, "legs": false }, "at": [520, 1430], "h": 340, "move": [{ "by": "crew", "a": 1 }], "idle": [{ "k": "bob", "y": 9, "sec": 0.24, "ph": 1, "by": "ride" }], "joints": { "armA": [{ "k": "sway", "deg": 10, "sec": 0.7 }], "armB": [{ "k": "sway", "deg": 10, "sec": 0.7, "ph": 2 }] } },
+        { "id": "bike", "z": 0.56, "thing": { "name": "sidecar" }, "at": [440, 1410], "h": 330, "idle": [{ "k": "bob", "y": 7, "sec": 0.24, "by": "ride" }] },
+        { "id": "storm", "z": 0.1, "move": [{ "by": "storm", "a": 1 }, { "by": "storm", "x": 160 }], "items": [
+          { "blob": [[-420, 60], [-300, 300], [-60, 420], [160, 360], [360, 460], [600, 400], [820, 440], [900, 300], [860, -80], [-400, -80]], "c": "cool", "t": 0.14 },
+          { "poly": [[330, 420], [260, 600], [330, 600], [270, 770], [420, 560], [350, 560], [410, 430]], "c": "light", "t": 0.86 }
+        ] },
+        { "id": "gloom", "shade": { "a": 0.42, "by": "storm", "c": "cool", "t": 0.2 } },
+        { "id": "grass", "z": 0.88, "items": [
+          { "poly": [[-20, 1990], [-6, 1720], [8, 1990]], "c": "leaf", "t": 0.3, "rep": { "n": [30], "step": [38, 0] } },
+          { "poly": [[0, 1990], [24, 1770], [30, 1990]], "c": "leaf", "t": 0.42, "rep": { "n": [28], "step": [41, 0] } },
+          { "circle": [120, 1760, 20], "c": "accent", "t": 0.5, "rep": { "n": [5], "step": [210, 0] } },
+          { "circle": [120, 1760, 8], "c": "light", "t": 0.7, "rep": { "n": [5], "step": [210, 0] } }
+        ] }
+      ]
+    },
+    {
+      "id": "field/farm",
+      "mood": "day",
+      "title": { "ru": "Ферма на холмах", "en": "The farm on the hills" },
+      "about": "A small farm among green hills on a clear day: a red barn, a fence, rows of cabbages, a scarecrow in a hat, a wooden cart with a big orange pumpkin on it. A grandmother in an apron and a boy may stand by the cart. Clouds in the sky look like sheep and one of them can come down to the field. It can be night with a lantern and somebody at the pumpkin. The scarecrow can turn its head and wave.",
+      "states": {
+        "pumpkin": { "about": "the pumpkin lies on the cart", "default": 1 },
+        "bigger": { "about": "the pumpkin grows: 0 as it was, 1 twice as big", "default": 0 },
+        "gran": { "about": "the grandmother stands by the cart", "default": 1 },
+        "boy": { "about": "the boy stands by the cart", "default": 0 },
+        "herd": { "about": "the clouds in the sky are a flock of sheep", "default": 0 },
+        "stray": { "about": "one cloud sheep has come down onto the field", "default": 0 },
+        "scarecrow": { "about": "the scarecrow has come to life, it waves", "default": 0 },
+        "night": { "about": "it is night, a lantern hangs on the barn", "default": 0 },
+        "thief": { "about": "a dark figure in a hat creeps up to the cart", "default": 0 },
+        "crow": { "about": "a crow sits on the scarecrow", "default": 1 }
+      },
+      "spots": {
+        "all": { "about": "the whole farm", "fx": 540, "fy": 960, "s": 1 },
+        "pumpkin": { "about": "the pumpkin on the cart", "fx": 760, "fy": 1240, "s": 1.9 },
+        "gran": { "about": "the grandmother", "fx": 452, "fy": 1160, "s": 2.2 },
+        "scarecrow": { "about": "the scarecrow", "fx": 170, "fy": 930, "s": 2 },
+        "sky": { "about": "the clouds", "fx": 560, "fy": 330, "s": 1.7 },
+        "barn": { "about": "the barn", "fx": 860, "fy": 800, "s": 1.9 },
+        "field": { "about": "the field in front", "fx": 420, "fy": 1560, "s": 1.8 }
+      },
+      "sheets": [
+        { "id": "sky", "z": 0.02, "soft": true, "items": [{ "rect": [-80, -80, 1240, 1200], "c": "cool", "t": 0.72 }, { "rect": [-80, 420, 1240, 700], "c": "cool", "t": 0.82 }, { "rect": [-80, 660, 1240, 460], "c": "light", "t": 0.9 }] },
+        { "id": "sun", "z": 0.03, "move": [{ "by": "night", "a": -1, "to": 0.4 }, { "by": "night", "y": 240 }], "items": [{ "circle": [860, 230, 92], "c": "light", "t": 0.7 }, { "circle": [860, 230, 70], "c": "light", "t": 0.82 }] },
+        { "id": "night-sky", "z": 0.03, "soft": true, "move": [{ "by": "night", "a": 1 }], "items": [
+          { "rect": [-80, -80, 1240, 1200], "c": "cool", "t": 0.1 }, { "rect": [-80, 480, 1240, 640], "c": "cool", "t": 0.2 }, { "circle": [860, 240, 78], "c": "light", "t": 0.94 },
+          { "circle": [836, 220, 15], "c": "light", "t": 0.8 }, { "circle": [884, 264, 20], "c": "light", "t": 0.8 }
+        ] },
+        { "id": "stars", "z": 0.03, "particles": { "kind": "stars", "n": 50, "box": [0, 0, 1080, 700], "c": "light", "t": 0.95, "by": "night" } },
+        { "id": "clouds", "z": 0.06, "move": [{ "by": "herd", "a": -1, "to": 0.4 }, { "by": "night", "a": -1 }], "idle": [{ "k": "shift", "x": 36, "sec": 14 }], "items": [
+          { "blob": [[90, 330], [140, 270], [230, 250], [300, 290], [390, 280], [430, 340], [340, 370], [180, 372]], "c": "grey", "t": 0.99 },
+          { "blob": [[520, 500], [570, 454], [650, 440], [710, 470], [790, 466], [820, 510], [730, 536], [600, 536]], "c": "grey", "t": 0.99 },
+          { "blob": [[600, 170], [630, 140], [690, 130], [740, 156], [700, 186], [640, 188]], "c": "grey", "t": 0.99 }
+        ] },
+        { "id": "herd", "z": 0.07, "move": [{ "by": "herd", "a": 1, "to": 0.5 }], "idle": [{ "k": "shift", "x": 40, "sec": 11 }, { "k": "bob", "y": 10, "sec": 3 }], "items": [
+          { "line": [[187.5, 337.5], [187.5, 382.5]], "w": 13.75, "c": "grey", "t": 0.2 }, { "line": [[262.5, 337.5], [262.5, 382.5]], "w": 13.75, "c": "grey", "t": 0.2 },
+          { "blob": [[132.5, 300], [155, 245], [205, 227.5], [260, 230], [307.5, 257.5], [317.5, 312.5], [280, 352.5], [180, 355]], "c": "grey", "t": 0.98 },
+          { "ellipse": [127.5, 277.5, 37.5, 31.25], "c": "grey", "t": 0.24 }, { "ellipse": [152.5, 252.5, 18.75, 10], "c": "grey", "t": 0.24 },
+          { "circle": [117.5, 272.5, 6.25], "c": "grey", "t": 0.98 }, { "line": [[447.7, 238.5], [447.7, 272.7]], "w": 10.45, "c": "grey", "t": 0.2 },
+          { "line": [[504.7, 238.5], [504.7, 272.7]], "w": 10.45, "c": "grey", "t": 0.2 },
+          { "blob": [[405.9, 210], [423, 168.2], [461, 154.9], [502.8, 156.8], [538.9, 177.7], [546.5, 219.5], [518, 249.9], [442, 251.8]], "c": "grey", "t": 0.98 },
+          { "ellipse": [402.1, 192.9, 28.5, 23.75], "c": "grey", "t": 0.24 }, { "ellipse": [421.1, 173.9, 14.25, 7.6], "c": "grey", "t": 0.24 },
+          { "circle": [394.5, 189.1, 4.75], "c": "grey", "t": 0.98 }, { "line": [[392.6, 493], [392.6, 532.6]], "w": 12.100000000000001, "c": "grey", "t": 0.2 },
+          { "line": [[458.6, 493], [458.6, 532.6]], "w": 12.100000000000001, "c": "grey", "t": 0.2 },
+          { "blob": [[344.2, 460], [364, 411.6], [408, 396.2], [456.4, 398.4], [498.2, 422.6], [507, 471], [474, 506.2], [386, 508.4]], "c": "grey", "t": 0.98 },
+          { "ellipse": [339.8, 440.2, 33, 27.500000000000004], "c": "grey", "t": 0.24 }, { "ellipse": [361.8, 418.2, 16.5, 8.8], "c": "grey", "t": 0.24 },
+          { "circle": [331, 435.8, 5.5], "c": "grey", "t": 0.98 }, { "line": [[655.8, 459], [655.8, 505.8]], "w": 14.3, "c": "grey", "t": 0.2 },
+          { "line": [[733.8, 459], [733.8, 505.8]], "w": 14.3, "c": "grey", "t": 0.2 },
+          { "blob": [[598.6, 420], [622, 362.8], [674, 344.6], [731.2, 347.2], [780.6, 375.8], [791, 433], [752, 474.6], [648, 477.2]], "c": "grey", "t": 0.98 },
+          { "ellipse": [593.4, 396.6, 39, 32.5], "c": "grey", "t": 0.24 }, { "ellipse": [619.4, 370.6, 19.5, 10.4], "c": "grey", "t": 0.24 },
+          { "circle": [583, 391.4, 6.5], "c": "grey", "t": 0.98 }, { "line": [[152.8, 544], [152.8, 572.8]], "w": 8.8, "c": "grey", "t": 0.2 },
+          { "line": [[200.8, 544], [200.8, 572.8]], "w": 8.8, "c": "grey", "t": 0.2 },
+          { "blob": [[117.6, 520], [132, 484.8], [164, 473.6], [199.2, 475.2], [229.6, 492.8], [236, 528], [212, 553.6], [148, 555.2]], "c": "grey", "t": 0.98 },
+          { "ellipse": [114.39999999999999, 505.6, 24, 20], "c": "grey", "t": 0.24 }, { "ellipse": [130.4, 489.6, 12, 6.4], "c": "grey", "t": 0.24 },
+          { "circle": [108, 502.4, 4], "c": "grey", "t": 0.98 }
+        ] },
+        { "id": "hills", "z": 0.12, "soft": true, "items": [
+          { "blob": [[-100, 1200], [-100, 780], [100, 700], [330, 760], [520, 690], [760, 750], [960, 690], [1190, 770], [1190, 1200]], "c": "leaf", "t": 0.66 },
+          { "poly": [[560, 760], [580, 700], [600, 760]], "c": "leaf", "t": 0.4 }, { "poly": [[600, 770], [626, 694], [650, 770]], "c": "leaf", "t": 0.42 },
+          { "poly": [[300, 780], [318, 726], [338, 780]], "c": "leaf", "t": 0.42 }
+        ] },
+        { "id": "road", "z": 0.16, "soft": true, "items": [
+          { "blob": [[-100, 1300], [-100, 900], [150, 850], [400, 900], [700, 840], [960, 890], [1190, 850], [1190, 1300]], "c": "leaf", "t": 0.56 },
+          { "curve": [[470, 900], [430, 960], [520, 1020], [440, 1110]], "w": 44, "c": "light", "t": 0.78 }
+        ] },
+        { "id": "barn", "z": 0.22, "items": [
+          { "poly": [[700, 1040], [700, 760], [860, 640], [1020, 760], [1020, 1040]], "c": "accent", "t": 0.4 },
+          { "poly": [[672, 780], [860, 622], [1048, 780], [1030, 800], [860, 660], [690, 800]], "c": "accent", "t": 0.24 }, { "rect": [790, 850, 140, 190], "c": "accent", "t": 0.26 },
+          { "line": [[790, 850], [930, 1040]], "w": 10, "c": "grey", "t": 0.94 }, { "line": [[930, 850], [790, 1040]], "w": 10, "c": "grey", "t": 0.94 },
+          { "d": "M790 1040V850H930V1040", "w": 12, "c": "grey", "t": 0.94 }, { "rect": [826, 736, 68, 56], "c": "grey", "t": 0.1 },
+          { "d": "M826 736H894V792H826Z", "w": 9, "c": "grey", "t": 0.94 }
+        ] },
+        { "id": "lantern", "z": 0.23, "move": [{ "by": "night", "a": 1 }], "items": [
+          { "line": [[950, 846], [986, 846]], "w": 7, "c": "grey", "t": 0.1 }, { "rect": [970, 852, 32, 44, 5], "c": "light", "t": 0.95 },
+          { "rect": [966, 846, 40, 9, 3], "c": "grey", "t": 0.1 }
+        ] },
+        { "id": "fence", "z": 0.28, "items": [
+          { "rect": [-60, 1000, 30, 130, 6], "c": "grey", "t": 0.9, "rep": { "n": [7], "step": [96, 0] } }, { "rect": [-80, 1022, 640, 20], "c": "grey", "t": 0.86 },
+          { "rect": [-80, 1076, 640, 20], "c": "grey", "t": 0.86 }
+        ] },
+        { "id": "field", "z": 0.34, "soft": true, "items": [
+          { "blob": [[-100, 2060], [-100, 1120], [200, 1090], [560, 1120], [860, 1080], [1190, 1120], [1190, 2060]], "c": "leaf", "t": 0.46 },
+          { "blob": [[-100, 2060], [-100, 1460], [300, 1420], [700, 1460], [1190, 1410], [1190, 2060]], "c": "leaf", "t": 0.38 }
+        ] },
+        { "id": "scarecrow", "z": 0.38, "items": [
+          { "line": [[150, 1400], [150, 880]], "w": 24, "c": "warm", "t": 0.3 },
+          { "poly": [[70, 1000], [230, 1000], [250, 1220], [206, 1200], [176, 1236], [140, 1200], [100, 1236], [56, 1210]], "c": "cool", "t": 0.44 },
+          { "rect": [90, 1060, 50, 50, 4], "c": "accent", "t": 0.5 }, { "line": [[94, 1066], [136, 1104]], "w": 4, "c": "grey", "t": 0.96 }
+        ] },
+        { "id": "scarecrow-left", "z": 0.375, "items": [
+          { "line": [[90, 1010], [-40, 1010]], "w": 40, "c": "cool", "t": 0.4 }, { "line": [[-40, 1010], [-74, 990]], "w": 9, "c": "light", "t": 0.6 },
+          { "line": [[-40, 1010], [-78, 1014]], "w": 9, "c": "light", "t": 0.6 }, { "line": [[-40, 1010], [-70, 1038]], "w": 9, "c": "light", "t": 0.6 }
+        ] },
+        { "id": "scarecrow-right", "z": 0.375, "pivot": [210, 1010], "move": [{ "by": "scarecrow", "r": -52 }], "idle": [{ "k": "sway", "deg": 13, "sec": 0.9, "by": "scarecrow" }], "items": [
+          { "line": [[210, 1010], [346, 1010]], "w": 40, "c": "cool", "t": 0.4 }, { "line": [[346, 1010], [380, 990]], "w": 9, "c": "light", "t": 0.6 },
+          { "line": [[346, 1010], [384, 1014]], "w": 9, "c": "light", "t": 0.6 }, { "line": [[346, 1010], [376, 1038]], "w": 9, "c": "light", "t": 0.6 }
+        ] },
+        { "id": "scarecrow-head", "z": 0.39, "pivot": [150, 970], "move": [{ "by": "scarecrow", "r": 12 }], "idle": [{ "k": "sway", "deg": 3, "sec": 1.8, "by": "scarecrow" }], "items": [
+          { "ellipse": [150, 916, 60, 66], "c": "light", "t": 0.7 }, { "circle": [130, 906, 8], "c": "grey", "t": 0.06 }, { "circle": [172, 906, 8], "c": "grey", "t": 0.06 },
+          { "curve": [[122, 942], [150, 956], [178, 940]], "w": 7, "c": "accent", "t": 0.34 }, { "line": [[138, 934], [140, 958]], "w": 4, "c": "accent", "t": 0.34 },
+          { "line": [[160, 934], [160, 958]], "w": 4, "c": "accent", "t": 0.34 }, { "ellipse": [150, 866, 104, 17], "c": "warm", "t": 0.36 },
+          { "poly": [[96, 866], [108, 800], [160, 776], [196, 806], [206, 866]], "c": "warm", "t": 0.42 }, { "line": [[102, 852], [202, 852]], "w": 14, "c": "accent", "t": 0.4 }
+        ] },
+        { "id": "crow", "z": 0.392, "move": [{ "by": "crow", "a": 1 }, { "by": "scarecrow", "a": -1, "to": 0.3 }], "idle": [{ "k": "bob", "y": 4, "sec": 1.1 }], "items": [
+          { "ellipse": [20, 966, 40, 26], "c": "cool", "t": 0.08 }, { "circle": [-12, 944, 21], "c": "cool", "t": 0.08 },
+          { "poly": [[-30, 940], [-60, 950], [-30, 956]], "c": "light", "t": 0.56 }, { "poly": [[50, 958], [104, 976], [56, 986]], "c": "cool", "t": 0.05 },
+          { "circle": [-16, 940, 4], "c": "grey", "t": 0.98 }
+        ] },
+        { "id": "cabbages", "z": 0.42, "items": [
+          { "blob": [[14, 1500], [30, 1456], [80, 1438], [130, 1456], [146, 1500], [80, 1526]], "c": "leaf", "t": 0.6 }, { "ellipse": [80, 1480, 34, 30], "c": "leaf", "t": 0.74 },
+          { "curve": [[64, 1466], [80, 1486], [96, 1464]], "w": 5, "c": "leaf", "t": 0.56 },
+          { "blob": [[184, 1530], [200, 1486], [250, 1468], [300, 1486], [316, 1530], [250, 1556]], "c": "leaf", "t": 0.6 }, { "ellipse": [250, 1510, 34, 30], "c": "leaf", "t": 0.74 },
+          { "curve": [[234, 1496], [250, 1516], [266, 1494]], "w": 5, "c": "leaf", "t": 0.56 },
+          { "blob": [[354, 1500], [370, 1456], [420, 1438], [470, 1456], [486, 1500], [420, 1526]], "c": "leaf", "t": 0.6 }, { "ellipse": [420, 1480, 34, 30], "c": "leaf", "t": 0.74 },
+          { "curve": [[404, 1466], [420, 1486], [436, 1464]], "w": 5, "c": "leaf", "t": 0.56 },
+          { "blob": [[-32, 1700], [-10, 1640], [60, 1614], [130, 1640], [152, 1700], [60, 1736]], "c": "leaf", "t": 0.56 }, { "ellipse": [60, 1672, 48, 42], "c": "leaf", "t": 0.72 },
+          { "curve": [[38, 1652], [60, 1680], [82, 1650]], "w": 6, "c": "leaf", "t": 0.54 },
+          { "blob": [[188, 1740], [210, 1680], [280, 1654], [350, 1680], [372, 1740], [280, 1776]], "c": "leaf", "t": 0.56 }, { "ellipse": [280, 1712, 48, 42], "c": "leaf", "t": 0.72 },
+          { "curve": [[258, 1692], [280, 1720], [302, 1690]], "w": 6, "c": "leaf", "t": 0.54 },
+          { "blob": [[428, 1710], [450, 1650], [520, 1624], [590, 1650], [612, 1710], [520, 1746]], "c": "leaf", "t": 0.56 }, { "ellipse": [520, 1682, 48, 42], "c": "leaf", "t": 0.72 },
+          { "curve": [[498, 1662], [520, 1690], [542, 1660]], "w": 6, "c": "leaf", "t": 0.54 },
+          { "blob": [[678, 1740], [700, 1680], [770, 1654], [840, 1680], [862, 1740], [770, 1776]], "c": "leaf", "t": 0.56 }, { "ellipse": [770, 1712, 48, 42], "c": "leaf", "t": 0.72 },
+          { "curve": [[748, 1692], [770, 1720], [792, 1690]], "w": 6, "c": "leaf", "t": 0.54 },
+          { "blob": [[918, 1700], [940, 1640], [1010, 1614], [1080, 1640], [1102, 1700], [1010, 1736]], "c": "leaf", "t": 0.56 }, { "ellipse": [1010, 1672, 48, 42], "c": "leaf", "t": 0.72 },
+          { "curve": [[988, 1652], [1010, 1680], [1032, 1650]], "w": 6, "c": "leaf", "t": 0.54 }
+        ] },
+        { "id": "cart-back", "z": 0.44, "items": [{ "rect": [550, 1250, 430, 24], "c": "warm", "t": 0.24 }] },
+        { "id": "pumpkin", "z": 0.46, "pivot": [760, 1268], "move": [{ "by": "pumpkin", "a": 1 }, { "by": "bigger", "s": 2 }], "idle": [{ "k": "breathe", "s": 0.01, "sec": 3 }], "items": [
+          { "ellipse": [760, 1166.8, 69, 103.5], "c": "warm", "t": 0.44 }, { "ellipse": [677.2, 1171.4, 73.6, 98.9], "c": "warm", "t": 0.5 },
+          { "ellipse": [842.8, 1171.4, 73.6, 98.9], "c": "warm", "t": 0.5 }, { "ellipse": [619.7, 1178.3, 55.2, 82.8], "c": "warm", "t": 0.46 },
+          { "ellipse": [900.3, 1178.3, 55.2, 82.8], "c": "warm", "t": 0.46 }, { "ellipse": [760, 1169.1, 48.3, 101.2], "c": "warm", "t": 0.56 },
+          { "curve": [[760, 1077.1], [766.9, 1031.1], [799.1, 1012.7]], "w": 23, "c": "leaf", "t": 0.34 },
+          { "blob": [[783, 1049.5], [840.5, 1015], [886.5, 1049.5], [840.5, 1077.1]], "c": "leaf", "t": 0.44 }
+        ] },
+        { "id": "cart", "z": 0.5, "items": [
+          { "rect": [540, 1262, 450, 84, 8], "c": "warm", "t": 0.38 }, { "line": [[550, 1304], [980, 1304]], "w": 6, "c": "warm", "t": 0.26 },
+          { "line": [[990, 1310], [1170, 1390]], "w": 20, "c": "warm", "t": 0.36 }, { "circle": [650, 1380, 84], "c": "warm", "t": 0.24 },
+          { "circle": [650, 1380, 62], "c": "warm", "t": 0.5 }, { "line": [[650, 1310], [650, 1450]], "w": 11, "c": "warm", "t": 0.24 },
+          { "line": [[580, 1380], [720, 1380]], "w": 11, "c": "warm", "t": 0.24 }, { "circle": [650, 1380, 15], "c": "light", "t": 0.5 },
+          { "circle": [890, 1380, 84], "c": "warm", "t": 0.24 }, { "circle": [890, 1380, 62], "c": "warm", "t": 0.5 }, { "line": [[890, 1310], [890, 1450]], "w": 11, "c": "warm", "t": 0.24 },
+          { "line": [[820, 1380], [960, 1380]], "w": 11, "c": "warm", "t": 0.24 }, { "circle": [890, 1380, 15], "c": "light", "t": 0.5 }
+        ] },
+        { "id": "gran", "z": 0.52, "person": { "pose": "hips", "top": "apron", "hair": "bun", "mood": "happy", "glasses": true, "wide": 1.15, "paint": { "top": ["accent", 0.5], "hair": ["grey", 0.9], "legs": ["cool", 0.4], "belt": ["grey", 0.98] } }, "at": [452, 1500], "h": 590, "move": [{ "by": "gran", "a": 1 }], "idle": [{ "k": "breathe", "sec": 3 }] },
+        { "id": "boy", "z": 0.54, "person": { "pose": "hands", "top": "shirt", "hair": "curly", "child": true, "mood": "happy", "shorts": true, "paint": { "top": ["light", 0.6], "legs": ["cool", 0.3], "hair": ["warm", 0.3] } }, "at": [960, 1520], "h": 470, "move": [{ "by": "boy", "a": 1 }], "idle": [{ "k": "bob", "y": 9, "sec": 0.8 }] },
+        { "id": "thief", "z": 0.56, "still": true, "person": { "pose": "sneak", "look": "side", "top": "coat", "hat": "brim", "hair": "short", "paint": { "top": ["cool", 0.12], "hat": ["cool", 0.08], "legs": ["cool", 0.08], "hair": ["cool", 0.06], "shoes": ["cool", 0.04] } }, "at": [300, 1560], "h": 600, "move": [{ "by": "thief", "a": 1, "to": 0.3 }, { "by": "thief", "x": 110 }], "idle": [{ "k": "bob", "y": 6, "sec": 0.8 }] },
+        { "id": "stray", "z": 0.6, "at": [860, 1590], "pivot": [0, 0], "move": [{ "by": "stray", "a": 1, "to": 0.4 }, { "by": "stray", "y": 60 }], "idle": [{ "k": "bob", "y": 9, "sec": 2.2 }], "items": [
+          { "line": [[-85, 75], [-85, 165]], "w": 27.5, "c": "grey", "t": 0.2 }, { "line": [[65, 75], [65, 165]], "w": 27.5, "c": "grey", "t": 0.2 },
+          { "blob": [[-195, 0], [-150, -110], [-50, -145], [60, -140], [155, -85], [175, 25], [100, 105], [-100, 110]], "c": "grey", "t": 0.98 },
+          { "ellipse": [-205, -45, 75, 62.5], "c": "grey", "t": 0.24 }, { "ellipse": [-155, -95, 37.5, 20], "c": "grey", "t": 0.24 }, { "circle": [-225, -55, 12.5], "c": "grey", "t": 0.98 }
+        ] },
+        { "id": "evening", "shade": { "a": 0.5, "by": "night" } },
+        { "id": "lantern-light", "z": 0.3, "light": { "at": [986, 874], "r": 520, "o": 0.6, "by": "night" }, "idle": [{ "k": "flicker", "a": 0.1, "hz": 5 }] },
+        { "id": "moon-light", "z": 0.05, "light": { "at": [860, 240], "r": 420, "o": 0.36, "by": "night" } }
+      ]
+    }
+  ]
+}

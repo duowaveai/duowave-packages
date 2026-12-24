@@ -9,7 +9,7 @@ export { cues, estimateTimeline, choiceAtOf, branchTimesOf, preOf } from './time
 
 export const readJson = async (path: string): Promise<unknown> => {
   const res = await fetch(staticFile(path));
-  if (!res.ok) throw new Error(`не читается ${path}: ${res.status}`);
+  if (!res.ok) throw new Error(`cannot read ${path}: ${res.status}`);
   return res.json();
 };
 

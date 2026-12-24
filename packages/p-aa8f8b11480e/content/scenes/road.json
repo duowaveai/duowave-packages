@@ -1,0 +1,80 @@
+{
+  "scenes": [
+    {
+      "id": "road/train",
+      "mood": "cold",
+      "title": { "ru": "Ночной поезд", "en": "The night train" },
+      "about": "The carriage of a night commuter train: a wide window with the dark outside, a board with the next station above it, a red bench, sliding doors on the right, swaying hand straps. On the bench a man in a hat may sit asleep. Lights fly past the window. The doors open onto a platform in yellow fog.",
+      "states": {
+        "speed": { "about": "lights fly past the window: 0 the train stands, 1 full speed", "default": 1 },
+        "board": { "about": "which of the board's lines is shown, from 0", "default": 0, "max": 5 },
+        "man": { "about": "a man in a hat sleeps on the bench", "default": 1 },
+        "wakes": { "about": "the man has raised his head and looks at you", "default": 0 },
+        "doors": { "about": "the doors are open, a platform in fog behind them", "default": 0 },
+        "dark": { "about": "the lights in the carriage go out", "default": 0 },
+        "face": { "about": "somebody's pale face outside the window", "default": 0 }
+      },
+      "spots": {
+        "all": { "about": "the whole carriage", "fx": 540, "fy": 960, "s": 1 },
+        "board": { "about": "the board with the station", "fx": 400, "fy": 460, "s": 2 },
+        "window": { "about": "the window", "fx": 400, "fy": 800, "s": 1.7 },
+        "man": { "about": "the man on the bench", "fx": 260, "fy": 1060, "s": 2 },
+        "doors": { "about": "the doors", "fx": 900, "fy": 880, "s": 1.6 }
+      },
+      "texts": { "board": { "about": "the board's lines, up to 14 letters each, a list; the state board chooses one", "default": { "ru": "САДОВАЯ", "en": "GARDEN ST", "de": "GARTENSTR.", "es": "CALLE JARDÍN", "fr": "RUE DU JARDIN", "pt": "RUA DO JARDIM", "uk": "САДОВА", "tr": "BAHÇE SOK.", "bn": "বাগানবাড়ি", "hi": "बाग़ गली", "id": "JALAN TAMAN", "tl": "HARDIN", "ur": "باغ گلی", "vi": "PHỐ VƯỜN" } } },
+      "sheets": [
+        { "id": "night", "z": 0.02, "soft": true, "items": [
+          { "rect": [-60, 440, 1200, 960], "c": "cool", "t": 0.06 },
+          {
+            "poly": [[-60, 960], [-60, 800], [80, 800], [80, 740], [190, 740], [190, 830], [330, 830], [330, 760], [470, 760], [470, 810], [620, 810], [620, 720], [760, 720], [760, 960]],
+            "c": "cool",
+            "t": 0.14
+          }
+        ] },
+        { "id": "lights", "z": 0.03, "particles": { "kind": "streaks", "n": 26, "box": [60, 540, 700, 330], "c": "light", "t": 0.8, "by": "speed" } },
+        { "id": "far-lights", "z": 0.03, "particles": { "kind": "stars", "n": 24, "box": [70, 640, 680, 200], "c": "light", "t": 0.7, "size": 1.4 } },
+        { "id": "face", "z": 0.04, "move": [{ "by": "face", "a": 1 }], "items": [
+          { "ellipse": [560, 740, 74, 96], "c": "grey", "t": 0.86 }, { "ellipse": [534, 726, 13, 20], "c": "grey", "t": 0.02 }, { "ellipse": [588, 726, 13, 20], "c": "grey", "t": 0.02 },
+          { "ellipse": [561, 790, 12, 18], "c": "grey", "t": 0.02 }, { "blob": [[440, 920], [470, 850], [560, 826], [650, 850], [684, 920]], "c": "grey", "t": 0.3 }
+        ] },
+        { "id": "platform", "z": 0.04, "move": [{ "by": "doors", "a": 1, "to": 0.15 }], "items": [
+          { "rect": [776, 470, 280, 900], "c": "light", "t": 0.52 }, { "rect": [776, 1160, 280, 210], "c": "light", "t": 0.34 },
+          { "line": [[910, 1160], [910, 700]], "w": 14, "c": "grey", "t": 0.2 }, { "circle": [910, 676, 38], "c": "light", "t": 0.98 },
+          { "blob": [[980, 1170], [986, 1010], [1010, 980], [1034, 1010], [1040, 1170]], "c": "grey", "t": 0.24 }, { "circle": [1010, 962, 25], "c": "grey", "t": 0.24 }
+        ] },
+        { "id": "door-left", "z": 0.2, "move": [{ "by": "doors", "x": -146 }], "items": [{ "rect": [776, 466, 142, 906, 8], "c": "cool", "t": 0.58 }, { "rect": [800, 520, 94, 430, 26], "c": "cool", "t": 0.1 }, { "rect": [900, 466, 18, 906], "c": "grey", "t": 0.1 }] },
+        { "id": "door-right", "z": 0.2, "move": [{ "by": "doors", "x": 146 }], "items": [{ "rect": [918, 466, 142, 906, 8], "c": "cool", "t": 0.58 }, { "rect": [942, 520, 94, 430, 26], "c": "cool", "t": 0.1 }, { "rect": [918, 466, 18, 906], "c": "grey", "t": 0.1 }] },
+        { "id": "wall", "z": 0.22, "items": [
+          {
+            "d": "M-80 -60H1180V1400H-80ZM60 560C60 540 80 520 100 520H700C720 520 740 540 740 560V850C740 870 720 890 700 890H100C80 890 60 870 60 850ZM776 466V1372H1060V466Z",
+            "rule": "evenodd",
+            "c": "leaf",
+            "t": 0.72
+          },
+          { "d": "M60 560C60 540 80 520 100 520H700C720 520 740 540 740 560V850C740 870 720 890 700 890H100C80 890 60 870 60 850Z", "w": 20, "c": "grey", "t": 0.3 },
+          { "d": "M764 1400V454H1072V1400", "w": 24, "c": "grey", "t": 0.42 }, { "rect": [-80, 930, 830, 26], "c": "leaf", "t": 0.5 },
+          { "rect": [-80, 190, 1260, 34], "c": "leaf", "t": 0.52 }, { "rect": [60, 80, 420, 40, 20], "c": "light", "t": 0.96 }, { "rect": [600, 80, 420, 40, 20], "c": "light", "t": 0.96 }
+        ] },
+        { "id": "board", "z": 0.23, "paper": true, "items": [{ "rect": [96, 372, 608, 124, 14], "c": "grey", "t": 0.08 }, { "rect": [112, 388, 576, 92, 8], "c": "grey", "t": 0.02 }] },
+        { "id": "board-word", "z": 0.23, "text": { "key": "board", "by": "board", "at": [400, 437], "size": 66, "font": "pixel", "c": "light", "t": 0.5, "w": 540 } },
+        { "id": "bench", "z": 0.36, "items": [
+          { "rect": [20, 960, 700, 220, 34], "c": "accent", "t": 0.4 }, { "rect": [20, 1150, 700, 90, 24], "c": "accent", "t": 0.52 },
+          { "line": [[250, 970], [250, 1140]], "w": 6, "c": "accent", "t": 0.26 }, { "line": [[490, 970], [490, 1140]], "w": 6, "c": "accent", "t": 0.26 },
+          { "rect": [60, 1240, 34, 140], "c": "grey", "t": 0.3 }, { "rect": [646, 1240, 34, 140], "c": "grey", "t": 0.3 }
+        ] },
+        { "id": "floor", "z": 0.42, "soft": true, "items": [
+          { "rect": [-60, 1370, 1200, 700], "c": "grey", "t": 0.3 }, { "rect": [-60, 1370, 1200, 18], "c": "grey", "t": 0.14 },
+          { "rect": [-60, 1470, 1200, 6], "c": "grey", "t": 0.22, "rep": { "n": [1, 6], "step": [0, 96] } }
+        ] },
+        { "id": "sleeper", "z": 0.5, "person": { "pose": "sit", "top": "coat", "hat": "brim", "hair": "short", "mood": "sleep", "moustache": true, "paint": { "top": ["cool", 0.24], "legs": ["grey", 0.14], "hat": ["grey", 0.1], "hair": ["grey", 0.4], "collar": ["light", 0.5] } }, "at": [270, 1440], "h": 780, "move": [{ "by": "man", "a": 1 }, { "by": "wakes", "a": -1, "to": 0.2 }], "idle": [{ "k": "sway", "deg": 1.4, "sec": 2.4 }] },
+        { "id": "awake", "z": 0.5, "person": { "pose": "sit", "top": "coat", "hat": "brim", "hair": "short", "mood": "wide", "moustache": true, "paint": { "top": ["cool", 0.24], "legs": ["grey", 0.14], "hat": ["grey", 0.1], "hair": ["grey", 0.4], "collar": ["light", 0.5] } }, "at": [270, 1440], "h": 780, "move": [{ "by": "man", "a": 1 }, { "by": "wakes", "a": 1, "to": 0.2 }] },
+        { "id": "dark", "shade": { "a": 0.8, "by": "dark", "c": "cool", "t": 0.12 } }, { "id": "platform-light", "z": 0.5, "light": { "at": [916, 900], "r": 620, "o": 0.45, "by": "doors" } },
+        { "id": "straps", "z": 0.7, "pivot": [540, 200], "idle": [{ "k": "sway", "deg": 1.6, "sec": 1.7, "by": "speed" }], "items": [
+          { "line": [[180, 200], [180, 248]], "w": 13, "c": "grey", "t": 0.12, "rep": { "n": [4], "step": [240, 0] } },
+          { "d": "M146 284L180 246L214 284L206 326H154Z", "w": 13, "c": "light", "t": 0.62, "rep": { "n": [4], "step": [240, 0] } }
+        ] },
+        { "id": "pole", "z": 0.8, "items": [{ "rect": [736, -60, 30, 2080], "c": "light", "t": 0.5 }, { "rect": [744, -60, 8, 2080], "c": "light", "t": 0.86 }] }
+      ]
+    }
+  ]
+}

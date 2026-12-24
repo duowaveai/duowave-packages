@@ -2,6 +2,7 @@
 // чтобы старые и новые серии сериала рисовались одинаково. Единый вид для серии данными — в ./index.tsx.
 
 import React from 'react';
+import { Texture } from '../../lib/texture';
 import { H, W, rng } from '../../looks/scene';
 import { C, Defs } from './room';
 
@@ -31,7 +32,7 @@ export const ShedDoor: React.FC<{ near: number; eyes: number; p?: string }> = ({
       {Array.from({ length: 9 }, (_, i) => (
         <rect key={i} x={i * 122 - 8} y={-10} width={122} height={H + 20} fill={`hsl(24 ${26 + (i % 3) * 5}% ${11 + ((i * 7) % 5)}%)`} {...lead} strokeWidth={6} />
       ))}
-      <rect width={W} height={H} filter={`url(#${p}-streak)`} style={{ mixBlendMode: 'multiply' }} />
+      <Texture name="streak" style={{ mixBlendMode: 'multiply' }} />
 
       {/* за дверью: ночь и снег */}
       <g clipPath={`url(#${p}-door)`}>
@@ -79,7 +80,7 @@ export const Porch: React.FC<{ steps: number; p?: string }> = ({ steps, p = 'pr'
       {Array.from({ length: 12 }, (_, i) => (
         <rect key={i} x={-10} y={i * 108 - 10} width={W + 20} height={108} fill={`hsl(22 ${28 + (i % 3) * 5}% ${13 + ((i * 5) % 5)}%)`} {...lead} strokeWidth={6} />
       ))}
-      <rect width={W} height={H} filter={`url(#${p}-streak)`} style={{ mixBlendMode: 'multiply' }} />
+      <Texture name="streak" style={{ mixBlendMode: 'multiply' }} />
       <path d="M -20 300 L 540 120 L 1100 300 L 1100 380 L 540 210 L -20 380 Z" fill="#dfe8ee" {...lead} />
 
       {/* дверь: изнутри свет печи — щель под дверью и окошко */}

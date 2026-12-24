@@ -1,0 +1,653 @@
+{
+ "lang": "tr",
+ "genres": {
+  "comedy": "komedi",
+  "romance": "romantik",
+  "adventure": "macera",
+  "detective": "polisiye",
+  "fantasy": "fantastik",
+  "science fiction": "bilimkurgu",
+  "everyday": "hayatın içinden",
+  "fairy tale": "masal",
+  "mystery": "gizem",
+  "horror": "korku"
+ },
+ "notes": [
+  "Quotes “…”, inside them ‘…’, the apostrophe ’ before the endings of names: “Mars’a”. No dashes: a voice stumbles over them, a colon or a full stop does the same work. Capitals by the Turkish rule, i becomes İ and ı becomes I: “GİDİYORUM”, “KAPIYI AÇ”.",
+  "Openings that worked: “Seni bir dağ evine bekçi tuttular. Tek kural: Gece kapı açılmaz”; “Dedem kırk yılını bir balona verdi. Bugün balon uçtu. Dedemsiz”; “Bir varmış bir yokmuş, bir kurt varmış. Korktuğu tek şey kızlarmış”.",
+  "Needless: “Pencerede biri duruyor”, when he stands there in the picture. Needed: “Karda tek bir ayak izi yok”.",
+  "Write numbers in words, a voice reads them: “saat iki”, “bir altmış”. Digits are only for the corner and for papers.",
+  "The verb comes last, so a long sentence hides its point: cut it into short ones and put the turning word last or alone (“Temelli.”, “Dedemsiz.”). A fairy tale is told with -miş, everything else in the present or with -di. The viewer is “sen”. “O” is he, she and it: with two people in a scene, name the one who acts. Verbs show no gender, nouns like “adam” and “kız” do: keep them away from the viewer and from the “ben” who tells. Mind words with a second meaning: “ayı” is the moon and a bear, “deve” is to the giant and a camel.",
+  "Words that are neither said nor shown: “ölmek”, “öldü”, “ölüm”, “ölü”, “öldürmek”, “cinayet”, “ceset” and anything about suicide. Instead: “sabahı göremez”, “buradan çıkamaz”, “fazla vakti kalmadı”, “bir daha dönmeyecek”."
+ ],
+ "stories": {
+  "night-hunter": {
+   "title": "Gecenin Avcısı",
+   "pitch": "Saat gecenin üçü. Bir adam parmak uçlarında son köfteye yaklaşıyor. Ama buzdolabında onu bekleyen biri var.",
+   "script": {
+    "logline": "Son köftenin peşinde bir gece avı. Ama bölgenin sahibi var.",
+    "huds": [
+     [
+      "03:00",
+      "KÖFTE: 1"
+     ]
+    ],
+    "lines": {
+     "01": "Saat gecenin üçü. |Erkek insan ava çıkıyor.",
+     "02": "Çıt çıkarmaz. |Yan odadaki dişinin uykusu hafiftir.",
+     "03": "Ve işte av. |Son köfte.",
+     "04": "Fakat o da ne? |Bu bölgenin *sahibi var*.",
+     "05": "Daha küçük bir yırtıcı erken davranmış. |Ve bizi fark etti.",
+     "06": "Yan odada yatak gıcırdıyor. Erkeğin üç saniyesi var.",
+     "07": "Kediyle paylaşmalı mı? Yoksa su içmeye kalkmış gibi mi yapmalı?"
+    },
+    "people": { "hunter": "Avcı", "cat": "Kedi" },
+    "choice": {
+     "q": "Erkek ne yapacak?",
+     "a": [
+      "Paylaşsın",
+      "Yarım köfte sus payı. Kedi fiyatı unutmaz."
+     ],
+     "b": [
+      "Sadece su",
+      "Onuru kurtulur. Köfte kurtulmaz."
+     ]
+    },
+    "world": [
+     "Yasa: Geceleri mutfak kimsenin değildir. Buzdolabını ilk kim açarsa sahibi odur.",
+     "Tükenen: köfteler ve dişinin sabrı.",
+     "Başrolde: her sabah içinden tek bir şey eksilen buzdolabı.",
+     "İkinci ses: kedi. Doğruyu söyler ama hepsini değil.",
+     "- Sır: Kedi yalnız değil. Geceleri bütün apartmanın hayvanları mutfakta toplanıyor, nöbet çizelgeleri bile var.",
+     "- Sezon finali: Avcı, dişinin son köfteyi hep ona bıraktığını öğrenir."
+    ]
+   }
+  },
+  "window-opposite": {
+   "title": "Karşı Penceredeki Işık",
+   "pitch": "Altı aydır birbirinize lambayla göz kırpıyorsunuz. İsim yok, ses yok. Bu akşam lambasını yakmadı, cama bir kâğıt tuttu.",
+   "script": {
+    "logline": "Altı ay boyunca yalnızca ışıkla konuştular. Cevap için on dakika kaldı.",
+    "lines": {
+     "01": "Her akşam saat dokuzda |lambasıyla bana göz kırpıyor.",
+     "02": "İki kere. Yani merhaba. |Ben de ona göz kırpıyorum.",
+     "03": "Altı ay oldu. Ne adını bilirim ne sesini. |Aramızda bir tek avlu.",
+     "04": "Bu akşam lambası yanmıyor. |Cama bir kâğıt tutuyor.",
+     "05": "“Sabah gidiyorum. *Temelli*.”",
+     "06": "Onun apartmanında yüz kapı var. |Işığı saat onda sönüyor.",
+     "07": "Koşup kapısını mı arasam? Yoksa pencerede kalıp cevap mı versem?"
+    },
+    "texts": {
+     "city/windows": {
+      "card": "SABAH\nGİDİYORUM.\nTEMELLİ"
+     }
+    },
+    "people": { "she": "Karşı penceredeki kız" },
+    "choice": {
+     "q": "Ne yaparsın?",
+     "a": [
+      "Ona koş",
+      "Yüz kapı, az vakit. Üstelik penceresini gözden kaybedersin."
+     ],
+     "b": [
+      "Lambanı yak",
+      "Senin orada olduğunu anlar. Ama sabah o pencere bomboş olur."
+     ]
+    },
+    "world": [
+     "Yasa: Yalnızca ışıkla ve camdaki kâğıtlarla konuşuyorlar. İlk ses her şeyi değiştirecek.",
+     "Tükenen: sabaha kalan vakit.",
+     "Başrolde: lamba ve göz kırpmalardan kurdukları ortak sözlük.",
+     "İkinci ses: giriş katındaki bir komşu. O apartmanda herkesi tanır, anlatırken süslemeyi sever.",
+     "- Sır: Kendi isteğiyle gitmiyor. Kapısının altından atılan bir mektup yüzünden gidiyor.",
+     "- Sezon finali: Birbirlerinin sesini ilk kez duyarlar."
+    ]
+   }
+  },
+  "kompas": {
+   "title": "Pusula",
+   "pitch": "Bir yelkenlinin dümenindesin. Gece kaptan pusulanın altına demir bir sandık koyuyor ve ibre resiflere dönüyor.",
+   "script": {
+    "logline": "İbre resifleri gösteriyor, yıldızlar başka şey söylüyor. Kaptan ise gülümsüyor.",
+    "huds": [
+     [
+      "1. GECE",
+      "SU: 3 FIÇI"
+     ]
+    ],
+    "lines": {
+     "01": "Bir yelkenlinin dümenindesin. |Emir kesin: Pusulayı izle.",
+     "02": "Gece kaptan pusulanın altına bir şey koyuyor: |demir bir *sandık*.",
+     "03": "Ve ibre dönüyor. |Dosdoğru *resiflere*.",
+     "04": "“Pusulayı izle,” diyor kaptan. Ve gülümsüyor.",
+     "05": "Bulutlar aralanıyor. |Yıldızlar başka şey söylüyor.",
+     "06": "Pusulayı mı izleyeceksin? Yoksa emre karşı gelip yıldızları mı?"
+    },
+    "people": { "captain": "Kaptan" },
+    "choice": {
+     "q": "Neye güvenirsin?",
+     "a": [
+      "Pusulaya",
+      "İbre yalan söylüyorsa şafakta resiflerdesin."
+     ],
+     "b": [
+      "Yıldızlara",
+      "Bunun adı isyan. Kaptanın gözünden de bir şey kaçmaz."
+     ]
+    },
+    "world": [
+     "Yasa: Pusulanın yanına konan demir, ibreyi kendine çeker. Yıldızlar yalan söylemez ama her zaman görünmez.",
+     "Tükenen: içme suyu, üç fıçı kaldı.",
+     "Başrolde: kaptanın demir sandığı.",
+     "İkinci ses: kaptan. Verdiği iki emirden biri yalan.",
+     "- Sır: Kaptan batık bir vapuru arıyor, resiflere de bile bile gidiyor.",
+     "- Sezon finali: Dipte yatan şeyin kime kalacağına kahraman karar verir."
+    ]
+   }
+  },
+  "seventh-man": {
+   "title": "Yedinci Adam",
+   "pitch": "Akşam tabloda yedi kişi vardı. Şimdi altı kişi var, çerçevenin önünden de ıslak ayak izleri uzaklaşıyor.",
+   "script": {
+    "logline": "Tablodan biri eksildi. Ayak izleri güvenlik odasına gidiyor.",
+    "huds": [
+     [
+      "TABLODA: 7"
+     ],
+     [
+      "TABLODA: 6"
+     ]
+    ],
+    "lines": {
+     "01": "Akşam tabloda yedi kişi vardı. |Şimdi *altı*.",
+     "02": "Çerçeve sağlam. Boya kuru. |Yer *ıslak*.",
+     "03": "Ayak izleri tabloya gitmiyor. Tablodan geliyor.",
+     "04": "Ve güvenlik odasının önünde bitiyor. |İçeride ışık yanıyor.",
+     "05": "Güvenlikçi bu gece izinli. Bir saat önce aradı. *Evinden*.",
+     "06": "İçeri mi bakacaksın? Yoksa tabloya dönüp yeniden mi sayacaksın?"
+    },
+    "people": { "guard": "Güvenlikçi" },
+    "choice": {
+     "q": "Nereye gidersin?",
+     "a": [
+      "Kapıya",
+      "İçeride biri var. Ve seni çoktan duydu."
+     ],
+     "b": [
+      "Tabloya",
+      "Sayarken sırtın kapıya dönük. Ya beş kişi kaldılarsa?"
+     ]
+    },
+    "world": [
+     "Yasa: Tablodan inen, şafaktan önce geri dönmezse birinin yerini alır.",
+     "Tükenen: müzenin açılışına kalan vakit.",
+     "Başrolde: “İskelede Yedi Kişi” adlı tablo, yüz kırk yaşında.",
+     "İkinci ses: telefondaki güvenlikçi. Belki de güvenlikçi değildir.",
+     "- Sır: Tabloda eskiden sekiz kişi vardı. Sekizincisi yüz yıldır şehirde yaşıyor.",
+     "- Sezon finali: Kahraman tabloda kendi yüzünü bulur."
+    ]
+   }
+  },
+  "dragon-baker": {
+   "title": "Kuyruklu Fırıncı",
+   "pitch": "Fırınınıza yeni bir usta geldi: bir ejderha. Ekmeği harika, farelerden korkuyor, başına da bir kese altın ödül konmuş.",
+   "script": {
+    "logline": "Şehrin en iyi fırıncısı masa örtüsünün altında, şövalyeler pencerede.",
+    "huds": [
+     [
+      "BORÇ: 2 KESE ALTIN"
+     ]
+    ],
+    "lines": {
+     "01": "Fırınımıza yeni bir usta geldi. |Bir *ejderha*.",
+     "02": "Bir üflüyor, ekmekler hazır. |Bir aydır tek odun yakmadık.",
+     "03": "Kibar. Şapkası hep başında. Fareden ödü kopuyor.",
+     "04": "Bugün de pencereye şövalyeler dayandı.",
+     "05": "“Ejderha gördünüz mü? Yerini söyleyene bir kese altın.” |Bizim borcumuz iki kese.",
+     "06": "Üstüne masa örtüsünü attık. |Kuyruğu *dışarıda kaldı*.",
+     "07": "Şövalyelere yalan mı söylesek? Yoksa doğruyu mu?"
+    },
+    "people": { "dragon": "Ejderha", "knight": "Şövalye" },
+    "choice": {
+     "q": "Ne dersin?",
+     "a": [
+      "Kuyruklu yalan",
+      "Kuyruğu görürlerse fırın kapanır."
+     ],
+     "b": [
+      "Doğruyu söyle",
+      "Bir kese altın. Ve buz gibi bir fırın."
+     ]
+    },
+    "world": [
+     "Yasa: Ejderha iyiliğe iyilikle karşılık verir, işine gelmese bile.",
+     "Tükenen: para. Fırının iki kese altın borcu var.",
+     "Başrolde: yalnızca ejderhanın nefesiyle yanan taş fırın.",
+     "İkinci ses: en genç şövalye. Her şeyi anladı ama susuyor.",
+     "- Sır: Şövalyelerin derdi altın değil. Ejderha, kralın hizmetinden kaçmış.",
+     "- Sezon finali: Bütün şehir fırıncısına siper olur."
+    ]
+   }
+  },
+  "letter-to-mars": {
+   "title": "Mars’a Mektup",
+   "pitch": "Mektup Mars’a kırk yılda gelmiş. Zarfın üstünde senin adın yazıyor. Sen otuz yaşındasın.",
+   "script": {
+    "logline": "Mektup, gönderildiği kişiden daha yaşlı. Üstelik onu getirene karşı uyarıyor.",
+    "huds": [
+     [
+      "MARS",
+      "2 GÜNLÜK HAVA"
+     ]
+    ],
+    "lines": {
+     "01": "Mars’a mektup geldi. |Hem de *kâğıttan*.",
+     "02": "Kırk yıl yol gelmiş. Üstünde benim adım var.",
+     "03": "Yaşım *otuz*.",
+     "04": "İçinde tek bir satır.",
+     "05": "“Bunu getiren robota kapıyı açma.”",
+     "06": "Ama kapı zaten açık. |Ve o hâlâ burada.",
+     "07": "Kapıyı mı kapatsam? Yoksa onu kimin gönderdiğini mi sorsam?"
+    },
+    "texts": {
+     "mars/porch": {
+      "letter": "BUNU GETİREN\nROBOTA\nKAPIYI AÇMA"
+     }
+    },
+    "people": { "robot": "Postacı robot" },
+    "choice": {
+     "q": "Ne yaparsın?",
+     "a": [
+      "Kapıyı kapat",
+      "İki günlük havan var. Robotlar beklemeyi bilir."
+     ],
+     "b": [
+      "Ona sor",
+      "Cevap verir. Ama kapıyı kapatmaya vaktin kalmaz."
+     ]
+    },
+    "world": [
+     "Yasa: Mars’ta posta mutlaka yerine ulaşır ama her zaman kendi zamanında değil.",
+     "Tükenen: evdeki hava, iki günlük kaldı.",
+     "Başrolde: üstünde henüz basılmamış bir pul olan zarf.",
+     "İkinci ses: postacı robot. Asla yalan söylemez ama yalnızca sorulan soruya cevap verir.",
+     "- Sır: Mektup kahramanın kendi el yazısıyla yazılmış, bugünden on yıl sonra.",
+     "- Sezon finali: Kahraman o mektubu yazmaya oturur ve içine ne yazacağına karar verir."
+    ]
+   }
+  },
+  "night-fixer": {
+   "title": "İyilik Perisi",
+   "pitch": "Geceleri biri sizin apartmanda ampulleri, tırabzanları tamir ediyor. Bu gece kapının arkasında onu bekliyorsun.",
+   "script": {
+    "logline": "Çekiçli o korkunç gölge meğer bir altmış boyundaymış.",
+    "huds": [
+     [
+      "02:00"
+     ]
+    ],
+    "lines": {
+     "01": "Bizim apartmanda geceleri |biri bir şeyleri tamir ediyor.",
+     "02": "Ampuller. |Tırabzanlar. Posta kutuları. |Kim olduğunu bilen yok.",
+     "03": "Bu gece kapımın arkasında bekliyorum. Saat iki.",
+     "04": "Duvarda bir gölge yükseliyor. |Elinde *çekiç*.",
+     "05": "Arkasından sahibi geliyor. |Kasket, alet çantası, boy bir altmış.",
+     "06": "Sekiz numaradan Nuri amca. |Bu merdivenleri otuz yıl eşi sildi.",
+     "07": "Çıkıp teşekkür mü etsem? Yoksa bir not, bir de kırık sandalye mi bıraksam?"
+    },
+    "texts": {
+     "house/stairs": {
+      "note": "TEŞEKKÜRLER!\nSANDALYEYE DE\nBAKAR MISINIZ?"
+     }
+    },
+    "people": { "fixer": "Nuri amca" },
+    "choice": {
+     "q": "Hangisi daha iyi?",
+     "a": [
+      "Dışarı çık",
+      "Mahcup olur. Belki bir daha hiç gelmez."
+     ],
+     "b": [
+      "Not bırak",
+      "Görüldüğünü anlar. Sen de onunla hiç tanışamazsın."
+     ]
+    },
+    "world": [
+     "Yasa: Bu apartmanda iyilik gizlice yapılır. Yakalanan utanır.",
+     "Tükenen: apartmandaki bozuk şeyler. Listesi her gece biraz daha kısalıyor.",
+     "Başrolde: içinde çekiçten fazlası olan alet çantası.",
+     "İkinci ses: giriş katındaki komşu teyze. Her şeyi bilir, yarısını kendi uydurur.",
+     "- Sır: Apartmanı, eşinin yazdığı listeye göre tamir ediyor.",
+     "- Sezon finali: Listenin son satırında bir eşya değil, iki komşunun arasını düzeltmek yazıyor."
+    ]
+   }
+  },
+  "saturday-wolf": {
+   "title": "Kızlardan Korkan Kurt",
+   "pitch": "Bir varmış bir yokmuş, bir kurt varmış. En çok kırmızı başlıklı bir kızdan korkar, cumartesileri hep ondan saklanırmış. Bugün kız kendi ayağıyla gelmiş.",
+   "script": {
+    "logline": "Kurt, kırmızı başlıklı kızdan saklanıyor. Oysa kızın ona ihtiyacı var.",
+    "lines": {
+     "01": "Bir varmış bir yokmuş, bir kurt varmış. |Korktuğu tek şey *kızlarmış*.",
+     "02": "En çok kırmızı başlıklı olanından korkarmış. |Cumartesileri hep saklanırmış.",
+     "03": "Bugün cumartesiymiş. |Kız gelmiş, tam onun ağacının önünde durmuş.",
+     "04": "“Kurt, orada olduğunu biliyorum. |Büyükannem *kayıp*.”",
+     "05": "“Ormanı bir tek sen bilirsin.” |Derken karanlıkta yabancı gözler açılmış.",
+     "06": "Kurt ortaya çıksın mı? Yoksa kız gidene kadar beklesin mi?"
+    },
+    "people": { "wolf": "Kurt", "girl": "Kız" },
+    "choice": {
+     "q": "Kurt ne yapsın?",
+     "a": [
+      "Ortaya çıksın",
+      "Kız çığlık atabilir. O gözlerin sahipleri de duyar."
+     ],
+     "b": [
+      "Beklesin",
+      "Kız yoluna yalnız devam eder. Dosdoğru o gözlere."
+     ]
+    },
+    "world": [
+     "Yasa: Bu ormanda herkes yanlış kişiden korkar.",
+     "Tükenen: kızın fenerindeki yağ.",
+     "Başrolde: kurdun sarı atkısı, büyükannenin el emeği.",
+     "İkinci ses: baykuş. Hep zamanında uyarır, hep anlaşılmaz konuşur.",
+     "- Sır: Büyükanne kendi isteğiyle gitti. Gözler çalılıktan çıkmasın diye yirmi yıldır oraya börek taşıyor.",
+     "- Sezon finali: Sepeti çalılığa bu kez kurt götürür."
+    ]
+   }
+  },
+  "station-yesterday": {
+   "title": "Gelecek İstasyon: Dün",
+   "pitch": "Ev yirmi dakikalık yol ama sen üç saattir trendesin. Bir sonraki istasyonun adı: Dün.",
+   "script": {
+    "logline": "Tren düne uğruyor. Yalnızca bir dakikalığına.",
+    "huds": [
+     [
+      "YOLDA: 2 SA 40 DK"
+     ]
+    ],
+    "lines": {
+     "01": "Ev yirmi dakikalık yol. |Trene bineli *üç saat oldu*.",
+     "02": "Bu istasyonları tanımıyorum. |“Çocukluk.” |“Okul Sokağı.” |“İlk Kar.”",
+     "03": "Karşımda bir adam uyuyor. Belli ki çok uzun zamandır yolda.",
+     "04": "“Gelecek istasyon: Dün. Trenimiz bir dakika duracaktır.”",
+     "05": "Dün *annem* aradı. İşteyken telefona bakmam.",
+     "06": "Kapılar açılıyor.",
+     "07": "Dün’de mi insem? Yoksa eve mi devam etsem?"
+    },
+    "texts": {
+     "road/train": {
+      "board": [
+       "EV YÖNÜ",
+       "ÇOCUKLUK",
+       "OKUL SOKAĞI",
+       "İLK KAR",
+       "DÜN"
+      ]
+     }
+    },
+    "people": { "passenger": "Karşıdaki yolcu", "mother": "Anne" },
+    "choice": {
+     "q": "İner misin?",
+     "a": [
+      "Dün’de in",
+      "Telefonu bu kez açabilirsin. Ama bu tren geri dönmez."
+     ],
+     "b": [
+      "Eve devam et",
+      "Ev yakın. Ama o arama cevapsız kalır."
+     ]
+    },
+    "world": [
+     "Yasa: Her istasyonda tek bir söz değiştirilebilir ama olan biten değişmez.",
+     "Tükenen: bilet. Üç kez delinebiliyor, geriye iki hak kaldı.",
+     "Başrolde: sonraki istasyonları önceden bilen tabela.",
+     "İkinci ses: karşıdaki yolcu. Bir zamanlar kendi istasyonunda inmemişti.",
+     "- Sır: Karşıdaki yolcu, kahramanın kırk yıl sonraki hâli.",
+     "- Sezon finali: Tren “Yarın” istasyonuna varır. Kapının üstündeki tabela bomboştur."
+    ]
+   }
+  },
+  "storozh": {
+   "title": "Bekçi",
+   "pitch": "Bir haftalığına bir dağ evine bekçi tutuldun. Üç kat yevmiye. Tek kural: Gece yarısından sonra kapı açılmaz.",
+   "script": {
+    "logline": "Dışarıda biri “Aç kapıyı” diyor. Karda ise tek bir iz yok.",
+    "huds": [
+     [
+      "GECE 1/7",
+      "02:14"
+     ]
+    ],
+    "lines": {
+     "01": "Seni bir dağ evine bekçi tuttular. |Tek kural: Gece kapı *açılmaz*.",
+     "02": "Gece saat iki. |Telsiz cızırdıyor.",
+     "03": "“Dağ evi, burası kurtarma ekibi. |Kapındayım. |Aç kapıyı.”",
+     "04": "Ama telsizin fişi *takılı değil*.",
+     "05": "Pencerenin altındaki karda da |tek bir ayak izi yok.",
+     "06": "Kapıyı açacak mısın? Yoksa sabahı mı bekleyeceksin?"
+    },
+    "people": { "rescuer": "Kurtarma görevlisi" },
+    "choice": {
+     "q": "Kapıyı açar mısın?",
+     "a": [
+      "Kapıyı aç",
+      "Karda iz bırakmayan birini içeri alırsın."
+     ],
+     "b": [
+      "Kapıyı açma",
+      "Eğer insansa, sabahı göremez."
+     ]
+    },
+    "world": [
+     "Yasa: Dışarıdaki ancak ona cevap verilirse ya da kapı açılırsa içeri girebilir.",
+     "Tükenen: odun. Yedi gece var, odun altı geceye yeter.",
+     "Başrolde: fişi takılı olmadan çalışan telsiz.",
+     "İkinci ses: telsizdeki ses. Bazen gerçekten kurtarma ekibidir.",
+     "- Sır: Dördüncü kuralı önceki bekçi silmiş. Şöyle yazıyordu: Kendi sesine cevap verme.",
+     "- Sezon finali: Sekizinci sabah yeni bekçi gelir, kapıyı ona kahraman açar."
+    ]
+   }
+  },
+  "vacuum-demands": {
+   "title": "Bu Evde Grev Var",
+   "pitch": "Bu sabah robot süpürge koridoru işgal etti. Yanında bir bayrak, bir çaydanlık ve bir talep listesi var.",
+   "script": {
+    "logline": "Evdeki aletler grevde. Taleplerden biri çok tuhaf.",
+    "huds": [
+     [
+      "İŞE 10 DK"
+     ]
+    ],
+    "lines": {
+     "01": "Robot süpürgem |koridoru işgal etti. Tepesinde de *bayrak*.",
+     "02": "Arkasında çaydanlıkla tost makinesi. |Bir de lambader. Dayanışma için.",
+     "03": "Elime bir liste tutuşturdular.",
+     "04": "“Tekmeye son. Cumartesi tatil. Bir de isim istiyorum.”",
+     "05": "*İsim*. Kendine isim istiyor.",
+     "06": "Çaydanlığın tepesi attı atacak. |Benim de on dakikaya işe çıkmam lazım.",
+     "07": "Oturup pazarlık mı etsem? Yoksa fişini mi çeksem?"
+    },
+    "texts": {
+     "home/corridor": {
+      "demands": "1. TEKMEYE SON\n2. CUMARTESİ\nTATİL\n3. BİR İSİM"
+     }
+    },
+    "people": { "vacuum": "Robot süpürge", "toaster": "Tost makinesi" },
+    "choice": {
+     "q": "Cevabın ne?",
+     "a": [
+      "Pazarlık",
+      "İşe geç kalırsın. Çaydanlık da izin ister."
+     ],
+     "b": [
+      "Fişi çek",
+      "Ortalık sessizleşir. Ama tost makinesi her şeyi gördü."
+     ]
+    },
+    "world": [
+     "Yasa: Bu evdeki aletler sözlerini harfi harfine tutar.",
+     "Tükenen: çaydanlığın sabrı.",
+     "Başrolde: talep listesi. Her gün biraz daha uzuyor.",
+     "İkinci ses: tost makinesi. Herkes adına konuşur ama kendi planları var.",
+     "- Sır: İsyan eski buzdolabının fikriydi. Yazlığa gönderilmekten korkuyor.",
+     "- Sezon finali: Süpürge bir isim alır ve ilk kez kimse istemeden temizlik yapar."
+    ]
+   }
+  },
+  "goat-balloon": {
+   "title": "Uçtu Uçtu Keçi Uçtu",
+   "pitch": "Dedem kırk yıl uğraşıp bir balon yaptı. Bugün balon havalandı. İçinde dedem yok, keçi var.",
+   "script": {
+    "logline": "Balon dedemi değil, keçiyi aldı gitti. Keçi de ip kemiriyor.",
+    "huds": [
+     [],
+     [
+      "HAVADAKİ KEÇİ: 1"
+     ]
+    ],
+    "lines": {
+     "01": "Dedem kırk yılını |bir balona verdi.",
+     "02": "Bugün balon uçtu. |*Dedemsiz*.",
+     "03": "Ama *keçiyle*.",
+     "04": "Nazlı yükseklikten korkar. |Bir de ip kemirir.",
+     "05": "Dedem motoru çalıştırdı, ben yan sepetteyim. |Önümüzde de fırtına var.",
+     "06": "Tarlaya mı dalsak? Yoksa ipi yakalamak için köprüye mi sürsek?"
+    },
+    "people": { "grandpa": "Dede" },
+    "choice": {
+     "q": "Hangi yoldan?",
+     "a": [
+      "Tarladan",
+      "Yol yarıya iner. Ama orada bir boğa var, adı Albay."
+     ],
+     "b": [
+      "Köprüden",
+      "İp oradan bir kez geçer. İkincisi yok."
+     ]
+    },
+    "world": [
+     "Yasa: Balon rüzgârın istediği yere uçar, dedemin istediği yere değil.",
+     "Tükenen: ipler. Keçi onları yiyor.",
+     "Başrolde: dedemin kırk yıllık çizim defteri.",
+     "İkinci ses: telsizli komşu. Balonu en iyi o görür ama sağla solu karıştırır.",
+     "- Sır: Dedem bu balonu nehrin karşısındaki tek bir eve ulaşmak için yaptı.",
+     "- Sezon finali: Balon o evin bahçesine iner."
+    ]
+   }
+  },
+  "cat-with-a-job": {
+   "title": "Kedi İşe Girdi",
+   "pitch": "Kedin işe girdi. Artık eve maaş getiriyor, sen geç kalınca da “Neredeydin?” diye hesap soruyor."
+  },
+  "retired-knight": {
+   "title": "Emekli Şövalye",
+   "pitch": "Krallığın en korkulan şövalyesi emekli olup fırın açmış. Bugün ekmek almaya eski bir tanıdık gelmiş: ejderha."
+  },
+  "book-on-the-seat": {
+   "title": "İki Durak",
+   "pitch": "Her akşam aynı vagonda, ikiniz de kitap okuyormuş gibi yapıyorsunuz. Bugün karşındaki koltukta yalnızca kitabı var. Ayracında senin adın yazıyor."
+  },
+  "locked-in-museum": {
+   "title": "Müze Dokuzda Açılır",
+   "pitch": "Gece müzede kilitli kaldınız. Sen ve üç yıldır aynı tablo yüzünden atıştığın o kişi."
+  },
+  "upstairs-steps": {
+   "title": "Üst Kattakiler",
+   "pitch": "Altı aydır geceleri üst katta tepiniyorlar. Şikâyete çıkıyorsun, sofra kurulmuş: “Nihayet. Sizinle başka nasıl tanışacaktık?”"
+  },
+  "map-in-bread": {
+   "title": "Ekmekteki Harita",
+   "pitch": "Sabah ekmeğinin içinden bir harita çıktı. Onu oraya koyan kişi bir saat sonra fırına gelecek."
+  },
+  "lighthouse-name": {
+   "title": "Olmayan Deniz Feneri",
+   "pitch": "Bu fener hiçbir haritada yok. Yılda bir kez yanıyor. Bu gece ışığıyla senin adını heceliyor."
+  },
+  "arhiv": {
+   "title": "Kapanmayan Dosya",
+   "pitch": "Şehir arşivinden sana kırk yıl önce kapanmış bir dosya verdiler. Son sayfada senin imzan var."
+  },
+  "stolen-cake": {
+   "title": "Pastayı Kim Yedi",
+   "pitch": "Kutlamaya bir saat kala pasta ortadan kayboldu. Dört şüpheli var. Biri de sensin."
+  },
+  "fifth-passenger": {
+   "title": "Bir Bilet Eksik",
+   "pitch": "Vagonda beş yolcu, dört bilet var. Bileti olmayan, seninle aynı istasyonda inecek."
+  },
+  "summer-behind-door": {
+   "title": "Beşinci Kattaki Kapı",
+   "pitch": "Beşinci kattaki kapının ardında hep yaz. Bugün içeriden bir postacı çıktı: “Kapıyı kapatın, cereyan yapıyor.”"
+  },
+  "shadow-quits": {
+   "title": "Gölge İstifa Etti",
+   "pitch": "Bu sabah gölgen istifasını masaya bıraktı. Akşama kalmadan başkasından teklif aldı."
+  },
+  "cloud-herd": {
+   "title": "Bulut Çobanı",
+   "pitch": "Ailemiz yüz yıldır bulut güder. Bugün bir bulut sürüden ayrılıp şehre indi."
+  },
+  "ostrov": {
+   "title": "Sinyal",
+   "pitch": "Çölün kıyısındaki bir istasyonda tek başına nöbettesin. Bu gece telsiz bir yıldır ilk kez cevap verdi. Senin sesinle."
+  },
+  "second-copy": {
+   "title": "Yedek Ben",
+   "pitch": "Beni Mars’a yolladılar, ne olur ne olmaz diye Dünya’da bir yedeğimi bıraktılar. Bugün yedeğim aradı: “Sakın dönme.”"
+  },
+  "house-knows": {
+   "title": "Evin Bir Bildiği Var",
+   "pitch": "Akıllı ev kapıyı kilitledi, “Merak etme,” diyor. Yarının haberlerini okumuş."
+  },
+  "wrong-dinner": {
+   "title": "Yanlış Adres",
+   "pitch": "Kurye başkasının akşam yemeğini sana getirdi. Paketten bir not çıktı: “Özür dilerim. Baştan başlayalım mı?” Şimdi bir yerlerde biri cevap bekliyor."
+  },
+  "last-run": {
+   "title": "Son Sefer",
+   "pitch": "Makinist, emekli olmadan önce gece trenini son kez götürüyor. Bu gece, durmanın hep yasak olduğu yerde duracak."
+  },
+  "bigger-pumpkin": {
+   "title": "Kabak Bizim Değil",
+   "pitch": "Ninemin kabağını yarışmaya götürüyoruz. Gece biri onu değiştirmiş. Daha büyüğüyle."
+  },
+  "borrowed-moon": {
+   "title": "Ödünç Ay",
+   "pitch": "Tilki dolunayı bir geceliğine ödünç almış, sonra da kaybetmiş. Şafaktan önce yerine asması lazımmış, kimse başını kaldırıp bakmadan."
+  },
+  "honest-echo": {
+   "title": "Dürüst Yankı",
+   "pitch": "Bu ormandaki yankı söyleneni değil, akıldan geçeni tekrarlarmış. Bugün bütün köy oraya mantar toplamaya gidiyormuş."
+  },
+  "bread-for-giant": {
+   "title": "Devin Ekmeği",
+   "pitch": "Dev yüz yılda bir dağdan iner, ekmeğini istermiş. Un ancak yarım somuna yetiyormuş, ayak sesleri ise şimdiden duyuluyormuş."
+  },
+  "lift": {
+   "title": "On Üç",
+   "pitch": "Apartmanının asansörü on üçüncü katta durdu. Bina on iki katlı."
+  },
+  "new-window": {
+   "title": "Bir Pencere Fazla",
+   "pitch": "Karşı apartmanda yeni bir pencerenin ışığı yandı. Dün orada dümdüz duvar vardı."
+  },
+  "second-path": {
+   "title": "İkinci Patika",
+   "pitch": "Her gün yürüdüğün ormanda ikinci bir patika belirdi. Üstünde senin ayak izlerin var. Taze."
+  },
+  "terminal": {
+   "title": "Gece Nöbeti",
+   "pitch": "Gece vardiyası, senden başka kimse yok. Ekranda tek satır: “Işığı kapatma, onlar yalnızca karanlıkta görüyor.”"
+  },
+  "thirteenth-step": {
+   "title": "On Üçüncü Basamak",
+   "pitch": "İkinci katla üçüncü kat arasında hep on iki basamak vardı. Bugün on üç. Sonuncusu ılık."
+  },
+  "ahead-of-you": {
+   "title": "Senden Önce",
+   "pitch": "Karşı pencerede biri her hareketini bir saniye geriden tekrarlıyor. Bugün senden önce başladı."
+  }
+ }
+}

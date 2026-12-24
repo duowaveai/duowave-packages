@@ -151,7 +151,7 @@
       ],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z](?:[a-z0-9-]{0,30}[a-z0-9])?$" },
-        "kind": { "enum": ["plugin", "app", "character", "theme", "agent", "connection", "set"] },
+        "kind": { "enum": ["plugin", "app", "character", "theme", "agent", "connection", "set", "content"] },
         "version": { "$ref": "#/$defs/semver" },
         "title": { "type": "string", "minLength": 1, "maxLength": 80 },
         "description": { "type": "string", "maxLength": 500 },
@@ -182,6 +182,13 @@
           "items": { "enum": ["pc", "station", "stationServer"] }
         },
         "prefer": { "enum": ["home", "here"] },
+        "personal": { "const": true, "description": "It keeps something of each person's own and is told who opened it." },
+        "connects": {
+          "type": "array",
+          "maxItems": 4,
+          "items": { "type": "string" },
+          "description": "The services of «Подключения» the person signs in to with their own account."
+        },
         "place": { "enum": ["gateway", "computer", "station", "network"] },
         "minGateway": { "$ref": "#/$defs/semver" },
         "url": {

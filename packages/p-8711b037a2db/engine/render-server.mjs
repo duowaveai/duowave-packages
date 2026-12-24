@@ -24,7 +24,6 @@ if (KEY.length < 16) {
 process.env.DUOWAVE_APP_FILES = ROOT;
 process.chdir(join(dirname(fileURLToPath(import.meta.url)), '..'));
 const { bundleOnce, renderVideo } = await import('./render.mjs');
-const { baseSounds } = await import('./sound.mjs');
 
 const ID = /^[a-z0-9][a-z0-9-]*$/;
 const MAX = 200 * 1024 * 1024;
@@ -33,12 +32,12 @@ let busy = Promise.resolve();
 /** Путь файла серии: внутри её папки, без точек впереди. */
 function inside(dir, path) {
     const clean = normalize(path).replace(/\\/g, '/');
-    if (clean.startsWith('..') || clean.startsWith('/') || clean.split('/').some((part) => !part || part.startsWith('.'))) throw new Error(`путь «${path}»`);
+    if (clean.startsWith('..') || clean.startsWith('/') || clean.split('/').some((part) => !part || part.startsWith('.'))) throw new Error(`a path not allowed: ${path}`);
     return join(dir, clean);
 }
 
 async function render(job) {
-    if (!ID.test(job.id ?? '')) throw new Error('id серии');
+    if (!ID.test(job.id ?? '')) throw new Error('the id of an episode is wrong');
     const dir = join(ROOT, 'episodes', job.id);
     rmSync(dir, { recursive: true, force: true });
     for (const [path, base64] of Object.entries(job.files ?? {})) {
@@ -46,14 +45,13 @@ async function render(job) {
         mkdirSync(dirname(file), { recursive: true });
         writeFileSync(file, Buffer.from(String(base64), 'base64'));
     }
-    baseSounds(dir);
-    const serveUrl = await bundleOnce();
+    const serveUrl = await bundleOnce(undefined, job.mode === 'data' ? null : job.id);
     const raw = join(dir, 'raw.mp4');
     const props = job.mode === 'data' ? { episode: JSON.parse(readFileSync(join(dir, 'data.json'), 'utf8')) } : {};
-    const comp = await renderVideo(serveUrl, job.mode === 'data' ? 'data' : job.id, props, raw);
+    const comp = await renderVideo(serveUrl, job.mode === 'data' ? 'data' : job.id, props, raw, { sounds: dir });
     const video = readFileSync(raw);
     rmSync(dir, { recursive: true, force: true });
-    return { video, props: { choiceAt: comp?.props?.choiceAt ?? null, branchTimes: comp?.props?.branchTimes ?? null, frames: comp.durationInFrames } };
+    return { video, props: { choiceAt: comp?.props?.choiceAt ?? null, branchTimes: comp?.props?.branchTimes ?? null, ends: comp?.props?.ends ?? null, frames: comp.durationInFrames } };
 }
 
 http.createServer(async (request, response) => {

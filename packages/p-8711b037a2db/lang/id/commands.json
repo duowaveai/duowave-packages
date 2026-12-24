@@ -11,6 +11,88 @@
   "batal",
   "cukup"
  ],
+ "cancel": [
+  "batal"
+ ],
+ "pause": [
+  "jeda",
+  "pause",
+  "tunggu",
+  "berhenti sebentar"
+ ],
+ "again": [
+  "ulang",
+  "sekali lagi",
+  "dari awal",
+  "putar lagi",
+  "mulai lagi"
+ ],
+ "back": [
+  "sebelum",
+  "kembali",
+  "mundur"
+ ],
+ "skip": [
+  "berikut",
+  "selanjut",
+  "lanjut",
+  "lewat",
+  "maju",
+  "lagi",
+  "skip"
+ ],
+ "play": [
+  "lanjut",
+  "putar",
+  "mainkan",
+  "play",
+  "teruskan",
+  "jalankan",
+  "nyalakan",
+  "mulai"
+ ],
+ "sound": [
+  "suara",
+  "audio"
+ ],
+ "mute": [
+  "bisu",
+  "senyap"
+ ],
+ "open": [
+  "buka",
+  "tampilkan",
+  "perlihatkan",
+  "tunjuk"
+ ],
+ "film": [
+  "video",
+  "videonya",
+  "film",
+  "filmnya",
+  "episode",
+  "episodenya",
+  "yang",
+  "ini",
+  "itu",
+  "di",
+  "ke",
+  "tolong",
+  "dong",
+  "ya"
+ ],
+ "settings": [
+  "pengaturan",
+  "setelan",
+  "setting"
+ ],
+ "mine": [
+  "saya",
+  "aku",
+  "milikku",
+  "serialku",
+  "daftar"
+ ],
  "whatsNew": [
   "apa yang baru",
   "ada yang baru",
@@ -254,5 +336,126 @@
   "empat puluh": 40,
   "lima puluh": 50,
   "seratus": 100
+ },
+ "voices": {
+  "who": [
+   "siapa"
+  ],
+  "reads": [
+   "baca",
+   "dibaca",
+   "membaca",
+   "bicara",
+   "berbicara"
+  ],
+  "other": [
+   "lain",
+   "ganti",
+   "ubah",
+   "beda",
+   "berbeda"
+  ],
+  "undo": [
+   "kembali",
+   "balik",
+   "seperti semula",
+   "seperti tadi",
+   "sebelumnya"
+  ],
+  "too": [
+   "terlalu",
+   "kelewat"
+  ],
+  "roles": [
+   "sesuai peran",
+   "menurut peran",
+   "suara berbeda",
+   "suara sendiri"
+  ],
+  "single": [
+   "satu suara"
+  ],
+  "older": [
+   "tua",
+   "dewasa"
+  ],
+  "younger": [
+   "muda"
+  ],
+  "man": [
+   "laki",
+   "pria",
+   "lelaki",
+   "cowok"
+  ],
+  "woman": [
+   "perempuan",
+   "wanita",
+   "cewek"
+  ],
+  "child": [
+   "anak",
+   "bocah"
+  ],
+  "merrier": [
+   "ceria",
+   "riang",
+   "gembira",
+   "lincah"
+  ],
+  "calmer": [
+   "tenang",
+   "serius",
+   "kalem",
+   "lembut",
+   "tegas"
+  ],
+  "rougher": [
+   "kasar",
+   "serak",
+   "galak",
+   "parau"
+  ],
+  "lower": [
+   "rendah",
+   "berat"
+  ],
+  "higher": [
+   "tinggi",
+   "melengking",
+   "nyaring"
+  ],
+  "filler": [
+   "buat",
+   "jadikan",
+   "biar",
+   "kasih",
+   "beri",
+   "yang",
+   "si",
+   "untuk",
+   "dengan",
+   "lebih",
+   "sedikit",
+   "agak",
+   "itu",
+   "ini",
+   "nya",
+   "dia",
+   "tolong",
+   "aku",
+   "saya",
+   "mau",
+   "ingin",
+   "dan",
+   "di",
+   "episode",
+   "serial",
+   "sekarang",
+   "supaya",
+   "jadi",
+   "sangat",
+   "seperti"
+  ]
  }
 }

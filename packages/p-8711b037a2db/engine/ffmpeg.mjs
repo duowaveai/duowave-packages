@@ -7,6 +7,8 @@ import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 
+import { L } from './i18n.mjs';
+
 let found = null;
 
 function works(path) {
@@ -67,7 +69,7 @@ export function tools() {
         found = { ffmpeg: bundled.ffmpeg, ffprobe: bundled.ffprobe, full: false, env };
         return found;
     }
-    throw new Error('нет ffmpeg: он приходит с Remotion — его ставит шлюз при первом запуске «Ленты»');
+    throw new Error(L('нет программы для видео (ffmpeg): она приходит с Remotion, его ставит шлюз при первом запуске «Ленты»', 'the video program (ffmpeg) is missing: it comes with Remotion, which the gateway installs when the Feed first starts'));
 }
 
 /** ffmpeg с аргументами: stdout (Buffer), stderr (текст); ошибка — с последней строкой stderr. */
@@ -99,7 +101,7 @@ export function run(args, { onProgress, signal, input } = {}) {
             if (code === 0) resolve({ stdout: Buffer.concat(out), stderr: err });
             else {
                 const last = err.trim().split('\n').slice(-3).join(' · ');
-                reject(new Error(`ffmpeg: ${last || `код ${code}`}`));
+                reject(new Error(`ffmpeg: ${last || `code ${code}`}`));
             }
         });
         if (input) child.stdin.end(input);
@@ -128,17 +130,22 @@ export function hasAudio(file) {
     return (answer.stdout ?? '').includes('audio');
 }
 
-/** Любой звук → WAV 16 бит моно в памяти (через ffmpeg). */
-export async function decodeToWav(file, rate = 44100) {
-    const { stdout } = await run(['-v', 'error', '-i', file, '-ac', '1', '-ar', String(rate), '-c:a', 'pcm_s16le', '-f', 'wav', 'pipe:1']);
+/** Любой звук → WAV 16 бит в памяти (через ffmpeg), моно или сколько скажут каналов. */
+export async function decodeToWav(file, rate = 44100, channels = 1) {
+    const { stdout } = await run(['-v', 'error', '-i', file, '-ac', String(channels), '-ar', String(rate), '-c:a', 'pcm_s16le', '-f', 'wav', 'pipe:1']);
     return stdout;
 }
 
-/** Громкость по EBU R128 (loudnorm, замер): input_i, input_tp, input_lra, input_thresh, target_offset. */
-export async function loudness(file, target = -14) {
-    const { stderr } = await run(['-i', file, '-af', `loudnorm=I=${target}:TP=-1.5:LRA=11:print_format=json`, '-f', 'null', '-']);
-    const json = stderr.slice(stderr.lastIndexOf('{'), stderr.lastIndexOf('}') + 1);
-    return JSON.parse(json);
+/** The size of a small frame (smallFrames). */
+export const SMALL = { width: 36, height: 64 };
+
+/**
+ * A film in small grey frames, one after another, a byte a pixel: enough to see movement, darkness and light. The ffmpeg
+ * that comes with Remotion can do this and has no filters that measure a picture.
+ */
+export async function smallFrames(file) {
+    const { stdout } = await run(['-v', 'error', '-i', file, '-an', '-vf', `scale=${SMALL.width}:${SMALL.height}:flags=area,format=gray`, '-f', 'image2pipe', '-c:v', 'rawvideo', 'pipe:1']);
+    return stdout;
 }
 
 /** Где в звуке тишина: [[начало, конец]] (silencedetect). */

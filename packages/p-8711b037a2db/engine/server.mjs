@@ -3,54 +3,44 @@
 // инструменты «Мозга». Долгое — снять серию, переозвучить, приготовить копию для отправки — идёт задачей шлюза:
 // функция отвечает сразу id задачи, ход окно видит само.
 
-import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync } from 'node:fs';
 import http from 'node:http';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { revoice, shoot } from './build.mjs';
-import { APP, asTask, host, letter, log, settings } from './host.mjs';
-import { bundleOnce, renderPicture } from './render.mjs';
+import { APP, brainState, host, letter, log, notify, say, settings } from './host.mjs';
 import { postText, shareCard, shareCopy } from './share.mjs';
-import { REASONS, apply, bytesOfVideos, currentSeries, episodesOf, findEpisode, folder, forget, load, slug, taste, update, view } from './state.mjs';
-import { instructions } from './director.mjs';
-import { castOf, mergeCast } from './cast.mjs';
-import { L, LANGUAGES, LANGUAGE_NAMES, known, langFile, locale, quote, refreshLocale } from './i18n.mjs';
-import { gatewayVoices, voiceProviders } from './voice.mjs';
-import { LOOK_IDS } from './writer.mjs';
+import { REASONS, REASON_WORDS, apply, bytesOfVideos, currentSeries, episodesOf, findEpisode, folder, forget, load, update, view, wipe, wishes } from './state.mjs';
+import { instructions, tryEpisode } from './director.mjs';
+import { castAtHome, castOf, castVoice, mayRead, voiceLanguage } from './cast.mjs';
+import { L, LANGUAGES, LANGUAGE_NAMES, atHome, inTongue, known, langFile, locale, quote, refreshLocale } from './i18n.mjs';
+import { gatewayVoices, sampleOf, voiceProviders } from './voice.mjs';
+import { lookFor, lookForOwn, looksHere, marksOf, offer, seeded, storiesFor, toInvent } from './offer.mjs';
+import { leanings } from './pick.mjs';
+import { SEASON, another, beginSeries, cardOf, drop, lacks, moreTrials, recover, rowsOf, sift, sign, tap, unseen, want, wentOn } from './queue.mjs';
+import { ORDERS, Remote, heard, openOf, orderOf } from './remote.mjs';
+import { depthReady } from './render.mjs';
+import { genreTitle, isDeep, looks, storiesIn, voiceName } from './skill.mjs';
+import { Studio } from './studio.mjs';
+import { Texts } from './texts.mjs';
+import { askVoices, changeCast, changeNarrator, sampleText, undoCast, whoReads } from './who.mjs';
+import { inventStories } from './writer.mjs';
 
 const PACKAGE = join(dirname(fileURLToPath(import.meta.url)), '..');
 // Remotion ищет браузер рендера в node_modules/.remotion ближайшего package.json от рабочей папки: им будет пакет.
 process.chdir(PACKAGE);
-const SEASON = 7;
-/**
- * Что идёт — по дорожкам: съёмка (снять, переозвучить, своя запись) и отправка (копия, карточка, Telegram, ссылка).
- * На дорожке — одна работа; две дорожки — сразу: прошлую серию можно отправить, пока снимается новая. Тяжёлое
- * рисование Remotion они делят по очереди (render.mjs).
- */
-const lanes = { shoot: null, share: null };
-/** Задачи дорожек: «стоп» голосом, из поля или «Стоп» останавливает их в ближайшей точке. */
-const laneTasks = { shoot: null, share: null };
-const laneOf = (kind) => (kind === 'share' ? 'share' : 'shoot');
-/** Что идёт сейчас, съёмка первой: для слов «снимается» и карточки. */
-const anyRunning = () => lanes.shoot ?? lanes.share;
 
-/** Облики словами — на языке дома. */
-const LOOK_TITLES = {
-    ru: { ink: 'Тушь', riso: 'Ризограф', pixel: 'Пиксели', papercut: 'Бумага', glass: 'Витраж', ascii: 'Терминал' },
-    en: { ink: 'Ink', riso: 'Riso', pixel: 'Pixels', papercut: 'Papercut', glass: 'Stained glass', ascii: 'Terminal' },
-};
-const lookTitle = (id) => (LOOK_TITLES.ru[id] ? L(LOOK_TITLES.ru[id], LOOK_TITLES.en[id]) : id);
-
-/** Причины «не нравится» — ключи данных (русские), словами — на языке дома. */
-const REASON_TITLES = { скучно: 'boring', непонятно: 'confusing', страшно: 'too scary', голос: 'the voice', картинка: 'the picture', длинно: 'too long', 'не моё': 'not my thing' };
-const reasonTitle = (key) => (locale() === 'ru' || !REASON_TITLES[key] ? key : L(key, REASON_TITLES[key]));
-
-function stories(lang) {
-    const file = join(PACKAGE, 'lang', lang, 'stories.json');
-    const list = JSON.parse(readFileSync(existsSync(file) ? file : join(PACKAGE, 'lang', lang === 'ru' ? 'ru' : 'en', 'stories.json'), 'utf8')).stories;
-    return list.map((story) => ({ ...story, lookTitle: lookTitle(story.look), frame: `assets/looks/${story.look}.jpg` }));
+/** Пульту — что данные поменялись: карточка стола и окно перечитают сами. */
+function touched(what) {
+    host('PUT', '/api/v1/apps/host/kv/changed', { what, at: Date.now() }).catch(() => {});
 }
+
+/** Облики словами. */
+const lookTitle = (id) => (looks()[id] ? L(looks()[id].title.ru, looks()[id].title.en) : id);
+
+/** Причины «не нравится» — ключи данных (русские), словами — на языке того, кто спрашивает. */
+const reasonTitle = (key) => (REASON_WORDS[key] ? L(key, REASON_WORDS[key]) : key);
 
 /** The language of a new series: the chosen one once introduced, else the home's (a language the feed has, else English). */
 const storyLang = (state) => (state.introduced && state.lang ? known(state.lang) : known(locale()));
@@ -60,38 +50,140 @@ const vocab = () => (locale() === 'ru' || locale() === 'en' ? {} : langFile(know
 /** A list of extra command words by its key: stems (a word's beginning) or phrases with a space. */
 const extra = (key) => (Array.isArray(vocab()[key]) ? vocab()[key].map((word) => plain(word)).filter(Boolean) : []);
 
-/** Пульту — что данные поменялись: карточка стола и окно перечитают сами. */
-function touched(what) {
-    host('PUT', '/api/v1/apps/host/kv/changed', { what, at: Date.now() }).catch(() => {});
+// ——— What is shot and what comes next ———
+
+/** Whether the home's model may be called: asked at most every ten seconds, the window asks often. */
+let brainSeen = { state: 'silent', own: '', at: 0 };
+async function brain() {
+    const { model } = load();
+    const own = JSON.stringify(model);
+    if (own !== brainSeen.own || Date.now() - brainSeen.at > 10_000) brainSeen = { state: await brainState(model), own, at: Date.now() };
+    return brainSeen.state;
+}
+
+/** Stories for the table by the rules of offer.mjs; true: it has as many as it should. */
+function lay({ turn, ours }) {
+    const [lang, deep] = [storyLang(load()), depthReady()];
+    return update((state) => {
+        seeded(state);
+        sift(state, lang, looksHere(state, deep));
+        const { cards, passed } = state.trials;
+        const count = lacks(state, { turn });
+        if (count) cards.push(...offer(state, lang, count, { deep, ours, cards, passed }).map(cardOf));
+        return !lacks(state, { turn });
+    });
 }
 
 /**
- * Работа задачей с отметкой «идёт». Уже идёт другая — не ошибка: ответ `{ busy }` с её названием, окно скажет это
- * словами («Сейчас снимается серия — дождитесь или «Стоп»»), а не «HTTP 500».
+ * Puts stories on the table: the first three of a set at once, each next one when its turn comes (`turn`). When ours have
+ * run out, the model writes beginnings for what code puts together; without a model the stories that were put aside come
+ * back. False: there is nothing to tell.
  */
-async function work(kind, title, text, job) {
-    const lane = laneOf(kind);
-    if (lanes[lane]) return { busy: lanes[lane].title, lane };
-    // Дорожка занята сразу, ещё до ответа шлюза о задаче: второе нажатие в ту же секунду её не займёт.
-    lanes[lane] = { kind, title, task: null, lane };
-    try {
-        return await asTask(title, text, async (task) => {
-            lanes[lane] = { kind, title, task: task.id, lane };
-            laneTasks[lane] = task;
-            touched('started');
+let laying = null;
+async function deal({ turn = false } = {}) {
+    if (laying) await laying;
+    const able = (await brain()) === 'ready';
+    if (lay({ turn, ours: !able })) return true;
+    laying = (async () => {
+        const state = load();
+        const lang = storyLang(state);
+        if (able) {
             try {
-                return await job(task);
-            } finally {
-                lanes[lane] = null;
-                laneTasks[lane] = null;
-                touched('ended');
+                const fresh = await inventStories({ stories: toInvent(state, lang, undefined, { deep: depthReady() }), lang, model: state.model });
+                update((now) => void (now.invented = { ...now.invented, [lang]: [...(now.invented?.[lang] ?? []), ...fresh].slice(-60) }));
+                if (lay({ turn, ours: false })) return;
+            } catch (error) {
+                log('warn', `новые истории: ${error.message}`);
             }
-        });
-    } catch (error) {
-        // Задача не началась (шлюз отказал): дорожка свободна.
-        if (!laneTasks[lane]) lanes[lane] = null;
-        throw error;
+        }
+        if (state.trials.passed.length) {
+            update((now) => void (now.trials.passed = []));
+            lay({ turn, ours: !able });
+        }
+    })().finally(() => (laying = null));
+    await laying;
+    return load().trials.cards.length > 0;
+}
+
+/** When the page was last read with somebody before it. */
+let lookedAt = 0;
+/** What the open page shows and the way to tell it something (remote.mjs). */
+const remote = new Remote();
+/** So long the page has to read again after a film came: whoever reads it is told by the page itself. */
+const READ_AGAIN = 6000;
+
+/** The count at «Лента» in the menu: films nobody has watched yet. An older gateway does not know it. */
+let counted = null;
+function count() {
+    const now = unseen(load()).length;
+    if (now === counted) return;
+    counted = now;
+    host('PUT', '/api/v1/apps/host/badge', { count: now }).catch(() => {});
+}
+
+/**
+ * A film came by itself. Whoever is before the page sees it there; others hear «Серия готова» for what they waited for:
+ * the very first film and every next episode of a series. The trials made ahead are only counted in the menu.
+ */
+async function filmReady(done, about) {
+    const own = load().series.find((one) => one.id === about.series);
+    if (own?.dropped) {
+        // It was removed while its film was being finished.
+        update((state) => void drop(state, own.id));
+        wipe(own.id, episodesOf(load(), own.id).map((one) => one.id));
     }
+    count();
+    if (own?.dropped || (about.trial && load().episodes.length > 1)) return;
+    const at = Date.now();
+    await new Promise((resolve) => setTimeout(resolve, READ_AGAIN));
+    if (lookedAt > at || (await settings()).announce === false) return;
+    const words = L('Серия готова: «{title}», серия {n}.', 'Episode ready: “{title}”, episode {n}.', { title: done.title, n: done.n });
+    await say(words);
+    await notify([words, done.note ?? done.logline].filter(Boolean).join(' '));
+}
+
+const studio = new Studio({ shoot, deal: () => deal({ turn: true }), lang: () => storyLang(load()), changed: touched, ready: filmReady, between: () => texts.take() });
+const { lanes } = studio;
+/** The stories and the rules, the newest there are. New ones wait until nothing is being shot, sent or invented. */
+const texts = new Texts({
+    free: () => !lanes.shoot && !lanes.share && !laying,
+    changed: () => {
+        // A story that is no more goes off the table, a new one may take its place.
+        if (load().trials.on) lay({ turn: false, ours: brainSeen.state !== 'ready' });
+        touched('texts');
+    },
+});
+/** The camera works for the home, whoever pressed: its works are named and told of in the home's language. */
+const nextFilm = (options) => atHome(() => studio.turn(options));
+/** Goes on in the background: who asked does not wait for it. */
+const goOn = (options) => void nextFilm(options).catch((error) => log('warn', `что снимать дальше: ${error.message}`));
+
+/** A story as the window shows it: its genre and look in words, the look's picture. */
+const storyCard = ({ id, title, pitch, genre, look, script }) => ({ id, title, pitch, genre: genreTitle(genre), look, lookTitle: lookTitle(look), frame: `assets/looks/${look}.jpg`, ready: script });
+
+/** The set of trials for the window, a row for each of the five: a film, what is being shot, a story to come, a place. */
+function trialsOf(state) {
+    const lang = storyLang(state);
+    const rows = rowsOf(state, lang).map((row) => {
+        const picture = row.look ? { look: row.look, lookTitle: lookTitle(row.look), frame: `assets/looks/${row.look}.jpg` } : {};
+        if (row.state !== 'begun') return { ...row, ...picture };
+        const own = state.series.find((one) => one.id === row.series);
+        const first = episodesOf(state, row.series).find((one) => one.n === 1);
+        return { ...row, ...picture, state: first ? 'film' : 'shooting', title: own.title, pitch: own.pitch, genre: genreTitle(own.marks?.genre) || own.direction, episode: first?.id ?? null, chosen: first?.chosen ?? null };
+    });
+    return { on: state.trials.on, set: state.trials.set, rows, over: rows.every((row) => row.state === 'film') };
+}
+
+/** «Что лента о вас знает»: what the doings lean to, the wishes and the words said of episodes. `key` forgets one of them. */
+function knows(state) {
+    const titled = ({ mark, value, much }) => ({ key: `${mark}:${value}`, title: mark === 'look' ? lookTitle(value) : genreTitle(value), look: mark === 'look', much: Math.round(much * 100) / 100 });
+    const leans = leanings(state, ['genre', 'look']).map(titled);
+    return {
+        drawn: leans.filter((one) => one.much > 0),
+        away: leans.filter((one) => one.much < 0),
+        wishes: wishes(state).map((text) => ({ key: `wish:${text}`, text })),
+        said: state.episodes.filter((one) => one.said && one.rating).map((one) => ({ key: `said:${one.id}`, title: one.title, text: one.said, rating: one.rating })),
+    };
 }
 
 /** Обложка последней серии наверху своей папки: её показывает карточка стола (деталь picture). */
@@ -145,8 +237,8 @@ function titleOf(pitch) {
 
 export const help = () =>
     L(
-        'Скажите «Лента» и что сделать: «дальше», «первый» или «второй», «нравится» или «не нравится, скучно», «режиссёр» или «обычно», «голос Денис», «второй голос Адам», «модель умная», «память включи», «храни 20 серий», «заранее», «к утру», «новая история про …», «в телеграм», «ссылка», «стоп», «что нового». Другие слова — пожелание к следующей серии.',
-        'Say “Feed” and what to do: “next”, “first” or “second”, “like it” or “don’t like it, boring”, “director” or “normal”, “voice Denis”, “second voice Adam”, “model smart”, “memory on”, “keep 20 episodes”, “in advance”, “by morning”, “new story about …”, “to telegram”, “link”, “stop”, “what’s new”. Other words are a wish for the next episode.',
+        'Скажите «Лента» и что сделать. Ролику на экране: «пауза», «дальше», «назад», «ещё раз», «без звука», «первый» или «второй», «нравится» или «скучно». Съёмке: «сними следующую», «новая история про …», «стоп». Голосам: «кто читает», «другой голос Волку», «голос пониже». Ещё «открой», «мои серии», «настройки», «что нового», «в телеграм» и «ссылка». Другие слова станут пожеланием к следующей серии.',
+        'Say “Feed” and what to do. To the video on the screen: “pause”, “next”, “back”, “again”, “sound off”, “first” or “second”, “like it” or “boring”. To the camera: “shoot the next one”, “new story about …”, “stop”. To the voices: “who reads”, “another voice for the Wolf”, “a lower voice”. And also “open”, “my series”, “settings”, “what’s new”, “to telegram” and “link”. Other words are a wish for the next episode.',
     );
 
 /** Строка команды: строчными, ё как е, без знаков — как фразы колонки. */
@@ -162,6 +254,8 @@ export function plain(text) {
 
 const NUMBERS = { один: 1, одну: 1, два: 2, две: 2, три: 3, четыре: 4, пять: 5, шесть: 6, семь: 7, восемь: 8, девять: 9, десять: 10, пятнадцать: 15, двадцать: 20, тридцать: 30, сорок: 40, пятьдесят: 50, сто: 100, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, hundred: 100 };
 const FILLER = new Set(['серию', 'серия', 'серии', 'следующую', 'новую', 'еще', 'пожалуйста', 'давай', 'но', 'и', 'а', 'только', 'ну', 'лента', 'ленту', 'в', 'ленте', 'модель', 'модели', 'мозг', 'мозга', 'поставь', 'выбери', 'сделай', 'episode', 'episodes', 'the', 'a', 'an', 'please', 'feed', 'model', 'brain', 'set', 'pick', 'make', 'and', 'but', 'just', 'to', 'in', 'next']);
+/** Words before the first one that says something, in the languages that have them. */
+const ARTICLES = new Set(['the', 'der', 'die', 'das', 'den', 'el', 'la', 'lo', 'los', 'las', 'le', 'les', 'l', 'o', 'a', 'os', 'as', 'ang', 'yung']);
 /** The reasons' keys in commands.json → the data's (Russian) keys. */
 const REASON_KEYS = { boring: 'скучно', confusing: 'непонятно', scary: 'страшно', voice: 'голос', picture: 'картинка', long: 'длинно', notMine: 'не моё' };
 const REASON_STEMS = [['скучн', 'скучно'], ['непонят', 'непонятно'], ['страш', 'страшно'], ['голос', 'голос'], ['картин', 'картинка'], ['длин', 'длинно'], ['долг', 'длинно'], ['мое', 'не моё'], ['boring', 'скучно'], ['dull', 'скучно'], ['confus', 'непонятно'], ['unclear', 'непонятно'], ['scar', 'страшно'], ['voice', 'голос'], ['pictur', 'картинка'], ['image', 'картинка'], ['long', 'длинно'], ['slow', 'длинно']];
@@ -189,31 +283,185 @@ function lastOf(state) {
     return series ? episodesOf(state, series.id).at(-1) ?? null : null;
 }
 
+/** The episode a person's words are about: the one they watched last, else the last one of the series they watch. */
+const hereOf = (state) => state.episodes.find((one) => one.id === state.watching && one.series === currentSeries(state)?.id) ?? lastOf(state);
+
+/** The fork a person means: of the film before them and of no other, else of the episode they watch, else the last one that waits. */
+const forkOf = (state, episode) => {
+    const open = (one) => one?.choice && !wentOn(state, one) && !state.series.find((series) => series.id === one.series)?.dropped;
+    if (open(episode)) return episode;
+    return shownOf(state) ? null : state.episodes.findLast((one) => open(one) && !one.chosen) ?? null;
+};
+
 /** Готова ли «Лента» снимать: модель есть и «да» на связи дано. Нет — что сказать человеку. */
 async function readiness(state) {
     try {
         const answer = await letter('system/brain', 'models');
-        if (!answer?.ready && !state.model) return L('Модели пока нет: подключите её в пульте — «Персонаж», «Мозг», — или выберите в «Ленте» на главном экране.', 'No model yet: connect one in the panel — “Character”, “Brain” — or choose one in the Feed on the home screen.');
+        if (!answer?.ready && !state.model) return L('Модели пока нет. Подключите её в настройках DuoWave.', 'There is no model yet. Connect one in the settings of DuoWave.');
         return null;
     } catch (error) {
-        const text = String(error.message ?? error);
-        if (/«да»|разреш/i.test(text)) return L('Сначала разрешите «Ленте» модель и голос: на главном экране, в «Ленте», — «Разрешить».', 'First allow the Feed its model and voice: on the home screen, in the Feed — “Allow”.');
-        return L('Модель не ответила: {text}.', 'The model did not answer: {text}.', { text });
+        if (error.refused) return L('Нужно ваше разрешение. Откройте «Ленту» и нажмите «Разрешить».', 'Your permission is needed. Open the Feed and press “Allow”.');
+        return L('Модель не ответила: {text}.', 'The model did not answer: {text}.', { text: String(error.message ?? error) });
     }
 }
 
-/** Голос по имени из сказанного: «Денис», «ирина», «eleven rachel». */
-async function voiceByName(name) {
-    const list = (await calls.voices()).filter((one) => !one.problem);
-    const wanted = plain(name);
-    const found = wanted ? list.find((one) => plain(one.title ?? one.id).includes(wanted) || plain(one.id).includes(wanted) || wanted.includes(plain(one.title ?? one.id))) : null;
-    return { list, found };
+/**
+ * An episode sounds again after somebody's voice was changed in words: at once, when nothing else is being shot, its film is
+ * there and no paid voice would read it. False: the new voices come with the next episode.
+ */
+async function voiceAgain(episode) {
+    if (lanes.shoot || !episode) return false;
+    try {
+        const now = await whoReads(load(), episode);
+        if (!now.film || now.fits || now.paid) return false;
+        return !(await calls.revoice({ id: episode.id }))?.busy;
+    } catch (error) {
+        log('warn', `voicing again: ${error.message}`);
+        return false;
+    }
 }
 
-/** Голос для начала голосом: прежний, если он есть на компьютере, иначе первый, который можно публиковать. */
+/** The voice to begin with when it is not said: the one there was, if it is here and speaks the language, else one that does. */
 async function someVoice(state) {
-    const list = (await calls.voices().catch(() => [])).filter((one) => !one.problem);
-    return list.find((one) => one.id === state.voice?.id) ?? list.find((one) => one.kind === 'computer' && one.publish) ?? list[0] ?? null;
+    const list = await gatewayVoices().catch(() => null);
+    return castAtHome({ narrator: state.voice }, storyLang(state), list).cast?.narrator ?? null;
+}
+
+/**
+ * The acquaintance has no questions: the home's language, a voice that speaks it, five trials. All of it can be changed
+ * later, and nobody has to choose before they have seen anything.
+ */
+async function introduce({ trials = true } = {}) {
+    if (load().introduced) return;
+    const voice = await someVoice(update(seeded));
+    update((state) => {
+        if (state.introduced) return;
+        Object.assign(state, { introduced: true, lang: storyLang(state) });
+        if (voice) state.voice = voice;
+        state.trials.on = trials;
+    });
+}
+
+/** The film on the screen a person has before them: words without a name are about it. */
+const shownOf = (state) => (remote.page?.film ? state.episodes.find((one) => one.id === remote.page.film) ?? null : null);
+
+const closed = () => L('«Лента» сейчас не открыта на экране.', 'The Feed is not open on a screen now.');
+
+/** What is done with the film on the screen, said in a word: it stops or sounds a moment later. */
+const DONE = {
+    play: () => L('Играет.', 'Playing.'),
+    pause: () => L('Пауза.', 'Paused.'),
+    next: () => L('Следующий.', 'Next.'),
+    back: () => L('Предыдущий.', 'Back.'),
+    again: () => L('Сначала.', 'From the start.'),
+    mute: () => L('Без звука.', 'Sound off.'),
+    sound: () => L('Со звуком.', 'Sound on.'),
+};
+
+/**
+ * What is said to the film goes to the page that shows it: `tell`, which the gateway brings to the app's open windows. Null:
+ * the words are not for a film but for the camera, as «дальше» after the last one and «стоп» while nothing plays.
+ */
+function toFilm(order) {
+    const there = remote.page;
+    const film = there?.film ?? null;
+    // «Weiter» is both: what stands goes on, what plays gives way to the next one.
+    const what = order === 'on' ? (film && !there.plays && !there.ended ? 'play' : 'next') : order === 'stop' ? 'pause' : order;
+    if (order === 'stop' && !there?.plays) return null;
+    if (what === 'next' && (!there || there.last)) return null;
+    if (what === 'play' && !film) return null;
+    if (!there) return { say: closed() };
+    if (what === 'back' && there.first) return { say: L('Это первый ролик.', 'This is the first video.') };
+    if (!film && ['pause', 'again'].includes(what)) return { say: L('Сейчас на экране нет ролика.', 'There is no video on the screen now.') };
+    const word = what === 'play' && there.ended ? 'again' : what;
+    return { say: DONE[word](), tell: remote.word(word), did: 'film' };
+}
+
+/** The places of the page by the words that name them; the other languages have theirs in commands.json. */
+const PLACE = {
+    settings: ['настро', 'setting'],
+    mine: ['мои', 'мое', 'список', 'my', 'list'],
+    series: ['сери', 'истори', 'series', 'episode', 'stor'],
+};
+
+/**
+ * Where «открой …» leads: `name` is what was said besides, nothing for the page itself. `asked`: with a verb; without one
+ * only «мои серии» and «настройки» are places. Null: there is no such place.
+ */
+function placeOf(state, name, asked = true) {
+    const words = name.split(' ').filter(Boolean);
+    const stems = (key) => [...PLACE[key], ...extra(key), ...(key === 'series' ? extra('storyWords') : [])];
+    const all = (...keys) => heard(words, keys.flatMap(stems)).size === words.length;
+    if (!name) {
+        if (!asked) return null;
+        // The page that is open stays where it is and only comes forward.
+        const there = remote.page;
+        const at = there?.series ? { tab: 'series', item: there.series } : there?.film ? { tab: 'watch', item: there.film } : {};
+        return { open: { ...at, say: L('Открываю «Ленту».', 'Opening the Feed.') } };
+    }
+    if (all('settings')) return { open: { tab: 'settings', say: L('Открываю настройки «Ленты».', 'Opening the Feed’s settings.') } };
+    if (heard(words, stems('mine')).size && all('mine', 'series')) return { open: { tab: 'mine', say: L('Открываю ваши серии.', 'Opening your series.') } };
+    const found = asked && seriesNamed(state, name);
+    return found ? { open: { tab: 'series', item: found.id, say: L('Открываю «{title}».', 'Opening “{title}”.', { title: found.title }) } } : null;
+}
+
+/** Said by voice and done: the open page shows it at once. */
+const seen = (did) => (did && did !== 'film' ? remote.word('look') ?? undefined : undefined);
+
+/** One of the doings of the tool `feed_do` with the rest of the words. What is not among them is said as by voice. */
+async function doing(what, said) {
+    const state = load();
+    // «Дальше» after the last film shoots another one, but only when it was said to the feed that is before the person.
+    if (ORDERS.includes(what)) return toFilm(what) ?? (what === 'play' ? calls.voiceStart() : remote.page ? calls.command({ text: 'дальше' }) : { say: closed() });
+    const by = {
+        open: () => placeOf(state, openOf(plain(said), extra).name) ?? { say: L('Такого сериала нет.', 'There is no such series.') },
+        first: () => calls.command({ text: 'первый' }),
+        second: () => calls.command({ text: 'второй' }),
+        like: () => calls.command({ text: 'нравится' }),
+        dislike: () => calls.command({ text: `не нравится ${said}` }),
+        shoot: () => calls.command({ text: `сними ${said}` }),
+        story: () => (said ? ownStory(said) : calls.command({ text: 'новая история' })),
+        wish: async () => {
+            if (!said) return { say: L('Чего бы вам хотелось?', 'What would you like?') };
+            await calls.wish({ text: said, id: (shownOf(state) ?? hereOf(state))?.id });
+            return { say: L('Учту в следующей серии.', 'I’ll take it into account in the next episode.'), did: 'wish' };
+        },
+        // The camera first: a model says `pause` of a film. With the camera at rest it is the film that was meant.
+        stop: async () => {
+            const answer = await calls.cancel();
+            return answer.did ? answer : toFilm('stop') ?? answer;
+        },
+    };
+    return (by[what] ?? (() => calls.command({ text: said })))();
+}
+
+/** What a person has before them, for the model: whether «пауза» and «первый» are about the feed at all. */
+function onScreen(state) {
+    const there = remote.page;
+    if (!there) return null;
+    const film = shownOf(state);
+    const fork = film?.choice && !film.chosen ? { question: film.choice.q, first: film.choice.a.title, second: film.choice.b.title } : null;
+    return { film: film && { id: film.id, title: film.title, n: film.n }, plays: there.plays, fork };
+}
+
+/** The series a person names, by its title or a part of it. */
+function seriesNamed(state, name) {
+    const there = state.series.filter((one) => !one.dropped);
+    return (name.length > 2 && there.find((one) => plain(one.title).includes(name) || name.includes(plain(one.title)))) || null;
+}
+
+/** What the camera is busy with, in words, for whoever asks it for something else. */
+const nowShooting = () => L('Сейчас снимается: {title}.', 'Being shot now: {title}.', { title: lanes.shoot?.title ?? '' });
+/** What was asked for waits for its turn when the camera is busy: the answer says so. */
+const later = (answer, now) => (answer.queued ? `${nowShooting()} ${L('Эта будет следующей.', 'This one is next.')}` : now);
+
+/** A series of a person's own story, begun by voice. */
+async function ownStory(own) {
+    const problem = await readiness(load());
+    if (problem) return { say: problem };
+    const answer = await calls.intro({ own });
+    const title = load().series.find((one) => one.id === answer.series)?.title ?? titleOf(own);
+    return { say: later(answer, L('Новый сериал «{title}»: первая серия будет через пару минут.', 'New series “{title}”: the first episode comes in a couple of minutes.', { title })), did: 'story' };
 }
 
 export const calls = {
@@ -244,11 +492,9 @@ export const calls = {
 
     /** Остановить то, что идёт: дорожку `lane` (shoot, share), без неё — съёмку, а нет её — отправку. */
     async cancel({ lane } = {}) {
-        const which = lane && laneTasks[lane] ? lane : laneTasks.shoot ? 'shoot' : laneTasks.share ? 'share' : null;
-        if (!which) return { say: L('Сейчас ничего не идёт.', 'Nothing is running now.') };
-        const title = lanes[which]?.title ?? L('работу', 'the work');
-        laneTasks[which].stop();
-        return { say: L('Останавливаю: {title}.', 'Stopping: {title}.', { title: String(title).toLowerCase() }), did: 'cancel' };
+        const title = studio.stop(lane);
+        if (!title) return { say: L('Сейчас ничего не идёт.', 'Nothing is running now.') };
+        return { say: L('Останавливаю: {title}.', 'Stopping: {title}.', { title }), did: 'cancel' };
     },
 
     /**
@@ -260,13 +506,30 @@ export const calls = {
         const words = said.split(' ').filter(Boolean);
         // A stem matches a word's beginning; a phrase (with a space) — the words in a row.
         const has = (...stems) => stems.some((stem) => (stem.includes(' ') ? ` ${said} `.includes(` ${stem}`) : words.some((word) => word.startsWith(stem))));
-        const first = (...stems) => words.length > 0 && stems.some((stem) => (stem.includes(' ') ? `${said} `.startsWith(stem) : words[0].startsWith(stem)));
+        // The first word that says something: «la première» begins with an article.
+        const lead = words.slice(words.length > 1 && ARTICLES.has(words[0]) ? 1 : 0);
+        const first = (...stems) => lead.length > 0 && stems.some((stem) => (stem.includes(' ') ? `${lead.join(' ')} `.startsWith(stem) || `${said} `.startsWith(stem) : lead[0].startsWith(stem)));
         const x = extra;
-        const negated = () => words.includes('не') || words.includes('no') || x('negation').some((word) => words.includes(word) || (word.includes(' ') && has(word)));
+        /** A story by the feed's own choice. */
+        const begin = async () => {
+            const { card, queued } = await calls.surprise();
+            if (!card) return { say: (await readiness(load())) ?? L('Новых историй пока нет.', 'There are no new stories yet.') };
+            return { say: later({ queued }, L('Начинаю сериал «{title}»: первая серия будет через пару минут.', 'Starting the series “{title}”: the first episode comes in a couple of minutes.', { title: card.title })), did: 'start' };
+        };
+        const negated = () => ['не', 'no', 'not', 'don', 'dont'].some((word) => words.includes(word)) || x('negation').some((word) => words.includes(word) || (word.includes(' ') && has(word)));
         const off = () => has('выключ', 'отключ', 'нет', 'убер', 'без', 'забудь', 'off', 'disabl', 'without', 'forget', ...x('off')) || negated();
-        const busy = (lane = 'shoot') => (lanes[lane] ? { say: L('Подождите: {title} ещё идёт. Скажите «стоп», чтобы остановить.', 'Wait: {title} is still going. Say “stop” to stop it.', { title: String(lanes[lane].title).toLowerCase() }) } : null);
+        const busy = () => (lanes.share ? { say: L('Подождите: {title} ещё идёт. Скажите «стоп», чтобы остановить.', 'Wait: {title} is still going. Say “stop” to stop it.', { title: String(lanes.share.title).toLowerCase() }) } : null);
         const state = load();
-        const episode = (id && state.episodes.find((one) => one.id === id)) || lastOf(state);
+        const episode = (id && state.episodes.find((one) => one.id === id)) || shownOf(state) || hereOf(state);
+
+        // To the film on the screen: «пауза», «дальше», «ещё раз», «без звука». Then the places: «открой мои серии».
+        const order = orderOf(said, extra);
+        const answer = order && toFilm(order);
+        if (answer) return answer;
+        const { verb, name: called } = openOf(said, extra);
+        const place = placeOf(state, called, verb);
+        if (place) return place;
+        if (order === 'play' && !first('продолж', 'начн', 'continue', 'go', 'start', ...x('next'))) return calls.voiceStart();
 
         if (!said) {
             const now = await calls.whatsNew();
@@ -278,40 +541,51 @@ export const calls = {
 
         // Своя или другая история: «новая история про кота», «про кота», «другой сериал».
         const about = ['про', 'об', 'about', ...x('about')];
-        if ((first('нов', 'друг', 'new', 'another', ...x('newWords')) && has('истор', 'сериал', 'story', 'series', ...x('storyWords'))) || about.includes(words[0]) || (first('истор', 'story', ...x('storyWords')) && words.length > 1)) {
+        // «Sur Telegram» is where to, not what about.
+        const whereTo = words.length === 2 && has('телеграм', 'telegram', ...x('telegram'));
+        if (!whereTo && ((first('нов', 'друг', 'new', 'another', ...x('newWords')) && has('истор', 'сериал', 'story', 'series', ...x('storyWords'))) || about.includes(words[0]) || (first('истор', 'story', ...x('storyWords')) && words.length > 1))) {
             const at = words.findIndex((word) => ['о', ...about].includes(word));
             const own = at >= 0 ? words.slice(at).join(' ') : first('истор', 'story', ...x('storyWords')) ? words.slice(1).join(' ') : '';
-            const wait = busy();
-            if (wait) return wait;
-            const problem = await readiness(state);
-            if (problem) return { say: problem };
-            const voice = state.introduced ? state.voice : await someVoice(state);
-            await calls.intro({ own, any: !own, mode: state.mode, voice, keep: state.keep, lang: storyLang(state) });
-            const fresh = currentSeries(load());
-            const title = fresh?.title ?? titleOf(own);
-            return {
-                say: state.introduced
-                    ? L('Новый сериал «{title}»: первая серия будет через пару минут.', 'New series “{title}”: the first episode comes in a couple of minutes.', { title })
-                    : L('Начинаю сериал «{title}»: первая серия будет через пару минут.', 'Starting the series “{title}”: the first episode comes in a couple of minutes.', { title }),
-                did: 'story',
-            };
+            return own ? ownStory(own) : begin();
+        }
+
+        // Кто читает и каким голосом: «кто читает», «сделай сторожу голос постарше», «голос Денис», «верни как было».
+        const rating = ['нрав', 'понрав', 'класс', 'супер', 'круто', 'отличн', 'лайк', 'дизлайк', 'плох', 'скучн', 'like', 'love', 'great', 'cool', 'awesome', 'bad', 'boring', 'dislik', 'hate', ...x('like'), ...x('dislike')];
+        const forward = ['дальш', 'далее', 'следующ', 'сним', 'продолж', 'еще', 'вперед', 'начн', 'включ', 'давай', 'next', 'continue', 'shoot', 'more', 'go', 'start', ...x('next'), ...x('start')];
+        const voices = await askVoices(text, { state, episode });
+        // «Не нравится голос» is a rating with its reason, when it is not said which voice there should be.
+        if (voices && !(voices.vague && has(...rating))) {
+            if (voices.did) touched('cast');
+            // «Дальше, но голос пониже»: the next episode is shot with the new voice, this one stays.
+            if (voices.did && first('дальш', 'далее', 'следующ', 'продолж', 'next', 'continue', ...x('next'))) {
+                const next = await calls.command({ text: words[0], id });
+                return { ...next, say: `${voices.say} ${next.say}` };
+            }
+            if (!voices.again) return { say: voices.say, did: voices.did };
+            const heard = (await voiceAgain(episode)) ? L('Озвучиваю серию заново, прежняя пока играет.', 'Voicing the episode anew, the former one plays meanwhile.') : L('Со следующей серии.', 'From the next episode.');
+            return { say: `${voices.say} ${heard}`, did: voices.did };
         }
 
         // Развилка: «первый», «выбираю второй», «вариант два».
         if ((first('выбир', 'выбер', 'выбор', 'вариант', 'перв', 'втор', 'choos', 'pick', 'option', 'first', 'second', ...x('choose'), ...x('first'), ...x('second')) && !has('голос', 'voice', ...x('voice'))) || ['один', 'два', '1', '2', 'one', 'two'].includes(words[0])) {
             const value = has('втор', 'два', '2', 'second', 'two', ...x('second')) ? 'b' : has('перв', 'один', '1', 'first', 'one', ...x('first')) ? 'a' : null;
-            const fork = episode?.choice ? episode : [...state.episodes].reverse().find((one) => one.choice && one.series === state.current);
-            if (!fork) return { say: L('Развилки пока нет.', 'No fork yet.') };
-            if (!value) return { say: L('Первый — {value}, или второй — {value2}?', 'First — {value}, or second — {value2}?', { value: fork.choice.a.title.toLowerCase(), value2: fork.choice.b.title.toLowerCase() }) };
+            const fork = forkOf(state, episode);
+            if (!fork) return { say: episode?.choice && wentOn(state, episode) ? L('История уже пошла дальше, выбор остаётся прежним.', 'The story has already gone on, the choice stays as it was.') : L('Развилки пока нет.', 'No fork yet.') };
+            if (!value) return { say: L('Первый вариант: {value}. Второй: {value2}. Какой?', 'The first: {value}. The second: {value2}. Which one?', { value: fork.choice.a.title.toLowerCase(), value2: fork.choice.b.title.toLowerCase() }) };
             const answer = await calls.choose({ id: fork.id, value });
             const title = value === 'a' ? fork.choice.a.title : fork.choice.b.title;
-            return { say: answer.ahead ? L('Выбрано: {title}. Снимаю следующую серию.', 'Chosen: {title}. Shooting the next episode.', { title }) : L('Выбрано: {title}. Скажите «дальше» — сниму продолжение.', 'Chosen: {title}. Say “next” and I’ll shoot what comes after.', { title }), did: 'choose' };
+            const then = {
+                now: L('Выбрано: {title}. Снимаю следующую серию.', 'Chosen: {title}. Shooting the next episode.', { title }),
+                night: L('Выбрано: {title}. Продолжение снимется к утру.', 'Chosen: {title}. What comes after will be shot by morning.', { title }),
+                model: `${L('Выбрано: {title}.', 'Chosen: {title}.', { title })} ${answer.then === 'model' ? (await readiness(load())) ?? '' : ''}`.trim(),
+            };
+            return { say: then[answer.then] ?? L('Выбрано: {title}. Скажите «дальше», и я сниму продолжение.', 'Chosen: {title}. Say “next” and I’ll shoot what comes after.', { title }), did: 'choose' };
         }
 
         // Оценка: «нравится», «не нравится, скучно».
-        if (has('нрав', 'понрав', 'класс', 'супер', 'круто', 'отличн', 'лайк', 'дизлайк', 'плох', 'скучн', 'like', 'love', 'great', 'cool', 'awesome', 'bad', 'boring', 'dislik', 'hate', ...x('like'), ...x('dislike'))) {
-            if (!episode) return { say: L('Серий пока нет — оценивать нечего.', 'No episodes yet — nothing to rate.') };
-            const bad = negated() || words.includes('not') || words.includes('don') || words.includes('dont') || has('плох', 'дизлайк', 'скучн', 'bad', 'dislik', 'boring', 'hate', ...x('dislike'));
+        if (has(...rating)) {
+            if (!episode) return { say: L('Серий пока нет, оценивать нечего.', 'No episodes yet, there is nothing to rate.') };
+            const bad = negated() || has('плох', 'дизлайк', 'скучн', 'bad', 'dislik', 'boring', 'hate', ...x('dislike'));
             if (!bad) {
                 await calls.rate({ id: episode.id, value: 'like' });
                 return { say: L('Записал: нравится. Буду снимать в том же духе.', 'Noted: you like it. I’ll keep shooting in the same spirit.'), did: 'rate' };
@@ -319,7 +593,8 @@ export const calls = {
             const own = Object.entries(vocab().reasons ?? {}).flatMap(([reason, stems]) => (REASON_KEYS[reason] && Array.isArray(stems) ? stems.map((stem) => [plain(stem), REASON_KEYS[reason]]) : []));
             const reasons = [...new Set([...REASON_STEMS, ...own].filter(([stem]) => stem && has(stem)).map(([, reason]) => reason))];
             await calls.rate({ id: episode.id, value: 'dislike', reasons });
-            return { say: reasons.length ? L('Записал: не нравится — {value}. Учту в следующей серии.', 'Noted: you don’t like it — {value2}. I’ll take it into account in the next episode.', { value: reasons.join(', '), value2: reasons.map(reasonTitle).join(', ') }) : L('Записал: не нравится. Что не так — скучно, непонятно, голос, картинка?', 'Noted: you don’t like it. What’s wrong — boring, confusing, the voice, the picture?'), did: 'rate' };
+            const how = reasons.includes('голос') ? ` ${L('Скажите «другой голос» или «голос пониже», и серия зазвучит иначе.', 'Say “another voice” or “a lower voice”, and the episode will sound otherwise.')}` : '';
+            return { say: reasons.length ? L('Записал, что не нравится: {value}. Учту в следующей серии.', 'Noted what you don’t like: {value2}. I’ll take it into account in the next episode.', { value: reasons.join(', '), value2: reasons.map(reasonTitle).join(', ') }) + how : L('Записал, что не нравится. Что не так: скучно, непонятно, голос, картинка?', 'Noted that you don’t like it. What is wrong: boring, confusing, the voice, the picture?'), did: 'rate' };
         }
 
         // Своя модель: «модель умная», «быстрая модель», «модель gpt 5».
@@ -344,7 +619,7 @@ export const calls = {
             if (!found) {
                 const there = list.models?.length
                     ? L('Есть: {list}.', 'There are: {list}.', { list: list.models.slice(0, 4).map((one) => one.model).join(', ') })
-                    : L('Моделей пока нет: подключите её в пульте — «Персонаж», «Мозг».', 'No models yet: connect one in the panel — “Character”, “Brain”.');
+                    : L('Модели пока нет. Подключите её в настройках DuoWave.', 'There is no model yet. Connect one in the settings of DuoWave.');
                 return { say: `${L('Не нашёл модель «{name}».', 'No model “{name}”.', { name })} ${there}` };
             }
             await calls.configure({ model: { provider: found.provider, model: found.model } });
@@ -362,45 +637,6 @@ export const calls = {
             return { say: L('Режим «Обычно»: серия за пару минут.', '“Normal” mode: an episode in a couple of minutes.'), did: 'mode' };
         }
 
-        // Состав голосов сериала: «второй голос Адам», «голос рации Адам», «голос рассказчика Денис», «голос Спасателя
-        // Рэйчел» (персонаж из состава); просто «голос Денис» — голос «Ленты» и рассказчик сериала.
-        if (first('голос', 'озвуч', 'втор', 'voice', 'second', 'narrator', 'radio', 'phone', 'threat', ...x('voice'), ...x('second'), ...x('narrator')) && has('голос', 'voice', ...x('voice'))) {
-            const series = currentSeries(state);
-            const characters = Object.keys(series?.cast?.characters ?? {});
-            const voiceStems = ['голос', 'voice', ...x('voice')];
-            const filler = new Set(['of', 'the', 'for', ...x('filler')]);
-            const after = words.slice(words.findIndex((word) => voiceStems.some((stem) => word.startsWith(stem))) + 1).filter((word) => !filler.has(word));
-            const starts = (word, key) => !!word && x(key).some((stem) => word.startsWith(stem));
-            let role = 'narrator';
-            let rest = after;
-            if (first('втор', 'second', 'radio', 'phone', 'threat', ...x('second')) || ['рации', 'рация', 'телефона', 'угрозы', 'второго', 'radio', 'phone', 'threat'].includes(after[0]) || starts(after[0], 'second')) {
-                role = 'second';
-                rest = first('втор', 'second', 'radio', 'phone', 'threat', ...x('second')) ? after : after.slice(1);
-            } else if (first('narrator', ...x('narrator'))) {
-                rest = after;
-            } else if (['рассказчика', 'диктора', 'автора', 'narrator'].includes(after[0]) || starts(after[0], 'narrator')) {
-                rest = after.slice(1);
-            } else {
-                const character = characters.find((name) => after[0] && plain(name).split(' ')[0].startsWith(after[0].slice(0, Math.max(3, after[0].length - 2))));
-                if (character) {
-                    role = `character:${character}`;
-                    rest = after.slice(1);
-                }
-            }
-            const { list, found } = await voiceByName(rest.join(' '));
-            if (!found) return { say: list.length ? L('Какой голос? Есть: {value}.', 'Which voice? There are: {value}.', { value: list.slice(0, 5).map((one) => one.title ?? one.id).join(', ') }) : L('Голосов на компьютере пока нет: установите голос в пульте — «Персонаж», «Голос».', 'No voices on the computer yet: install one in the panel — “Character”, “Voice”.') };
-            const licence = found.publish ? '' : L(': только для себя, публиковать с ним нельзя', ': for yourself only, it may not be published');
-            if (role === 'narrator') {
-                await calls.configure({ voice: found });
-                if (series) await calls.cast({ role: 'narrator', voice: found });
-                return { say: L('Голос — {value}{licence}.', 'Voice — {value}{licence}.', { value: found.title ?? found.id, licence }), did: 'voice' };
-            }
-            if (!series) return { say: L('Сначала начните сериал: состав голосов — у сериала.', 'Start a series first: the voices belong to a series.') };
-            await calls.cast({ role, voice: found });
-            const who = role === 'second' ? L('Второй голос', 'Second voice') : L('Голос «{value}»', 'The voice of “{value}”', { value: role.slice(10) });
-            return { say: L('{who} — {value}{licence}. Со следующей серии.', '{who} — {value}{licence}. From the next episode.', { who, value: found.title ?? found.id, licence }), did: 'cast' };
-        }
-
         // Память, хранение, заранее, к утру.
         if (has('памят', 'memory', ...x('memory'))) {
             const on = !off();
@@ -411,12 +647,12 @@ export const calls = {
             const keep = numberIn(words);
             if (!keep) return { say: L('Храню {keep} последних серий роликами. Скажите, сколько хранить.', 'Keeping the last {keep} episodes as videos. Say how many to keep.', { keep: state.keep }) };
             const status = await calls.configure({ keep });
-            return { say: L('Храню {keep} последних серий роликами, у старых — только текст.', 'Keeping the last {keep} episodes as videos, the older ones as text only.', { keep: status.keep }), did: 'keep' };
+            return { say: L('Храню роликами последние серии: {keep}. От старых остаётся текст.', 'Keeping the last {keep} episodes as videos, the older ones as text only.', { keep: status.keep }), did: 'keep' };
         }
         if (has('заранее', 'advance', 'ahead', ...x('ahead'))) {
             const on = !off();
             await calls.configure({ ahead: on });
-            return { say: on ? L('Сразу после выбора сниму следующую серию.', 'Right after your choice I’ll shoot the next episode.') : L('Следующую серию — только по «дальше».', 'The next episode only on “next”.'), did: 'ahead' };
+            return { say: on ? L('Сразу после выбора сниму следующую серию.', 'Right after your choice I’ll shoot the next episode.') : L('Следующую серию сниму, когда скажете «дальше».', 'I’ll shoot the next episode when you say “next”.'), did: 'ahead' };
         }
         if (has('утр', 'ноч', 'morning', 'night', ...x('night'))) {
             const on = !off();
@@ -426,46 +662,36 @@ export const calls = {
 
         // Не начата: «начни», «дальше» — начать; остальное — подсказка.
         if (!state.introduced) {
-            if (first('начн', 'начат', 'включ', 'запуст', 'старт', 'поехал', 'давай', 'дальш', 'сним', 'start', 'begin', 'go', 'next', 'shoot', 'play', ...x('start'), ...x('next'))) {
-                const problem = await readiness(state);
-                if (problem) return { say: problem };
-                const voice = await someVoice(state);
-                await calls.intro({ any: true, voice, lang: storyLang(state) });
-                const fresh = currentSeries(load());
-                return { say: L('Начинаю сериал «{title}»: первая серия будет через пару минут.', 'Starting the series “{title}”: the first episode comes in a couple of minutes.', { title: fresh?.title ?? L('Лента', 'Feed') }), did: 'start' };
-            }
-            return { say: L('Лента ещё не начата. Скажите «Лента, начни» — или «Лента, история про…» со своей завязкой.', 'The Feed has not started yet. Say “Feed, start” — or “Feed, a story about…” with your own premise.') };
+            if (first('начн', 'начат', 'включ', 'запуст', 'старт', 'поехал', 'давай', 'дальш', 'сним', 'start', 'begin', 'go', 'next', 'shoot', 'play', ...x('start'), ...x('next'))) return begin();
+            return { say: L('«Лента» ещё не начата. Скажите «Лента, начни» или «Лента, история про…» со своей завязкой.', 'The Feed has not started yet. Say “Feed, start” or “Feed, a story about…” with your own idea.') };
         }
 
         // Поделиться.
         if (has('телеграм', 'telegram', ...x('telegram'))) {
             if (!episode) return { say: L('Серий пока нет.', 'No episodes yet.') };
-            const wait = busy('share');
+            const wait = busy();
             if (wait) return wait;
             await calls.publishTelegram({ id: episode.id });
-            return { say: L('Готовлю серию {n} для Telegram — скажу, когда уйдёт.', 'Preparing episode {n} for Telegram — I’ll say when it’s sent.', { n: episode.n }), did: 'share' };
+            return { say: L('Готовлю серию {n} для Telegram. Скажу, когда уйдёт.', 'Preparing episode {n} for Telegram. I’ll say when it is sent.', { n: episode.n }), did: 'share' };
         }
         if (has('ссылк', 'link', ...x('link'))) {
             if (!episode) return { say: L('Серий пока нет.', 'No episodes yet.') };
-            const wait = busy('share');
+            const wait = busy();
             if (wait) return wait;
             await calls.watchLink({ id: episode.id });
-            return { say: L('Готовлю ссылку «смотри и выбирай» — она появится в «Ленте».', 'Preparing the “watch and choose” link — it will appear in the Feed.'), did: 'share' };
+            return { say: L('Готовлю ссылку «смотри и выбирай». Она появится в «Ленте».', 'Preparing the “watch and choose” link. It will appear in the Feed.'), did: 'share' };
         }
 
         // Сезон, сериалы, забыть.
         if (has('сезон', 'season', ...x('season'))) {
-            const wait = busy();
-            if (wait) return wait;
-            await calls.season({ action: 'second' });
-            return { say: L('Второй сезон: снимаю.', 'Season two: shooting.'), did: 'next' };
+            return { say: later(await calls.next({}), L('Второй сезон: снимаю.', 'Season two: shooting.')), did: 'next' };
         }
         if (first('сериал', 'переключ', 'смотр', 'вернись', 'верни', 'series', 'switch', 'watch', 'back', ...x('series'))) {
-            const name = restOf(words);
-            const found = name ? state.series.find((one) => plain(one.title).includes(name) || name.includes(plain(one.title))) : null;
-            if (!found) return { say: L('Какой сериал? {list}.', 'Which series? {list}.', { list: state.series.map((one) => quote(one.title)).join(', ') }) };
+            const found = seriesNamed(state, restOf(words));
+            if (!found) return { say: L('Какой сериал? {list}.', 'Which series? {list}.', { list: state.series.filter((one) => !one.dropped).map((one) => quote(one.title)).join(', ') }) };
             await calls.switchSeries({ id: found.id });
-            return { say: L('Смотрим «{title}».', 'Watching “{title}”.', { title: found.title }), did: 'series' };
+            const say = L('Смотрим «{title}».', 'Watching “{title}”.', { title: found.title });
+            return { say, open: { tab: 'series', item: found.id, say }, did: 'series' };
         }
         if (first('забуд', 'забыть', 'forget', ...x('forget'))) {
             const what = has('оцен', 'rating', ...x('ratings')) ? 'ratings' : has('пожелан', 'wish', ...x('wishes')) ? 'wishes' : 'all';
@@ -474,30 +700,46 @@ export const calls = {
         }
 
         // Дальше: «дальше», «сними серию», «дальше, но мрачнее».
-        if (first('дальш', 'далее', 'следующ', 'сним', 'продолж', 'еще', 'вперед', 'начн', 'включ', 'давай', 'next', 'continue', 'shoot', 'more', 'go', 'start', ...x('next'), ...x('start'))) {
-            const wait = busy();
-            if (wait) return wait;
+        if (first(...forward)) {
             const last = lastOf(state);
-            if (last?.choice && !last.chosen) return { say: L('Сначала выберите: первый — {value}, или второй — {value2}.', 'Choose first: first — {value}, or second — {value2}.', { value: last.choice.a.title.toLowerCase(), value2: last.choice.b.title.toLowerCase() }) };
+            if (last?.choice && !last.chosen) return { say: L('Сначала выберите. Первый вариант: {value}. Второй: {value2}.', 'Choose first. The first: {value}. The second: {value2}.', { value: last.choice.a.title.toLowerCase(), value2: last.choice.b.title.toLowerCase() }) };
             const problem = await readiness(state);
             if (problem) return { say: problem };
             const wish = restOf(words);
-            await calls.next({ wish: wish || undefined });
-            return { say: wish ? L('Снимаю следующую серию — учту: {wish}.', 'Shooting the next episode — with your wish: {wish}.', { wish }) : L('Снимаю следующую серию. Скажу, когда будет готова.', 'Shooting the next episode. I’ll say when it’s ready.'), did: 'next' };
+            const answer = await calls.next({ wish: wish || undefined });
+            return { say: later(answer, wish ? L('Снимаю следующую серию. Учту: {wish}.', 'Shooting the next episode with your wish: {wish}.', { wish }) : L('Снимаю следующую серию. Скажу, когда будет готова.', 'Shooting the next episode. I’ll say when it’s ready.')), did: 'next' };
         }
 
         // Остальное — пожелание к следующей серии.
-        update((fresh) => apply(fresh, { type: 'wish', id: episode?.id, value: String(text ?? '').trim() }));
-        touched('wish');
-        return { say: L('Учту в следующей серии. Скажите «дальше» — сниму.', 'I’ll take it into account in the next episode. Say “next” and I’ll shoot it.'), did: 'wish' };
+        await calls.wish({ text, id: episode?.id });
+        return { say: L('Учту в следующей серии. Скажите «дальше», и я её сниму.', 'I’ll take it into account in the next episode. Say “next” and I’ll shoot it.'), did: 'wish' };
     },
 
-    /** Всё, что окну нужно, одним ответом. */
-    async status() {
+    /**
+     * The page is open. The first time the feed begins without a question; then the stories lie on the table and the camera
+     * goes on while there is something to shoot. Nothing is shot before somebody has opened it.
+     */
+    async open() {
+        await introduce();
+        if (load().trials.on) {
+            // Ours are laid at once; new ones, when ours have run out, the model writes in the background.
+            if (!lay({ turn: false, ours: (await brain()) !== 'ready' })) deal().then(() => touched('cards'), (error) => log('warn', `новые истории: ${error.message}`));
+            goOn();
+        }
+        return calls.status({ page: true });
+    },
+
+    /** Всё, что окну нужно, одним ответом. `page`: somebody has the page before them (filmReady). */
+    async status({ page = false } = {}) {
+        if (page) {
+            lookedAt = Date.now();
+            texts.glance();
+        }
         const state = load();
         const series = currentSeries(state);
+        const gone = new Set(state.series.filter((one) => one.dropped).map((one) => one.id));
         // Подключён ли ElevenLabs в шлюзе (сам ключ «Ленте» не виден): тогда окно предлагает его голоса.
-        const providers = await voiceProviders().catch(() => []);
+        const [providers, model] = await Promise.all([voiceProviders().catch(() => []), brain()]);
         return {
             keys: { elevenlabs: providers.some((one) => one.id === 'elevenlabs' && one.ready) },
             introduced: state.introduced,
@@ -505,115 +747,217 @@ export const calls = {
             // The languages a story may be told in, with their own names: the window offers them.
             languages: LANGUAGES.map((code) => ({ code, title: LANGUAGE_NAMES[code] })),
             mode: state.mode,
-            voice: state.voice,
+            voice: state.voice && { ...state.voice, title: voiceName(state.voice) },
+            /** Everybody who speaks has a voice of their own, or the narrator reads all. */
+            roles: state.roles !== false,
+            /** Who may read somebody of a story on their own, by voice: only what the person said of it. */
+            readers: state.readers ?? {},
             keep: state.keep,
             memory: state.memory,
-            ahead: state.ahead,
-            night: state.night,
+            /** When the next episode is shot: `now`, right after a choice, `night`, by morning, or `ask`, when it is asked for. */
+            pace: state.ahead ? 'now' : state.night ? 'night' : 'ask',
             lastModel: state.lastModel,
             model: state.model,
+            /** Whether the model that writes may be called (host.mjs, brainState). */
+            brain: model,
             videoBytes: bytesOfVideos(state),
             budget: state.budget,
-            series: state.series.map((one) => ({ ...one, episodes: episodesOf(state, one.id).length })),
+            series: state.series.filter((one) => !one.dropped).map(({ parts, marks, cast, castBefore, ...one }) => ({ ...one, genre: genreTitle(marks?.genre) || one.direction, lookTitle: lookTitle(one.look), frame: `assets/looks/${one.look}.jpg`, episodes: episodesOf(state, one.id).length })),
+            season: SEASON,
             current: series?.id ?? null,
-            world: series ? worldOf(series.id) : [],
-            episodes: state.episodes.map(view).sort((a, b) => (a.builtAt ?? '').localeCompare(b.builtAt ?? '')),
-            seasonEnd: series ? episodesOf(state, series.id).length % SEASON === 0 && episodesOf(state, series.id).length > 0 : false,
-            running: anyRunning(),
+            watching: state.watching,
+            episodes: state.episodes.filter((one) => !gone.has(one.series)).map(view).sort((a, b) => (a.builtAt ?? '').localeCompare(b.builtAt ?? '')),
+            trials: trialsOf(state),
+            /** The episodes that wait for the camera, and why nothing goes on by itself when it does not. */
+            queue: state.queue.filter((one) => !gone.has(one.series)).map(({ series: id, by }) => ({ series: id, by })),
+            halted: state.halted,
             lanes: { shoot: lanes.shoot, share: lanes.share },
-            reasons: REASONS,
-            // Причины словами на языке дома: окно показывает их, а шлёт ключи.
-            reasonTitles: Object.fromEntries(REASONS.map((key) => [key, reasonTitle(key)])),
-            taste: taste(state),
-            looks: LOOK_IDS.map((id) => ({ id, title: lookTitle(id), frame: `assets/looks/${id}.jpg` })),
+            // Причины словами: окно показывает их, а шлёт ключи.
+            reasons: REASONS.map((key) => ({ key, title: reasonTitle(key) })),
+            knows: knows(state),
+            picture: state.picture,
+            looks: Object.keys(looks()).map((id) => ({ id, title: lookTitle(id), frame: `assets/looks/${id}.jpg`, deep: isDeep(id), off: state.looksOff.includes(id) })),
+            /** Whether this computer draws the looks with depth at all. */
+            deep: depthReady(),
+            /** The stories told ahead: how many, of which version, and whether new ones come by themselves (texts.mjs). */
+            texts: { ...texts.about(), stories: storiesIn(storyLang(state)).length },
         };
     },
 
+    /** The open page tells what it shows and whether somebody is before it (remote.mjs). */
+    async here(input) {
+        remote.here(input ?? {});
+        if (!input?.gone) lookedAt = Date.now();
+        return null;
+    },
+
+    /** What a person did with a film: `seen`, `ended`, `again`, `skipped` (queue.mjs, sign). */
+    async sign({ id, what }) {
+        const news = update((state) => {
+            const before = !!findEpisode(state, id).signs?.seen;
+            sign(state, id, what);
+            return !before && what === 'seen';
+        });
+        if (news) {
+            count();
+            goOn();
+            touched('seen');
+        }
+        return { ok: true };
+    },
+
+    /** A story of the set goes first; the trial that is being shot waits, unless it is nearly ready. */
+    async tap({ story }) {
+        const there = update((state) => tap(state, String(story ?? '')));
+        if (there) {
+            studio.giveWay();
+            goOn();
+        }
+        touched('cards');
+        return { ok: there };
+    },
+
+    /** «Другой набор»: other stories instead of those that were not begun. */
+    async another() {
+        const story = lanes.shoot?.trial ? lanes.shoot.story : null;
+        const stopped = studio.giveWay();
+        update((state) => another(state, stopped && story ? [story] : []));
+        return calls.open();
+    },
+
+    /** «Ещё пять проб». */
+    async more() {
+        await introduce();
+        update(moreTrials);
+        return calls.open();
+    },
+
+    /** Goes on after «Стоп» or a failure. */
+    async resume() {
+        update((state) => void (state.halted = null));
+        goOn();
+        touched('cards');
+        return { ok: true };
+    },
+
+    /** A story by the feed's own choice, without the page: the next one of the set, a new set when this one is over. */
+    async surprise() {
+        await introduce();
+        const state = load();
+        if (!state.trials.on || trialsOf(state).rows.every((row) => ['film', 'shooting'].includes(row.state))) update(moreTrials);
+        await deal({ turn: true });
+        const card = load().trials.cards[0];
+        if (!card) return { card: null };
+        const queued = !!lanes.shoot;
+        // Asked for by a person: it goes on however many films wait already (queue.mjs, nextWork).
+        update((now) => tap(now, card.id));
+        goOn();
+        return { card: { id: card.id, title: storiesFor(load(), storyLang(load())).find((one) => one.id === card.id)?.title ?? '' }, queued };
+    },
+
+    /** A series is removed with its films. What it said of the taste stays. */
+    async drop({ id }) {
+        studio.letGo(id);
+        const films = update((state) => drop(state, id));
+        wipe(id, films);
+        count();
+        goOn();
+        touched('drop');
+        return { ok: true };
+    },
+
     /**
-     * Состав голосов сериала (cast.mjs): `role` — `narrator`, `second` или `character:<Имя>`; `voice` — голос шлюза,
-     * `null` убирает персонажа или второй голос (тогда — пара рассказчика). Ответ — состав сериала.
+     * Who reads an episode (who.mjs): everybody who is heard in it, who they are, the voice of each and others that would
+     * suit. Without `id` it is the last episode of the series on the screen.
      */
-    async cast({ series: seriesId, role, voice } = {}) {
+    async who({ id } = {}) {
+        const state = load();
+        const episode = (id && state.episodes.find((one) => one.id === id)) || lastOf(state);
+        return episode ? whoReads(state, episode) : { id: null, rows: [] };
+    },
+
+    /**
+     * Another voice for somebody of a series: `role` is `narrator`, `second` or `character:<name>`, `voice` one of the
+     * gateway's (it may be tuned), null finds one anew. `undo`: the voices as they were before the last change.
+     */
+    async cast({ series: seriesId, role, voice, undo } = {}) {
         const state = load();
         const series = (seriesId && state.series.find((one) => one.id === seriesId)) || currentSeries(state);
         if (!series) throw new Error(L('сериала ещё нет', 'there is no series yet'));
-        const change =
-            role === 'narrator' ? { narrator: voice } : role === 'second' ? { second: voice ?? null } : String(role ?? '').startsWith('character:') ? { characters: { [String(role).slice(10).trim().slice(0, 40)]: voice ?? null } } : null;
-        if (!change || (role === 'narrator' && !voice?.id)) throw new Error(L('роль: narrator, second или character:<Имя>, голос — из списка', 'role: narrator, second or character:<Name>, the voice from the list'));
-        update((fresh) => {
-            const own = fresh.series.find((one) => one.id === series.id);
-            if (own) own.cast = mergeCast(own.cast, change);
-        });
-        const after = load().series.find((one) => one.id === series.id);
-        return { series: series.id, cast: castOf(after, load().voice) };
-    },
-
-    /** Три истории на выбор в знакомстве (из шести языкового пакета). */
-    async stories({ lang } = {}) {
-        const state = load();
-        const all = stories(known(lang ?? storyLang(state)));
-        const used = new Set(state.series.map((one) => one.story));
-        return all.filter((story) => !used.has(story.id)).sort(() => Math.random() - 0.5).slice(0, 3);
+        if (undo) undoCast(series.id);
+        else {
+            const chosen = voice?.id ? castVoice({ publish: true, ...voice, by: 'person' }) : null;
+            const name = String(role ?? '').startsWith('character:') ? String(role).slice(10).trim().slice(0, 40) : null;
+            const change = role === 'narrator' && chosen ? { narrator: chosen } : role === 'second' ? { second: chosen } : name ? { characters: { [name]: chosen } } : null;
+            if (!change) throw new Error(L('роль: narrator, second или character:<Имя>, голос из списка', 'role: narrator, second or character:<Name>, the voice from the list'));
+            changeCast(series.id, change);
+        }
+        touched('cast');
+        const after = load();
+        return { series: series.id, cast: castOf(after.series.find((one) => one.id === series.id), after.voice) };
     },
 
     /**
      * Голоса на выбор — все, что даёт шлюз (`system/voice` → `voices`): компьютера и облачные (ElevenLabs по ключу в
-     * пульте), каждый с лицензией и меткой «можно публиковать». Кто озвучивает — решает шлюз по голосу.
+     * пульте), каждый с лицензией и меткой «можно публиковать». Кто озвучивает — решает шлюз по голосу. `shown` is its
+     * name for people, `language` what it speaks (null: any), `reads` whether it may read somebody of a story.
      */
     async voices() {
+        const state = load();
         try {
-            return await gatewayVoices();
+            return (await gatewayVoices()).map((voice) => ({ ...voice, shown: voiceName(voice), language: voiceLanguage(voice), reads: mayRead(voice, state.voice, state.readers) }));
         } catch (error) {
             return [{ problem: L('голоса: {message}', 'voices: {message}', { message: error.message }) }];
         }
     },
 
-    /** Голос читает начало истории (третий экран знакомства): файл в своей папке для useMedia. */
-    async sample({ voice, text }) {
+    /** Голос читает начало истории (третий экран знакомства): файл в своей папке для useMedia. `lang` is the language of `text`. */
+    async sample({ voice, text, lang }) {
         if (!voice?.id || voice.kind !== 'computer') return { file: null };
-        const name = `samples/${voice.id.replace(/[^a-z0-9]+/gi, '-')}.wav`;
-        // Нет начала истории — фраза на языке дома.
-        const said = String(text ?? '').trim() || L('Серия начинается. Что будет дальше — выбираете вы.', 'The episode begins. What happens next is your choice.');
-        await letter('system/voice', 'synth', { text: said.slice(0, 300), voice: voice.id, to: name, lang: storyLang(load()) });
-        return { file: name };
+        const language = known(lang ?? storyLang(load()));
+        return { file: await sampleOf(castVoice(voice), String(text ?? '').trim().slice(0, 300) || sampleText(language), language) };
     },
 
     /**
-     * Знакомство пройдено: режим, история, голос, модель, память, сколько хранить — и сразу первая серия. Без истории
-     * («Лента, начни» голосом) — одна из ещё не снятых.
+     * A new series: of the person's own idea (`own`) or one of the stories by its id. Its first episode goes on the camera
+     * before anything that comes by itself.
      */
-    async intro({ mode, story, own, voice, keep, lang, model, memory, any }) {
-        // Пока идёт другая работа, новый сериал не начинается: иначе он появился бы без первой серии.
-        if (lanes.shoot) return { busy: lanes.shoot.title, lane: 'shoot' };
-        const storyLanguage = known(lang ?? storyLang(load()));
-        const all = stories(storyLanguage);
-        const used = new Set(load().series.map((one) => one.story));
-        const picked = all.find((one) => one.id === story) ?? (any && !String(own ?? '').trim() ? all.find((one) => !used.has(one.id)) ?? all[0] : undefined);
-        const pitch = String(own ?? '').trim() || picked?.pitch;
-        if (!pitch) throw new Error(L('выберите историю или напишите свою', 'choose a story or write your own'));
-        update((state) => {
-            state.introduced = true;
-            state.lang = storyLanguage;
-            if (mode) state.mode = mode === 'director' ? 'director' : 'data';
-            if (voice?.id) state.voice = { id: voice.id, kind: voice.kind ?? 'computer', title: voice.title ?? voice.id, license: voice.license ?? null, publish: voice.publish !== false };
-            if (model !== undefined) state.model = modelPick(model);
-            if (typeof memory === 'boolean') state.memory = memory;
-            if (Number.isFinite(Number(keep)) && keep !== null && keep !== undefined) state.keep = Math.max(3, Math.min(200, Number(keep)));
-            const title = picked && !String(own ?? '').trim() ? picked.title : titleOf(pitch);
-            const id = slug(title, state.series.map((one) => one.id));
-            state.series.push({ id, title, story: picked?.id ?? null, pitch, look: picked?.look ?? 'glass', direction: picked?.genre ?? '', startedAt: new Date().toISOString() });
-            state.current = id;
+    async intro({ own, story, look: shown, lang, mode, voice }) {
+        const said = String(own ?? '').trim().slice(0, 600);
+        const toldIn = (language) => (said ? null : storiesFor(load(), language).find((one) => one.id === story));
+        if (!said && !toldIn(known(lang ?? storyLang(load())))) throw new Error(L('выберите историю или напишите свою', 'choose a story or write your own'));
+        await introduce({ trials: false });
+        if (lang || mode || voice?.id) await calls.configure({ lang, mode, voice });
+        const before = update(seeded);
+        const language = storyLang(before);
+        const picked = toldIn(language);
+        // The look that was asked for, else the story's own; for a person's idea one that was not there lately.
+        const look = looks()[shown] ? shown : picked ? lookFor(before, language, picked.id, { deep: depthReady() }) : lookForOwn(before, looksHere(before, depthReady(), true));
+        const series = update((state) => {
+            state.trials.cards = state.trials.cards.filter((card) => card.id !== picked?.id);
+            const fresh = beginSeries(state, picked ? { title: picked.title, story: picked.id, pitch: picked.pitch, look, direction: picked.genreTitle ?? '', marks: marksOf(picked), parts: picked.parts } : { title: titleOf(said), pitch: said, look });
+            state.current = fresh.id;
+            state.watching = null;
+            return fresh;
         });
-        return calls.next({});
+        return calls.next({ series: series.id });
     },
 
-    /** «Далее»: снять следующую серию. */
-    async next({ wish } = {}) {
-        if (lanes.shoot) return { busy: lanes.shoot.title, lane: 'shoot' };
+    /**
+     * An episode is asked for: the next one of `series`, or of the series a person watches. `{ task }`, or `{ queued }`
+     * when the camera is busy with something that does not give way.
+     */
+    async next({ series: id, wish } = {}) {
         const state = load();
-        if (!state.introduced || !currentSeries(state)) throw new Error(L('сначала знакомство', 'the introduction first'));
+        const series = id ? state.series.find((one) => one.id === id && !one.dropped) : currentSeries(state);
+        if (!state.introduced || !series) throw new Error(L('сначала знакомство', 'the introduction first'));
         if (wish) update((fresh) => apply(fresh, { type: 'wish', value: String(wish) }));
-        return work('shoot', L('Снять серию', 'Shoot an episode'), L('Пишу серию', 'Writing the episode'), (task) => shoot(task, { wish }));
+        if (lanes.shoot?.series === series.id && lanes.shoot.kind === 'shoot') return { task: lanes.shoot.task, series: series.id };
+        update((fresh) => want(fresh, { series: series.id, wish: wish ? String(wish) : null }));
+        const waits = studio.giveWay();
+        touched('queue');
+        const begun = waits ? null : await nextFilm();
+        return begun?.series === series.id ? { task: begun.task, series: series.id } : { queued: true, series: series.id };
     },
 
     async rate({ id, value, reasons, note }) {
@@ -622,95 +966,102 @@ export const calls = {
         return { ok: true };
     },
 
+    /**
+     * The choice at a fork. `then` says what comes of it: `now`, the next episode goes on the camera, `night`, by morning,
+     * `ask`, when it is asked for, `model`, there is nobody to write it, `season`, the season is over, `past`, the story
+     * has gone on already and nothing changes.
+     */
     async choose({ id, value }) {
-        const state = update((fresh) => {
-            apply(fresh, { type: 'choose', id, value });
-            return fresh;
-        });
+        const state = load();
+        const before = findEpisode(state, id);
+        if (wentOn(state, before)) return { ok: false, then: 'past' };
+        update((fresh) => apply(fresh, { type: 'choose', id, value }));
         touched('choose');
-        // Заранее: выбор на последней развилке — и следующая серия уже снимается.
-        const series = currentSeries(state);
-        const last = series ? episodesOf(state, series.id).at(-1) : null;
-        if (state.ahead && last?.id === id && !lanes.shoot) {
-            calls.next({}).catch((error) => log('warn', `заранее: ${error.message}`));
-            return { ok: true, ahead: true };
-        }
-        return { ok: true };
+        const series = before.series;
+        if (before.n % SEASON === 0) return { ok: true, then: 'season' };
+        // Somebody thought better of it while the next episode is written for the other way.
+        if (before.chosen && before.chosen !== value && studio.letGo(series)) return { ok: true, then: 'now' };
+        if (!state.ahead && !state.night) return { ok: true, then: 'ask' };
+        if ((await brain()) !== 'ready') return { ok: true, then: 'model' };
+        update((fresh) => want(fresh, { series, by: state.ahead ? 'chosen' : 'night' }));
+        if (state.ahead) goOn();
+        return { ok: true, then: state.ahead ? 'now' : 'night' };
     },
 
-    /** Ритм «Серия к утру»: ночью снять следующую, если последнюю посмотрели и выбрали. */
+    /** Ритм «Серия к утру»: ночью снять то, что ждёт ночи. */
     async night() {
-        const state = load();
-        const series = currentSeries(state);
-        const last = series ? episodesOf(state, series.id).at(-1) : null;
-        if (!state.night || lanes.shoot || !last || (last.choice && !last.chosen)) return null;
-        await calls.next({});
+        if (load().night) goOn({ night: true });
         return null;
     },
 
+    /** Words for the next episode of the series of `id`, an episode; the taste remembers them too. */
     async wish({ text, id }) {
-        update((state) => apply(state, { type: 'wish', id, value: String(text ?? '') }));
+        const said = String(text ?? '').trim().slice(0, 600);
+        if (!said) return { ok: false };
+        update((state) => {
+            apply(state, { type: 'wish', id, value: said });
+            const own = state.series.find((one) => one.id === (state.episodes.find((episode) => episode.id === id)?.series ?? currentSeries(state)?.id));
+            if (own) own.wish = said;
+        });
+        touched('wish');
         return { ok: true };
     },
 
-    /** «Что лента о вас знает» и «Забыть». */
-    async taste() {
-        const state = load();
-        return { lines: taste(state), ratings: state.episodes.filter((one) => one.rating).length, wishes: state.events.filter((one) => one.type === 'wish').length };
-    },
-
+    /** «Что лента о вас знает» → «Забыть»: `ratings`, `wishes`, one thing by its key, or all of it (state.mjs, forget). */
     async forget({ what }) {
-        update((state) => forget(state, what === 'wishes' || what === 'ratings' ? what : 'all'));
-        return calls.taste();
+        update((state) => forget(state, what));
+        touched('forget');
+        return { ok: true };
     },
 
-    /** Настройки окна: режим, голос, сколько хранить, язык. */
-    async configure({ mode, voice, keep, lang, memory, ahead, night, model }) {
+    /** Настройки окна: режим, голос рассказчика, кто ещё может читать, картинка, когда снимать, сколько хранить, язык. */
+    async configure({ mode, voice, roles, readers, picture, looksOff, keep, lang, memory, pace, ahead, night, model, renew }) {
+        if (typeof renew === 'boolean') await texts.byThemselves(renew);
+        if (voice?.id) changeNarrator({ publish: true, ...voice, by: null });
         update((state) => {
+            if (typeof roles === 'boolean') state.roles = roles;
+            // Only what differs from the rule is kept (mayRead in cast.mjs): null takes a word back.
+            for (const [id, may] of Object.entries(readers && typeof readers === 'object' ? readers : {})) {
+                state.readers = { ...state.readers };
+                if (typeof may === 'boolean') state.readers[id] = may;
+                else delete state.readers[id];
+            }
             if (model !== undefined) state.model = modelPick(model);
             if (typeof memory === 'boolean') state.memory = memory;
-            if (typeof ahead === 'boolean') state.ahead = ahead;
-            if (typeof night === 'boolean') state.night = night;
+            if (['now', 'night', 'ask'].includes(pace)) Object.assign(state, { ahead: pace === 'now', night: pace === 'night' });
+            // By voice each is said apart: the last word counts.
+            if (typeof ahead === 'boolean') Object.assign(state, { ahead, ...(ahead ? { night: false } : {}) });
+            if (typeof night === 'boolean') Object.assign(state, { night, ...(night ? { ahead: false } : {}) });
+            // What waited for the night goes at once, or is let go, when the person has thought better of the night.
+            if (!state.night) state.queue = state.ahead ? state.queue.map((one) => (one.by === 'night' ? { ...one, by: 'chosen' } : one)) : state.queue.filter((one) => one.by !== 'night');
             if (mode) state.mode = mode === 'director' ? 'director' : 'data';
-            if (voice?.id) state.voice = { id: voice.id, kind: voice.kind ?? 'computer', title: voice.title ?? voice.id, license: voice.license ?? null, publish: voice.publish !== false };
+            if (['any', 'flat', 'deep'].includes(picture)) state.picture = picture;
+            if (Array.isArray(looksOff)) state.looksOff = looksOff.filter((id) => looks()[id]);
             if (keep !== undefined) state.keep = Math.max(3, Math.min(200, Number(keep) || 30));
             if (lang) state.lang = known(lang);
         });
+        // The stories on the table follow the language and the pictures that are wanted.
+        if (load().trials.on && (lang || picture || looksOff || mode)) lay({ turn: false, ours: brainSeen.state !== 'ready' });
+        touched('settings');
         return calls.status();
     },
 
-    /** Конец сезона: «Второй сезон» — тот же сериал дальше; «Другая история» — снова выбор истории. */
-    async season({ action }) {
-        if (action === 'other') {
-            update((state) => {
-                state.current = null;
-            });
-            return { pick: true };
-        }
-        return calls.next({});
-    },
-
-    /** Сменить сериал на один из начатых. */
+    /** Сменить сериал на один из начатых: the words said by voice are about it from here on. */
     async switchSeries({ id }) {
         update((state) => {
-            if (!state.series.some((one) => one.id === id)) throw new Error(L('нет сериала {id}', 'no series {id}', { id }));
+            if (!state.series.some((one) => one.id === id && !one.dropped)) throw new Error(L('нет сериала {id}', 'no series {id}', { id }));
             state.current = id;
+            state.watching = null;
         });
-        return calls.status();
-    },
-
-    /** Новая история после «Другая история»: тот же режим и голос. */
-    async newStory({ story, own, lang }) {
-        const state = load();
-        return calls.intro({ mode: state.mode, story, own, voice: state.voice, keep: state.keep, lang: lang ?? storyLang(state) });
+        return { ok: true };
     },
 
     /** Копия для отправки — задачей с настоящими процентами; готовая сегодня — сразу. */
     async prepareShare({ id, kind }) {
         const episode = findEpisode(load(), id);
         // В ответе задачи — и чья это серия: окно, что ждёт двух задач сразу, знает, к какой серии текст поста.
-        if (kind === 'card') return work('share', L('Карточка серии', 'Episode card'), L('Рисую карточку', 'Drawing the card'), async (task) => ({ id, file: await shareCard(episode, { progress: (share, text) => task.tick(share * 100, text) }) }));
-        return work('share', L('Файл для отправки', 'File to send'), L('Готовим файл к отправке', 'Preparing the file to send'), async (task) => ({
+        if (kind === 'card') return studio.work('share', L('Карточка серии', 'Episode card'), L('Рисую карточку', 'Drawing the card'), async (task) => ({ id, file: await shareCard(episode, { progress: (share, text) => task.tick(share * 100, text) }) }));
+        return studio.work('share', L('Файл для отправки', 'File to send'), L('Готовим файл к отправке', 'Preparing the file to send'), async (task) => ({
             id,
             file: await shareCopy(episode, { progress: (share, text) => task.tick(share * 100, text), cancelled: () => task.cancelled }),
         }));
@@ -722,7 +1073,7 @@ export const calls = {
         const episode = findEpisode(state, id);
         const options = await settings();
         const target = String(to ?? options.telegramChannel ?? '').trim();
-        return work('share', L('Публикация в Telegram', 'Publishing to Telegram'), L('Готовим файл к отправке', 'Preparing the file to send'), async (task) => {
+        return studio.work('share', L('Публикация в Telegram', 'Publishing to Telegram'), L('Готовим файл к отправке', 'Preparing the file to send'), async (task) => {
             const file = await shareCopy(episode, { progress: (share, text) => task.tick(share * 90, text), cancelled: () => task.cancelled });
             await task.step(92, L('Отправляю в Telegram', 'Sending to Telegram'));
             await letter('system/publish', 'telegram', { file, caption: postText(episode, state.lang), ...(target ? { to: target } : {}) });
@@ -733,12 +1084,12 @@ export const calls = {
     /** Ссылка «смотри и выбирай»: страница на шлюзе с копией серии и развилкой; голоса придут сюда (vote). */
     async watchLink({ id }) {
         const episode = findEpisode(load(), id);
-        return work('share', L('Ссылка «смотри и выбирай»', '“Watch and choose” link'), L('Готовим файл', 'Preparing the file'), async (task) => {
+        return studio.work('share', L('Ссылка «смотри и выбирай»', '“Watch and choose” link'), L('Готовим файл', 'Preparing the file'), async (task) => {
             const file = await shareCopy(episode, { progress: (share, text) => task.tick(share * 95, text), cancelled: () => task.cancelled });
             const page = await letter('system/publish', 'watch', {
                 file,
                 id: episode.id,
-                title: L('{title} — серия {n}', '{title} — episode {n}', { title: episode.title, n: episode.n }),
+                title: L('{title}, серия {n}', '{title}, episode {n}', { title: episode.title, n: episode.n }),
                 q: episode.choice?.q,
                 a: episode.choice?.a?.title,
                 b: episode.choice?.b?.title,
@@ -774,17 +1125,16 @@ export const calls = {
         return { ok: true };
     },
 
-    /** Переозвучить серию голосом, который можно публиковать. */
+    /** Voices an episode again: with another narrator (one that may be published), or, without `voice`, by its cast as it is now. */
     async revoice({ id, voice }) {
-        if (!voice?.id) throw new Error(L('какой голос?', 'which voice?'));
-        return work('revoice', L('Переозвучить серию', 'Re-voice the episode'), L('Переозвучиваю', 'Re-voicing'), (task) => revoice(task, { id, voice: { publish: true, ...voice } }));
+        return studio.work('revoice', L('Переозвучить серию', 'Re-voice the episode'), L('Переозвучиваю', 'Re-voicing'), (task) => revoice(task, { id, voice: voice?.id ? { publish: true, ...voice } : null }));
     },
 
     /** Свой голос: записи реплик из окна (record()) — в серию. */
     async ownVoice({ id, files }) {
         if (!files || typeof files !== 'object') throw new Error(L('нет записей', 'no recordings'));
         const voice = { id: 'own', kind: 'recording', title: L('Свой голос', 'Your own voice'), license: L('свой', 'your own'), publish: true, files };
-        return work('revoice', L('Свой голос в серии', 'Your voice in the episode'), L('Ставлю вашу запись', 'Putting in your recording'), (task) => revoice(task, { id, voice }));
+        return studio.work('revoice', L('Свой голос в серии', 'Your voice in the episode'), L('Ставлю вашу запись', 'Putting in your recording'), (task) => revoice(task, { id, voice }));
     },
 
     /** Реплики серии — окну записи своим голосом. */
@@ -803,7 +1153,7 @@ export const calls = {
         const last = shown?.last ?? state.episodes.at(-1);
         const card = {};
         if (shown) card.picture = { name: shown.name, caption: last ? L('«{title}», серия {n}', '“{title}”, episode {n}', { title: last.title, n: last.n }) : undefined };
-        const running = anyRunning();
+        const { running } = studio;
         if (running) {
             card.progress = { value: 0.5, text: `${running.title}…` };
             card.cap = L('Снимается', 'Shooting');
@@ -824,30 +1174,58 @@ export const calls = {
     async whatsNew() {
         const state = load();
         const last = lastOf(state) ?? state.episodes.at(-1);
-        if (lanes.shoot) return { say: L('Серия ещё снимается — скажу, когда будет готова.', 'The episode is still being shot — I’ll say when it’s ready.') };
+        if (lanes.shoot) return { say: L('Серия ещё снимается. Скажу, когда будет готова.', 'The episode is still being shot. I’ll say when it is ready.') };
         if (!last) return { say: state.introduced ? L('Серий пока нет. Скажите «Лента, дальше».', 'No episodes yet. Say “Feed, next”.') : L('Лента ещё не начата. Скажите «Лента, начни».', 'The Feed has not started yet. Say “Feed, start”.') };
-        const choice = last.choice && !last.chosen ? L(' Ждёт вашего выбора: {value} Первый — {value2}, второй — {value3}.', ' Waiting for your choice: {value} First — {value2}, second — {value3}.', { value: last.choice.q.toLowerCase(), value2: last.choice.a.title.toLowerCase(), value3: last.choice.b.title.toLowerCase() }) : '';
-        return { say: L('Последняя серия — «{title}», серия {n}: {logline}.{choice}', 'The last episode — “{title}”, episode {n}: {logline}.{choice}', { title: last.title, n: last.n, logline: last.logline, choice }) };
+        const fresh = unseen(state).length;
+        const many = fresh > 1 ? `${L('Новых роликов: {n}.', 'New videos: {n}.', { n: fresh })} ` : '';
+        const choice = last.choice && !last.chosen ? L(' Ждёт вашего выбора: {value} Первый вариант: {value2}. Второй: {value3}.', ' Waiting for your choice: {value} The first: {value2}. The second: {value3}.', { value: last.choice.q.toLowerCase(), value2: last.choice.a.title.toLowerCase(), value3: last.choice.b.title.toLowerCase() }) : '';
+        return { say: many + L('Последняя серия: «{title}», серия {n}. {logline}{choice}', 'The last episode: “{title}”, episode {n}. {logline}{choice}', { title: last.title, n: last.n, logline: last.logline, choice }) };
     },
 
     /** «Сними серию» голосом. */
     async voiceNext() {
+        return calls.voiceCommand({ command: 'сними' });
+    },
+
+    /** «Дальше в ленте»: the next film on the screen; after the last one the next episode is shot. */
+    async voiceGo() {
         return calls.voiceCommand({ command: 'дальше' });
     },
 
-    /** «Лента, …» голосом: та же команда, что в поле виджета. */
+    /** «Останови ленту»: the film that plays, else what is being shot. */
+    async voiceHold() {
+        return calls.voiceCommand({ command: 'стоп' });
+    },
+
+    /** «Открой ленту». */
+    async voiceOpen() {
+        return placeOf(load(), '');
+    },
+
+    /**
+     * «Лента, …» голосом: та же команда, что в поле виджета. `open` and `tell` are for the gateway, which has the screens
+     * (docs/plugins/AUTHORING.md, «Своя страница»); an older one leaves them.
+     */
     async voiceCommand({ command, request } = {}) {
         try {
-            const answer = await calls.command({ text: command ?? request?.text ?? '' });
-            return { say: answer.say };
+            const { say, open, tell, did } = await calls.command({ text: command ?? request?.text ?? '' });
+            return { say, open, tell: tell ?? seen(did) };
         } catch (error) {
             return { say: L('Не вышло: {message}.', 'It did not work: {message}.', { message: error.message }) };
         }
     },
 
-    /** «Включи ленту»: начать или снять дальше. */
+    /**
+     * «Включи ленту»: the film before the person plays, else the page comes to a screen with what nobody has seen yet.
+     * With nothing new there the next episode is begun, and where there is no screen the words say what is there.
+     */
     async voiceStart() {
-        return calls.voiceCommand({ command: 'начни' });
+        const state = load();
+        if (remote.page?.film) return toFilm('play');
+        const fresh = unseen(state).length;
+        const open = { ...placeOf(state, '').open, say: L('Включаю «Ленту».', 'Turning on the Feed.') };
+        if (fresh) return { say: `${L('Новых роликов: {n}.', 'New videos: {n}.', { n: fresh })} ${L('Откройте «Ленту» на экране.', 'Open the Feed on a screen.')}`, open };
+        return { ...(await calls.voiceCommand({ command: 'начни' })), open };
     },
 
     /** «Что умеет лента?» */
@@ -866,17 +1244,10 @@ export const calls = {
 
     /** «Выбираю первый» / «второй» — выбор на последней развилке голосом. */
     async voiceChoose({ which, request }) {
-        const state = load();
-        const last = [...state.episodes].reverse().find((one) => one.choice);
-        if (!last) return { say: L('Развилки пока нет.', 'No fork yet.') };
-        const text = `${which ?? ''} ${request?.text ?? ''}`.toLowerCase();
-        const said = plain(text);
-        const own = (key) => extra(key).some((stem) => said.split(' ').some((word) => word.startsWith(stem)));
-        const value = /втор|два|2|b|second|two/.test(text) || own('second') ? 'b' : /перв|один|1|a|first|one/.test(text) || own('first') ? 'a' : null;
-        if (!value) return { say: L('Первый — {value} или второй — {value2}?', 'First — {value} or second — {value2}?', { value: last.choice.a.title.toLowerCase(), value2: last.choice.b.title.toLowerCase() }) };
-        update((fresh) => apply(fresh, { type: 'choose', id: last.id, value }));
-        touched('choose');
-        return { say: L('Записал: {value}.', 'Noted: {value}.', { value: value === 'a' ? last.choice.a.title : last.choice.b.title }) };
+        const text = plain(`${which ?? ''} ${request?.text ?? ''}`);
+        const own = (key) => extra(key).some((stem) => (stem.includes(' ') ? ` ${text} `.includes(` ${stem}`) : text.split(' ').some((word) => word.startsWith(stem))));
+        const value = /втор|два|(^| )(2|b)( |$)|second|two/.test(text) || own('second') ? 'второй' : /перв|один|(^| )(1|a)( |$)|first|one/.test(text) || own('first') ? 'первый' : 'выбор';
+        return calls.voiceCommand({ command: value });
     },
 
     /** Инструмент «Мозга»: что в ленте — словами. */
@@ -884,10 +1255,25 @@ export const calls = {
         const state = load();
         return {
             introduced: state.introduced,
-            series: state.series.map((one) => one.title),
+            series: state.series.filter((one) => !one.dropped).map((one) => one.title),
             episodes: state.episodes.slice(-5).map((one) => ({ id: one.id, title: one.title, n: one.n, logline: one.logline, choice: one.choice?.q, chosen: one.chosen ?? null })),
-            running: anyRunning()?.title ?? null,
+            running: studio.running?.title ?? null,
+            onScreen: onScreen(state),
         };
+    },
+
+    /**
+     * Инструмент «Мозга»: what a person asked for in free words, as one of the doings with the rest of the words. It is how
+     * the feed is led from the computer, the chat and the phone, where the phrases above are not heard.
+     */
+    async toolDo({ what, words } = {}) {
+        const answer = await doing(what, String(words ?? '').trim());
+        return { ...answer, tell: answer.tell ?? seen(answer.did) };
+    },
+
+    /** Инструмент «Мозга»: a film goes out of the home, so it is asked for by itself. */
+    async toolShare({ where } = {}) {
+        return calls.command({ text: where === 'telegram' ? 'в телеграм' : 'ссылка' });
     },
 
     /**
@@ -899,35 +1285,30 @@ export const calls = {
         const series = currentSeries(state);
         const last = series ? episodesOf(state, series.id).at(-1) : null;
         const next = series ? `${series.id}-${String((last?.n ?? 0) + 1).padStart(2, '0')}` : null;
+        const chosen = last?.chosen ? ` (the viewer chose ${last.chosen})` : '';
         const where = series
-            ? `Сейчас сериал «${series.title}» (${series.id}), облик ${series.look}; следующая серия — ${next}${last?.choice ? `, после развилки «${last.choice.q}»${last.chosen ? ` (зритель выбрал ${last.chosen === 'a' ? '①' : '②'})` : ''}` : ''}. Мир сериала — series/${series.id}/world.md.`
-            : 'Сериала ещё нет: человек выбирает историю в окне «Ленты».';
-        return `${where}\n\nКогда файлы серии готовы и feed_check_episode говорит «собралось», зовите feed_render_episode { id } — «Лента» озвучит, отрендерит и поставит серию в ленту.\n\n${instructions(state.lang)}`;
+            ? `The series now: “${series.title}” (${series.id}), look ${series.look}. The next episode is ${next}${last?.choice ? `, after the fork “${last.choice.q}”${chosen}` : ''}. The world of the series is in series/${series.id}/world.md, its record in series/${series.id}/world.json.`
+            : 'There is no series yet: the person chooses a story in the Feed’s window.';
+        return `${where}\n\nWhen the files are ready and feed_check_episode says that the episode is put together, call feed_render_episode { id }: the Feed voices it, draws it and puts it on.\n\n${instructions(state.lang, series?.look)}`;
     },
 
     /** Снять серию, которую код уже написал (Claude Code через MCP): озвучка, рендер, лента — задачей. */
     async renderEpisode({ id }) {
-        return work('shoot', L('Снять серию', 'Shoot an episode'), L('Озвучиваю', 'Voicing'), (task) => shoot(task, { prepared: String(id ?? '') }));
+        return studio.work('shoot', L('Снять серию', 'Shoot an episode'), L('Озвучиваю', 'Voicing'), (task) => shoot(task, { prepared: String(id ?? '') }));
     },
 
-    /** Инструмент режиссёра: собрать серию кодом и отрендерить три кадра; ответ — текстом. */
+    /** The director's tool: does the episode come together, in words. */
     async checkEpisode({ id }) {
-        const dir = join(folder(), 'episodes', String(id ?? ''));
-        if (!existsSync(join(dir, 'code', 'Episode.tsx'))) return `нет episodes/${id}/code/Episode.tsx`;
-        try {
-            const serveUrl = await bundleOnce();
-            const shots = join(dir, 'check');
-            mkdirSync(shots, { recursive: true });
-            const { composition } = await import('./render.mjs');
-            const comp = await composition(serveUrl, String(id), {});
-            const frames = [0.1, 0.5, 0.9].map((share) => Math.floor(share * (comp.durationInFrames - 1)));
-            for (const frame of frames) await renderPicture(serveUrl, String(id), {}, join(shots, `frame-${frame}.jpg`), { frame, scale: 0.25 });
-            return `собралось: ${comp.durationInFrames} кадров (${(comp.durationInFrames / comp.fps).toFixed(1)} с), кадры ${frames.join(', ')} рисуются без ошибок${comp.props?.choiceAt ? `, карточки развилки с ${comp.props.choiceAt.toFixed(1)} с` : ', карточек развилки нет (meta.choiceLine)'}`;
-        } catch (error) {
-            return `не собралось: ${String(error.message ?? error).slice(0, 3000)}`;
-        }
+        return (await tryEpisode(String(id ?? ''))).text;
     },
 };
+
+// What was on the camera when the app ended takes its place in the queue again. What a person asked for goes on by itself a
+// little later, so a computer that has just started is not made busy at once; the trials wait for the page.
+update(recover);
+count();
+texts.begin();
+setTimeout(() => load().queue.some((one) => one.by !== 'night') && goOn(), 60_000).unref();
 
 http.createServer(async (request, response) => {
     if (request.method === 'GET' && request.url === '/health') {
@@ -947,10 +1328,10 @@ http.createServer(async (request, response) => {
     let body = '';
     for await (const chunk of request) body += chunk;
     try {
-        const input = body ? JSON.parse(body) : {};
-        // Отвечаем на языке дома: его могли поменять в «Настройках».
+        // A window says which language it speaks, a phrase of a speaker and the model do not: those are answered in the home's.
+        const { tongue: said, ...input } = (body ? JSON.parse(body) : null) ?? {};
         await refreshLocale();
-        const result = await call(input ?? {});
+        const result = await inTongue(said, () => call(input));
         response.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(result ?? null));
     } catch (error) {
         log('warn', `${match[1]}: ${error.message}`);

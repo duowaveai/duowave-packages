@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, interpolate } from 'remotion';
 import { fonts, useTime } from '../lib/kit';
-import { G, H, TEXT, W, figurePath, rng, type HookState } from './scene';
+import { G, H, W, figurePath, rng, type HookState } from './scene';
 
 // Облик «витраж»: окно — куски цветного стекла в тёмном свинце, светится только то, за чем свет; комната — камень,
 // цвет берёт лишь от пятна, которое стекло бросает на стол. Две несущие краски — кобальт и рубин; свет рации — янтарь,
@@ -149,7 +149,7 @@ export const GlassScene: React.FC<HookState> = ({ t, there = 1, near = 0, dial: 
   );
 };
 
-/** Образец облика для знакомства (`look-glass`): луна выходит из-за туч — стекло разгорается. */
+/** Образец облика (`look-glass`): только картинка, слов на ней нет. */
 export const GlassHook: React.FC = () => {
   const t = useTime();
   const zoom = interpolate(t, [0, 6], [1, 1.05]);
@@ -159,17 +159,6 @@ export const GlassHook: React.FC = () => {
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: '55% 40%' }}>
         <GlassScene t={t} lit={lit} />
       </AbsoluteFill>
-      <div style={{ position: 'absolute', left: 64, top: 244, display: 'flex', gap: 22, fontFamily: fonts.display, fontWeight: 800, fontSize: 40, letterSpacing: '0.05em', color: C.cream }}>
-        {TEXT.hud.map((s, i) => (
-          <span key={i} style={{ color: i === 2 ? C.amber : C.cream }}>
-            {i ? '· ' : ''}
-            {s}
-          </span>
-        ))}
-      </div>
-      <div style={{ position: 'absolute', left: 60, width: 870, top: 1290, textAlign: 'center', fontFamily: fonts.display, fontWeight: 900, fontSize: 112, letterSpacing: '0.03em', lineHeight: 1, color: C.cream, textShadow: '0 6px 30px rgba(0,0,0,.8)' }}>
-        {TEXT.sub}
-      </div>
     </AbsoluteFill>
   );
 };

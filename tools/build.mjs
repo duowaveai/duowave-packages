@@ -38,6 +38,7 @@ import {
   SIGNED_KINDS,
   CODE_LIMITS,
   CONNECTIONS_GATEWAY,
+  CONTENT_GATEWAY,
   PAGES_GATEWAY,
   checkLinks,
   checkPackage,
@@ -67,6 +68,7 @@ const DEFAULT_MIN_GATEWAY = {
   // Карточки подключений и наборы шлюз читает с 0.37.0 (CONNECTIONS_GATEWAY в check.mjs), ниже лента не опустит.
   connection: CONNECTIONS_GATEWAY,
   set: CONNECTIONS_GATEWAY,
+  content: CONTENT_GATEWAY,
 };
 /** Архив больше — установщик шлюза откажет. */
 const MAX_ARCHIVE_BYTES = 16 * 1024 * 1024;
@@ -412,18 +414,19 @@ function main() {
   const unknownRecommended = config.recommended.filter((id) => !results.some((r) => r.manifest.id === id));
   if (unknownRecommended.length) fail(`feed.config.json: recommended — нет таких пакетов: ${unknownRecommended.join(', ')}`);
 
-  // Код и карточки агентов — только в подписанную ленту. Своя лента несёт код (плагин, приложение на Node, приложение
+  // Код, карточки агентов и тексты приложений — только в подписанную ленту. Своя лента несёт код (плагин, приложение на Node, приложение
   // со сборками под платформы): шлюз ставит его, только когда наш подписанный каталог закрепил именно тот архив, что он
   // берёт, по хешу — у приложения со сборками архив своей платформы (tools/pin.mjs --platform, `code_allowed` в
-  // catalog.rs шлюза 0.15.0+). Карточку агента — нет.
+  // catalog.rs шлюза 0.15.0+). Карточку агента — нет. Тексты приложений шлюз берёт только из главной ленты.
   const skipped = [];
   const included = results.filter((r) => {
     if (!SIGNED_KINDS.includes(r.kind)) return true;
-    if ((config.own || config.pinnedCode) && r.kind !== 'agent') return true;
-    if (config.own) skipped.push({ r, why: 'своя лента: из своих источников шлюз не ставит карточки агентов' });
+    if ((config.own || config.pinnedCode) && r.kind !== 'agent' && r.kind !== 'content') return true;
+    if (r.kind === 'content' && (config.own || config.pinnedCode)) skipped.push({ r, why: 'тексты приложения шлюз берёт только из главной ленты, у приложения останется своя копия' });
+    else if (config.own) skipped.push({ r, why: 'своя лента: из своих источников шлюз не ставит карточки агентов' });
     else if (config.pinnedCode && !args.signed) skipped.push({ r, why: 'карточка агента идёт только в подписанную ленту' });
     else if (!args.signed) {
-      const what = r.kind === 'agent' ? 'карточка агента' : 'код';
+      const what = { agent: 'карточка агента', content: 'пакет с текстами приложения' }[r.kind] ?? 'код';
       skipped.push({ r, why: `${what} идёт только в подписанную ленту (сборка с --signed; подпись ставит CI ключом каталога)` });
     }
     else return true;
@@ -542,6 +545,10 @@ function main() {
       // есть, и место пакета словами витрины — «на колонке», «на компьютере», «в сети», «в центре». MagicPlace
       // подписывает карточку до установки.
       ...(m.prefer ? { prefer: m.prefer } : {}),
+      // Its card says these before the install (the gateway from 0.43.0, older ones skip them): it keeps something of each
+      // person's own, and which services of «Подключения» the person signs in to with their own account.
+      ...(m.personal === true ? { personal: true } : {}),
+      ...(Array.isArray(m.connects) && m.connects.length ? { connects: m.connects } : {}),
       place: placeOf(m, r),
       minGateway,
       url: common.url,
@@ -601,7 +608,9 @@ function main() {
   // Пакеты чужих лент, которые мы посмотрели и рекомендуем (feed.config.json `recommends`): шлюз читает их только у
   // главной ленты и метит пакет, только если хеш его архива тот же.
   // catalog.json is for the gateways before PAGES_GATEWAY: a package that needs a newer one is only in the pages.
-  const older = packages.filter((p) => p.hidden || !p.minGateway || compareSemver(p.minGateway, PAGES_GATEWAY) < 0);
+  // A feed beside the main one (`own`, `pinnedCode`) is small and stays whole here: tools/pin.mjs reads its packages in it.
+  const whole = config.own || config.pinnedCode;
+  const older = whole ? packages : packages.filter((p) => p.hidden || !p.minGateway || compareSemver(p.minGateway, PAGES_GATEWAY) < 0);
   const catalog = {
     format: FORMAT,
     updatedAt: updatedAt(args.src),
@@ -650,6 +659,11 @@ function main() {
     if (p.kind === 'connection') {
       const where = p.connection.url ?? `${p.connection.command} ${p.connection.install?.package ?? ''}`.trim();
       console.log(`  ${archive(p)}  карточка подключения, ${p.connection.category}: ${where}`);
+      continue;
+    }
+    if (p.kind === 'content') {
+      const app = results.find((r) => r.manifest.content?.id === p.id);
+      console.log(`  ${archive(p)}  тексты приложения${app ? ` «${app.manifest.title}»` : ''}`);
       continue;
     }
     if (p.kind === 'set') {

@@ -3,6 +3,7 @@
 
 import React from 'react';
 import { fonts } from '../../lib/kit';
+import { Say, Written } from '../../lib/say';
 import { H, W, rng } from '../../looks/scene';
 import { Defs, Finish, INK, Plate } from './ship';
 
@@ -139,7 +140,7 @@ export const Bay: React.FC<BayState> = ({ boat, tarp = 0, diver, pump, air = 1, 
         <rect x={380} y={1744} width={250} height={18} fill={INK.dark} />
         <rect x={430} y={1690} width={150} height={48} fill={INK.paper} />
         <text x={505} y={1723} textAnchor="middle" style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: 22 }} fill={INK.dark}>
-          СЕВЕРЯНИН
+          <Say ru="СЕВЕРЯНИН" en="NORTHERNER" />
         </text>
       </g>
       {/* капитан сидит на палубе без шлема, шлем рядом */}
@@ -154,7 +155,7 @@ export const Bay: React.FC<BayState> = ({ boat, tarp = 0, diver, pump, air = 1, 
         <rect x={530} y={helmetY - 66} width={270} height={100} rx={8} fill={INK.paper} />
         <rect x={530} y={helmetY - 66} width={270} height={100} rx={8} fill={INK.yellow} style={{ mixBlendMode: 'multiply' }} />
         <text x={665} y={helmetY + 2} textAnchor="middle" style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: 36, letterSpacing: '0.03em' }} fill={INK.dark}>
-          СЕВЕРЯНИН
+          <Say ru="СЕВЕРЯНИН" en="NORTHERNER" />
         </text>
       </g>
       {/* «Правила водолаза» на стойке у насоса — бумажный лист */}
@@ -164,15 +165,15 @@ export const Bay: React.FC<BayState> = ({ boat, tarp = 0, diver, pump, air = 1, 
           <rect x={600} y={1180} width={330} height={190} fill={INK.paper} />
           <rect x={600} y={1180} width={330} height={190} fill="none" stroke={INK.teal} strokeWidth={5} style={{ mixBlendMode: 'multiply' }} />
           <g style={{ fontFamily: fonts.display, fontWeight: 900 }} fill={INK.dark}>
-            <text x={620} y={1216} fontSize={22} letterSpacing="0.05em">ПРАВИЛА ВОДОЛАЗА</text>
-            <text x={620} y={1258} fontSize={19}>1. Рывок — всё хорошо.</text>
-            <text x={620} y={1296} fontSize={19}>2. Два рывка — наверх.</text>
-            <text x={620} y={1340} fontSize={19} fill="#c4433f">3. Между спусками —</text>
-            <text x={620} y={1364} fontSize={19} fill="#c4433f">    не меньше 6 часов.</text>
+            <Written x={620} y={1216} w={290} size={22} even={0.84} style={{ letterSpacing: '0.05em' }} ru="ПРАВИЛА ВОДОЛАЗА" en="DIVER’S RULES" />
+            <Written x={620} y={1258} w={294} line={38} size={19} even={0.62} ru="1. Рывок — всё хорошо." en="1. One pull: all is well." />
+            <Written x={620} y={1296} w={294} line={38} size={19} even={0.62} ru="2. Два рывка — наверх." en="2. Two pulls: go up." />
+            <Written x={620} y={1336} w={294} line={25} size={19} even={0.62} fill="#c4433f" ru="3. Между спусками —" en="3. Between dives" />
+            <Written x={620} y={1361} w={294} line={25} size={19} even={0.62} step={24} fill="#c4433f" ru="не меньше 6 часов." en="6 hours at least." />
           </g>
         </g>
       </g>
-      <Finish p={p} />
+      <Finish />
     </svg>
   );
 };

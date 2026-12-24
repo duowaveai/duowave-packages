@@ -1,16 +1,50 @@
-// Автопроверка готовой серии (series-feed tools/check.ts, перенесено): длина, громкость (−14 ±1 LUFS, пик ≤ −1),
-// с полным ffmpeg — движение в первые 2 с (хук), чёрные куски, яркость; и речь — готовый звук слушает слух шлюза
-// (`system/hearing` → `recognize`), слова сверяются с репликами.
+// The checks of a finished episode: its length, its loudness (−14 ±1 LUFS, peaks no higher than −1), movement in the first
+// two seconds (the hook), black pieces, light; and the speech: the hearing of the gateway listens to the finished sound
+// (`system/hearing` → `recognize`), and its words are compared with the lines. All of it is counted here from the sound and
+// from small frames, so it is the same on every computer, with an ffmpeg of its own or without.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-import { duration, hasAudio, loudness, run, tools } from './ffmpeg.mjs';
+import { SMALL, decodeToWav, duration, hasAudio, smallFrames } from './ffmpeg.mjs';
 import { letter } from './host.mjs';
 import { L } from './i18n.mjs';
+import { loudnessOf, peakOf } from './master.mjs';
+import { RATE, decodeWav } from './sound.mjs';
 import { folder } from './state.mjs';
 
-const mean = (values) => (values.length ? values.reduce((a, b) => a + b, 0) / values.length : 0);
+const FPS = 30;
+/** A frame is black when all but a fiftieth of it is darker than this (of 255). */
+const DARK = 15;
+
+/**
+ * What small frames say: how much moves in the first two seconds (the mean change of a pixel from frame to frame, in
+ * levels of 255), the black pieces from 0.3 s in seconds, the light in percent as video counts it (its black is 6 %).
+ * Grain and dots are too small to be seen here, so they are not taken for movement.
+ */
+export function pictureOf(frames, fps = FPS) {
+    const size = SMALL.width * SMALL.height;
+    const count = Math.floor(frames.length / size);
+    let [moved, light, from] = [0, 0, null];
+    const blacks = [];
+    for (let n = 0; n <= count; n++) {
+        let [dark, sum, change] = [0, 0, 0];
+        for (let k = n * size; n < count && k < (n + 1) * size; k++) {
+            sum += frames[k];
+            if (frames[k] < DARK) dark++;
+            if (n && n < fps * 2) change += Math.abs(frames[k] - frames[k - size]);
+        }
+        light += sum / size;
+        moved += change / size;
+        const black = n < count && dark >= size * 0.98;
+        if (black) from ??= n;
+        else if (from !== null) {
+            if ((n - from) / fps >= 0.3) blacks.push([from / fps, n / fps]);
+            from = null;
+        }
+    }
+    return { motion: moved / Math.max(1, Math.min(count, fps * 2) - 1), blacks, light: (16 + ((light / Math.max(1, count)) * 219) / 255) / 2.55 };
+}
 
 /** Слова для сверки: без регистра, «ё» как «е», без знаков, короче трёх букв — не в счёт. */
 function words(text) {
@@ -39,45 +73,39 @@ export async function speechCheck(video, lines, lang) {
     const heard = new Set(words(text));
     const missing = [...new Set(want.filter((word) => !heard.has(word)))];
     const share = 1 - missing.length / Math.max(1, new Set(want).size);
-    const lost = missing.length ? L('; не услышал: {value}', '; not heard: {value}', { value: missing.slice(0, 8).join(', ') }) : '';
+    const lost = missing.length ? L('. Не услышал: {value}', '. Not heard: {value}', { value: missing.slice(0, 8).join(', ') }) : '';
     return { name: L('речь', 'speech'), ok: share >= 0.9, text: L('распознано {percent} % слов{lost}', '{percent} % of words recognized{lost}', { percent: Math.round(share * 100), lost }) };
 }
 
-/** Проверки серии; с папкой серии и языком — и речь (её реплики — `voice.<язык>.json`). */
-export async function check(video, { dir, lang } = {}) {
+/**
+ * Проверки серии; с папкой серии и языком — и речь (её реплики — `voice.<язык>.json`). `dark` — секунды, когда чёрный
+ * экран задуман («КОНЕЦ»): [[начало, конец]].
+ */
+export async function check(video, { dir, lang, dark } = {}) {
     const checks = [];
     const length = duration(video);
     checks.push({ name: L('длина', 'length'), ok: length > 0 && length <= 180, text: L('{value} с', '{value} s', { value: length.toFixed(1) }) });
     if (hasAudio(video)) {
-        const measured = await loudness(video, -14);
-        const level = Number(measured.input_i);
-        const peak = Number(measured.input_tp);
+        const { channels, rate } = decodeWav(await decodeToWav(video, RATE, 2));
+        const [level, peak] = [loudnessOf(channels, rate), peakOf(channels)].map((one) => Number(one.toFixed(2)));
         checks.push({
             name: L('громкость', 'loudness'),
             ok: Math.abs(level + 14) <= 1 && peak <= -1,
             text: L('{level} LUFS, пик {peak} dBTP (цель −14 ±1, пик ≤ −1)', '{level} LUFS, peak {peak} dBTP (target −14 ±1, peak ≤ −1)', { level, peak }),
         });
     } else {
-        checks.push({ name: L('громкость', 'loudness'), ok: null, text: L('звука нет — немой черновик', 'no sound — a silent draft') });
+        checks.push({ name: L('громкость', 'loudness'), ok: null, text: L('звука нет, это черновик без озвучки', 'no sound, a draft without a voice') });
     }
     const script = dir && lang ? join(dir, `voice.${lang}.json`) : null;
     if (script && existsSync(script) && hasAudio(video)) {
         const silentDraft = existsSync(join(dir, 'audio', lang)) && /"silent": ?true/.test(readMetaSample(join(dir, 'audio', lang)));
         if (!silentDraft) checks.push(await speechCheck(video, JSON.parse(readFileSync(script, 'utf8')).lines ?? [], lang));
     }
-    if (tools().full) {
-        const motionOut = await run(['-t', '2', '-i', video, '-vf', 'tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-', '-f', 'null', '-']);
-        const motion = mean([...motionOut.stdout.toString().matchAll(/YAVG=([\d.]+)/g)].map((m) => Number(m[1])).slice(1));
-        checks.push({ name: L('хук', 'hook'), ok: motion >= 0.5, text: L('движение в первые 2 с: {value} (нужно ≥ 0,5)', 'motion in the first 2 s: {value} (needs ≥ 0.5)', { value: motion.toFixed(2) }) });
-        const black = await run(['-i', video, '-vf', 'blackdetect=d=0.3:pix_th=0.06', '-an', '-f', 'null', '-']);
-        const blacks = [...black.stderr.matchAll(/black_start:([\d.]+) black_end:([\d.]+)/g)].map((m) => `${m[1]}–${m[2]}`);
-        checks.push({ name: L('чёрное', 'black'), ok: blacks.length === 0, text: blacks.length ? L('чёрные куски: {value} с', 'black parts: {value} s', { value: blacks.join(', ') }) : L('нет', 'none') });
-        const lum = await run(['-i', video, '-vf', 'fps=2,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-', '-an', '-f', 'null', '-']);
-        const bright = (mean([...lum.stdout.toString().matchAll(/YAVG=([\d.]+)/g)].map((m) => Number(m[1]))) / 255) * 100;
-        checks.push({ name: L('яркость', 'brightness'), ok: bright >= 10, text: L('средняя {value} % (ниже 10 % — на телефоне не читается)', 'average {value} % (below 10 % does not read on a phone)', { value: bright.toFixed(0) }) });
-    } else {
-        checks.push({ name: L('картинка', 'picture'), ok: null, text: L('хук, чёрное и яркость — с полным ffmpeg (FFMPEG или в PATH)', 'hook, black and brightness — with a full ffmpeg (FFMPEG or in PATH)') });
-    }
+    const { motion, blacks, light } = pictureOf(await smallFrames(video));
+    checks.push({ name: L('хук', 'hook'), ok: motion >= 0.5, text: L('движение в первые 2 с: {value} (нужно ≥ 0,5)', 'motion in the first 2 s: {value} (needs ≥ 0.5)', { value: motion.toFixed(2) }) });
+    const strange = blacks.filter(([from, to]) => !(dark ?? []).some(([a, b]) => from >= a - 0.2 && to <= b + 0.2)).map(([from, to]) => `${from.toFixed(1)}–${to.toFixed(1)}`);
+    checks.push({ name: L('чёрное', 'black'), ok: strange.length === 0, text: strange.length ? L('чёрные куски: {value} с', 'black parts: {value} s', { value: strange.join(', ') }) : L('нет', 'none') });
+    checks.push({ name: L('яркость', 'brightness'), ok: light >= 10, text: L('средняя {value} %, а на телефоне видно от 10 %', 'average {value} %, a phone needs 10 % or more', { value: light.toFixed(0) }) });
     return { durationSec: length, ok: checks.every((one) => one.ok !== false), checks };
 }
 

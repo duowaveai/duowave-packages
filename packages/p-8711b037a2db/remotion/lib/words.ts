@@ -91,7 +91,7 @@ export const WORDS: Record<string, Words> = {
   "ur": {
     "end": "ختم شد",
     "draft": "مسودہ، آواز کے بغیر",
-    "episode": "“{title}” · قسط {n}",
+    "episode": "”{title}“ · قسط {n}",
     "comment": "کمنٹ:",
     "or": "یا"
   },

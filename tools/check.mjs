@@ -65,18 +65,20 @@ export const BUDGET_DEFAULTS = { memoryMb: 4, storageMb: 1, filesMb: 64, tasks: 
 
 /**
  * Виды пакетов шлюза (`gateway/src/plugins/manifest.rs`). Карточка подключения (`connection`) и набор (`set`) тоже
- * данные (docs/plans/connections.md шлюза, §1 и §4): шлюз читает их из ленты с версии 0.37.0.
+ * данные (docs/plans/connections.md шлюза, §1 и §4): шлюз читает их из ленты с версии 0.37.0. Тексты приложения
+ * (`content`, «Тексты, которые обновляются сами» в docs/plugins/AUTHORING.md шлюза) приходят вместе с приложением и
+ * обновляются без вопроса, людям отдельным пакетом не видны.
  */
-export const KINDS = ['plugin', 'app', 'character', 'theme', 'agent', 'connection', 'set'];
+export const KINDS = ['plugin', 'app', 'character', 'theme', 'agent', 'connection', 'set', 'content'];
 /** Виды с кодом: шлюз ставит их из каталога только из подписанной ленты (`entry_state` в catalog.rs). */
 export const CODE_KINDS = ['plugin', 'app'];
 /**
  * Что шлюз ставит только из подписанной основной ленты: код — и карточку агента (docs/plans/router-and-works.md шлюза,
  * 7б): кода в ней нет, но она называет программу, которую шлюз запустит на компьютере. Карточки подключений и наборов
  * здесь нет: шлюз судит каждую карточку по тому, откуда она пришла (`Card::check` в mcp_cards.rs), а набор несёт
- * только текст.
+ * только текст. Тексты приложения здесь есть: они приходят без вопроса, и модель может читать их как указания.
  */
-export const SIGNED_KINDS = ['plugin', 'app', 'agent'];
+export const SIGNED_KINDS = ['plugin', 'app', 'agent', 'content'];
 /**
  * Программы, которые карточка агента назвать не может (`NOT_AGENTS` в manifest.rs шлюза): оболочки, интерпретаторы и
  * то, что запускает данное ему. Карточка называет только агента, которого человек поставил сам.
@@ -170,6 +172,12 @@ export const CONNECTIONS_GATEWAY = '0.37.0';
  * before it, under the 1 MiB they read.
  */
 export const PAGES_GATEWAY = '0.38.0';
+/** The first gateway that brings an app its texts (the kind `content`). Those before it skip such an entry with a line in the log. */
+export const CONTENT_GATEWAY = '0.43.0';
+/** Texts of an app (`check` in the gateway's plugins/content.rs): files, bytes of one, bytes of all, endings, what may lie beside. */
+export const CONTENT_LIMITS = { files: 400, fileBytes: 1024 * 1024, bytes: 8 * 1024 * 1024 };
+const CONTENT_EXTENSIONS = ['.json', '.md', '.txt', '.csv', '.tsv', '.yaml', '.yml'];
+const CONTENT_BESIDE = ['manifest.json', 'LICENSE', 'NOTICE', 'README.md'];
 /**
  * The first gateway that asks the person for their own address at a service (`connection.address`) and keeps the secret a
  * service gives when it registers the hub (docs/plans/connections.md of the gateway, «The seventh wave»). Older ones
@@ -625,6 +633,12 @@ export function checkPackage(dir) {
       if (problem) errors.push(`${file.path}: ${problem}`);
       continue;
     }
+    // Тексты приложения: manifest.json и content/ с текстовыми файлами, те же правила, что у шлюза.
+    if (kind === 'content') {
+      const problem = contentFileProblem(file);
+      if (problem) errors.push(`${file.path}: ${problem}`);
+      continue;
+    }
     if (file.path !== 'manifest.json' && !file.path.startsWith('assets/')) {
       errors.push(
         CODE_EXTENSIONS.has(ext)
@@ -638,7 +652,13 @@ export function checkPackage(dir) {
       else if (looksLikeSvg(readFileSync(file.abs))) errors.push(`${file.path}: внутри SVG`);
     }
   }
-  if (manifest && !code && result.bytes >= LIMITS.packageBytes) {
+  if (kind === 'content') {
+    const texts = files.filter((file) => file.path.startsWith('content/'));
+    if (!texts.length) errors.push('content/: нет ни одного файла');
+    if (texts.length > CONTENT_LIMITS.files) errors.push(`content/: файлов ${texts.length}, а можно до ${CONTENT_LIMITS.files}`);
+    const bytes = texts.reduce((sum, file) => sum + file.size, 0);
+    if (bytes > CONTENT_LIMITS.bytes) errors.push(`content/: ${(bytes / 1024 / 1024).toFixed(1)} МБ, а можно до ${CONTENT_LIMITS.bytes / 1024 / 1024} МБ`);
+  } else if (manifest && !code && result.bytes >= LIMITS.packageBytes) {
     errors.push(`пакет весит ${(result.bytes / 1024).toFixed(0)} КБ — должен быть меньше ${LIMITS.packageBytes / 1024} КБ`);
   }
   if (files.length > LIMITS.files) errors.push(`файлов ${files.length} — не больше ${LIMITS.files}`);
@@ -649,6 +669,7 @@ export function checkPackage(dir) {
   }
   result.manifest = manifest;
   checkCompanions(manifest, errors);
+  checkContentNeed(manifest, kind, errors);
 
   const assets = new Set(files.filter((f) => f.path.startsWith('assets/')).map((f) => f.path));
   const used = new Set();
@@ -783,6 +804,12 @@ export function checkPackage(dir) {
       warnings.push(`minGateway ${manifest.minGateway}: шлюзы раньше ${CONNECTIONS_GATEWAY} таких пакетов не знают, в ленте будет ${CONNECTIONS_GATEWAY}`);
     }
     checkLanguages(manifest, errors, warnings);
+  }
+  if (kind === 'content') {
+    if (contributes !== undefined) errors.push('contributes: у текстов приложения его нет, они ничего не добавляют сами');
+    if (isSemver(manifest.minGateway) && compareSemver(manifest.minGateway, CONTENT_GATEWAY) < 0) {
+      warnings.push(`minGateway ${manifest.minGateway}: шлюзы раньше ${CONTENT_GATEWAY} таких пакетов не знают и пропустят`);
+    }
   }
   if (kind === 'connection') checkConnection(manifest, errors, warnings, { own: feedConfig().own });
   if (kind === 'set') result.skillTexts = checkSet(manifest, files, errors);
@@ -1617,10 +1644,27 @@ export function checkSet(manifest, files, errors) {
 
 /**
  * Связи наборов внутри ленты: приложение набора из этой ленты должно быть приложением или плагином, карточка из
- * «Работает с» карточкой подключения. Id других лент и встроенных карточек шлюза каталог не видит и не судит.
+ * «Работает с» карточкой подключения. Id других лент и встроенных карточек шлюза каталог не видит и не судит. Тексты
+ * приложения лежат в той же ленте, что и оно, в версии, которую оно читает, а тексты без приложения никто не принесёт.
  */
 export function checkLinks(results) {
   const kinds = new Map(results.filter((r) => r.manifest).map((r) => [r.manifest.id, r.kind]));
+  const read = new Set();
+  for (const r of results) {
+    const need = r.kind === 'app' && isObject(r.manifest?.content) ? r.manifest.content : null;
+    if (need) {
+      const texts = results.find((one) => one.manifest?.id === need.id);
+      const version = texts?.manifest.version;
+      if (!texts || texts.kind !== 'content') r.errors.push(`content: ${need.id} в этой ленте нет или это не тексты (вид content)`);
+      else if (isSemver(version) && requirementMatches(need.version, version.split(/[-+]/)[0].split('.').map(Number)) === false) {
+        r.errors.push(`content: приложение читает тексты ${need.version}, а в ленте лежат ${version}`);
+      }
+      read.add(need.id);
+    }
+  }
+  for (const r of results) {
+    if (r.kind === 'content' && !read.has(r.manifest?.id)) r.warnings.push('эти тексты не называет ни одно приложение ленты: шлюз их не принесёт');
+  }
   for (const r of results) {
     const s = r.kind === 'set' && isObject(r.manifest?.set) ? r.manifest.set : null;
     if (!s) continue;
@@ -2161,6 +2205,34 @@ function checkDownloads(m, errors) {
       else if (!trimmed(title) || chars(title) > 80) errors.push(`locales.${code}.downloads.${id}: название до 80 знаков`);
     }
   }
+}
+
+/** What is wrong with a file of an app's texts, or null: the same rules as the gateway's (`check` in plugins/content.rs). */
+function contentFileProblem({ path, abs, size }) {
+  if (!path.startsWith('content/')) return CONTENT_BESIDE.includes(path) ? null : `рядом с content/ только ${CONTENT_BESIDE.join(', ')}`;
+  const ext = extname(path).toLowerCase();
+  if (!CONTENT_EXTENSIONS.includes(ext)) return `только тексты (${CONTENT_EXTENSIONS.join(' ')})`;
+  if (!/^[A-Za-z0-9/_.-]+$/.test(path)) return 'в имени латинские буквы, цифры, «-», «_» и «.»';
+  if (size > CONTENT_LIMITS.fileBytes) return `${(size / 1024).toFixed(0)} КБ, а можно до ${CONTENT_LIMITS.fileBytes / 1024} КБ`;
+  if (ext === '.json') {
+    try {
+      JSON.parse(readFileSync(abs, 'utf8'));
+    } catch (error) {
+      return `не читается как JSON: ${error.message}`;
+    }
+  }
+  return null;
+}
+
+/** The texts an app names (`content` in its manifest, `ContentNeed` of the gateway): `{ id, version }`, version being what it can read. */
+function checkContentNeed(manifest, kind, errors) {
+  const need = manifest.content;
+  if (need === undefined) return;
+  if (kind !== 'app') return errors.push('content: тексты называет только приложение');
+  if (!isObject(need)) return errors.push('content: объект { id, version }');
+  unknownKeys(need, ['id', 'version'], 'content', errors);
+  if (!isPackageId(need.id) || need.id === manifest.id) errors.push('content.id: id пакета с текстами');
+  if (requirementMatches(need.version, [1, 0, 0]) === null) errors.push('content.version: какие версии читает приложение, например «^1»');
 }
 
 /**

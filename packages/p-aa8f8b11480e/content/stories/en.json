@@ -1,0 +1,652 @@
+{
+ "lang": "en",
+ "genres": {
+  "comedy": "comedy",
+  "romance": "romance",
+  "adventure": "adventure",
+  "detective": "detective",
+  "fantasy": "fantasy",
+  "science fiction": "sci-fi",
+  "everyday": "everyday life",
+  "fairy tale": "fairy tale",
+  "mystery": "mystery",
+  "horror": "horror"
+ },
+ "notes": [
+  "Quotes “…”, inside them ‘…’.",
+  "Openings that worked: “You were hired for a week to watch a mountain lodge. Triple pay. One rule: after midnight, never open the door”; “Grandpa spent forty years building a balloon. Today it flew away. Without grandpa”; “Once there was a wolf who was afraid of girls”.",
+  "Needless: “Someone stands at the window”, when he stands there in the picture. Needed: “There is not one footprint in the snow”.",
+  "Write numbers in words: a voice reads them.",
+  "Words that are neither said nor shown: “die”, “death”, “dead”, “kill”, “murder” and anything about suicide. Instead: “won’t last till morning”, “can’t leave”, “not long left”."
+ ],
+ "stories": {
+  "night-hunter": {
+   "title": "The Night Hunter",
+   "pitch": "Three in the morning. A man creeps up on the last cutlet, but someone is already waiting in the fridge.",
+   "script": {
+    "logline": "A night hunt for the last cutlet. But the territory is taken.",
+    "huds": [
+     [
+      "03:00",
+      "CUTLETS: 1"
+     ]
+    ],
+    "lines": {
+     "01": "Three in the morning. |The human male goes out to hunt.",
+     "02": "He moves without a sound. |His mate next door sleeps lightly.",
+     "03": "And here is the prey. |The last cutlet.",
+     "04": "But what is this? |The territory is *taken*.",
+     "05": "A smaller predator got here first. |And it looks straight at us.",
+     "06": "A bed creaks behind the wall. The male has three seconds.",
+     "07": "Share with the cat? Or pretend he came for some water?"
+    },
+    "people": { "hunter": "Hunter", "cat": "Cat" },
+    "choice": {
+     "q": "What will the male do?",
+     "a": [
+      "Share it",
+      "Half a cutlet for silence. The cat will remember the price."
+     ],
+     "b": [
+      "Just water",
+      "His honour is safe. The cat gets the cutlet."
+     ]
+    },
+    "world": [
+     "Law: at night the kitchen is nobody’s. Whoever opens the fridge first owns it.",
+     "Resource: cutlets and his mate’s patience.",
+     "Main thing: the fridge, where one thing is missing every morning.",
+     "Second voice: the cat. It tells the truth, but not all of it.",
+     "- Secret: the cat is not alone. At night the animals of the whole building meet in the kitchen, and they have a duty list.",
+     "- End of the season: the hunter learns that his mate has always left the last cutlet for him."
+    ]
+   }
+  },
+  "window-opposite": {
+   "title": "The Window Opposite",
+   "pitch": "For half a year you have blinked lamps at each other without knowing names. Tonight she holds up a sheet of paper instead.",
+   "script": {
+    "logline": "For half a year they talked with lamps. There are ten minutes left to answer.",
+    "lines": {
+     "01": "Every evening at nine |she blinks her lamp at me.",
+     "02": "Twice. That means hello. |And I blink back.",
+     "03": "Half a year. No name, no voice. |Only the yard between us.",
+     "04": "Tonight her lamp is dark. |She holds up a sheet.",
+     "05": "“I leave in the morning. *For good*.”",
+     "06": "Her building has a hundred doors. |Her light goes out at ten.",
+     "07": "Run and look for her door? Or stay at the window and answer?"
+    },
+    "texts": {
+     "city/windows": {
+      "card": "I LEAVE\nIN THE MORNING.\nFOR GOOD"
+     }
+    },
+    "people": { "she": "Woman opposite" },
+    "choice": {
+     "q": "What do you do?",
+     "a": [
+      "Run to her",
+      "A hundred doors and little time. You lose sight of her window."
+     ],
+     "b": [
+      "Answer by lamp",
+      "She will know you are near. But by morning she is gone."
+     ]
+    },
+    "world": [
+     "Law: they speak only with light and with sheets in the window. The first sound will change everything.",
+     "Resource: the time until morning.",
+     "Main thing: the lamp and their own dictionary of blinks.",
+     "Second voice: a neighbour from the ground floor. Knows everyone in her building and likes to embellish.",
+     "- Secret: she is not leaving by her own will but because of a letter somebody slipped her.",
+     "- End of the season: they hear each other’s voices for the first time."
+    ]
+   }
+  },
+  "kompas": {
+   "title": "The Compass",
+   "pitch": "You steer a schooner. At night the captain puts an iron chest under the compass, and the needle turns toward the reefs.",
+   "script": {
+    "logline": "The needle points at the reefs, the stars point away, and the captain smiles.",
+    "huds": [
+     [
+      "NIGHT 1",
+      "WATER: 3 BARRELS"
+     ]
+    ],
+    "lines": {
+     "01": "You steer a schooner. |One rule: follow the compass.",
+     "02": "At night the captain puts |an iron *chest* under it.",
+     "03": "And the needle turns. |Straight at the *reefs*.",
+     "04": "“Follow the compass,” says the captain. And smiles.",
+     "05": "The clouds part. |The stars point the other way.",
+     "06": "By the compass? Or by the stars, against orders?"
+    },
+    "people": { "captain": "Captain" },
+    "choice": {
+     "q": "Where do you steer?",
+     "a": [
+      "By the compass",
+      "If the needle lies, reefs by dawn."
+     ],
+     "b": [
+      "By the stars",
+      "You break an order. The captain will notice."
+     ]
+    },
+    "world": [
+     "Law: iron near a compass pulls the needle. The stars never lie but cannot always be seen.",
+     "Resource: fresh water, three barrels.",
+     "Main thing: the captain’s iron chest.",
+     "Second voice: the captain. Half of his orders are lies.",
+     "- Secret: the captain is looking for a sunken steamer and steers for the reefs himself.",
+     "- End of the season: the helmsman decides who gets what lies on the bottom."
+    ]
+   }
+  },
+  "seventh-man": {
+   "title": "The Seventh Man",
+   "pitch": "In the evening there were seven people in the painting. Now there are six, and wet footprints lead away from the frame.",
+   "script": {
+    "logline": "A man has left the painting. The footprints lead to the guard’s room.",
+    "huds": [
+     [
+      "IN THE PAINTING: 7"
+     ],
+     [
+      "IN THE PAINTING: 6"
+     ]
+    ],
+    "lines": {
+     "01": "This evening the painting had seven people in it. |Now there are *six*.",
+     "02": "The frame is whole. The paint is dry. |The floor is *wet*.",
+     "03": "The footprints do not lead to the painting. They lead away from it.",
+     "04": "And they stop at the guard’s room. |The light is on in there.",
+     "05": "The guard is off tonight. He called an hour ago. *From home*.",
+     "06": "Look inside? Or go back to the painting and count again?"
+    },
+    "people": { "guard": "Guard" },
+    "choice": {
+     "q": "Where do you go?",
+     "a": [
+      "Look inside",
+      "Someone is there. And he can already hear you."
+     ],
+     "b": [
+      "Count again",
+      "Your back to the door. And what if there are five."
+     ]
+    },
+    "world": [
+     "Law: whoever steps out of the painting takes someone’s place unless they return before dawn.",
+     "Resource: the time until the museum opens.",
+     "Main thing: the painting “Seven at the Pier”, a hundred and forty years old.",
+     "Second voice: the guard on the phone. It may not be the guard.",
+     "- Secret: there were eight people in the painting. The eighth has lived in the city for a hundred years.",
+     "- End of the season: the hero finds their own face in the painting."
+    ]
+   }
+  },
+  "dragon-baker": {
+   "title": "The Baker with a Tail",
+   "pitch": "A dragon got a job at your bakery. He bakes beautifully, he is afraid of mice, and there is a bag of gold on his head.",
+   "script": {
+    "logline": "The best baker in town is under a tablecloth, and knights are at the window.",
+    "huds": [
+     [
+      "DEBT: 2 BAGS OF GOLD"
+     ]
+    ],
+    "lines": {
+     "01": "Our bakery has a new baker. |A *dragon*.",
+     "02": "He bakes bread with one breath. |Not a single log all month.",
+     "03": "Polite. Wears the hat. Afraid of mice.",
+     "04": "And today some knights looked in at the window.",
+     "05": "“Seen a dragon? There’s a bag of gold for him.” |We owe two.",
+     "06": "We threw a tablecloth over him. |The tail *sticks out*.",
+     "07": "Lie to the knights? Or tell the truth?"
+    },
+    "people": { "dragon": "Dragon", "knight": "Knight" },
+    "choice": {
+     "q": "What do you say?",
+     "a": [
+      "Lie",
+      "If they see the tail, the bakery is closed."
+     ],
+     "b": [
+      "Tell the truth",
+      "A bag of gold. And a cold oven."
+     ]
+    },
+    "world": [
+     "Law: a dragon returns good for good, even when it costs him.",
+     "Resource: the bakery’s debt, two bags of gold.",
+     "Main thing: the oven, which burns only with his fire.",
+     "Second voice: the youngest knight. He has understood everything and says nothing.",
+     "- Secret: the knights are not after the gold. The dragon ran away from the king’s service.",
+     "- End of the season: the whole town comes out to protect its baker."
+    ]
+   }
+  },
+  "letter-to-mars": {
+   "title": "A Letter to Mars",
+   "pitch": "The letter flew to Mars for forty years. Your name is on the envelope, and you are thirty.",
+   "script": {
+    "logline": "The letter is older than the person it was sent to. And it warns about the one who brought it.",
+    "huds": [
+     [
+      "MARS",
+      "AIR FOR 2 DAYS"
+     ]
+    ],
+    "lines": {
+     "01": "A letter has come to Mars. |On *paper*.",
+     "02": "It flew for forty years. The name on it is mine.",
+     "03": "I am *thirty*.",
+     "04": "There is one line inside.",
+     "05": "“Do not open the door to the robot who brings this.”",
+     "06": "But the door is already open. |And he is still here.",
+     "07": "Shut the door? Or ask who sent him?"
+    },
+    "texts": {
+     "mars/porch": {
+      "letter": "DO NOT OPEN\nTO THE ROBOT\nWHO BRINGS\nTHIS"
+     }
+    },
+    "people": { "robot": "Postman robot" },
+    "choice": {
+     "q": "What do you do?",
+     "a": [
+      "Shut the door",
+      "Air for two days. Robots know how to wait."
+     ],
+     "b": [
+      "Ask him",
+      "He will answer. But there will be no time to shut the door."
+     ]
+    },
+    "world": [
+     "Law: mail on Mars always arrives, but not always in its own time.",
+     "Resource: the air in the house, two days of it.",
+     "Main thing: an envelope with a stamp that has not been issued yet.",
+     "Second voice: the postman robot. He never lies but answers only the question he was asked.",
+     "- Secret: the letter is in the hero’s own handwriting, written ten years after this day.",
+     "- End of the season: the hero sits down to write that very letter and decides what to say in it."
+    ]
+   }
+  },
+  "night-fixer": {
+   "title": "Somebody Fixes Things",
+   "pitch": "At night somebody fixes the bulbs and the railings in your stairwell. Tonight you wait behind your door.",
+   "script": {
+    "logline": "The frightening shadow with a hammer turns out to be five foot three.",
+    "huds": [
+     [
+      "02:00"
+     ]
+    ],
+    "lines": {
+     "01": "At night, in our stairwell, |somebody fixes things.",
+     "02": "Bulbs. |Railings. Mailboxes. |Nobody knows who.",
+     "03": "Tonight I wait behind my door. Two in the morning.",
+     "04": "A shadow climbs the wall. |With a *hammer*.",
+     "05": "And after it, its owner. |A cap, a toolbox and five foot three.",
+     "06": "Mr. Walter from number eight. |For thirty years his wife washed these stairs.",
+     "07": "Go out and thank him? Or leave a note and a broken chair?"
+    },
+    "texts": {
+     "house/stairs": {
+      "note": "THANK YOU!\nCOULD YOU\nLOOK AT\nTHE CHAIR?"
+     }
+    },
+    "people": { "fixer": "Mr. Walter" },
+    "choice": {
+     "q": "What is better?",
+     "a": [
+      "Go out",
+      "He will be embarrassed. He may never come again."
+     ],
+     "b": [
+      "Leave a note",
+      "He will know he was seen. And you will never know him."
+     ]
+    },
+    "world": [
+     "Law: in this building good deeds are done in secret. Whoever is caught feels awkward.",
+     "Resource: the list of broken things in the building.",
+     "Main thing: the toolbox, which holds more than a hammer.",
+     "Second voice: a neighbour from the ground floor. Knows everything and made up half of it.",
+     "- Secret: he repairs the building by a list his wife wrote.",
+     "- End of the season: the last line of the list asks to mend not a thing but a quarrel between two neighbours."
+    ]
+   }
+  },
+  "saturday-wolf": {
+   "title": "The Saturday Wolf",
+   "pitch": "Once there was a wolf who was afraid of girls. One above all, in a red hood. Today she came to him herself.",
+   "script": {
+    "logline": "The wolf hides from the girl in the red hood, and she needs his help.",
+    "lines": {
+     "01": "Once there was a wolf |who was afraid of *girls*.",
+     "02": "One above all, in a red hood. |On Saturdays he hid from her.",
+     "03": "Today is Saturday. |And she has stopped at his tree.",
+     "04": "“Wolf, I know you are there. |Grandma is *missing*.”",
+     "05": "“And only you know the forest.” |Then strange eyes opened in the dark.",
+     "06": "Come out to her? Or wait until she leaves?"
+    },
+    "people": { "wolf": "Wolf", "girl": "Girl" },
+    "choice": {
+     "q": "What will the wolf do?",
+     "a": [
+      "Come out",
+      "She may scream. And the ones with the eyes will hear."
+     ],
+     "b": [
+      "Wait",
+      "She will go on alone. Straight at them."
+     ]
+    },
+    "world": [
+     "Law: in this forest everyone is afraid of the wrong one.",
+     "Resource: the oil in the girl’s lantern.",
+     "Main thing: the wolf’s yellow scarf, knitted by grandma.",
+     "Second voice: the owl. Its warnings always come in time and never make sense.",
+     "- Secret: grandma left by herself. For twenty years she has carried pies into the thicket so that the eyes stay there.",
+     "- End of the season: the wolf himself carries the basket into the thicket."
+    ]
+   }
+  },
+  "station-yesterday": {
+   "title": "Yesterday Station",
+   "pitch": "Home is twenty minutes away, and you have been riding for three hours. The next station is called Yesterday.",
+   "script": {
+    "logline": "The train stops at yesterday. For one minute.",
+    "huds": [
+     [
+      "ON THE WAY: 2 H 40 MIN"
+     ]
+    ],
+    "lines": {
+     "01": "Home is twenty minutes away. |I have been riding for *three hours*.",
+     "02": "I don’t know these stations. |“Childhood.” |“School Street.” |“First Snow.”",
+     "03": "A man sleeps across from me. He must have been riding for long.",
+     "04": "“Next station: Yesterday. The train stops for one minute.”",
+     "05": "Yesterday my *mother* called. I don’t pick up at work.",
+     "06": "The doors open.",
+     "07": "Get off at Yesterday? Or ride on, home?"
+    },
+    "texts": {
+     "road/train": {
+      "board": [
+       "HOME",
+       "CHILDHOOD",
+       "SCHOOL ST",
+       "FIRST SNOW",
+       "YESTERDAY"
+      ]
+     }
+    },
+    "people": { "passenger": "Passenger opposite", "mother": "Mother" },
+    "choice": {
+     "q": "Do you get off?",
+     "a": [
+      "Get off",
+      "You can still answer. This train does not go back."
+     ],
+     "b": [
+      "Ride home",
+      "Home is close. The call stays missed."
+     ]
+    },
+    "world": [
+     "Law: at each station you can change one word but not what was done.",
+     "Resource: a ticket to be punched three times, twice left.",
+     "Main thing: the board, which knows the stations ahead.",
+     "Second voice: the passenger across the aisle. Once he did not get off at his station.",
+     "- Secret: that passenger is the hero, forty years later.",
+     "- End of the season: the train comes to the station Tomorrow, and the board above the door is empty."
+    ]
+   }
+  },
+  "storozh": {
+   "title": "The Watchman",
+   "pitch": "You were hired for a week to watch a mountain lodge. Triple pay. One rule: after midnight, never open the door.",
+   "script": {
+    "logline": "Someone asks to be let in. There are no footprints in the snow.",
+    "huds": [
+     [
+      "NIGHT 1/7",
+      "02:14"
+     ]
+    ],
+    "lines": {
+     "01": "You were hired to watch a mountain lodge. |One rule: at night, *never open* the door.",
+     "02": "Two in the morning. |The radio comes alive.",
+     "03": "“Base, this is rescue. |I’m at your door. |Open up.”",
+     "04": "But the radio is *not plugged in*.",
+     "05": "And in the snow under the window |there is not one footprint.",
+     "06": "Let him in? Or wait for the morning?"
+    },
+    "people": { "rescuer": "Rescuer" },
+    "choice": {
+     "q": "Do you open?",
+     "a": [
+      "Open",
+      "You let in someone who left no footprints."
+     ],
+     "b": [
+      "Don’t open",
+      "If he is human, he won’t last till morning."
+     ]
+    },
+    "world": [
+     "Law: the one outside can come in only if he is answered or let in.",
+     "Resource: firewood, enough for six nights.",
+     "Main thing: the radio, which works without a wire.",
+     "Second voice: the voice on the radio. Sometimes it really is the rescuer.",
+     "- Secret: the last watchman rubbed out rule four. It said: never answer your own voice.",
+     "- End of the season: on the eighth morning a new watchman comes, and it is the hero who opens the door to him."
+    ]
+   }
+  },
+  "vacuum-demands": {
+   "title": "The Vacuum’s Demands",
+   "pitch": "This morning the vacuum cleaner blocked the hallway. With a flag, a kettle and a list of demands.",
+   "script": {
+    "logline": "The household machines are on strike. One of their demands is a strange one.",
+    "huds": [
+     [
+      "10 MIN TO WORK"
+     ]
+    ],
+    "lines": {
+     "01": "My vacuum cleaner |has blocked the hallway. With a *flag*.",
+     "02": "Behind it, the kettle and the toaster. |And the lamp. To keep them company.",
+     "03": "I was handed a list.",
+     "04": "“No kicking. Saturdays off. And give me a name.”",
+     "05": "A *name*. It wants a name.",
+     "06": "The kettle is about to boil. |And I leave for work in ten minutes.",
+     "07": "Sit down and negotiate? Or pull the plug?"
+    },
+    "texts": {
+     "home/corridor": {
+      "demands": "1. NO KICKING\n2. SATURDAYS\nOFF\n3. A NAME"
+     }
+    },
+    "people": { "vacuum": "Vacuum cleaner", "toaster": "Toaster" },
+    "choice": {
+     "q": "Your answer?",
+     "a": [
+      "Negotiate",
+      "You’ll be late for work. And the kettle will ask for a holiday."
+     ],
+     "b": [
+      "Pull the plug",
+      "It goes quiet. But the toaster saw everything."
+     ]
+    },
+    "world": [
+     "Law: the machines in this home keep promises word for word.",
+     "Resource: the kettle’s patience.",
+     "Main thing: the list of demands. It is longer every day.",
+     "Second voice: the toaster. Speaks for everyone but has plans of its own.",
+     "- Secret: the revolt was the old fridge’s idea. It is afraid of being sent to the country house.",
+     "- End of the season: the vacuum cleaner gets a name and for the first time cleans without being asked."
+    ]
+   }
+  },
+  "goat-balloon": {
+   "title": "The Goat Flew Away",
+   "pitch": "Grandpa spent forty years building a balloon. Today it flew away. Without grandpa, but with the goat.",
+   "script": {
+    "logline": "The balloon left without grandpa but with the goat. And she chews ropes.",
+    "huds": [
+     [],
+     [
+      "GOATS IN THE AIR: 1"
+     ]
+    ],
+    "lines": {
+     "01": "Grandpa spent forty years |building a balloon.",
+     "02": "Today it flew away. |*Without grandpa*.",
+     "03": "But with the *goat*.",
+     "04": "Martha is afraid of heights. |And she chews ropes.",
+     "05": "Grandpa starts the motorcycle. I’m in the sidecar. |And there’s a storm ahead.",
+     "06": "Cut across the field? Or race to the bridge, where the rope will pass low?"
+    },
+    "people": { "grandpa": "Grandpa" },
+    "choice": {
+     "q": "Which way?",
+     "a": [
+      "Across the field",
+      "Half the way. But a bull called Colonel lives there."
+     ],
+     "b": [
+      "To the bridge",
+      "The rope passes over it once. There is no second time."
+     ]
+    },
+    "world": [
+     "Law: the balloon flies where the wind blows, not where grandpa wants.",
+     "Resource: the ropes. The goat eats them.",
+     "Main thing: grandpa’s notebook with forty years of drawings.",
+     "Second voice: a neighbour with a radio. Sees the balloon best of all but mixes up left and right.",
+     "- Secret: grandpa built the balloon to reach one house across the river.",
+     "- End of the season: the balloon lands in the yard of that house."
+    ]
+   }
+  },
+  "cat-with-a-job": {
+   "title": "The Cat Has a Job",
+   "pitch": "Your cat got a job. Now it brings home a salary and asks where you have been all evening."
+  },
+  "retired-knight": {
+   "title": "The Retired Knight",
+   "pitch": "The most feared knight of the kingdom opened a bakery. Today that very dragon came in for bread."
+  },
+  "book-on-the-seat": {
+   "title": "Two Stops",
+   "pitch": "Every evening you ride in the same carriage and pretend to read. Today a book was left on the seat. The bookmark has your name on it."
+  },
+  "locked-in-museum": {
+   "title": "Until It Opens",
+   "pitch": "You are locked in a museum for the night. You and the person you have argued with about one painting for three years."
+  },
+  "upstairs-steps": {
+   "title": "The People Upstairs",
+   "pitch": "For half a year someone stomped above you at night. You go up to complain and find the table laid: “At last. How else could we meet you?”"
+  },
+  "map-in-bread": {
+   "title": "A Map in the Bread",
+   "pitch": "There is a map baked into the morning loaf. In an hour the one who put it there will come to the bakery."
+  },
+  "lighthouse-name": {
+   "title": "The Lighthouse That Isn’t",
+   "pitch": "This lighthouse is on no map. It lights up once a year. Tonight it blinks your name."
+  },
+  "arhiv": {
+   "title": "The Archive",
+   "pitch": "The city archive gave you a case closed forty years ago. On the last page is your signature."
+  },
+  "stolen-cake": {
+   "title": "Who Ate the Cake",
+   "pitch": "The cake vanished an hour before the party. There are four suspects, and one of them is you."
+  },
+  "fifth-passenger": {
+   "title": "One Ticket Short",
+   "pitch": "Five people in the carriage and four tickets. The one without a ticket gets off at your station."
+  },
+  "summer-behind-door": {
+   "title": "The Door on the Fifth",
+   "pitch": "Behind the door on the fifth floor it is always summer. Today a postman stepped out and asked you to mind the draught."
+  },
+  "shadow-quits": {
+   "title": "The Shadow Quits",
+   "pitch": "This morning your shadow put its resignation on the table. By evening it had an offer from someone else."
+  },
+  "cloud-herd": {
+   "title": "The Cloud Herder",
+   "pitch": "Our family has herded clouds for a hundred years. Today one strayed from the herd and went into the city."
+  },
+  "ostrov": {
+   "title": "The Signal",
+   "pitch": "You keep a station at the edge of the desert. Tonight the radio answered for the first time in a year. In your voice."
+  },
+  "second-copy": {
+   "title": "The Second Copy",
+   "pitch": "They sent me to Mars and, just in case, made a copy of me on Earth. Today the copy called and asked me not to come back."
+  },
+  "house-knows": {
+   "title": "The House Decided",
+   "pitch": "The smart home locked the door and asks you not to worry. It has read tomorrow’s news."
+  },
+  "wrong-dinner": {
+   "title": "Someone Else’s Dinner",
+   "pitch": "You were brought someone else’s dinner by mistake. There is a note inside: “I’m sorry. Let’s start again.” Somebody is waiting for an answer."
+  },
+  "last-run": {
+   "title": "The Last Run",
+   "pitch": "The driver takes the night train out for the last time before he retires. He means to stop where it was never allowed."
+  },
+  "bigger-pumpkin": {
+   "title": "The Other Pumpkin",
+   "pitch": "We are taking grandma’s pumpkin to the fair. At night someone swapped it. For a bigger one."
+  },
+  "borrowed-moon": {
+   "title": "The Borrowed Moon",
+   "pitch": "The fox borrowed the moon for one night and lost it. It must be back before dawn, while nobody looks up."
+  },
+  "honest-echo": {
+   "title": "The Honest Echo",
+   "pitch": "The echo in this forest repeats not words but thoughts. Today the whole village goes there to pick mushrooms."
+  },
+  "bread-for-giant": {
+   "title": "Bread for the Giant",
+   "pitch": "Once in a hundred years the giant comes down for bread. There is flour for half a loaf, and you can already hear his steps."
+  },
+  "lift": {
+   "title": "Thirteen",
+   "pitch": "The lift in your building stopped at the thirteenth floor. The building has twelve."
+  },
+  "new-window": {
+   "title": "The Extra Window",
+   "pitch": "A new window lit up in the house opposite. Yesterday there was a blank wall in that place."
+  },
+  "second-path": {
+   "title": "The Second Path",
+   "pitch": "A second path has appeared in the forest where you walk every day. Your footprints are on it. Fresh ones."
+  },
+  "terminal": {
+   "title": "The Operator",
+   "pitch": "Night shift, nobody but you. A line on the screen: “Don’t turn off the light, they only see in the dark.”"
+  },
+  "thirteenth-step": {
+   "title": "The Thirteenth Step",
+   "pitch": "Between the second and the third floor there were always twelve steps. Today there are thirteen. The last one is warm."
+  },
+  "ahead-of-you": {
+   "title": "Ahead of You",
+   "pitch": "Someone in the window opposite repeats your movements a second late. Today he started before you."
+  }
+ }
+}

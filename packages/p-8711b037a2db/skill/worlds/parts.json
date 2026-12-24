@@ -1,0 +1,123 @@
+{
+  "about": "When our own stories run out, code puts new ones together: a genre and what goes with it, a scene, a hero, what drives it, a law that always holds. A title and a sentence are then written by the model (writing/beginnings.md). «genres» says which marks fit together.",
+  "genres": {
+    "comedy": {
+      "tones": ["funny"],
+      "reads": ["nature film", "me", "we", "detective"],
+      "tempo": ["quick", "even"],
+      "drives": ["secret", "revolt", "debt", "clock", "rule"],
+      "heroes": ["animal", "machine", "family", "neighbour", "worker"],
+      "scenes": ["home/table", "home/kitchen", "home/corridor", "house/stairs", "town/square", "town/bakery", "field/farm", "city/office"]
+    },
+    "romance": {
+      "tones": ["tender", "warm"],
+      "reads": ["you", "me", "tale"],
+      "tempo": ["slow", "even"],
+      "drives": ["love", "secret", "clock", "loss"],
+      "heroes": ["couple", "neighbour", "you", "me"],
+      "scenes": ["city/street", "city/windows", "road/train", "museum/hall", "home/table", "sea/lighthouse"]
+    },
+    "adventure": {
+      "tones": ["brave", "wonder"],
+      "reads": ["we", "you", "me"],
+      "tempo": ["quick", "even"],
+      "drives": ["chase", "clock", "rule", "debt"],
+      "heroes": ["family", "you", "worker", "animal"],
+      "scenes": ["sea/deck", "field/balloon", "road/train", "tale/path", "mars/porch", "mountains/lodge"]
+    },
+    "detective": {
+      "tones": ["tense", "funny"],
+      "reads": ["detective", "you"],
+      "tempo": ["even", "slow"],
+      "drives": ["mystery", "secret", "loss"],
+      "heroes": ["you", "worker", "neighbour", "couple"],
+      "scenes": ["city/office", "museum/hall", "road/train", "city/street", "home/table", "house/lift"]
+    },
+    "fantasy": {
+      "tones": ["wonder", "warm", "strange"],
+      "reads": ["we", "me", "you"],
+      "tempo": ["even", "quick"],
+      "drives": ["secret", "loss", "debt", "chase"],
+      "heroes": ["family", "me", "animal", "worker"],
+      "scenes": ["town/square", "tale/lake", "town/bakery", "tale/forest", "field/balloon", "house/lift"]
+    },
+    "science fiction": {
+      "tones": ["strange", "tense", "tender"],
+      "reads": ["me", "you"],
+      "tempo": ["slow", "even"],
+      "drives": ["warning", "loss", "mystery", "rule"],
+      "heroes": ["me", "machine", "worker", "couple"],
+      "scenes": ["mars/station", "mars/porch", "home/corridor", "road/train", "city/windows", "city/office"]
+    },
+    "everyday": {
+      "tones": ["warm", "tender", "funny"],
+      "reads": ["me", "you", "we"],
+      "tempo": ["slow", "even"],
+      "drives": ["secret", "debt", "loss", "love", "clock"],
+      "heroes": ["neighbour", "family", "worker", "couple"],
+      "scenes": ["field/farm", "house/stairs", "home/table", "road/train", "city/windows", "town/bakery", "city/street"]
+    },
+    "fairy tale": {
+      "tones": ["wonder", "brave", "funny"],
+      "reads": ["tale"],
+      "tempo": ["even", "quick"],
+      "drives": ["fear", "debt", "clock", "secret", "chase"],
+      "heroes": ["animal", "village", "family", "worker"],
+      "scenes": ["tale/lake", "town/square", "tale/forest", "tale/path", "field/farm", "field/balloon"]
+    },
+    "mystery": {
+      "tones": ["strange", "tense"],
+      "reads": ["you", "me"],
+      "tempo": ["slow", "even"],
+      "drives": ["mystery", "loss", "rule", "warning"],
+      "heroes": ["you", "me", "neighbour", "worker"],
+      "scenes": ["road/train", "house/lift", "city/windows", "tale/path", "sea/lighthouse", "city/office", "museum/hall"]
+    },
+    "horror": {
+      "tones": ["scary"],
+      "reads": ["you", "me"],
+      "tempo": ["slow", "even"],
+      "drives": ["rule", "mystery", "warning"],
+      "heroes": ["you", "worker", "neighbour"],
+      "scenes": ["house/stairs", "city/windows", "city/office", "mountains/lodge", "mars/station", "tale/path", "house/lift"]
+    }
+  },
+  "heroes": {
+    "you": ["you, on the first day of a new job", "you, back in the place where you grew up", "you, who came only to return a borrowed thing", "you, the only one here who has not heard the news"],
+    "me": ["someone who has lived alone for long and talks to things", "someone who cannot lie, even out of politeness", "someone who is taken for another person"],
+    "couple": [
+      "two who see each other every day and have never spoken", "two who parted yesterday and have to spend this night side by side",
+      "two who have written to each other for years and imagine each other wrongly"
+    ],
+    "family": ["a family that does everything together and badly", "a grandmother and the grandson who believes her every word", "three sisters who have not spoken for a year"],
+    "neighbour": ["a neighbour nobody has ever seen", "the old woman downstairs who hears everything", "the new tenant who moved in without a single box"],
+    "worker": ["a night guard who is afraid of the dark", "a postman on his last day", "a repairman called to the wrong address", "a conductor who knows every passenger by name"],
+    "animal": [
+      "a cat who is sure that the flat is hers", "a crow who collects other people's things and returns them", "a dog who understands every word and hides it",
+      "a goose with an opinion about everything"
+    ],
+    "machine": ["an old robot with somebody else's memories", "a kettle that is always right", "a lift with a character"],
+    "village": ["a town where everybody knows everybody and one of them is new", "the tenants of one stairwell who met for the first time tonight"]
+  },
+  "drives": {
+    "chase": ["something is moving away and has to be caught up with", "the thing everybody looks for walks by itself"],
+    "clock": ["there is one hour, and it has begun", "it must all be put back before anybody wakes"],
+    "debt": ["an old promise has come to be kept", "a favour done long ago is asked back, and it has grown"],
+    "fear": ["the one who is feared is afraid himself", "somebody has to do the very thing they have avoided all their life"],
+    "loss": ["something dear has gone, and nobody but the hero remembers it", "a thing lost long ago is found, and it is still warm"],
+    "love": ["the main thing has not been said, and today is the last chance", "a message meant for one has reached another"],
+    "mystery": ["one thing here was not here yesterday", "all the facts agree except one"],
+    "revolt": ["those who have always obeyed have stopped", "a list of demands, and half of them are fair"],
+    "rule": ["there is one rule, and nobody says why", "the rule was rubbed out, and only its number is left"],
+    "secret": ["somebody hides a thing that everybody already knows about", "a kind deed is done in secret, and somebody is about to find out who does it"],
+    "warning": ["a warning has come, and it is signed with the hero's own name", "somebody asks not to believe the next one who comes"]
+  },
+  "laws": [
+    "what is said aloud here comes true by morning, only not the way it was meant", "a thing given away comes back with a note",
+    "nobody here remembers yesterday evening, and nobody admits it", "who asks a question has to answer one first", "a door opens only to the one who is in no hurry",
+    "animals tell the truth here, and people pretend not to hear", "every kindness is counted by somebody", "the light goes out where somebody lies",
+    "nobody may be asked the same thing three times", "the clocks stop while people quarrel", "a letter can be read only by the one it was not written to",
+    "whoever counts the people in the room gets one too many", "a borrowed thing remembers its owner", "a name said backwards calls the wrong one",
+    "who leaves last takes something along without noticing", "it is always the smallest one who decides"
+  ]
+}

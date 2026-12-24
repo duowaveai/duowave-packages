@@ -17,7 +17,7 @@ export const APP = {
 
 /** Просьба к шлюзу: статус и разобранный JSON (или null). `signal` — перестать ждать («Стоп»). */
 export async function host(method, path, body, signal) {
-    if (!APP.url) throw new Error('шлюза нет: движок запущен не шлюзом (нет DUOWAVE_URL)');
+    if (!APP.url) throw new Error('there is no gateway: the engine was not started by one (no DUOWAVE_URL)');
     const answer = await fetch(`${APP.url}${path}`, {
         method,
         headers: { authorization: `Bearer ${APP.token}`, 'content-type': 'application/json' },
@@ -47,8 +47,26 @@ export async function letter(to, handle, input = {}, signal) {
         if (signal?.aborted) throw new Cancelled();
         throw error;
     }
-    if (!answer.ok) throw new Error(answer.body?.error ?? `${to} ${handle}: HTTP ${answer.status}`);
+    if (!answer.ok) {
+        // The words of a refusal are for a person and come in the home's language, one of fourteen. What it means is asked
+        // as a state (brainState here, voiceless in voice.mjs), never read out of the words.
+        const error = new Error(answer.body?.error ?? `${to} ${handle}: HTTP ${answer.status}`);
+        error.refused = true;
+        throw error;
+    }
     return answer.body;
+}
+
+/**
+ * Whether the home's model may be called: `ready`; `none`: no model is chosen; `asking`: the link waits for a person's
+ * «да»; `silent`: the gateway did not answer. `own` is a model chosen for «Лента» itself.
+ */
+export async function brainState(own = null) {
+    try {
+        return (await letter('system/brain', 'models'))?.ready || own ? 'ready' : 'none';
+    } catch (error) {
+        return error.refused ? 'asking' : 'silent';
+    }
 }
 
 /** Строка в журнал приложения (пульт показывает его в карточке приложения). */
@@ -81,7 +99,8 @@ export async function notify(text) {
     try {
         await letter('system/notify', 'send', { text });
     } catch (error) {
-        log('warn', `сообщение владельцу не ушло: ${error.message}`);
+        // A home without a messenger has nowhere to send it: the words were said, and the page shows the film.
+        log('info', `сообщение владельцу не ушло: ${error.message}`);
     }
 }
 
@@ -102,6 +121,8 @@ export class Task {
         this.id = id;
         this.title = title;
         this.cancelled = false;
+        /** How far it is, from 0 to 100: what is nearly ready does not give way to another work (queue.mjs). */
+        this.percent = 0;
         this.last = 0;
         this.controller = new AbortController();
     }
@@ -139,6 +160,7 @@ export class Task {
 
     /** Ход; бросает Cancelled, если человек нажал «Отменить». */
     async step(percent, text) {
+        this.percent = percent;
         const answer = await host('POST', `/api/v1/apps/host/tasks/${this.id}/progress`, {
             percent: Math.max(0, Math.min(100, Math.round(percent * 10) / 10)),
             text,
@@ -150,6 +172,7 @@ export class Task {
 
     /** Ход без исключения (из обратных вызовов рендера): не чаще раза в 400 мс. */
     tick(percent, text) {
+        this.percent = percent;
         const now = Date.now();
         if (now - this.last < 400) return;
         this.last = now;
@@ -175,9 +198,10 @@ export class Task {
 
 /**
  * Работа задачей: начать, вести, закончить — результатом, ошибкой или отменой. Отвечает сразу id задачи: функцию
- * окна шлюз ждёт две секунды, ход и конец окно увидит через useTask.
+ * окна шлюз ждёт две секунды, ход и конец окно увидит через useTask. `after` runs when the gateway knows of the end:
+ * an app has only so many tasks at once.
  */
-export async function asTask(title, text, work) {
+export async function asTask(title, text, work, after = () => {}) {
     const task = await Task.start(title, text);
     (async () => {
         try {
@@ -190,6 +214,9 @@ export async function asTask(title, text, work) {
                 await task.fail(error?.message ?? String(error));
             }
         }
-    })();
+    })()
+        .catch((error) => log('warn', `${title}: ${error.message}`))
+        .then(after)
+        .catch((error) => log('warn', `after «${title}»: ${error.message}`));
     return { task: task.id };
 }

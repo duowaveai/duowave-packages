@@ -1,0 +1,653 @@
+{
+ "lang": "id",
+ "genres": {
+  "comedy": "komedi",
+  "romance": "romansa",
+  "adventure": "petualangan",
+  "detective": "detektif",
+  "fantasy": "fantasi",
+  "science fiction": "sci-fi",
+  "everyday": "sehari-hari",
+  "fairy tale": "dongeng",
+  "mystery": "misteri",
+  "horror": "horor"
+ },
+ "notes": [
+  "Quotes “…”, inside them ‘…’; the full stop of what somebody says stays inside, after a name it goes outside: “Masa Kecil”. No long dash between the parts of a sentence: take a full stop, or “tapi”, “padahal”, “malah”.",
+  "Openings that worked: “Kamu dapat kerja seminggu, menjaga vila di gunung bersalju. Bayarannya tiga kali lipat. Aturannya cuma satu: lewat tengah malam, jangan pernah buka pintu”; “Empat puluh tahun Kakek membuat balon udara. Hari ini balonnya terbang. Tanpa Kakek, tapi membawa kambing”; “Alkisah, ada serigala yang takut pada anak perempuan”.",
+  "Needless: “Ada orang berdiri di jendela”, when he stands there in the picture. Needed: “Di salju tak ada satu pun jejak kaki”.",
+  "Write numbers in words: a voice reads them (“jam dua pagi”, “satu setengah meter”). Spoken but clean Indonesian: “cuma”, “tapi”, “tak”, “padahal”; neither the office (“merupakan”, “tersebut”, “sehingga”) nor the street (“nggak”, “gue”, “banget”).",
+  "Traps: affixes make words long, so take the short form where the sense stays (“sembunyi”, “buka pintu”), above all in titles and on cards. There is no gender to give away, but “dia” does not tell one person from another either: where two act, name the one who does it (“anak itu”, “si naga”, “Ibu”). “Kami” leaves the viewer out, “kita” takes them in: a family tells with “kami”. “Mata-mata” is a spy, so many eyes are “banyak mata”.",
+  "Words that are neither said nor shown: “mati”, “meninggal”, “tewas”, “kematian”, “maut”, “membunuh”, “pembunuhan”, “mayat” and anything about suicide. “Mati” is not said of a lamp or an engine either: “padam”, “berhenti”, “mogok”; and “pergi untuk selamanya” is said of the departed, somebody who moves away “pindah”. Instead: “tak akan bertahan sampai pagi”, “tak bisa pergi lagi”, “waktunya tinggal sedikit”, “tak pernah kembali”."
+ ],
+ "stories": {
+  "night-hunter": {
+   "title": "Pemburu Malam",
+   "pitch": "Jam tiga pagi. Seorang pria mengendap-endap mendekati perkedel terakhir, tapi di dalam kulkas sudah ada yang menunggu.",
+   "script": {
+    "logline": "Perburuan malam demi perkedel terakhir. Sayangnya, wilayah itu sudah bertuan.",
+    "huds": [
+     [
+      "03:00",
+      "PERKEDEL: 1"
+     ]
+    ],
+    "lines": {
+     "01": "Jam tiga pagi. |Seekor manusia jantan keluar berburu.",
+     "02": "Langkahnya tanpa suara. |Pasangannya di kamar sebelah mudah terbangun.",
+     "03": "Dan inilah mangsanya. |Perkedel terakhir.",
+     "04": "Tapi, apa ini? |Wilayah ini *sudah bertuan*.",
+     "05": "Predator yang lebih kecil tiba lebih dulu. |Dan menatap lurus ke arah kita.",
+     "06": "Ranjang di kamar sebelah berderit. Sang jantan punya tiga detik.",
+     "07": "Berbagi dengan si kucing? Atau pura-pura cuma mau minum?"
+    },
+    "people": { "hunter": "Pemburu", "cat": "Kucing" },
+    "choice": {
+     "q": "Apa langkah sang jantan?",
+     "a": [
+      "Berbagi",
+      "Separuh perkedel jadi uang tutup mulut. Si kucing akan ingat tarifnya."
+     ],
+     "b": [
+      "Minum saja",
+      "Harga diri selamat. Perkedel jatuh ke cakar si kucing."
+     ]
+    },
+    "world": [
+     "Hukum: malam hari, dapur tak bertuan. Siapa yang lebih dulu membuka kulkas, dialah tuannya.",
+     "Yang menipis: perkedel dan kesabaran pasangannya.",
+     "Benda utama: kulkas. Tiap pagi selalu ada satu yang hilang dari dalamnya.",
+     "Suara kedua: si kucing. Omongannya benar, tapi tak pernah lengkap.",
+     "- Rahasia: si kucing tidak sendirian. Tiap malam hewan dari seluruh gedung berkumpul di dapur, lengkap dengan jadwal piket.",
+     "- Akhir musim: sang pemburu akhirnya tahu, selama ini pasangannya sengaja menyisakan perkedel terakhir untuknya."
+    ]
+   }
+  },
+  "window-opposite": {
+   "title": "Jendela Seberang",
+   "pitch": "Enam bulan kalian saling sapa lewat kedipan lampu, tanpa tahu nama. Malam ini dia malah mengangkat selembar kertas.",
+   "script": {
+    "logline": "Enam bulan mereka mengobrol lewat lampu. Waktu untuk menjawab tinggal sepuluh menit.",
+    "lines": {
+     "01": "Tiap jam sembilan malam, |dia mengedipkan lampu untukku.",
+     "02": "Dua kali. Artinya halo. |Lampuku membalas.",
+     "03": "Enam bulan. Tanpa nama, tanpa suara. |Di antara kami cuma ada halaman gedung.",
+     "04": "Malam ini lampunya padam. |Dia menempelkan selembar kertas ke kaca.",
+     "05": "“Besok pagi aku pindah. *Selamanya*.”",
+     "06": "Di gedungnya ada seratus pintu. |Jam sepuluh nanti, jendelanya gelap.",
+     "07": "Lari mencari pintunya? Atau tetap di jendela dan menjawab?"
+    },
+    "texts": {
+     "city/windows": {
+      "card": "BESOK PAGI\nAKU PINDAH.\nSELAMANYA"
+     }
+    },
+    "people": { "she": "Gadis di seberang" },
+    "choice": {
+     "q": "Harus bagaimana?",
+     "a": [
+      "Lari ke sana",
+      "Seratus pintu, waktunya sempit. Dari bawah, jendelanya tak kelihatan."
+     ],
+     "b": [
+      "Jawab lewat lampu",
+      "Dia jadi tahu kamu ada. Tapi besok pagi dia tetap pindah."
+     ]
+    },
+    "world": [
+     "Hukum: mereka hanya bicara lewat cahaya dan kertas di jendela. Suara pertama akan mengubah segalanya.",
+     "Yang menipis: waktu sampai pagi.",
+     "Benda utama: lampu dan kamus kedipan buatan mereka sendiri.",
+     "Suara kedua: tetangga dari lantai dasar. Kenal semua orang di gedung itu dan suka melebih-lebihkan.",
+     "- Rahasia: dia pindah bukan karena mau, tapi karena sepucuk surat yang diselipkan orang.",
+     "- Akhir musim: untuk pertama kalinya mereka mendengar suara satu sama lain."
+    ]
+   }
+  },
+  "kompas": {
+   "title": "Kompas",
+   "pitch": "Kamu juru mudi kapal layar. Malam-malam kapten menaruh peti besi di bawah kompas, dan jarumnya berbelok ke arah karang.",
+   "script": {
+    "logline": "Jarum menunjuk ke karang, bintang ke arah lain, dan kapten malah tersenyum.",
+    "huds": [
+     [
+      "MALAM 1",
+      "AIR: 3 TONG"
+     ]
+    ],
+    "lines": {
+     "01": "Kamu juru mudi kapal layar. |Aturannya cuma satu: ikuti kompas.",
+     "02": "Malam-malam, kapten menaruh sesuatu di bawah kompas. |*Peti besi*.",
+     "03": "Jarumnya berputar. |Lurus ke arah *karang*.",
+     "04": "“Ikuti kompas,” kata kapten. Lalu tersenyum.",
+     "05": "Awan tersibak. |Bintang menunjuk ke arah lain.",
+     "06": "Ikut kompas? Atau ikut bintang, melawan perintah?"
+    },
+    "people": { "captain": "Kapten" },
+    "choice": {
+     "q": "Ikut yang mana?",
+     "a": [
+      "Ikut kompas",
+      "Kalau jarumnya bohong, sebelum fajar kapal menabrak karang."
+     ],
+     "b": [
+      "Ikut bintang",
+      "Kamu melanggar perintah. Kapten pasti tahu."
+     ]
+    },
+    "world": [
+     "Hukum: besi di dekat kompas menarik jarumnya. Bintang tak pernah bohong, tapi tak selalu kelihatan.",
+     "Yang menipis: air tawar, tinggal tiga tong.",
+     "Benda utama: peti besi milik kapten.",
+     "Suara kedua: kapten. Separuh perintahnya bohong.",
+     "- Rahasia: kapten mencari kapal uap yang karam dan sengaja mengarahkan kapal ke karang.",
+     "- Akhir musim: si juru mudi yang menentukan siapa mendapat isi kapal karam itu."
+    ]
+   }
+  },
+  "seventh-man": {
+   "title": "Orang Ketujuh",
+   "pitch": "Tadi sore ada tujuh orang di lukisan itu. Sekarang tinggal enam, dan jejak kaki basah menjauh dari bingkainya.",
+   "script": {
+    "logline": "Seseorang keluar dari lukisan. Jejaknya berakhir di ruang penjaga.",
+    "huds": [
+     [
+      "DI LUKISAN: 7"
+     ],
+     [
+      "DI LUKISAN: 6"
+     ]
+    ],
+    "lines": {
+     "01": "Tadi sore ada tujuh orang di lukisan ini. |Sekarang tinggal *enam*.",
+     "02": "Bingkainya utuh. Catnya kering. |Lantainya *basah*.",
+     "03": "Jejak kaki itu bukan menuju lukisan. Tapi menjauh.",
+     "04": "Dan berhenti di depan ruang penjaga. |Di dalam, lampu menyala.",
+     "05": "Malam ini penjaga libur. Sejam yang lalu dia menelepon. *Dari rumah*.",
+     "06": "Intip ke dalam? Atau balik ke lukisan dan hitung lagi?"
+    },
+    "people": { "guard": "Penjaga" },
+    "choice": {
+     "q": "Kamu ke mana?",
+     "a": [
+      "Intip ke dalam",
+      "Ada orang di sana. Dan dia sudah mendengarmu."
+     ],
+     "b": [
+      "Hitung lagi",
+      "Kamu membelakangi pintu. Dan bagaimana kalau tinggal lima?"
+     ]
+    },
+    "world": [
+     "Hukum: siapa yang keluar dari lukisan merebut tempat orang lain, kecuali kalau dia kembali sebelum fajar.",
+     "Yang menipis: waktu sebelum museum buka.",
+     "Benda utama: lukisan “Bertujuh di Dermaga”, umurnya seratus empat puluh tahun.",
+     "Suara kedua: penjaga di telepon. Bisa jadi itu bukan si penjaga.",
+     "- Rahasia: dulu ada delapan orang di lukisan itu. Yang kedelapan sudah seratus tahun hidup di kota.",
+     "- Akhir musim: sang tokoh menemukan wajahnya sendiri di dalam lukisan."
+    ]
+   }
+  },
+  "dragon-baker": {
+   "title": "Tukang Roti Berekor",
+   "pitch": "Toko rotimu punya pegawai baru: seekor naga. Pintar memanggang, takut tikus, dan kepalanya dihargai sekarung emas.",
+   "script": {
+    "logline": "Tukang roti terbaik di kota sembunyi di bawah taplak, sementara para kesatria sudah di jendela.",
+    "huds": [
+     [
+      "UTANG: 2 KARUNG EMAS"
+     ]
+    ],
+    "lines": {
+     "01": "Toko roti kami punya pegawai baru. |Seekor *naga*.",
+     "02": "Sekali sembur, roti matang. |Sebulan ini kami tak beli kayu bakar.",
+     "03": "Sopan. Pakai topi koki. Takut tikus.",
+     "04": "Lalu hari ini, beberapa kesatria melongok lewat jendela.",
+     "05": "“Lihat naga? Hadiahnya sekarung emas.” |Utang kami dua karung.",
+     "06": "Kami tutupi dia dengan taplak. |Ekornya *masih kelihatan*.",
+     "07": "Bohong pada para kesatria? Atau jujur saja?"
+    },
+    "people": { "dragon": "Naga", "knight": "Kesatria" },
+    "choice": {
+     "q": "Kamu bilang apa?",
+     "a": [
+      "Bohong",
+      "Kalau ekornya ketahuan, toko roti ini ditutup."
+     ],
+     "b": [
+      "Jujur",
+      "Dapat sekarung emas. Dan tungku yang dingin."
+     ]
+    },
+    "world": [
+     "Hukum: naga membalas kebaikan dengan kebaikan, sekalipun dia sendiri yang rugi.",
+     "Yang menipis: uang toko roti. Utangnya dua karung emas.",
+     "Benda utama: tungku yang hanya menyala oleh api si naga.",
+     "Suara kedua: kesatria termuda. Dia sudah paham semuanya, tapi diam saja.",
+     "- Rahasia: para kesatria bukan mengejar emas. Si naga kabur dari tugasnya di istana raja.",
+     "- Akhir musim: seisi kota keluar membela tukang roti mereka."
+    ]
+   }
+  },
+  "letter-to-mars": {
+   "title": "Surat ke Mars",
+   "pitch": "Empat puluh tahun surat itu terbang ke Mars. Di amplopnya ada namamu, padahal umurmu baru tiga puluh.",
+   "script": {
+    "logline": "Surat itu lebih tua dari penerimanya. Dan isinya peringatan tentang si pengantar.",
+    "huds": [
+     [
+      "MARS",
+      "UDARA: 2 HARI"
+     ]
+    ],
+    "lines": {
+     "01": "Ada surat sampai di Mars. |Surat *kertas*.",
+     "02": "Empat puluh tahun di perjalanan. Di amplopnya ada namaku.",
+     "03": "Umurku baru *tiga puluh*.",
+     "04": "Isinya cuma satu baris.",
+     "05": "“Jangan buka pintu untuk robot yang membawa ini.”",
+     "06": "Padahal pintu sudah terbuka. |Dan dia masih di sini.",
+     "07": "Tutup pintu? Atau tanya siapa yang mengirimnya?"
+    },
+    "texts": {
+     "mars/porch": {
+      "letter": "JANGAN BUKA\nPINTU UNTUK\nROBOT YANG\nMEMBAWA INI"
+     }
+    },
+    "people": { "robot": "Robot tukang pos" },
+    "choice": {
+     "q": "Sekarang bagaimana?",
+     "a": [
+      "Tutup pintu",
+      "Udaramu cukup dua hari. Robot pandai menunggu."
+     ],
+     "b": [
+      "Tanya dia",
+      "Dia akan menjawab. Tapi pintunya tak akan sempat ditutup."
+     ]
+    },
+    "world": [
+     "Hukum: pos di Mars selalu sampai, tapi belum tentu pada waktunya.",
+     "Yang menipis: udara di rumah, cukup dua hari.",
+     "Benda utama: amplop dengan prangko yang belum pernah terbit.",
+     "Suara kedua: robot tukang pos. Tak pernah bohong, tapi hanya menjawab yang ditanyakan.",
+     "- Rahasia: surat itu tulisan tangan sang tokoh sendiri, sepuluh tahun setelah hari ini.",
+     "- Akhir musim: sang tokoh duduk menulis surat yang sama dan memutuskan apa isinya."
+    ]
+   }
+  },
+  "night-fixer": {
+   "title": "Tukang Tengah Malam",
+   "pitch": "Tiap malam ada yang diam-diam membetulkan lampu dan pegangan tangga di gedungmu. Malam ini kamu menunggu di balik pintu.",
+   "script": {
+    "logline": "Bayangan seram dengan palu itu ternyata tingginya cuma satu setengah meter.",
+    "huds": [
+     [
+      "02:00"
+     ]
+    ],
+    "lines": {
+     "01": "Tiap malam, di gedung kami, |ada yang membetulkan ini itu.",
+     "02": "Lampu. |Pegangan tangga. Kotak surat. |Entah siapa.",
+     "03": "Malam ini aku menunggu di balik pintu. Jam dua pagi.",
+     "04": "Ada bayangan merambat di dinding. |Membawa *palu*.",
+     "05": "Disusul pemiliknya. |Topi pet, kotak perkakas, tinggi satu setengah meter.",
+     "06": "Pak Tono dari nomor delapan. |Tiga puluh tahun tangga ini dipel istrinya.",
+     "07": "Keluar dan bilang terima kasih? Atau tulis catatan, titip kursi rusak?"
+    },
+    "texts": {
+     "house/stairs": {
+      "note": "TERIMA KASIH!\nKURSINYA\nJUGA, YA?"
+     }
+    },
+    "people": { "fixer": "Pak Tono" },
+    "choice": {
+     "q": "Lebih baik mana?",
+     "a": [
+      "Keluar",
+      "Dia akan malu. Bisa-bisa tak datang lagi."
+     ],
+     "b": [
+      "Tulis catatan",
+      "Dia jadi tahu ada yang melihat. Dan kalian tak pernah berkenalan."
+     ]
+    },
+    "world": [
+     "Hukum: di gedung ini orang berbuat baik diam-diam. Yang ketahuan jadi salah tingkah.",
+     "Yang menipis: daftar barang rusak di gedung ini.",
+     "Benda utama: kotak perkakas. Isinya bukan cuma palu.",
+     "Suara kedua: tetangga dari lantai dasar. Tahu segalanya, separuhnya karangan sendiri.",
+     "- Rahasia: dia membetulkan gedung ini menurut daftar yang ditulis istrinya.",
+     "- Akhir musim: baris terakhir daftar itu bukan soal barang rusak, tapi soal dua tetangga yang harus didamaikan."
+    ]
+   }
+  },
+  "saturday-wolf": {
+   "title": "Serigala Hari Sabtu",
+   "pitch": "Alkisah, ada serigala yang takut pada anak perempuan. Terutama yang bertudung merah. Hari ini anak itu malah datang sendiri.",
+   "script": {
+    "logline": "Serigala sembunyi dari anak bertudung merah, padahal anak itu butuh bantuannya.",
+    "lines": {
+     "01": "Alkisah, ada seekor serigala |yang takut pada *anak perempuan*.",
+     "02": "Terutama yang bertudung merah. |Tiap Sabtu si serigala sembunyi.",
+     "03": "Hari ini Sabtu. |Dan anak itu berhenti di depan pohonnya.",
+     "04": "“Serigala, aku tahu kamu di situ. |Nenek *hilang*.”",
+     "05": "“Cuma kamu yang hafal hutan ini.” |Lalu di kegelapan, banyak mata terbuka.",
+     "06": "Keluar menemuinya? Atau tunggu sampai dia pergi?"
+    },
+    "people": { "wolf": "Serigala", "girl": "Anak perempuan" },
+    "choice": {
+     "q": "Serigala harus apa?",
+     "a": [
+      "Keluar",
+      "Anak itu bisa menjerit. Dan para pemilik mata itu akan dengar."
+     ],
+     "b": [
+      "Tunggu",
+      "Dia akan jalan sendirian. Lurus ke arah mereka."
+     ]
+    },
+    "world": [
+     "Hukum: di hutan ini, semua takut pada sosok yang salah.",
+     "Yang menipis: minyak di lentera anak itu.",
+     "Benda utama: syal kuning si serigala, rajutan Nenek.",
+     "Suara kedua: burung hantu. Peringatannya selalu tepat waktu dan selalu membingungkan.",
+     "- Rahasia: Nenek pergi atas kemauan sendiri. Dua puluh tahun dia mengantar kue ke tengah rimba supaya para pemilik mata itu tetap di sana.",
+     "- Akhir musim: si serigala sendiri yang membawa keranjang itu ke tengah rimba."
+    ]
+   }
+  },
+  "station-yesterday": {
+   "title": "Stasiun Kemarin",
+   "pitch": "Perjalanan pulang cuma dua puluh menit, tapi kamu sudah hampir tiga jam di kereta. Stasiun berikutnya bernama “Kemarin”.",
+   "script": {
+    "logline": "Kereta berhenti di hari kemarin. Cuma satu menit.",
+    "huds": [
+     [
+      "DI KERETA 2 JAM 40 MENIT"
+     ]
+    ],
+    "lines": {
+     "01": "Pulang biasanya dua puluh menit. |Ini sudah *hampir tiga jam*.",
+     "02": "Nama stasiunnya asing semua. |“Masa Kecil”. |“Jalan Sekolah”. |“Hujan Pertama”.",
+     "03": "Di seberangku ada pria tertidur. Sepertinya dia sudah lama di kereta ini.",
+     "04": "“Stasiun berikutnya, Kemarin. Kereta berhenti satu menit.”",
+     "05": "Kemarin *Ibu* menelepon. Kalau di kantor, aku tak pernah angkat.",
+     "06": "Pintu terbuka.",
+     "07": "Turun di Kemarin? Atau terus pulang?"
+    },
+    "texts": {
+     "road/train": {
+      "board": [
+       "PULANG",
+       "MASA KECIL",
+       "JALAN SEKOLAH",
+       "HUJAN PERTAMA",
+       "KEMARIN"
+      ]
+     }
+    },
+    "people": { "passenger": "Penumpang di seberang", "mother": "Ibu" },
+    "choice": {
+     "q": "Turun di sini?",
+     "a": [
+      "Turun",
+      "Masih sempat menjawab Ibu. Tapi kereta ini tak pernah balik."
+     ],
+     "b": [
+      "Terus pulang",
+      "Rumah sudah dekat. Panggilan itu tetap tak terjawab."
+     ]
+    },
+    "world": [
+     "Hukum: di tiap stasiun kamu bisa mengubah satu kata, tapi bukan perbuatan.",
+     "Yang menipis: tiket untuk tiga kali turun, tinggal dua.",
+     "Benda utama: papan yang sudah tahu nama stasiun di depan.",
+     "Suara kedua: penumpang di seberang. Dulu dia tidak turun di stasiunnya.",
+     "- Rahasia: penumpang itu sang tokoh sendiri, empat puluh tahun kemudian.",
+     "- Akhir musim: kereta tiba di stasiun “Besok”, dan papan di atas pintu kosong."
+    ]
+   }
+  },
+  "storozh": {
+   "title": "Penjaga Vila",
+   "pitch": "Kamu dapat kerja seminggu, menjaga vila di gunung bersalju. Bayarannya tiga kali lipat. Aturannya cuma satu: lewat tengah malam, jangan pernah buka pintu.",
+   "script": {
+    "logline": "Ada yang minta dibukakan pintu. Tapi di salju tak ada jejak kaki.",
+    "huds": [
+     [
+      "MALAM 1/7",
+      "02:14"
+     ]
+    ],
+    "lines": {
+     "01": "Kamu dibayar untuk menjaga vila di gunung bersalju. |Aturannya cuma satu: malam-malam, pintu *jangan dibuka*.",
+     "02": "Jam dua pagi. |Radio menyala sendiri.",
+     "03": "“Pos jaga, ini petugas penyelamat. |Saya di depan pintu. |Buka.”",
+     "04": "Padahal radio itu *tidak dicolok*.",
+     "05": "Dan di salju, di bawah jendela, |tak ada satu pun jejak kaki.",
+     "06": "Buka pintu? Atau tunggu sampai pagi?"
+    },
+    "people": { "rescuer": "Petugas penyelamat" },
+    "choice": {
+     "q": "Buka pintu?",
+     "a": [
+      "Buka",
+      "Kamu mengundang masuk sosok yang tak punya jejak."
+     ],
+     "b": [
+      "Jangan buka",
+      "Kalau dia manusia, dia tak akan bertahan sampai pagi."
+     ]
+    },
+    "world": [
+     "Hukum: yang di luar hanya bisa masuk kalau dijawab atau dibukakan pintu.",
+     "Yang menipis: kayu bakar, cukup untuk enam malam.",
+     "Benda utama: radio yang menyala tanpa listrik.",
+     "Suara kedua: suara di radio. Kadang memang benar petugas penyelamat.",
+     "- Rahasia: aturan nomor empat dihapus penjaga sebelumnya. Bunyinya: jangan jawab suaramu sendiri.",
+     "- Akhir musim: di pagi kedelapan datang penjaga baru, dan yang membukakan pintu adalah sang tokoh."
+    ]
+   }
+  },
+  "vacuum-demands": {
+   "title": "Penyedot Debu Berdemo",
+   "pitch": "Pagi ini penyedot debu memblokir lorong. Lengkap dengan bendera, ceret, dan daftar tuntutan.",
+   "script": {
+    "logline": "Alat-alat rumah tangga mogok kerja. Ada satu tuntutan yang aneh.",
+    "huds": [
+     [
+      "BERANGKAT 10 MENIT LAGI"
+     ]
+    ],
+    "lines": {
+     "01": "Penyedot debuku |memblokir lorong. Pakai *bendera*.",
+     "02": "Di belakangnya, ceret dan pemanggang roti. |Juga lampu. Ikut-ikutan saja.",
+     "03": "Aku disodori daftar tuntutan.",
+     "04": "“Jangan ditendang. Sabtu libur. Dan beri aku nama.”",
+     "05": "*Nama*. Dia minta nama.",
+     "06": "Ceret sudah mulai mendidih. |Dan sepuluh menit lagi aku harus berangkat kerja.",
+     "07": "Duduk berunding? Atau cabut colokannya?"
+    },
+    "texts": {
+     "home/corridor": {
+      "demands": "1. JANGAN\nDITENDANG\n2. SABTU LIBUR\n3. BERI NAMA"
+     }
+    },
+    "people": { "vacuum": "Penyedot debu", "toaster": "Pemanggang roti" },
+    "choice": {
+     "q": "Apa jawabanmu?",
+     "a": [
+      "Berunding",
+      "Kamu telat masuk kerja. Dan nanti ceret minta cuti."
+     ],
+     "b": [
+      "Cabut colokan",
+      "Langsung sunyi. Tapi pemanggang roti melihat semuanya."
+     ]
+    },
+    "world": [
+     "Hukum: alat-alat di rumah ini menepati janji kata demi kata.",
+     "Yang menipis: kesabaran si ceret.",
+     "Benda utama: daftar tuntutan. Tiap hari makin panjang.",
+     "Suara kedua: pemanggang roti. Bicara atas nama semua, tapi punya rencana sendiri.",
+     "- Rahasia: pemberontakan ini ide si kulkas tua. Dia takut dikirim ke kampung.",
+     "- Akhir musim: penyedot debu itu akhirnya punya nama, dan untuk pertama kalinya membersihkan rumah tanpa disuruh."
+    ]
+   }
+  },
+  "goat-balloon": {
+   "title": "Kambing Naik Balon",
+   "pitch": "Empat puluh tahun Kakek membuat balon udara. Hari ini balonnya terbang. Tanpa Kakek, tapi membawa kambing.",
+   "script": {
+    "logline": "Balon itu pergi tanpa Kakek, tapi membawa kambing. Dan kambingnya doyan tali.",
+    "huds": [
+     [],
+     [
+      "KAMBING DI UDARA: 1"
+     ]
+    ],
+    "lines": {
+     "01": "Empat puluh tahun Kakek |membuat balon udara.",
+     "02": "Hari ini balonnya terbang. |*Tanpa Kakek*.",
+     "03": "Yang ikut malah *kambing*.",
+     "04": "Si Marni takut ketinggian. |Dan doyan mengunyah tali.",
+     "05": "Kakek menyalakan motor. Aku di sespan. |Di depan, badai.",
+     "06": "Potong jalan lewat ladang? Atau ke jembatan, di sana talinya lewat rendah?"
+    },
+    "people": { "grandpa": "Kakek" },
+    "choice": {
+     "q": "Lewat mana?",
+     "a": [
+      "Lewat ladang",
+      "Jaraknya separuh. Tapi di sana ada sapi jantan bernama Kolonel."
+     ],
+     "b": [
+      "Ke jembatan",
+      "Talinya cuma lewat sekali. Tak ada kesempatan kedua."
+     ]
+    },
+    "world": [
+     "Hukum: balon terbang ke mana angin bertiup, bukan ke mana Kakek mau.",
+     "Yang menipis: tali. Dimakan si kambing.",
+     "Benda utama: buku catatan Kakek, isinya gambar rancangan selama empat puluh tahun.",
+     "Suara kedua: tetangga yang punya radio. Paling jelas melihat balon, tapi kiri dan kanan sering tertukar.",
+     "- Rahasia: Kakek membuat balon itu demi sampai ke sebuah rumah di seberang sungai.",
+     "- Akhir musim: balon mendarat di halaman rumah itu."
+    ]
+   }
+  },
+  "cat-with-a-job": {
+   "title": "Kucing Kantoran",
+   "pitch": "Kucingmu dapat kerja. Sekarang dia pulang membawa gaji, lalu bertanya, “Dari mana saja kamu malam-malam begini?”"
+  },
+  "retired-knight": {
+   "title": "Kesatria Pensiun",
+   "pitch": "Kesatria paling ditakuti di kerajaan sekarang buka toko roti. Hari ini musuh lamanya, si naga, datang membeli roti."
+  },
+  "book-on-the-seat": {
+   "title": "Dua Stasiun",
+   "pitch": "Tiap petang kalian naik gerbong yang sama dan pura-pura membaca. Hari ini ada buku tertinggal di kursi. Di pembatas halamannya tertulis namamu."
+  },
+  "locked-in-museum": {
+   "title": "Sampai Museum Buka",
+   "pitch": "Kalian terkunci di museum semalaman. Kamu dan orang yang sudah tiga tahun berdebat denganmu soal satu lukisan."
+  },
+  "upstairs-steps": {
+   "title": "Tetangga Atas",
+   "pitch": "Enam bulan ada yang gedebak-gedebuk di atas kamarmu tiap malam. Kamu naik mau marah, ternyata meja makan sudah ditata: “Akhirnya. Habis, bagaimana lagi caranya kenalan?”"
+  },
+  "map-in-bread": {
+   "title": "Peta di Dalam Roti",
+   "pitch": "Ada peta ikut terpanggang di dalam roti pagi ini. Satu jam lagi, orang yang menaruhnya di sana datang ke toko roti."
+  },
+  "lighthouse-name": {
+   "title": "Mercusuar yang Tidak Ada",
+   "pitch": "Mercusuar ini tidak ada di peta mana pun. Menyalanya setahun sekali. Malam ini kedipannya mengeja namamu."
+  },
+  "arhiv": {
+   "title": "Arsip",
+   "pitch": "Arsip kota memberimu berkas kasus yang ditutup empat puluh tahun lalu. Di halaman terakhir ada tanda tanganmu."
+  },
+  "stolen-cake": {
+   "title": "Siapa Makan Kuenya",
+   "pitch": "Kue hilang satu jam sebelum pesta. Tersangkanya empat, salah satunya kamu."
+  },
+  "fifth-passenger": {
+   "title": "Kurang Satu Tiket",
+   "pitch": "Di gerbong ini ada lima penumpang dan empat tiket. Yang tidak punya tiket turun di stasiunmu."
+  },
+  "summer-behind-door": {
+   "title": "Pintu Lantai Lima",
+   "pitch": "Di balik pintu lantai lima selalu siang bolong, jam berapa pun. Hari ini ada tukang pos keluar dari sana dan minta pintunya ditutup, takut masuk angin."
+  },
+  "shadow-quits": {
+   "title": "Bayangan Minta Berhenti",
+   "pitch": "Pagi ini bayanganmu menaruh surat pengunduran diri di meja. Sorenya dia sudah direkrut orang lain."
+  },
+  "cloud-herd": {
+   "title": "Gembala Awan",
+   "pitch": "Keluarga kami sudah seratus tahun menggembala awan. Hari ini seekor lepas dari kawanan dan kabur ke kota."
+  },
+  "ostrov": {
+   "title": "Sinyal",
+   "pitch": "Kamu menjaga stasiun di tepi gurun. Malam ini, untuk pertama kalinya dalam setahun, radio menjawab. Dengan suaramu."
+  },
+  "second-copy": {
+   "title": "Salinan Kedua",
+   "pitch": "Aku dikirim ke Mars, dan untuk jaga-jaga, salinanku dibuat di Bumi. Hari ini salinan itu menelepon dan memintaku jangan pulang."
+  },
+  "house-knows": {
+   "title": "Rumah Sudah Memutuskan",
+   "pitch": "Rumah pintarmu mengunci pintu dan memintamu tenang. Dia sudah membaca berita besok."
+  },
+  "wrong-dinner": {
+   "title": "Makan Malam Orang Lain",
+   "pitch": "Makan malam orang lain salah antar ke rumahmu. Di dalamnya ada pesan: “Maaf. Kita mulai lagi dari awal, ya?” Ada yang sedang menunggu jawabannya."
+  },
+  "last-run": {
+   "title": "Dinas Terakhir",
+   "pitch": "Masinis membawa kereta malam untuk terakhir kalinya sebelum pensiun. Dia berniat berhenti di tempat yang dari dulu dilarang."
+  },
+  "bigger-pumpkin": {
+   "title": "Labu yang Tertukar",
+   "pitch": "Kami membawa labu Nenek ke lomba desa. Semalam ada yang menukarnya. Dengan yang lebih besar."
+  },
+  "borrowed-moon": {
+   "title": "Bulan Pinjaman",
+   "pitch": "Rubah meminjam bulan semalam saja, eh, malah hilang. Harus kembali sebelum fajar, mumpung belum ada yang menengok ke langit."
+  },
+  "honest-echo": {
+   "title": "Gema yang Jujur",
+   "pitch": "Gema di hutan ini tidak mengulang ucapan, tapi isi hati. Hari ini seisi desa pergi ke sana mencari jamur."
+  },
+  "bread-for-giant": {
+   "title": "Roti untuk Raksasa",
+   "pitch": "Seratus tahun sekali, raksasa turun mencari roti. Tepung cuma cukup untuk setengah roti, dan langkah kakinya sudah terdengar."
+  },
+  "lift": {
+   "title": "Lantai Tiga Belas",
+   "pitch": "Lift di gedungmu berhenti di lantai tiga belas. Padahal gedung itu cuma dua belas lantai."
+  },
+  "new-window": {
+   "title": "Kelebihan Satu Jendela",
+   "pitch": "Di gedung seberang menyala sebuah jendela baru. Kemarin di tempat itu cuma ada tembok polos."
+  },
+  "second-path": {
+   "title": "Jalan Setapak Kedua",
+   "pitch": "Di hutan tempat kamu jalan-jalan tiap hari, muncul jalan setapak kedua. Di sana ada jejak kakimu. Masih baru."
+  },
+  "terminal": {
+   "title": "Operator",
+   "pitch": "Sif malam, kamu sendirian. Di layar muncul satu baris: “Jangan padamkan lampu, mereka cuma bisa melihat dalam gelap.”"
+  },
+  "thirteenth-step": {
+   "title": "Anak Tangga Ketiga Belas",
+   "pitch": "Dari lantai dua ke lantai tiga selalu ada dua belas anak tangga. Hari ini ada tiga belas. Yang terakhir hangat."
+  },
+  "ahead-of-you": {
+   "title": "Telat Satu Detik",
+   "pitch": "Di jendela seberang ada yang meniru gerakanmu, selalu telat satu detik. Hari ini dia bergerak lebih dulu."
+  }
+ }
+}

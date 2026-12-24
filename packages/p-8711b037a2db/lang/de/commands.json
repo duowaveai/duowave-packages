@@ -11,6 +11,94 @@
   "schluss",
   "aufhören"
  ],
+ "cancel": [
+  "abbrech",
+  "brich ab",
+  "abbruch"
+ ],
+ "pause": [
+  "pause",
+  "pausier",
+  "warte",
+  "moment",
+  "halt an",
+  "anhalt"
+ ],
+ "again": [
+  "noch einmal",
+  "nochmal",
+  "noch mal",
+  "von vorn",
+  "von anfang an",
+  "wiederhol",
+  "erneut"
+ ],
+ "back": [
+  "zurück",
+  "vorherig",
+  "vorige",
+  "letzte"
+ ],
+ "skip": [
+  "weiter",
+  "nächst",
+  "überspring",
+  "vorwärts"
+ ],
+ "play": [
+  "weiter",
+  "spiel",
+  "abspiel",
+  "start",
+  "fortsetz"
+ ],
+ "sound": [
+  "ton",
+  "sound"
+ ],
+ "mute": [
+  "stumm",
+  "tonlos"
+ ],
+ "open": [
+  "öffne",
+  "öffnen",
+  "zeig",
+  "anzeig"
+ ],
+ "film": [
+  "video",
+  "film",
+  "clip",
+  "folge",
+  "der",
+  "die",
+  "das",
+  "den",
+  "dem",
+  "es",
+  "ihn",
+  "mach",
+  "mache",
+  "machen",
+  "schalt",
+  "schalte",
+  "stell",
+  "stelle",
+  "auf",
+  "an",
+  "ein",
+  "mir",
+  "ab",
+  "von"
+ ],
+ "settings": [
+  "einstellung"
+ ],
+ "mine": [
+  "mein",
+  "liste"
+ ],
  "whatsNew": [
   "was gibt es neues",
   "was gibts neues",
@@ -271,5 +359,145 @@
   "fünfzig": 50,
   "hundert": 100,
   "einhundert": 100
+ },
+ "voices": {
+  "who": [
+   "wer "
+  ],
+  "reads": [
+   "lies",
+   "les",
+   "sprich",
+   "sprech",
+   "kling",
+   "vertont"
+  ],
+  "other": [
+   "ander",
+   "wechs",
+   "änder",
+   "tausch"
+  ],
+  "undo": [
+   "zurück",
+   "wie vorher",
+   "wie es war",
+   "vorherig"
+  ],
+  "too": [
+   "zu ",
+   "allzu"
+  ],
+  "roles": [
+   "nach rollen",
+   "verschiedene stimmen",
+   "eigene stimme"
+  ],
+  "single": [
+   "eine stimme für alles",
+   "nur eine stimme",
+   "eine einzige stimme",
+   "einer stimme"
+  ],
+  "older": [
+   "älter",
+   "alt",
+   "reifer"
+  ],
+  "younger": [
+   "jünger",
+   "jung"
+  ],
+  "man": [
+   "männ",
+   "mann"
+  ],
+  "woman": [
+   "weib",
+   "frau"
+  ],
+  "child": [
+   "kind"
+  ],
+  "merrier": [
+   "fröhlich",
+   "lustig",
+   "heiter",
+   "lebhaft",
+   "munter"
+  ],
+  "calmer": [
+   "ruhig",
+   "leiser",
+   "ernst",
+   "streng",
+   "sanft"
+  ],
+  "rougher": [
+   "rau",
+   "heiser",
+   "grob",
+   "düster",
+   "böse"
+  ],
+  "lower": [
+   "tief",
+   "niedrig",
+   "bass"
+  ],
+  "higher": [
+   "höher",
+   "hoch",
+   "hohe",
+   "heller"
+  ],
+  "filler": [
+   "mach",
+   "mache",
+   "lass",
+   "gib",
+   "die",
+   "der",
+   "das",
+   "den",
+   "dem",
+   "des",
+   "ein",
+   "eine",
+   "einen",
+   "von",
+   "für",
+   "mit",
+   "soll",
+   "sollte",
+   "sein",
+   "seine",
+   "ihre",
+   "ihr",
+   "ihm",
+   "bitte",
+   "etwas",
+   "bisschen",
+   "mehr",
+   "ist",
+   "hat",
+   "und",
+   "in",
+   "jetzt",
+   "folge",
+   "serie",
+   "ich",
+   "möchte",
+   "will",
+   "hätte",
+   "gern",
+   "klingen",
+   "vom",
+   "zum",
+   "zur",
+   "im",
+   "am",
+   "beim"
+  ]
  }
 }

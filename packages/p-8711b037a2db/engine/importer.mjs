@@ -16,7 +16,7 @@ const LOOKS = { 'витраж': 'glass', glass: 'glass', 'ризограф': 'ri
 export async function importSeriesFeed(source) {
     const episodesDir = join(source, 'feed', 'episodes');
     const renders = join(source, 'feed', 'renders');
-    if (!existsSync(episodesDir) || !existsSync(renders)) throw new Error(`${source}: нет feed/episodes или feed/renders`);
+    if (!existsSync(episodesDir) || !existsSync(renders)) throw new Error(`${source}: there is no feed/episodes or feed/renders`);
     const old = existsSync(join(source, 'feed', 'feed.json')) ? JSON.parse(readFileSync(join(source, 'feed', 'feed.json'), 'utf8')) : { episodes: [] };
     const imported = [];
     for (const id of readdirSync(episodesDir).sort()) {
@@ -61,7 +61,7 @@ export async function importSeriesFeed(source) {
             branchTimes: null,
             linesText: voice.lines.map((line) => line.text).join(' ').slice(0, 1500),
             rating: was.rating,
-            note: was.note,
+            said: was.note,
             chosen: was.chosen,
             imported: true,
         };

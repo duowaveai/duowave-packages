@@ -6,14 +6,16 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileS
 import { join } from 'node:path';
 
 import { check } from './checks.mjs';
-import { directEpisode } from './director.mjs';
-import { Cancelled, letter, log, notify, say, settings } from './host.mjs';
-import { browserReady, bundleOnce, composition, finish, poster, renderRemote, renderVideo } from './render.mjs';
-import { baseSounds } from './sound.mjs';
-import { currentSeries, episodeDir, episodesOf, load, prune, seriesDir, taste, update } from './state.mjs';
-import { castOf, castPaid, castVoice, castVoices, mergeCast, oneVoice } from './cast.mjs';
-import { L, LANGUAGE_NAMES } from './i18n.mjs';
-import { NO_VOICE, cloudFallback, creditsAhead, gatewayVoices, speaks, voiceEpisode, voiceLanguage } from './voice.mjs';
+import { directEpisode, recordOfCode, tryEpisode } from './director.mjs';
+import { Cancelled, letter, log, settings } from './host.mjs';
+import { browserReady, bundleOnce, composition, finish, inTurn, poster, renderRemote, renderSound, renderVideo, still } from './render.mjs';
+import { flatLook, genreTitle, isDeep, pictured, scriptOf, voiceName } from './skill.mjs';
+import { currentSeries, episodeDir, episodesOf, filmOf, folder, load, nextFilm, prune, seriesDir, sweepFilms, taste, update } from './state.mjs';
+import { castAtHome, castOf, castPaid, castVoice, castVoices, mergeCast, oneVoice, speaks } from './cast.mjs';
+import { L, LANGUAGE_NAMES, aboutVoices } from './i18n.mjs';
+import { cloudFallback, creditsAhead, gatewayVoices, noted, noteFilm, sameTimes, timesOf, voiceEpisode, voiceless } from './voice.mjs';
+import { castFor } from './who.mjs';
+import { keepRecord, readRecord, recordOf, recordText, truth } from './world.mjs';
 import { writeEpisode } from './writer.mjs';
 
 const write = (file, value) => writeFileSync(file, `${JSON.stringify(value, null, 1)}\n`);
@@ -22,6 +24,51 @@ const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
 /** Сколько серий режиссёр снял сегодня — потолок в день. */
 function today() {
     return new Date().toISOString().slice(0, 10);
+}
+
+/** The lines as the episode's file keeps them: whose voice it is goes along, subtitles colour what is not the narrator's. */
+function spoken({ lines, radio = [], deep = [] }) {
+    return lines.map((line) => {
+        const role = radio.includes(line.id) ? 'radio' : deep.includes(line.id) ? 'threat' : line.speaker;
+        return role ? { ...line, role } : line;
+    });
+}
+
+/**
+ * The episode's files from what the model or our own text gave: the lines, the picture, what it is about, the series'
+ * world and record. One place for both, so an episode by our text is made of the same files as any other.
+ */
+function putDown({ state, series, n, id, dir, after, wish, written }) {
+    write(join(dir, `voice.${state.lang}.json`), { lang: state.lang, lines: spoken(written) });
+    write(join(dir, 'data.json'), { id, series: series.id, n, lang: state.lang, ...pictured(written.data, series.look, series.story) });
+    write(join(dir, 'episode.json'), {
+        id,
+        series: series.id,
+        n,
+        lang: state.lang,
+        look: series.look,
+        mode: 'data',
+        direction: genreTitle(written.marks?.genre ?? series.marks?.genre, state.lang) || (series.direction ?? ''),
+        ...written.info,
+        after: after ? { id: after.id, chosen: after.chosen } : undefined,
+        radio: written.radio,
+        deep: written.deep,
+        // Сценарий готов: сорвётся дальше (голос, рисование) — вторая попытка с той же развилкой его не пишет заново.
+        scripted: { at: new Date().toISOString(), after: after?.id ?? null, chosen: after?.chosen ?? null, wish: wish ?? null, marks: written.marks ?? {}, seriesTitle: n === 1 ? written.series?.title || written.info.title || null : null },
+    });
+    // Мир сериала: в первой серии — пять строк, потом по строке-две после каждой.
+    const worldFile = join(seriesDir(series.id), 'world.md');
+    mkdirSync(seriesDir(series.id), { recursive: true });
+    if (n === 1 && written.series?.world) writeFileSync(worldFile, `${String(written.series.world).trim()}\n`);
+    if (written.worldAdd) appendFileSync(worldFile, `- ${n}: ${written.worldAdd.trim()}\n`);
+    keepRecord(series.id, id, written.record);
+    return { tokens: written.tokens ?? null, model: written.model ?? null, marks: written.marks ?? {}, seriesTitle: n === 1 ? written.series?.title || written.info.title : null };
+}
+
+/** What is true in a series before its episode `n`; null: it was begun before the Feed kept a record. */
+function knownTo(series, n) {
+    const record = readRecord(series);
+    return n > 1 && !record ? null : truth(record, n);
 }
 
 /** Серия обычным режимом: файлы серии из ответа Мозга. */
@@ -35,21 +82,22 @@ async function asData({ state, series, n, id, dir, after, wish, world, task }) {
             log('warn', `память: ${error.message}`);
         }
     }
-    // Состав голосов: в первой серии (или пока его нет, или пожелание про голос) модель подбирает его из голосов шлюза.
+    // The code finds a voice for everybody by who they are (castFor). The model is asked only when the person said something
+    // about voices: then it knows whom they meant.
     const cast = castOf(series, state.voice);
-    const choosing = n === 1 || !series.cast || /голос|voice/i.test(`${wish ?? ''} ${n === 1 ? series.pitch ?? '' : ''}`);
+    const choosing = aboutVoices(n === 1 ? `${series.pitch ?? ''} ${wish ?? ''}` : wish);
     // Only voices that speak the story's language (a cloud voice speaks any): a German story never gets a Russian voice.
-    const voices = choosing ? (await gatewayVoices().catch((error) => (log('info', `голоса для состава: ${error.message}`), []))).filter((voice) => fitsStory(voice, state.lang)) : [];
+    const voices = choosing ? (await gatewayVoices().catch((error) => (log('info', `голоса для состава: ${error.message}`), []))).filter((voice) => speaks(voice, state.lang)) : [];
     // Ответ модели сразу проверяет библиотека картинки: её слова об ошибке идут модели во вторую попытку.
     const serveUrl = await bundleOnce();
     const check = async (episode) => {
-        const data = { id, series: series.id, n, lang: state.lang, look: series.look, ...episode.data };
+        const data = { id, series: series.id, n, lang: state.lang, ...pictured(episode.data, series.look, series.story) };
         // Библиотека читает реплики серии из её папки: они должны лежать там до проверки.
-        write(join(dir, `voice.${state.lang}.json`), { lang: state.lang, lines: episode.lines });
+        write(join(dir, `voice.${state.lang}.json`), { lang: state.lang, lines: spoken(episode) });
         try {
             await composition(serveUrl, 'data', { episode: data });
         } catch (error) {
-            throw new Error(`картинка не собирается: ${String(error.message ?? error).slice(0, 600)}`);
+            throw new Error(`the picture cannot be made of it: ${String(error.message ?? error).slice(0, 600)}`);
         }
     };
     const written = await writeEpisode({
@@ -60,13 +108,14 @@ async function asData({ state, series, n, id, dir, after, wish, world, task }) {
         state,
         series,
         world,
+        known: knownTo(series.id, n),
         n,
         after,
         look: series.look,
         lang: state.lang,
         pitch: series.pitch,
         wish,
-        cast,
+        cast: choosing ? cast : null,
         voices,
     });
     if (written.cast) {
@@ -76,46 +125,54 @@ async function asData({ state, series, n, id, dir, after, wish, world, task }) {
         });
         log('info', `состав голосов «${series.title ?? series.id}»: ${castVoices(castOf({ cast: mergeCast(series.cast, written.cast) }, state.voice)).map((voice) => voice.title).join(', ')}`);
     }
-    write(join(dir, `voice.${state.lang}.json`), { lang: state.lang, lines: written.lines });
-    write(join(dir, 'data.json'), { id, series: series.id, n, lang: state.lang, look: series.look, ...written.data });
-    write(join(dir, 'episode.json'), {
-        id,
-        series: series.id,
-        n,
-        lang: state.lang,
-        look: series.look,
-        mode: 'data',
-        ...written.info,
-        after: after ? { id: after.id, chosen: after.chosen } : undefined,
-        radio: written.radio,
-        deep: written.deep,
-        // Сценарий готов: сорвётся дальше (голос, рисование) — вторая попытка с той же развилкой его не пишет заново.
-        scripted: { at: new Date().toISOString(), after: after?.id ?? null, chosen: after?.chosen ?? null, wish: wish ?? null, seriesTitle: n === 1 ? written.series?.title ?? written.info.title ?? null : null },
-    });
-    // Мир сериала: в первой серии — пять строк, потом по строке-две после каждой.
-    const worldFile = join(seriesDir(series.id), 'world.md');
-    mkdirSync(seriesDir(series.id), { recursive: true });
-    if (n === 1 && written.series?.world) writeFileSync(worldFile, `${String(written.series.world).trim()}\n`);
-    if (written.worldAdd) appendFileSync(worldFile, `- серия ${n}: ${written.worldAdd.trim()}\n`);
-    return { tokens: written.tokens, model: written.model, seriesTitle: n === 1 ? written.series?.title ?? written.info.title : null };
+    return putDown({ state, series, n, id, dir, after, wish, written });
 }
 
-/** Серия режиссёром: агент пишет файлы сам; проверено — серия кодом есть. Две попытки. */
+/**
+ * The first episode of a story whose text is ours (skill/stories): the model is not asked, so it is ready sooner and
+ * needs no model at all. Null: no such text in this language, or the person said something of their own.
+ */
+function asOurs({ state, series, n, id, dir, wish }) {
+    if (n !== 1 || wish || !series.story) return null;
+    const written = scriptOf(series.story, state.lang);
+    if (!written) return null;
+    log('info', `серия ${id}: свой текст истории «${series.story}» — модель не зову`);
+    const { record } = recordOf(written.record, { state: truth(null), n, lines: written.lines, aloud: [...written.radio, ...written.deep] });
+    return putDown({ state, series, n, id, dir, after: null, wish, written: { ...written, record } });
+}
+
+/** What an episode by code brings goes into the record of its series, its speakers get the names the record knows. */
+function rememberCode(id, dir) {
+    const own = recordOfCode(id);
+    if (!own) return;
+    if (own.problems.length) log('info', `the record of ${id} without what did not fit: ${own.problems.join('; ')}`);
+    write(join(dir, `voice.${own.voice.lang}.json`), { ...own.voice, lines: own.voice.lines.map((line) => (line.speaker && !line.role ? { ...line, role: line.speaker } : line)) });
+    keepRecord(own.series, id, own.record);
+}
+
+/** An episode by the director: the agent writes the files, the engine tries whether they come together. Two attempts. */
 async function asDirector({ state, series, n, id, dir, after, wish, world, task }) {
     const previous = episodesOf(state, series.id)
-        .map((episode) => `Серия ${episode.n} «${episode.title}»: ${episode.logline}`)
+        .map((episode) => `Episode ${episode.n}: ${episode.logline}`)
         .join('\n');
+    let wrong = null;
+    const known = knownTo(series.id, n);
+    // The library of the director's code is flat scenes: a series in a look with depth goes on in the flat one it has.
+    const look = isDeep(series.look) ? flatLook(series.story) : series.look;
     for (let attempt = 1; attempt <= 2; attempt++) {
         await task.step(4 + attempt * 6, attempt === 1 ? L('Режиссёр пишет серию', 'The director is writing the episode') : L('Режиссёр пробует ещё раз', 'The director tries again'));
         try {
-            const answer = await directEpisode({ id, series, n, look: series.look, lang: state.lang, pitch: series.pitch, world, previous, taste: taste(state), wish, after, model: state.model, signal: task.signal });
-            const ready = ['episode.json', `voice.${state.lang}.json`, 'code/Episode.tsx'].every((name) => existsSync(join(dir, name)));
-            if (ready) {
+            const answer = await directEpisode({ id, series, n, look, lang: state.lang, pitch: series.pitch, world, known: known && recordText(known), previous, taste: taste(state), wish, after, wrong, model: state.model, signal: task.signal });
+            // What the agent says is not enough: the engine puts the episode together itself.
+            const tried = existsSync(join(dir, `voice.${state.lang}.json`)) ? await tryEpisode(id) : { ok: false, text: `there is no episodes/${id}/voice.${state.lang}.json` };
+            if (tried.ok) {
                 const info = readJson(join(dir, 'episode.json'));
-                write(join(dir, 'episode.json'), { ...info, id, series: series.id, n, lang: state.lang, look: info.look ?? series.look, mode: 'code', after: after ? { id: after.id, chosen: after.chosen } : undefined });
+                write(join(dir, 'episode.json'), { ...info, id, series: series.id, n, lang: state.lang, look: info.look ?? look, mode: 'code', after: after ? { id: after.id, chosen: after.chosen } : undefined });
+                rememberCode(id, dir);
                 return { tokens: null, model: null, steps: answer.steps };
             }
-            log('warn', `режиссёр, попытка ${attempt}: файлов серии нет`);
+            wrong = tried.text;
+            log('warn', `режиссёр, попытка ${attempt}: ${wrong}`);
         } catch (error) {
             // «Стоп» — без второй попытки и без «обычного режима» вместо неё.
             if (error instanceof Cancelled || task.cancelled) throw new Cancelled();
@@ -123,35 +180,6 @@ async function asDirector({ state, series, n, id, dir, after, wish, world, task 
         }
     }
     return null;
-}
-
-/**
- * Whether a voice may read a story in `lang`. Russian and English stories keep today's way (any voice reads them);
- * in the other languages a computer voice must speak the language (its Piper name says it), a cloud voice speaks any.
- */
-function fitsStory(voice, lang) {
-    return lang === 'ru' || lang === 'en' || speaks(voice, lang);
-}
-
-/**
- * The cast for a story's language: a narrator who does not speak it gives way to a computer voice that does (free, at
- * home; a paid cloud voice is never taken on its own); the second voice and the characters who do not speak it give way
- * to the narrator. No voice speaks the language — null: the episode plays with subtitles only (owner's decision 12.12).
- */
-async function castForLanguage(cast, lang, { cloudAllowed = false } = {}) {
-    if (lang === 'ru' || lang === 'en') return cast;
-    let narrator = cast.narrator;
-    if (!fitsStory(narrator, lang)) {
-        const list = await gatewayVoices().catch(() => []);
-        const computer = list.filter((voice) => voice.kind === 'computer');
-        // As in every language: no computer voices at all — the gateway's cloud voice reads, within the budget.
-        const cloud = !computer.length && cloudAllowed ? list.find((voice) => voice.kind !== 'computer') : null;
-        narrator = castVoice(computer.find((voice) => voiceLanguage(voice) === lang) ?? cloud) ?? null;
-        if (!narrator) return null;
-    }
-    const keep = (voice) => (voice && fitsStory(voice, lang) ? voice : null);
-    const characters = Object.fromEntries(Object.entries(cast.characters ?? {}).filter(([, voice]) => keep(voice)));
-    return { narrator, second: keep(cast.second) ?? narrator, characters };
 }
 
 /**
@@ -166,8 +194,8 @@ function episodeVoice(cast) {
 }
 
 /**
- * Состав для переозвучки голосом `voice`: рассказчик — он; кто в составе только для себя, тоже уступает ему (второй —
- * его паре), если сам `voice` можно публиковать. Своя запись читает всё сама.
+ * Состав для переозвучки голосом `voice`: рассказчик — он; кто в составе только для себя, уступает место другим, если
+ * сам `voice` можно публиковать. Своя запись читает всё сама.
  */
 function revoiceCast(series, voice) {
     if (voice.kind === 'recording') return oneVoice(voice);
@@ -178,70 +206,94 @@ function revoiceCast(series, voice) {
     return {
         narrator,
         second: keep(stored.second) ?? oneVoice(narrator).second,
-        characters: Object.fromEntries(Object.entries(stored.characters ?? {}).map(([name, one]) => [name, keep(one) ?? narrator])),
+        characters: Object.fromEntries(Object.entries(stored.characters ?? {}).flatMap(([name, one]) => (keep(one) ? [[name, keep(one)]] : []))),
     };
 }
 
 /**
- * Переозвучить готовую серию другим голосом или своей записью (окно «Поделиться» с голосом «только для себя»): реплики
- * те же, озвучка заново, рендер заново. Новая озвучка остаётся у серии — в ленте человек слышит её.
+ * Voices an episode that is there once more and puts the new sound into it: with another narrator or a recording of one's
+ * own (`voice`, the window «Поделиться»), or, without `voice`, by the cast of the series as it is now, when somebody got
+ * another voice. The words are the same. The film with the former voices plays until the new one is ready.
  */
-export async function revoice(task, { id, voice }) {
+export async function revoice(task, { id, voice = null }) {
     const state = load();
     const episode = state.episodes.find((one) => one.id === id);
     if (!episode) throw new Error(L('нет серии {id}', 'no episode {id}', { id }));
     const dir = episodeDir(id);
     const info = readJson(join(dir, 'episode.json'));
-    // Состав сериала с этим рассказчиком (переозвучка голосом, который можно публиковать, меняет и тех, кого нельзя).
     const lang = info.lang ?? episode.lang ?? 'ru';
     // A voice that does not speak the episode's language would read it with another tongue's sounds.
-    if (voice.kind !== 'recording' && !fitsStory(voice, lang)) {
-        throw new Error(L('голос {voice} не говорит на языке «{language}»', 'the voice {voice} does not speak {language}', { voice: voice.title ?? voice.id, language: LANGUAGE_NAMES[lang] ?? lang }));
+    if (voice && voice.kind !== 'recording' && !speaks(voice, lang)) {
+        throw new Error(L('голос {voice} не говорит на языке «{language}»', 'the voice {voice} does not speak {language}', { voice: voiceName(voice), language: LANGUAGE_NAMES[lang] ?? lang }));
     }
-    let cast = revoiceCast(state.series.find((one) => one.id === episode.series), voice);
-    await task.step(3, voice.kind === 'recording' ? L('Ставлю вашу запись', 'Putting in your recording') : L('Переозвучиваю', 'Re-voicing'));
-    rmSync(join(dir, 'audio'), { recursive: true, force: true });
+    const mine = voice?.kind === 'recording';
+    const series = state.series.find((one) => one.id === episode.series) ?? { id: episode.series };
+    let cast = voice ? revoiceCast(series, voice) : castOf(series, state.voice);
+    await task.step(3, mine ? L('Ставлю вашу запись', 'Putting in your recording') : L('Переозвучиваю', 'Re-voicing'));
+    if (!mine) {
+        // Its pair and the characters may be gone from the computer since the episode was shot.
+        const list = await gatewayVoices().catch(() => null);
+        const here = castAtHome(cast, lang, list);
+        if (here.lacks === 'language') throw new Error(L('голоса на языке «{language}» на компьютере нет', 'no voice on the computer speaks {language}', { language: LANGUAGE_NAMES[lang] ?? lang }));
+        cast = here.cast ?? cast;
+        const publish = voice && cast.narrator.publish;
+        const { lines } = readJson(join(dir, `voice.${lang}.json`));
+        cast = await castFor({ info, lines, series, lang, cast, list, keep: !voice, only: (one) => !publish || one.publish }).catch((error) => (log('info', `voices by roles: ${error.message}`), cast));
+    }
+    const former = filmOf(episode);
+    // A film of an earlier version has no note: what is on the disk now is what it was made of.
+    if (former && !noted(former)) noteFilm(former, dir, lang);
+    // The times the picture there is was drawn for.
+    const before = timesOf(dir, lang, former);
+    // What was said by the same voices stays; a new recording of one's own has the same name, so all of it is put in anew.
+    if (mine) rmSync(join(dir, 'audio'), { recursive: true, force: true });
     let credits;
     try {
         credits = await voiceEpisode(dir, info, cast, { progress: (share, text) => task.tick(3 + share * 30, text) });
     } catch (error) {
         // Голосов компьютера нет, а у шлюза есть облачный голос (ключ ElevenLabs в пульте) — озвучивает он и остаётся
         // голосом «Ленты» (как в съёмке).
-        if (error instanceof Cancelled || !NO_VOICE.test(String(error?.message ?? error))) throw error;
+        if (error instanceof Cancelled || !(await voiceless(error))) throw error;
         const cloud = await cloudFallback();
         if (!cloud) throw error;
-        voice = cloud;
         cast = oneVoice(cloud);
         update((fresh) => {
             fresh.voice = cloud;
         });
-        await task.step(5, L('Озвучиваю облачным голосом: {title}', 'Voicing with a cloud voice: {title}', { title: voice.title }));
-        rmSync(join(dir, 'audio'), { recursive: true, force: true });
+        await task.step(5, L('Озвучиваю облачным голосом: {title}', 'Voicing with a cloud voice: {title}', { title: cloud.title }));
         credits = await voiceEpisode(dir, info, cast, { progress: (share, text) => task.tick(5 + share * 28, text) });
     }
     if (task.cancelled) throw new Cancelled();
-    baseSounds(dir);
-    const serveUrl = await bundleOnce((share) => task.tick(34 + share * 6, L('Готовлю картинку', 'Preparing the picture')));
-    const raw = join(dir, 'raw.mp4');
     const mode = info.mode === 'code' ? 'code' : 'data';
+    const serveUrl = await bundleOnce((share) => task.tick(34 + share * 6, L('Готовлю картинку', 'Preparing the picture')), mode === 'code' ? id : null);
+    const file = `episodes/${id}/${nextFilm(episode)}`;
+    const out = join(folder(), file);
     const props = mode === 'data' ? { episode: readJson(join(dir, 'data.json')) } : {};
-    const comp = await renderVideo(serveUrl, mode === 'data' ? 'data' : id, props, raw, {
-        progress: (share) => task.tick(40 + share * 50, L('Рисую серию заново — {percent} %', 'Drawing the episode again — {percent} %', { percent: Math.round(share * 100) })),
-        cancelled: () => task.cancelled,
-        waiting: () => task.tick(40, L('Жду: дорисовывается копия для отправки', 'Waiting: the copy to send is being drawn')),
-    });
+    const waiting = () => task.tick(40, L('Жду: дорисовывается копия для отправки', 'Waiting: the copy to send is being drawn'));
+    // Every word stands where it stood: the film keeps its picture and gets another sound.
+    const same = sameTimes(before, timesOf(dir, lang)) && !episode.silent && !!former;
+    const raw = join(dir, same ? 'raw.wav' : 'raw.mp4');
+    const comp = same
+        ? await renderSound(serveUrl, mode === 'data' ? 'data' : id, props, raw, { progress: (share) => task.tick(40 + share * 50, L('Ставлю новый голос', 'Putting in the new voice')), cancelled: () => task.cancelled, sounds: dir, waiting })
+        : await renderVideo(serveUrl, mode === 'data' ? 'data' : id, props, raw, {
+              progress: (share) => task.tick(40 + share * 50, L('Рисую серию заново, {percent} %', 'Drawing the episode again, {percent} %', { percent: Math.round(share * 100) })),
+              cancelled: () => task.cancelled,
+              sounds: dir,
+              waiting,
+          });
     if (task.cancelled) throw new Cancelled();
     await task.step(92, L('Свожу громкость', 'Evening out the loudness'));
-    const out = join(dir, 'episode.mp4');
-    const { silent } = await finish(raw, out);
+    const { silent } = await finish(raw, out, same ? { picture: former } : {});
     rmSync(raw, { force: true });
-    await poster(out, join(dir, 'poster.jpg'));
-    const checked = await check(out, { dir, lang: info.lang ?? load().lang });
-    const kept = voice.kind === 'recording' ? { id: voice.id, title: voice.title, license: voice.license, publish: true, kind: voice.kind } : episodeVoice(cast);
+    noteFilm(out, dir, lang);
+    if (!same) await pictures(out, dir, comp?.props?.choiceAt);
+    const checked = await check(out, { dir, lang, dark: comp?.props?.ends });
+    const kept = mine ? { id: voice.id, title: voice.title, license: voice.license, publish: true, kind: voice.kind } : episodeVoice(cast);
     update((fresh) => {
         const own = fresh.episodes.find((one) => one.id === id);
         if (!own) return;
-        Object.assign(own, { voice: kept, voices: voice.kind === 'recording' ? [kept] : castVoices(cast), durationSec: checked.durationSec, checks: checked.checks, choiceAt: comp?.props?.choiceAt ?? own.choiceAt, branchTimes: comp?.props?.branchTimes ?? own.branchTimes });
+        Object.assign(own, { file, archived: false, voice: kept, voices: mine ? [kept] : castVoices(cast), durationSec: checked.durationSec, checks: checked.checks, choiceAt: comp?.props?.choiceAt ?? own.choiceAt, branchTimes: comp?.props?.branchTimes ?? own.branchTimes });
+        if (!same) Object.assign(own, { look: comp?.props?.episode?.look ?? own.look, still: `episodes/${id}/still.jpg` });
         // Был немым черновиком — теперь с голосом: пометка и слова о черновике уходят.
         own.silent = silent;
         if (typeof own.note === 'string' && own.draftNote) own.note = own.note.replace(own.draftNote, '').trim() || null;
@@ -250,10 +302,13 @@ export async function revoice(task, { id, voice }) {
         own.credits = (own.credits ?? 0) + credits;
         fresh.budget.spentCredits += credits;
     });
-    // Прежняя копия для отправки — с прежним голосом: её больше нет.
-    rmSync(join(dir, '..', '..', 'share', `${id}.mp4`), { force: true });
+    // The former film goes when nothing is being drawn of it: a copy to send may be on its way.
+    inTurn(() => sweepFilms(id, file)).catch((error) => log('warn', `the former film of ${id}: ${error.message}`));
     return { id, voice: kept };
 }
+
+/** The two pictures of a film: its fork, for a card to send, and the story itself. */
+const pictures = (film, dir, choiceAt) => Promise.all([poster(film, join(dir, 'poster.jpg')), still(film, join(dir, 'still.jpg'), choiceAt)]);
 
 /**
  * Отрендерить серию, файлы которой уже лежат в её папке (data.json или code/, реплики; озвучка — если есть, иначе
@@ -262,20 +317,20 @@ export async function revoice(task, { id, voice }) {
 export async function renderPrepared(id, { progress = () => {} } = {}) {
     const dir = episodeDir(id);
     const info = readJson(join(dir, 'episode.json'));
-    baseSounds(dir);
     await browserReady((share, text) => progress(share * 0.05, text));
-    const serveUrl = await bundleOnce((share) => progress(0.05 + share * 0.1, L('Готовлю картинку', 'Preparing the picture')));
-    const raw = join(dir, 'raw.mp4');
     const mode = info.mode === 'code' ? 'code' : 'data';
+    const serveUrl = await bundleOnce((share) => progress(0.05 + share * 0.1, L('Готовлю картинку', 'Preparing the picture')), mode === 'code' ? id : null);
+    const raw = join(dir, 'raw.mp4');
     const props = mode === 'data' ? { episode: readJson(join(dir, 'data.json')) } : {};
     const started = Date.now();
-    const comp = await renderVideo(serveUrl, mode === 'data' ? 'data' : id, props, raw, { progress: (share) => progress(0.15 + share * 0.8, L('Рисую', 'Drawing')) });
+    const comp = await renderVideo(serveUrl, mode === 'data' ? 'data' : id, props, raw, { progress: (share) => progress(0.15 + share * 0.8, L('Рисую', 'Drawing')), sounds: dir });
     const seconds = (Date.now() - started) / 1000;
     const out = join(dir, 'episode.mp4');
     const { silent } = await finish(raw, out);
     rmSync(raw, { force: true });
-    await poster(out, join(dir, 'poster.jpg'));
-    const checked = await check(out, { dir, lang: info.lang ?? load().lang });
+    noteFilm(out, dir, info.lang ?? load().lang);
+    await pictures(out, dir, comp.props?.choiceAt);
+    const checked = await check(out, { dir, lang: info.lang ?? load().lang, dark: comp?.props?.ends });
     return { id, frames: comp.durationInFrames, renderSeconds: seconds, fps: comp.durationInFrames / seconds, silent, choiceAt: comp.props?.choiceAt ?? null, branchTimes: comp.props?.branchTimes ?? null, checks: checked.checks };
 }
 
@@ -295,23 +350,28 @@ function scripted(dir, { after, wish, lang }) {
     const mark = info.scripted;
     if (!mark || info.mode !== 'data') return null;
     if ((mark.after ?? null) !== (after?.id ?? null) || (mark.chosen ?? null) !== (after?.chosen ?? null) || (mark.wish ?? null) !== (wish ?? null)) return null;
-    return { tokens: null, model: null, seriesTitle: mark.seriesTitle ?? null };
+    return { tokens: null, model: null, marks: mark.marks ?? {}, seriesTitle: mark.seriesTitle ?? null };
 }
 
-/** Снять следующую серию текущего сериала. */
-export async function shoot(task, { wish, prepared } = {}) {
+/**
+ * Снять следующую серию сериала `series` (без него — того, что смотрят). `mode` overrules the feed's own: a trial is made
+ * the usual way, whatever a person chose for their series.
+ */
+export async function shoot(task, { series: of, wish: asked, prepared, mode: way } = {}) {
     const state = load();
-    const series = currentSeries(state);
-    if (!series) throw new Error(L('сериала ещё нет — пройдите знакомство', 'there is no series yet — go through the introduction'));
-    const all = episodesOf(state, series.id);
-    const last = all.at(-1);
     // Серия, которую код уже написал (свой Claude Code через MCP): её id и номер — из её описания.
     const ready = prepared ? readJson(join(episodeDir(prepared), 'episode.json')) : null;
+    const series = state.series.find((one) => one.id === (of ?? ready?.series ?? prepared?.replace(/-\d+$/, ''))) ?? currentSeries(state);
+    if (!series) throw new Error(L('сериала ещё нет, сначала откройте «Ленту»', 'there is no series yet, open the Feed first'));
+    const all = episodesOf(state, series.id);
+    const last = all.at(-1);
+    // What was said for the next episode while the last one was watched.
+    const wish = asked ?? series.wish;
     const n = ready?.n ?? (last?.n ?? 0) + 1;
     const id = prepared || `${series.id}-${String(n).padStart(2, '0')}`;
     const after = last?.choice ? { id: last.id, n: last.n, q: last.choice.q, chosen: last.chosen ?? null } : null;
     const dir = episodeDir(id);
-    let mode = prepared ? 'prepared' : state.mode === 'director' ? 'director' : 'data';
+    let mode = prepared ? 'prepared' : (way ?? state.mode) === 'director' ? 'director' : 'data';
     // Прошлая попытка той же серии сорвалась после сценария (не было голоса, «Стоп» на рисовании) — сценарий берём её.
     const kept = mode === 'data' ? scripted(dir, { after, wish, lang: state.lang }) : null;
     if (!prepared && !kept) {
@@ -325,7 +385,7 @@ export async function shoot(task, { wish, prepared } = {}) {
     let note = null;
     if (mode === 'director' && state.budget.day === today() && state.budget.episodesToday >= perDay) {
         mode = 'data';
-        note = L('Режиссёр сегодня уже снял {perDay} серий (потолок в день) — эта снята обычным режимом.', 'The director has already shot {perDay} episodes today (the daily cap) — this one was shot in normal mode.', { perDay });
+        note = L('Режиссёр сегодня уже снял {perDay} серий, это предел на день. Эта снята обычным режимом.', 'The director has already shot {perDay} episodes today, the most for a day. This one was shot in normal mode.', { perDay });
     }
     await task.step(2, L('Пишу серию', 'Writing the episode'));
     let written = null;
@@ -339,14 +399,19 @@ export async function shoot(task, { wish, prepared } = {}) {
         }
         if (!written) {
             mode = 'data';
-            note = L('Режиссёр сорвался дважды — эту серию сняли обычным режимом.', 'The director failed twice — this episode was shot in normal mode.');
-            await say(note);
+            // What the director left goes: this episode is made of data now.
+            rmSync(join(dir, 'code'), { recursive: true, force: true });
+            note = L('Режиссёр сорвался дважды, поэтому эту серию сняли обычным режимом.', 'The director failed twice, so this episode was shot in normal mode.');
         }
     }
+    const ours = mode === 'data' && !kept ? asOurs({ state, series, n, id, dir, wish }) : null;
     if (mode === 'data' && kept) {
         written = kept;
         log('info', `серия ${id}: сценарий прошлой попытки цел — модель не зову`);
-        await task.step(22, L('Сценарий уже написан — беру его', 'The script is already written — taking it'));
+        await task.step(22, L('Сценарий уже написан, беру его', 'The script is already written, taking it'));
+    } else if (ours) {
+        written = ours;
+        await task.step(22, L('Текст первой серии готов', 'The first episode’s text is ready'));
     } else if (mode === 'data') {
         // Модель пишет сценарий минуту-две: ход ползёт, «Стоп» слышен сразу, а не когда она допишет.
         const beat = task.waiting(2, 22, L('Пишу серию: модель думает', 'Writing the episode: the model is thinking'), 90);
@@ -357,74 +422,86 @@ export async function shoot(task, { wish, prepared } = {}) {
         }
     }
     if (mode === 'prepared') {
-        if (!existsSync(join(dir, 'code', 'Episode.tsx'))) throw new Error(`нет episodes/${id}/code/Episode.tsx`);
+        if (!existsSync(join(dir, 'code', 'Episode.tsx'))) throw new Error(`there is no episodes/${id}/code/Episode.tsx`);
+        rememberCode(id, dir);
         mode = 'director';
     }
     const info = readJson(join(dir, 'episode.json'));
     await task.step(24, L('Озвучиваю', 'Voicing'));
-    // Состав голосов сериала — как он стал после сценария (модель могла его подобрать).
+    // The series' cast as it is after the script (the model may have chosen it), then as this home can voice it now. One
+    // rule for every language: a voice that does not speak the story's language never reads it.
     const now = load();
-    let cast = castOf(now.series.find((one) => one.id === series.id) ?? series, now.voice);
+    const wanted = castOf(now.series.find((one) => one.id === series.id) ?? series, now.voice);
+    const list = await gatewayVoices().catch(() => null);
+    const here = castAtHome(wanted, state.lang, list);
+    let cast = here.cast ?? wanted;
     let voice = cast.narrator;
-    if (castPaid(cast)) {
-        const ahead = creditsAhead(dir, info);
-        if (ahead > state.budget.perEpisodeCredits) {
-            throw new Error(L('озвучка — ~{ahead} знаков платного голоса, больше потолка на серию ({perEpisodeCredits})', 'voicing — ~{ahead} characters of a paid voice, over the cap per episode ({perEpisodeCredits})', { ahead, perEpisodeCredits: state.budget.perEpisodeCredits }));
-        }
-    }
+    let lacks = here.lacks;
     let credits;
     let draft = false;
     let draftNote = null;
-    const spoken = await castForLanguage(cast, state.lang, { cloudAllowed: creditsAhead(dir, info) <= state.budget.perEpisodeCredits });
-    if (!spoken) {
-        // No voice speaks the story's language: the episode is drawn with subtitles only, no error.
+    /** Subtitles without a voice: the episode is whole all the same, and «Озвучить» gives it a voice later. */
+    const goSilent = async (why, step) => {
         draft = true;
-        draftNote = L(
-            'Голоса на языке «{language}» нет: серия идёт с субтитрами. Голос появится — «Озвучить».',
-            'No voice speaks {language}: the episode plays with subtitles. When a voice is there — “Voice it”.',
-            { language: LANGUAGE_NAMES[state.lang] ?? state.lang },
-        );
+        draftNote = why;
         note = [note, draftNote].filter(Boolean).join(' ');
-        log('info', `серия ${id}: нет голоса на языке ${state.lang} — субтитры без голоса`);
-        await task.step(26, L('Голоса на этом языке нет — серия с субтитрами', 'No voice in this language — an episode with subtitles'));
+        await task.step(26, step);
         credits = await voiceEpisode(dir, info, voice, { silent: true, progress: (share, text) => task.tick(26 + share * 18, text) });
-    } else {
-        cast = spoken;
-        voice = cast.narrator;
+    };
+    if (!lacks) {
+        if (voice.id !== wanted.narrator?.id) {
+            log('info', `серия ${id}: голоса ${wanted.narrator?.id} здесь нет или он не говорит на ${state.lang}, читает ${voice.id}`);
+            // The Feed's own voice gives way for good, so the settings show who really reads.
+            if (wanted.narrator?.id === now.voice?.id) update((fresh) => void (fresh.voice = voice));
+        }
+        // Everybody who speaks gets a voice of their own. It is a care for the ear: when it fails, the episode goes on.
+        cast = await castFor({ info, lines: readJson(join(dir, `voice.${state.lang}.json`)).lines, series, lang: state.lang, cast, list }).catch((error) => (log('warn', `voices by roles: ${error.message}`), cast));
+        if (castPaid(cast)) {
+            const ahead = creditsAhead(dir, info, cast);
+            if (ahead > state.budget.perEpisodeCredits) {
+                throw new Error(L('озвучка займёт около {ahead} знаков платного голоса, это больше предела на серию ({perEpisodeCredits})', 'voicing would take about {ahead} characters of a paid voice, more than the most for an episode ({perEpisodeCredits})', { ahead, perEpisodeCredits: state.budget.perEpisodeCredits }));
+            }
+        }
+        try {
+            credits = await voiceEpisode(dir, info, cast, { progress: (share, text) => task.tick(24 + share * 20, text) });
+        } catch (error) {
+            if (error instanceof Cancelled || !(await voiceless(error))) throw error;
+            lacks = 'voice';
+        }
     }
-    try {
-        if (!draft) credits = await voiceEpisode(dir, info, cast, { progress: (share, text) => task.tick(24 + share * 20, text) });
-    } catch (error) {
-        if (error instanceof Cancelled || !NO_VOICE.test(String(error?.message ?? error))) throw error;
+    if (lacks === 'voice') {
         // Голосов компьютера нет. У шлюза есть облачный голос (ключ ElevenLabs в пульте) — серию озвучивает он, и его
         // голос остаётся голосом «Ленты»: сервер голоса тогда не нужен вовсе.
         const cloud = await cloudFallback();
-        const fits = cloud && (!cloud.paid || creditsAhead(dir, info) <= state.budget.perEpisodeCredits);
+        const fits = cloud && (!cloud.paid || creditsAhead(dir, info, oneVoice(cloud)) <= state.budget.perEpisodeCredits);
         if (fits) {
             voice = cloud;
             cast = oneVoice(cloud);
             update((fresh) => {
                 fresh.voice = cloud;
             });
-            note = [note, L('Голоса компьютера нет — озвучил облачный голос: {title}; он теперь голос «Ленты».', 'No computer voice — a cloud voice voiced it: {title}; it is now the Feed’s voice.', { title: voice.title })].filter(Boolean).join(' ');
+            note = [note, L('Голоса на компьютере нет, серию прочитал облачный голос: {title}. Теперь это голос «Ленты».', 'There is no voice on the computer, so a cloud voice read the episode: {title}. It is the Feed’s voice now.', { title: voiceName(voice) })].filter(Boolean).join(' ');
             log('info', `серия ${id}: голосов компьютера нет — озвучивает облачный голос (${voice.title})`);
-            await task.step(26, L('Озвучиваю облачным голосом: {title}', 'Voicing with a cloud voice: {title}', { title: voice.title }));
+            await task.step(26, L('Озвучиваю облачным голосом: {title}', 'Voicing with a cloud voice: {title}', { title: voiceName(voice) }));
             credits = await voiceEpisode(dir, info, cast, { progress: (share, text) => task.tick(26 + share * 18, text) });
+        } else {
+            // Голосов нет совсем: серия всё равно собирается — немым черновиком, с фоном и субтитрами; голос ей даст
+            // «Озвучить», когда он появится. Сценарий и деньги на модель не пропадают.
+            log('warn', `серия ${id}: голосов нет — немой черновик`);
+            await goSilent(
+                L('На этом компьютере нет голосов, поэтому серия вышла без озвучки. Добавьте голос в настройках и нажмите «Озвучить серию».', 'There are no voices on this computer, so the episode came out silent. Add a voice in the settings and press “Voice the episode”.'),
+                L('Голосов нет, собираю серию без озвучки', 'No voices, putting the episode together without one'),
+            );
         }
-    }
-    if (!draft && credits === undefined) {
-        // Голосов нет совсем: серия всё равно собирается — немым черновиком, с фоном и субтитрами; голос ей даст
-        // «Озвучить», когда он появится. Сценарий и деньги на модель не пропадают.
-        draft = true;
-        draftNote = L('Немой черновик: голосов нет. Установите голос («Персонаж» → «Голос») или вставьте ключ ElevenLabs в пульте («Голос» → «Облачные голоса») — и «Озвучить».', 'Silent draft: no voices. Install a voice (“Character” → “Voice”) or paste an ElevenLabs key in the panel (“Voice” → “Cloud voices”) — then “Voice it”.');
-        note = [note, draftNote].filter(Boolean).join(' ');
-        log('warn', `серия ${id}: голосов нет — немой черновик`);
-        await task.step(26, L('Голосов нет — собираю немой черновик', 'No voices — making a silent draft'));
-        credits = await voiceEpisode(dir, info, voice, { silent: true, progress: (share, text) => task.tick(26 + share * 18, text) });
+    } else if (lacks === 'language') {
+        // There are voices, none speaks the story's language: subtitles only, no error (owner's decision 12.12).
+        log('info', `серия ${id}: нет голоса на языке ${state.lang} — субтитры без голоса`);
+        await goSilent(
+            L('Голоса на языке «{language}» пока нет, поэтому серия идёт с субтитрами. Когда голос появится, нажмите «Озвучить серию».', 'There is no voice for this language yet ({language}), so the episode has subtitles. When there is one, press “Voice the episode”.', { language: LANGUAGE_NAMES[state.lang] ?? state.lang }),
+            L('Голоса на этом языке нет, будут субтитры', 'No voice in this language, there will be subtitles'),
+        );
     }
     if (task.cancelled) throw new Cancelled();
-    await task.step(45, L('Собираю звук', 'Putting the sound together'));
-    baseSounds(dir);
     const raw = join(dir, 'raw.mp4');
     let comp;
     if (options.renderServer) {
@@ -434,12 +511,13 @@ export async function shoot(task, { wish, prepared } = {}) {
         });
     } else {
         await browserReady((share, text) => task.tick(46 + share * 3, text));
-        const serveUrl = await bundleOnce((share) => task.tick(49 + share * 5, L('Готовлю картинку', 'Preparing the picture')));
+        const serveUrl = await bundleOnce((share) => task.tick(49 + share * 5, L('Готовлю картинку', 'Preparing the picture')), mode === 'data' ? null : id);
         await task.step(55, L('Рисую серию', 'Drawing the episode'));
         const props = mode === 'data' ? { episode: readJson(join(dir, 'data.json')) } : {};
         comp = await renderVideo(serveUrl, mode === 'data' ? 'data' : id, props, raw, {
-            progress: (share) => task.tick(55 + share * 37, L('Рисую серию — {percent} %', 'Drawing the episode — {percent} %', { percent: Math.round(share * 100) })),
+            progress: (share) => task.tick(55 + share * 37, L('Рисую серию, {percent} %', 'Drawing the episode, {percent} %', { percent: Math.round(share * 100) })),
             cancelled: () => task.cancelled,
+            sounds: dir,
             waiting: () => task.tick(55, L('Жду: дорисовывается копия для отправки', 'Waiting: the copy to send is being drawn')),
         });
     }
@@ -448,9 +526,10 @@ export async function shoot(task, { wish, prepared } = {}) {
     const out = join(dir, 'episode.mp4');
     const { silent } = await finish(raw, out);
     rmSync(raw, { force: true });
-    await poster(out, join(dir, 'poster.jpg'));
+    noteFilm(out, dir, state.lang);
+    await pictures(out, dir, comp?.props?.choiceAt);
     await task.step(97, L('Проверяю', 'Checking'));
-    const checked = await check(out, { dir, lang: state.lang });
+    const checked = await check(out, { dir, lang: state.lang, dark: comp?.props?.ends });
     const lines = readJson(join(dir, `voice.${state.lang}.json`)).lines;
     const episode = {
         id,
@@ -458,14 +537,17 @@ export async function shoot(task, { wish, prepared } = {}) {
         n,
         lang: state.lang,
         title: info.title,
+        name: String(info.name ?? '').trim().slice(0, 40) || null,
         logline: info.logline,
         direction: info.direction,
-        look: info.look ?? series.look,
+        // A computer that could not draw the depth has drawn the flat look of the episode: that is the look it has.
+        look: comp?.props?.episode?.look ?? info.look ?? series.look,
         mode,
         choice: info.choice ?? null,
         after: info.after ?? null,
         file: `episodes/${id}/episode.mp4`,
         poster: `episodes/${id}/poster.jpg`,
+        still: `episodes/${id}/still.jpg`,
         durationSec: checked.durationSec,
         checks: checked.checks,
         credits,
@@ -485,6 +567,10 @@ export async function shoot(task, { wish, prepared } = {}) {
         fresh.episodes = [...fresh.episodes.filter((one) => one.id !== id), episode];
         const own = fresh.series.find((one) => one.id === series.id);
         if (own && written?.seriesTitle) own.title = written.seriesTitle;
+        if (own?.wish === wish) delete own.wish;
+        // A story of the person's own: what the model says it turned out to be, the taste counts by it.
+        if (own && n === 1) own.marks = { ...written?.marks, ...own.marks };
+        if (own && !own.direction) own.direction = info.direction ?? '';
         if (written?.model) fresh.lastModel = written.model;
         fresh.budget.spentCredits += credits;
         if (written?.tokens) {
@@ -497,10 +583,5 @@ export async function shoot(task, { wish, prepared } = {}) {
         }
         prune(fresh);
     });
-    if (options.announce !== false) {
-        const words = L('Серия готова: «{title}», серия {n}.', 'Episode ready: “{title}”, episode {n}.', { title: episode.title, n });
-        await say(words);
-        await notify(`${words} ${episode.logline ?? ''}`.trim());
-    }
-    return { id, n, title: episode.title, note };
+    return { id, n, title: episode.title, logline: episode.logline, note };
 }

@@ -1,7 +1,9 @@
-import React, { useMemo } from 'react';
+import React, { useContext, useMemo } from 'react';
 import { AbsoluteFill, Easing, Html5Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { fonts } from './fonts';
 import type { Timeline, Word } from './timeline';
+import { Tongue } from './say';
+import { lettersIn, writing } from './writing';
 
 // Общие куски для всех серий: шрифты, время, субтитры по словам, плашка, камера, плёнка, звук.
 // Шрифты — из файлов пакета (lib/fonts.ts), без сети: `fonts.display`, `fonts.ui`, `fonts.hand`, `fonts.pixel`,
@@ -68,14 +70,14 @@ function markWords(tl: Timeline, emphasis: Emphasis[], quotes: Record<string, st
       const at = words.findIndex((_, i) => target.every((x, k) => words[i + k] && norm(words[i + k].text) === x));
       if (at >= 0) target.forEach((_, k) => (words[at + k].emph = e));
     }
-    // Всё, что в «…» или “…”, — чужое сообщение: красим цветом отправителя.
+    // Всё, что в кавычках, — чужое сообщение: красим цветом отправителя. Кавычки — любого из языков: «…», “…”, „…“.
     const color = quotes[line.id];
     if (color) {
       let inside = false;
       for (const w of words) {
-        if (/^[«“]/.test(w.text)) inside = true;
+        if (/^[«“„”"]/.test(w.text)) inside = true;
         if (inside) w.quote = color;
-        if (/[»”][.,!?…]*( [—–-])?$/.test(w.text)) inside = false;
+        if (/[»”“"][.,!?…।۔؟،]*( [—–-])?$/.test(w.text)) inside = false;
       }
     }
     return words;
@@ -85,26 +87,27 @@ function markWords(tl: Timeline, emphasis: Emphasis[], quotes: Record<string, st
 function buildChunks(tl: Timeline, emphasis: Emphasis[], quotes: Record<string, string>): Chunk[] {
   const out: Chunk[] = [];
   const marked = markWords(tl, emphasis, quotes);
+  const most = writing(tl.lang).words;
   tl.lines.forEach((line, li) => {
     const chunks: SubWord[][] = [];
     let cur: SubWord[] = [];
     for (const w of marked[li]) {
-      // Рассказчик — до 3 слов и ~18 символов в строке: длиннее — перенос, и субтитр наезжает на картинку.
+      // Рассказчик — до 3 слов (у вьетнамского, где слово — слог, до 5) и ~18 символов в строке: длиннее — перенос, и субтитр наезжает на картинку.
       // Сообщение держится целиком до конца фразы (до 8 слов, ~38 символов, в две ровные строки): «я у твоего дома» и
       // «alguien acaba de entrar a tu casa» — один кадр.
       // Выделенные слова и сообщения начинают свой кусок.
-      const len = cur.reduce((n, x) => n + x.text.length + 1, 0);
+      const len = cur.reduce((n, x) => n + lettersIn(x.text) + 1, 0);
       const prev = cur.at(-1);
       const q = !!w.quote;
       const startsEmph = w.emph && !prev?.emph;
       const endsEmph = !w.emph && prev?.emph;
       const switchesVoice = prev && q !== !!prev.quote;
-      if (cur.length && (startsEmph || endsEmph || switchesVoice || (!w.emph && len + w.text.length > (q ? 38 : 18)))) {
+      if (cur.length && (startsEmph || endsEmph || switchesVoice || (!w.emph && len + lettersIn(w.text) > (q ? 38 : 18)))) {
         chunks.push(cur);
         cur = [];
       }
       cur.push(w);
-      if ((!w.emph && cur.length >= (q ? 8 : 3)) || /[.,!?…:;»”"—]$/.test(w.text)) {
+      if ((!w.emph && cur.length >= (q ? 8 : most)) || /[.,!?…:;»”“"—।۔؟،؛]$/.test(w.text)) {
         chunks.push(cur);
         cur = [];
       }
@@ -127,7 +130,7 @@ const NO_QUOTES: Record<string, string> = {};
  * Как выглядят субтитры в облике: шрифт, цвет, тень, размер; `box` — подложка (окно диалога у «пикселей», строка
  * терминала). По умолчанию — белый Inter с тенью, как в сериях теста.
  */
-export type SubStyle = { font?: string; weight?: number; size?: number; color?: string; shadow?: string; upper?: boolean; box?: React.CSSProperties };
+export type SubStyle = { font?: string; weight?: number; size?: number; color?: string; shadow?: string; upper?: boolean; box?: React.CSSProperties; /** Words said large: a look of one accent has its own colour for them. */ loud?: string; /** What somebody in the story says, if the accent cannot be read on the box. */ said?: string };
 const NO_STYLE: SubStyle = {};
 
 export const Subtitles: React.FC<{ tl: Timeline; y?: number; hideFrom?: number; hide?: [number, number][]; emphasis?: Emphasis[]; quotes?: Record<string, string>; look?: SubStyle }> = ({ tl, y = 1300, hideFrom = Infinity, hide = [], emphasis = NONE, quotes = NO_QUOTES, look = NO_STYLE }) => {
@@ -137,6 +140,10 @@ export const Subtitles: React.FC<{ tl: Timeline; y?: number; hideFrom?: number; 
   if (!chunk || t >= hideFrom || hide.some(([a, b]) => t >= a && t < b)) return null;
   const pop = ramp(t, chunk.start, chunk.start + 0.12);
   const big = chunk.words.some((w) => w.emph);
+  // A writing the look has no letters for: one family for every look, a pixel look's small size is no longer needed.
+  const letters = writing(tl.lang);
+  const { letterSpacing: _apart, lineHeight: _high, ...box } = look.box ?? {};
+  const own = letters.own ? look : { ...look, font: letters.fonts.ui, weight: 800, size: Math.max(look.size ?? 76, 64), box };
   return (
     // Центр — левее середины кадра, чтобы длинная строка не уходила под колонку кнопок справа.
     <AbsoluteFill style={{ alignItems: 'center', pointerEvents: 'none', paddingRight: 1080 - SAFE.right - SAFE.left }}>
@@ -145,13 +152,16 @@ export const Subtitles: React.FC<{ tl: Timeline; y?: number; hideFrom?: number; 
           position: 'absolute', top: y, transform: `translateY(-50%) scale(${(big ? 0.8 : 0.92) + (big ? 0.2 : 0.08) * pop})`, opacity: pop,
           // Без обводки: WebkitTextStroke рисует внутренние контуры глифов — на буквах вылезают «треугольники».
           // balance: сообщение в две строки делится поровну, без одинокого «a» / «into» на второй строке.
-          maxWidth: SAFE.right - SAFE.left - 30, textAlign: 'center', textWrap: 'balance', fontFamily: look.font ?? fonts.ui, fontWeight: look.weight ?? 800, fontSize: look.size ?? 76, lineHeight: 1.15, letterSpacing: -0.5,
+          maxWidth: SAFE.right - SAFE.left - 30, textAlign: 'center', textWrap: 'balance', fontFamily: own.font ?? fonts.ui, fontWeight: own.weight ?? 800, fontSize: own.size ?? 76, lineHeight: 1.15 * letters.tall,
+          letterSpacing: letters.joined ? 0 : -0.5, direction: letters.dir,
           color: look.color ?? 'white', textShadow: look.shadow ?? '0 3px 18px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.9)', textTransform: look.upper ? 'uppercase' : undefined,
-          ...look.box,
+          ...own.box,
         }}
+        lang={tl.lang}
       >
         {chunk.words.map((w, i) => {
           const e = w.emph;
+          const loud = e && (look.loud ?? TONES[e.tone]);
           const j = e?.shake ? shake(t, [w.start, w.start + 0.4, w.start + 0.8], 5, 0.4) : { x: 0, y: 0 };
           return (
             <span
@@ -159,10 +169,10 @@ export const Subtitles: React.FC<{ tl: Timeline; y?: number; hideFrom?: number; 
               style={{
                 display: 'inline-block', whiteSpace: 'pre', opacity: t >= w.start - 0.03 ? 1 : 0.45,
                 ...(w.quote && !e && { color: w.quote }),
-                ...(e && { color: TONES[e.tone], fontSize: Math.round((look.size ?? 76) * 1.26), fontWeight: 900, textTransform: 'uppercase', letterSpacing: 0, transform: `translate(${j.x}px, ${j.y}px)`, textShadow: `0 3px 18px rgba(0,0,0,.95), 0 0 26px ${TONES[e.tone]}55` }),
+                ...(e && { color: loud, fontSize: Math.round((own.size ?? 76) * 1.26), fontWeight: 900, textTransform: 'uppercase', letterSpacing: 0, transform: `translate(${j.x}px, ${j.y}px)`, textShadow: `0 3px 18px rgba(0,0,0,.95), 0 0 26px ${loud}55` }),
               }}
             >
-              {(i ? ' ' : '') + w.text}
+              {(i ? ' ' : '') + w.text.replace(/(\p{L})'(?=\p{L})/gu, '$1’')}
             </span>
           );
         })}
@@ -184,13 +194,15 @@ export const TorchIcon: React.FC<{ size?: number; color?: string }> = ({ size = 
 
 export const Hud: React.FC<{ text: string; blink?: boolean; battery?: number; torch?: boolean }> = ({ text, blink, battery, torch }) => {
   const t = useTime();
+  const lang = useContext(Tongue);
+  const letters = writing(lang);
   const on = !blink || t % 1 < 0.6;
   return (
     <div
       style={{
         position: 'absolute', left: SAFE.left, top: SAFE.top, padding: '14px 24px', borderRadius: 14, display: 'flex', alignItems: 'center', gap: 14,
         background: 'rgba(8,11,22,.62)', border: '1px solid rgba(255,255,255,.14)', color: 'rgba(255,255,255,.86)',
-        fontFamily: fonts.ui, fontWeight: 600, fontSize: 32, letterSpacing: 2, fontVariantNumeric: 'tabular-nums',
+        fontFamily: letters.fonts.ui, fontWeight: 600, fontSize: 32, letterSpacing: letters.joined ? 0 : 2, fontVariantNumeric: 'tabular-nums', direction: letters.dir,
       }}
     >
       <div style={{ width: 14, height: 14, borderRadius: 7, background: '#ff4256', boxShadow: '0 0 12px #ff4256', opacity: on ? 1 : 0.15 }} />
@@ -294,6 +306,36 @@ export const Sfx: React.FC<{ at: number; src: string; volume?: number; until?: n
           const b = fadeOut ? Math.min(1, (dur / fps - s) / fadeOut) : 1;
           const d = duck ? duckGain(at + s, duck, duckTo) : 1;
           return volume * d * Math.max(0, Math.min(a, b));
+        }}
+      />
+    </Sequence>
+  );
+};
+
+/**
+ * Music under the whole episode: quieter while somebody speaks (`speech`, slowly down and slowly back, so it does not
+ * pump), silent during `silent`, louder from the second `lift` on, where the cards of the fork wait for an answer.
+ */
+export const Music: React.FC<{ src: string; volume?: number; under?: number; speech?: [number, number][]; silent?: [number, number][]; lift?: number; lifted?: number }> = ({ src, volume = 0.5, under = 0.5, speech = [], silent = [], lift = Infinity, lifted = 1.3 }) => {
+  const { fps, durationInFrames } = useVideoConfig();
+  // Gaps shorter than a breath are not worth coming back up for.
+  const spoken = speech.reduce<[number, number][]>((all, [a, b]) => {
+    const last = all.at(-1);
+    if (last && a - last[1] < 0.7) last[1] = Math.max(last[1], b);
+    else all.push([a, b]);
+    return all;
+  }, []);
+  /** 1 inside any of the spans, 0 outside, a slope of `down` seconds before and `up` after. */
+  const inside = (t: number, spans: [number, number][], down: number, up: number) => spans.reduce((most, [a, b]) => Math.max(most, t < a ? 1 - (a - t) / down : t > b ? 1 - (t - b) / up : 1), 0);
+  return (
+    <Sequence from={0} durationInFrames={durationInFrames} layout="none">
+      <Html5Audio
+        src={staticFile(src)}
+        volume={(f) => {
+          const t = f / fps;
+          const quiet = 1 - (1 - under) * inside(t, spoken, 0.25, 0.5);
+          const up = 1 + (lifted - 1) * Math.min(1, Math.max(0, (t - lift) / 0.4));
+          return volume * quiet * up * (1 - inside(t, silent, 0.2, 0.4));
         }}
       />
     </Sequence>

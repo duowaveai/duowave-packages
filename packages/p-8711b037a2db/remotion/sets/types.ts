@@ -18,7 +18,7 @@ export type StateInfo = {
 };
 
 /** Точка, куда удобно ставить камеру: fx, fy — точка мира в центре кадра, s — увеличение (1 — весь мир). */
-export type Spot = { about: string; fx: number; fy: number; s: number };
+export type Spot = { about: string; fx: number; fy: number; s: number; cy?: number };
 
 export type SetInfo = {
   title: string;

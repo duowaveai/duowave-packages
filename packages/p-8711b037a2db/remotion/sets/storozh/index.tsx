@@ -3,6 +3,7 @@
 // серия данными — через SETS['storozh/…'] (единый вид: { state, t }).
 
 import React from 'react';
+import { Say } from '../../lib/say';
 import { CATALOG } from '../catalog';
 import type { SetDef, SetProps } from '../types';
 import { Cockpit } from './cockpit';
@@ -21,7 +22,7 @@ export { Cockpit, hand } from './cockpit';
 
 /** Рация живая: шкала чуть мерцает, как в сериях теста. */
 const flicker = (on: number, t: number) => (on ? on * (0.84 + 0.16 * Math.sin(t * 9) * Math.sin(t * 2.3)) : 0);
-const RULE4 = 'На свой голос не отвечать.';
+const RULE4 = <Say ru="На свой голос не отвечать." en="Never answer your own voice." />;
 
 const def = (id: string, Component: React.FC<SetProps>): [string, SetDef] => [id, { ...CATALOG[id]!, Component }];
 

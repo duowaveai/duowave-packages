@@ -13,6 +13,102 @@
   "kansel",
   "tama na"
  ],
+ "cancel": [
+  "kansel",
+  "ikansel",
+  "i-cancel",
+  "cancel"
+ ],
+ "pause": [
+  "pause",
+  "i-pause",
+  "ipause",
+  "sandali",
+  "teka"
+ ],
+ "again": [
+  "ulit",
+  "mula sa simula",
+  "mula sa umpisa",
+  "muli",
+  "isa pa"
+ ],
+ "back": [
+  "bumalik",
+  "balik",
+  "ibalik",
+  "nakaraan",
+  "nauna"
+ ],
+ "skip": [
+  "susunod",
+  "sunod",
+  "laktaw",
+  "dagdag",
+  "tuloy",
+  "ituloy",
+  "next"
+ ],
+ "play": [
+  "tuloy",
+  "ituloy",
+  "magpatuloy",
+  "ipagpatuloy",
+  "i-play",
+  "iplay",
+  "play",
+  "patugtugin",
+  "paandarin",
+  "simulan"
+ ],
+ "sound": [
+  "tunog",
+  "sound"
+ ],
+ "mute": [
+  "mute",
+  "i-mute",
+  "tahimik",
+  "walang tunog"
+ ],
+ "open": [
+  "buksan",
+  "ipakita",
+  "pakita",
+  "i-open"
+ ],
+ "film": [
+  "video",
+  "film",
+  "pelikula",
+  "episode",
+  "ang",
+  "ng",
+  "sa",
+  "na",
+  "mga",
+  "yung",
+  "ito",
+  "iyan",
+  "lang",
+  "nga",
+  "mo",
+  "po",
+  "paki",
+  "pakiusap",
+  "i-on",
+  "naman"
+ ],
+ "settings": [
+  "setting",
+  "kaayusan"
+ ],
+ "mine": [
+  "aking",
+  "akin",
+  "ko",
+  "listahan"
+ ],
  "whatsNew": [
   "ano ang bago",
   "anong bago",
@@ -294,5 +390,129 @@
   "sandaan": 100,
   "isandaan": 100,
   "sandaang": 100
+ },
+ "voices": {
+  "who": [
+   "sino"
+  ],
+  "reads": [
+   "basa",
+   "binabasa",
+   "magbabasa",
+   "nagbabasa",
+   "magsasalita",
+   "nagsasalita"
+  ],
+  "other": [
+   "iba ",
+   "ibang ",
+   "palit",
+   "ibahin"
+  ],
+  "undo": [
+   "ibalik",
+   "balik",
+   "tulad ng dati",
+   "gaya ng dati",
+   "dati"
+  ],
+  "too": [
+   "masyado",
+   "sobra"
+  ],
+  "roles": [
+   "ayon sa papel",
+   "iba-ibang boses",
+   "iba ibang boses",
+   "kanya kanyang boses",
+   "sariling boses"
+  ],
+  "single": [
+   "isang boses",
+   "iisang boses"
+  ],
+  "older": [
+   "matanda",
+   "nakatatanda"
+  ],
+  "younger": [
+   "mas bata",
+   "nakababata"
+  ],
+  "man": [
+   "lalaki",
+   "panlalaki"
+  ],
+  "woman": [
+   "babae",
+   "pambabae"
+  ],
+  "child": [
+   "bata",
+   "pambata"
+  ],
+  "merrier": [
+   "masaya",
+   "masigla",
+   "masayahin"
+  ],
+  "calmer": [
+   "kalmado",
+   "mahinahon",
+   "seryoso",
+   "tahimik",
+   "malumanay",
+   "istrikto"
+  ],
+  "rougher": [
+   "magaspang",
+   "paos",
+   "garalgal",
+   "masungit"
+  ],
+  "lower": [
+   "mababa",
+   "malalim"
+  ],
+  "higher": [
+   "mataas",
+   "matinis"
+  ],
+  "filler": [
+   "gawin",
+   "gawing",
+   "gawan",
+   "bigyan",
+   "ang",
+   "ng",
+   "sa",
+   "si",
+   "ni",
+   "kay",
+   "na",
+   "mas",
+   "ay",
+   "para",
+   "nang",
+   "kaunti",
+   "konti",
+   "pa",
+   "po",
+   "paki",
+   "niya",
+   "ito",
+   "iyon",
+   "gusto",
+   "ko",
+   "at",
+   "yugto",
+   "serye",
+   "ngayon",
+   "mo",
+   "mong",
+   "maging",
+   "mga",
+   "yung"
+  ]
  }
 }

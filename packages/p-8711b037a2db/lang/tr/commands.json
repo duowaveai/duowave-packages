@@ -9,6 +9,90 @@
   "yeter",
   "vazgeç"
  ],
+ "cancel": [
+  "iptal",
+  "vazgeç"
+ ],
+ "pause": [
+  "duraklat",
+  "bekle",
+  "dondur",
+  "pause"
+ ],
+ "again": [
+  "tekrar",
+  "baştan",
+  "yeniden",
+  "bir daha",
+  "başa sar",
+  "başa dön"
+ ],
+ "back": [
+  "geri",
+  "önceki"
+ ],
+ "skip": [
+  "sonraki",
+  "sıradaki",
+  "ileri",
+  "atla",
+  "geç",
+  "devam"
+ ],
+ "play": [
+  "devam",
+  "oynat",
+  "başlat",
+  "çal",
+  "aç",
+  "sürdür"
+ ],
+ "sound": [
+  "ses"
+ ],
+ "mute": [
+  "sessiz",
+  "sustur"
+ ],
+ "open": [
+  "aç",
+  "göster"
+ ],
+ "film": [
+  "video",
+  "videoyu",
+  "film",
+  "filmi",
+  "bölüm",
+  "bölümü",
+  "bölüme",
+  "akış",
+  "akışı",
+  "akışta",
+  "bir",
+  "şu",
+  "bu",
+  "bunu",
+  "onu",
+  "et",
+  "yap",
+  "ve",
+  "bana",
+  "hadi",
+  "al",
+  "git",
+  "dön",
+  "lütfen"
+ ],
+ "settings": [
+  "ayar"
+ ],
+ "mine": [
+  "benim",
+  "dizilerim",
+  "bölümlerim",
+  "liste"
+ ],
  "whatsNew": [
   "ne var",
   "ne yeni",
@@ -237,5 +321,127 @@
   "kırk": 40,
   "elli": 50,
   "yüz": 100
+ },
+ "voices": {
+  "who": [
+   "kim"
+  ],
+  "reads": [
+   "oku",
+   "seslendir",
+   "konuş"
+  ],
+  "other": [
+   "başka",
+   "değiş",
+   "farklı"
+  ],
+  "undo": [
+   "geri",
+   "eski haline",
+   "eskisi",
+   "önceki"
+  ],
+  "too": [
+   "fazla",
+   "aşırı"
+  ],
+  "roles": [
+   "rollere göre",
+   "farklı sesler",
+   "kendi sesi"
+  ],
+  "single": [
+   "tek ses",
+   "tek bir ses"
+  ],
+  "older": [
+   "yaşlı",
+   "olgun"
+  ],
+  "younger": [
+   "genç"
+  ],
+  "man": [
+   "erkek"
+  ],
+  "woman": [
+   "kadın"
+  ],
+  "child": [
+   "çocuk"
+  ],
+  "merrier": [
+   "neşeli",
+   "canlı",
+   "şen",
+   "eğlenceli"
+  ],
+  "calmer": [
+   "sakin",
+   "ciddi",
+   "yumuşak",
+   "sessiz",
+   "huzurlu"
+  ],
+  "rougher": [
+   "kaba",
+   "boğuk",
+   "kısık",
+   "sert"
+  ],
+  "lower": [
+   "alçak",
+   "kalın",
+   "pes",
+   "derin"
+  ],
+  "higher": [
+   "yüksek",
+   "ince",
+   "tiz"
+  ],
+  "filler": [
+   "yap",
+   "olsun",
+   "ver",
+   "koy",
+   "bir",
+   "daha",
+   "biraz",
+   "bu",
+   "şu",
+   "o",
+   "onun",
+   "ona",
+   "için",
+   "ile",
+   "ve",
+   "lütfen",
+   "istiyorum",
+   "bölüm",
+   "bölümü",
+   "dizi",
+   "ın",
+   "in",
+   "un",
+   "ün",
+   "nın",
+   "nin",
+   "nun",
+   "nün",
+   "a",
+   "e",
+   "ya",
+   "ye",
+   "ı",
+   "i",
+   "u",
+   "ü",
+   "da",
+   "de",
+   "şimdi",
+   "çok"
+  ]
  }
 }

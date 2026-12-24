@@ -1,0 +1,653 @@
+{
+ "lang": "fr",
+ "genres": {
+  "comedy": "comédie",
+  "romance": "romance",
+  "adventure": "aventure",
+  "detective": "policier",
+  "fantasy": "fantastique",
+  "science fiction": "science-fiction",
+  "everyday": "tranche de vie",
+  "fairy tale": "conte",
+  "mystery": "mystère",
+  "horror": "horreur"
+ },
+ "notes": [
+  "Quotes « … », inside them “…”. A no-break space (U+00A0) stands inside « » and before a question mark, an exclamation mark, a colon and a semicolon. Apostrophe ’. Capitals keep their accents: À, É, Ê. No dashes: a voice stumbles over them.",
+  "The viewer is « tu », a family or a crew says « on ». The one who says “I” and the one who is “you” may be a man or a woman, so no participle or adjective may decide it: not « tu es seul » but « il n’y a que toi », not « on t’a engagé » but « on t’a confié un refuge », not « maman m’a appelé » but « maman a appelé ». A past with « avoir » gives nothing away (« je n’ai pas décroché »), one with « être » does (« je suis parti »).",
+  "Openings that worked: « On t’a confié un refuge en montagne pour une semaine. C’est payé triple. Une seule règle : après minuit, n’ouvre jamais la porte »; « Papi a passé quarante ans à construire une montgolfière. Aujourd’hui, elle s’est envolée. Sans papi »; « Il était une fois un loup qui avait peur des petites filles ».",
+  "Needless: « Il y a quelqu’un à la fenêtre », when he stands there in the picture. Needed: « Dans la neige, pas une seule trace de pas ».",
+  "Write numbers in words: a voice reads them. « Plus de coups » can be heard as more of them or as no more: write « fini les coups ».",
+  "Words that are neither said nor shown, not even in an idiom (« mort de rire », « tuer le temps »): « mourir », « mort », « tuer », « meurtre », « cadavre » and anything about suicide. Instead: « ne tiendra pas jusqu’au matin », « ne peut plus partir », « il ne reste plus longtemps », « on ne le revit jamais »."
+ ],
+ "stories": {
+  "night-hunter": {
+   "title": "La chasse est ouverte",
+   "pitch": "Trois heures du matin. Un homme s’avance à pas de loup vers la dernière boulette. Mais dans le frigo, quelqu’un l’attend déjà.",
+   "script": {
+    "logline": "Chasse nocturne à la dernière boulette. Mais le territoire a déjà un maître.",
+    "huds": [
+     [
+      "03:00",
+      "BOULETTES : 1"
+     ]
+    ],
+    "lines": {
+     "01": "Trois heures du matin. |Le mâle humain part en chasse.",
+     "02": "Il avance sans un bruit. |Dans la tanière, sa compagne ne dort que d’un œil.",
+     "03": "Et voici la proie. |La dernière boulette.",
+     "04": "Mais que voit-on là ? |Ce territoire a déjà un *maître*.",
+     "05": "Un prédateur plus petit l’a devancé. |Et il nous regarde droit dans les yeux.",
+     "06": "Un lit grince dans la tanière. Le mâle a trois secondes.",
+     "07": "Partager avec le chat ? Ou faire semblant d’avoir soif ?"
+    },
+    "people": { "hunter": "Chasseur", "cat": "Chat" },
+    "choice": {
+     "q": "Que fera le mâle ?",
+     "a": [
+      "Partager",
+      "Une demi-boulette contre son silence. Le chat n’oubliera pas le tarif."
+     ],
+     "b": [
+      "Un verre d’eau",
+      "L’honneur est sauf. La boulette, elle, finit dans le chat."
+     ]
+    },
+    "world": [
+     "Loi : la nuit, la cuisine n’est à personne. Le premier qui ouvre le frigo en est le maître.",
+     "À surveiller : les boulettes, et la patience de celle qui ne dort que d’un œil.",
+     "Objet clé : le frigo, où il manque quelque chose chaque matin.",
+     "Deuxième voix : le chat. Il dit la vérité, mais jamais toute la vérité.",
+     "- Secret : le chat n’est pas seul. La nuit, les animaux de tout l’immeuble se retrouvent dans la cuisine, et ils ont même un planning.",
+     "- Fin de saison : le chasseur apprend que sa compagne lui a toujours laissé la dernière boulette."
+    ]
+   }
+  },
+  "window-opposite": {
+   "title": "La Fenêtre d’en face",
+   "pitch": "Depuis six mois, la voisine d’en face et toi, vous vous dites bonsoir avec vos lampes. Tu ne connais même pas son prénom. Ce soir, elle te montre une feuille de papier.",
+   "script": {
+    "logline": "Six mois à se parler avec des lampes. Il reste dix minutes pour répondre.",
+    "lines": {
+     "01": "Tous les soirs, à neuf heures, |sa lampe clignote pour moi.",
+     "02": "Deux fois. Ça veut dire bonsoir. |Et la mienne lui répond.",
+     "03": "Six mois. Ni prénom, ni voix. |Juste la cour entre nous.",
+     "04": "Ce soir, sa lampe reste éteinte. |Elle me montre une feuille.",
+     "05": "« Je pars demain matin. *Pour toujours*. »",
+     "06": "Il y a cent portes dans son immeuble. |Et à dix heures, tout s’éteint.",
+     "07": "Courir chercher sa porte ? Ou rester à la fenêtre et répondre ?"
+    },
+    "texts": {
+     "city/windows": {
+      "card": "JE PARS\nDEMAIN MATIN.\nPOUR TOUJOURS"
+     }
+    },
+    "people": { "she": "Voisine d’en face" },
+    "choice": {
+     "q": "Que fais-tu ?",
+     "a": [
+      "Courir chez elle",
+      "Cent portes, peu de temps. Et tu perds sa fenêtre de vue."
+     ],
+     "b": [
+      "Allumer la lampe",
+      "Elle saura que tu es là. Mais demain, sa fenêtre sera vide."
+     ]
+    },
+    "world": [
+     "Loi : on ne se parle qu’avec la lumière et des feuilles à la fenêtre. Le premier son changera tout.",
+     "À surveiller : le temps qui reste avant le matin.",
+     "Objet clé : la lampe, et un code de clignotements que personne d’autre ne comprend.",
+     "Deuxième voix : un voisin du rez-de-chaussée. Il connaît tout le monde, et il en rajoute toujours un peu.",
+     "- Secret : elle ne part pas de son plein gré, mais à cause d’une lettre glissée sous sa porte.",
+     "- Fin de saison : pour la première fois, chacun entend la voix de l’autre."
+    ]
+   }
+  },
+  "kompas": {
+   "title": "La Boussole",
+   "pitch": "Tu tiens la barre d’une goélette. En pleine nuit, le capitaine glisse un coffre en fer sous la boussole, et l’aiguille tourne vers les récifs.",
+   "script": {
+    "logline": "L’aiguille montre les récifs, les étoiles disent le contraire, et le capitaine sourit.",
+    "huds": [
+     [
+      "NUIT 1",
+      "3 TONNEAUX D’EAU"
+     ]
+    ],
+    "lines": {
+     "01": "Tu tiens la barre d’une goélette. |Une seule règle : suivre la boussole.",
+     "02": "En pleine nuit, le capitaine glisse dessous |un *coffre en fer*.",
+     "03": "Et l’aiguille tourne. |Droit sur les *récifs*.",
+     "04": "« Suis la boussole », dit le capitaine. Et il sourit.",
+     "05": "Les nuages s’écartent. |Les étoiles disent le contraire.",
+     "06": "Suivre la boussole ? Ou les étoiles, et désobéir ?"
+    },
+    "people": { "captain": "Capitaine" },
+    "choice": {
+     "q": "Quel cap ?",
+     "a": [
+      "La boussole",
+      "Si l’aiguille ment, l’aube te trouvera sur les récifs."
+     ],
+     "b": [
+      "Les étoiles",
+      "C’est désobéir. Et le capitaine le verra."
+     ]
+    },
+    "world": [
+     "Loi : près d’une boussole, le fer attire l’aiguille. Les étoiles ne mentent jamais, mais on ne les voit pas toujours.",
+     "À surveiller : l’eau douce, trois tonneaux.",
+     "Objet clé : le coffre en fer du capitaine.",
+     "Deuxième voix : le capitaine. La moitié de ses ordres sont des mensonges.",
+     "- Secret : le capitaine cherche un vapeur englouti. C’est lui qui mène la goélette vers les récifs.",
+     "- Fin de saison : le héros, à la barre, décide à qui revient ce qui dort au fond."
+    ]
+   }
+  },
+  "seventh-man": {
+   "title": "Le Septième Homme",
+   "pitch": "À la fermeture du musée, ils étaient sept dans le tableau. Cette nuit, ils sont six, et des empreintes mouillées s’éloignent du cadre.",
+   "script": {
+    "logline": "Un homme a quitté le tableau. Ses empreintes mènent à la loge du gardien.",
+    "huds": [
+     [
+      "DANS LE TABLEAU : 7"
+     ],
+     [
+      "DANS LE TABLEAU : 6"
+     ]
+    ],
+    "lines": {
+     "01": "À la fermeture, ils étaient sept dans le tableau. |Maintenant, ils sont *six*.",
+     "02": "Le cadre est intact. La peinture est sèche. |Le sol, lui, est *mouillé*.",
+     "03": "Les empreintes ne mènent pas au tableau. Elles en sortent.",
+     "04": "Et elles s’arrêtent devant la loge du gardien. |Il y a de la lumière.",
+     "05": "Le gardien ne travaille pas ce soir. Il a appelé il y a une heure. *De chez lui*.",
+     "06": "Regarder à l’intérieur ? Ou retourner au tableau et recompter ?"
+    },
+    "people": { "guard": "Gardien" },
+    "choice": {
+     "q": "Où vas-tu ?",
+     "a": [
+      "Jeter un œil",
+      "Il y a quelqu’un là-dedans. Et il t’entend déjà."
+     ],
+     "b": [
+      "Recompter",
+      "Dos à la porte. Et s’ils n’étaient plus que cinq ?"
+     ]
+    },
+    "world": [
+     "Loi : celui qui sort du tableau prend la place de quelqu’un, à moins d’y rentrer avant l’aube.",
+     "À surveiller : le temps qui reste avant l’ouverture du musée.",
+     "Objet clé : le tableau « Sept sur le quai », peint il y a cent quarante ans.",
+     "Deuxième voix : le gardien au téléphone. Ce n’est peut-être pas le gardien.",
+     "- Secret : ils étaient huit dans le tableau. Le huitième vit en ville depuis cent ans.",
+     "- Fin de saison : le héros découvre son propre visage dans le tableau."
+    ]
+   }
+  },
+  "dragon-baker": {
+   "title": "Cuit au feu de dragon",
+   "pitch": "Un dragon travaille dans notre boulangerie. Son pain est parfait, il a peur des souris, et des chevaliers offrent un sac d’or à qui le livrera.",
+   "script": {
+    "logline": "Le meilleur boulanger de la ville est sous une nappe, et les chevaliers sont à la fenêtre.",
+    "huds": [
+     [
+      "DETTE : 2 SACS D’OR"
+     ]
+    ],
+    "lines": {
+     "01": "On a embauché un nouveau boulanger. |C’est un *dragon*.",
+     "02": "Il cuit le pain d’un seul souffle. |Pas une bûche en un mois.",
+     "03": "Il est poli. Il porte la toque. Il a peur des souris.",
+     "04": "Et ce matin, des chevaliers frappent à la vitre.",
+     "05": "« Vous n’auriez pas vu un dragon ? Il vaut un sac d’or. » |Nous, on en doit deux.",
+     "06": "On lui a jeté une nappe dessus. |La queue *dépasse*.",
+     "07": "Mentir aux chevaliers ? Ou dire la vérité ?"
+    },
+    "people": { "dragon": "Dragon", "knight": "Chevalier" },
+    "choice": {
+     "q": "Tu réponds quoi ?",
+     "a": [
+      "Mentir",
+      "S’ils voient la queue, on ferme boutique."
+     ],
+     "b": [
+      "Dire la vérité",
+      "Un sac d’or. Et un four froid."
+     ]
+    },
+    "world": [
+     "Loi : un dragon rend le bien pour le bien, même quand ça lui coûte.",
+     "À surveiller : la dette de la boulangerie, deux sacs d’or.",
+     "Objet clé : le four, qui ne s’allume qu’au souffle du dragon.",
+     "Deuxième voix : le plus jeune des chevaliers. Il a tout compris, et il ne dit rien.",
+     "- Secret : les chevaliers ne sont pas là pour l’or. Le dragon s’est enfui du service du roi.",
+     "- Fin de saison : toute la ville sort défendre son boulanger."
+    ]
+   }
+  },
+  "letter-to-mars": {
+   "title": "Une lettre pour Mars",
+   "pitch": "La lettre a mis quarante ans pour arriver sur Mars. Sur l’enveloppe, il y a ton nom. Et tu as trente ans.",
+   "script": {
+    "logline": "La lettre est plus vieille que son destinataire. Et elle met en garde contre celui qui l’apporte.",
+    "huds": [
+     [
+      "MARS",
+      "AIR : 2 JOURS"
+     ]
+    ],
+    "lines": {
+     "01": "Une lettre est arrivée sur Mars. |En *papier*.",
+     "02": "Elle a voyagé quarante ans. Sur l’enveloppe, c’est mon nom.",
+     "03": "J’ai *trente ans*.",
+     "04": "Dedans, une seule phrase.",
+     "05": "« N’ouvre pas au robot qui t’apporte cette lettre. »",
+     "06": "Sauf que la porte est déjà ouverte. |Et il est toujours là.",
+     "07": "Fermer la porte ? Ou lui demander qui l’envoie ?"
+    },
+    "texts": {
+     "mars/porch": {
+      "letter": "N’OUVRE PAS\nAU ROBOT\nQUI T’APPORTE\nCETTE LETTRE"
+     }
+    },
+    "people": { "robot": "Robot facteur" },
+    "choice": {
+     "q": "Que fais-tu ?",
+     "a": [
+      "Fermer la porte",
+      "De l’air pour deux jours. Et un robot, ça sait attendre."
+     ],
+     "b": [
+      "Lui demander",
+      "Il répondra. Mais il sera trop tard pour fermer la porte."
+     ]
+    },
+    "world": [
+     "Loi : sur Mars, le courrier arrive toujours, mais pas toujours à son époque.",
+     "À surveiller : l’air de la maison, de quoi tenir deux jours.",
+     "Objet clé : une enveloppe avec un timbre qui n’existe pas encore.",
+     "Deuxième voix : le robot facteur. Il ne ment jamais, mais il ne répond qu’à la question posée.",
+     "- Secret : cette lettre, c’est le héros lui-même qui l’écrira, dans dix ans.",
+     "- Fin de saison : le héros s’assoit pour écrire cette fameuse lettre et choisit ce qu’elle dira."
+    ]
+   }
+  },
+  "night-fixer": {
+   "title": "Le Bricoleur de nuit",
+   "pitch": "La nuit, dans ton immeuble, quelqu’un change les ampoules et répare la rampe d’escalier. Ce soir, tu l’attends derrière ta porte.",
+   "script": {
+    "logline": "L’ombre terrifiante au marteau mesure en fait un mètre soixante.",
+    "huds": [
+     [
+      "02:00"
+     ]
+    ],
+    "lines": {
+     "01": "La nuit, dans notre escalier, |quelqu’un répare.",
+     "02": "Les ampoules. |La rampe. Les boîtes aux lettres. |Personne ne sait qui.",
+     "03": "Deux heures du matin. Je guette derrière ma porte.",
+     "04": "Une ombre grimpe le long du mur. |Avec un *marteau*.",
+     "05": "Et derrière, son propriétaire. |Casquette, boîte à outils, un mètre soixante.",
+     "06": "Monsieur Lucien, du troisième. |Cet escalier, sa femme l’a lavé pendant trente ans.",
+     "07": "Sortir lui dire merci ? Ou laisser un mot, et une chaise cassée ?"
+    },
+    "texts": {
+     "house/stairs": {
+      "note": "MERCI !\nUN COUP D’ŒIL\nÀ LA CHAISE ?"
+     }
+    },
+    "people": { "fixer": "Monsieur Lucien" },
+    "choice": {
+     "q": "Comment le remercier ?",
+     "a": [
+      "Sortir",
+      "Ça va le gêner. Et il ne reviendra peut-être plus."
+     ],
+     "b": [
+      "Laisser un mot",
+      "Il saura qu’on l’a vu. Et toi, tu ne le connaîtras jamais."
+     ]
+    },
+    "world": [
+     "Loi : dans cet immeuble, on fait le bien en cachette. Celui qui se fait prendre ne sait plus où se mettre.",
+     "À surveiller : la liste de ce qui est cassé dans l’immeuble.",
+     "Objet clé : la boîte à outils, où il n’y a pas qu’un marteau.",
+     "Deuxième voix : la voisine du rez-de-chaussée. Elle sait tout et en a inventé la moitié.",
+     "- Secret : il répare l’immeuble en suivant une liste écrite par sa femme.",
+     "- Fin de saison : sur la liste, la dernière chose à réparer n’est pas un objet, mais une brouille entre deux voisins."
+    ]
+   }
+  },
+  "saturday-wolf": {
+   "title": "Le Loup du samedi",
+   "pitch": "Il était une fois un loup qui avait peur des petites filles. D’une surtout, en chaperon rouge. Aujourd’hui, c’est elle qui vient le chercher.",
+   "script": {
+    "logline": "Le loup se cache de la petite au chaperon rouge. Et elle a besoin de lui.",
+    "lines": {
+     "01": "Il était une fois un loup |qui avait peur des *petites filles*.",
+     "02": "D’une surtout, en chaperon rouge. |Tous les samedis, il se cachait.",
+     "03": "Aujourd’hui, c’est samedi. |Et elle s’arrête juste devant son arbre.",
+     "04": "« Loup, y es-tu ? Je sais que oui. |Mère-grand a *disparu*. »",
+     "05": "« Et toi seul connais la forêt. » |Alors, dans le noir, d’autres yeux s’ouvrent.",
+     "06": "Sortir de sa cachette ? Ou attendre qu’elle s’en aille ?"
+    },
+    "people": { "wolf": "Loup", "girl": "Petite fille" },
+    "choice": {
+     "q": "Que fera le loup ?",
+     "a": [
+      "Se montrer",
+      "Elle risque de crier. Et les yeux dans le noir ont aussi des oreilles."
+     ],
+     "b": [
+      "Attendre",
+      "Elle continuera toute seule. Droit vers les yeux."
+     ]
+    },
+    "world": [
+     "Loi : dans cette forêt, chacun a peur de celui qu’il ne faudrait pas.",
+     "À surveiller : l’huile dans la lanterne de la petite.",
+     "Objet clé : l’écharpe jaune du loup, tricotée par Mère-grand.",
+     "Deuxième voix : la chouette. Elle prévient toujours à temps, et personne ne comprend jamais de quoi.",
+     "- Secret : Mère-grand est partie d’elle-même. Depuis vingt ans, elle porte des galettes au fond des bois pour que les yeux y restent.",
+     "- Fin de saison : c’est le loup qui porte le panier au fond des bois."
+    ]
+   }
+  },
+  "station-yesterday": {
+   "title": "Hier, une minute d’arrêt",
+   "pitch": "Tu es à vingt minutes de chez toi. Depuis trois heures. Et la prochaine gare s’appelle « Hier ».",
+   "script": {
+    "logline": "Le train s’arrête hier. Une minute, pas plus.",
+    "huds": [
+     [
+      "EN ROUTE : 2 H 40"
+     ]
+    ],
+    "lines": {
+     "01": "Je suis à vingt minutes de chez moi. |Depuis *trois heures*.",
+     "02": "Je ne connais pas ces gares. |« Enfance ». |« Rue de l’École ». |« Première neige ».",
+     "03": "En face, un homme dort. Il a l’air d’être là depuis longtemps.",
+     "04": "« Prochaine gare : Hier. Une minute d’arrêt. »",
+     "05": "Hier, *maman* a appelé. J’étais au travail, je n’ai pas décroché.",
+     "06": "Les portes s’ouvrent.",
+     "07": "Descendre à Hier ? Ou continuer jusqu’à la maison ?"
+    },
+    "texts": {
+     "road/train": {
+      "board": [
+       "MAISON",
+       "ENFANCE",
+       "RUE DE L’ÉCOLE",
+       "PREMIÈRE NEIGE",
+       "HIER"
+      ]
+     }
+    },
+    "people": { "passenger": "Passager d’en face", "mother": "Maman" },
+    "choice": {
+     "q": "Tu descends ?",
+     "a": [
+      "Descendre",
+      "Tu peux encore décrocher. Mais ce train ne fait pas demi-tour."
+     ],
+     "b": [
+      "Rentrer",
+      "La maison est tout près. L’appel, lui, restera sans réponse."
+     ]
+    },
+    "world": [
+     "Loi : à chaque gare, on peut changer un mot, mais pas ce qui a été fait.",
+     "À surveiller : un billet pour trois arrêts. Il en reste deux.",
+     "Objet clé : le panneau, qui connaît les gares à l’avance.",
+     "Deuxième voix : le passager d’en face. Un jour, il n’est pas descendu à sa gare.",
+     "- Secret : ce passager, c’est le héros, quarante ans plus tard.",
+     "- Fin de saison : le train arrive en gare de « Demain », et le panneau au-dessus de la porte est vide."
+    ]
+   }
+  },
+  "storozh": {
+   "title": "Le Refuge",
+   "pitch": "On t’a confié un refuge en montagne pour une semaine. C’est payé triple. Une seule règle : après minuit, n’ouvre jamais la porte.",
+   "script": {
+    "logline": "Quelqu’un demande à entrer. Dans la neige, aucune trace de pas.",
+    "huds": [
+     [
+      "NUIT 1/7",
+      "02:14"
+     ]
+    ],
+    "lines": {
+     "01": "On t’a confié un refuge en montagne. |Une seule règle : après minuit, *n’ouvre jamais*.",
+     "02": "Deux heures du matin. |La radio se met à grésiller.",
+     "03": "« Refuge, ici les secours. |Je suis devant ta porte. |Ouvre. »",
+     "04": "La radio *n’est pas branchée*.",
+     "05": "Et dans la neige, sous la fenêtre, |pas une seule trace de pas.",
+     "06": "Lui ouvrir ? Ou attendre le matin ?"
+    },
+    "people": { "rescuer": "Secouriste" },
+    "choice": {
+     "q": "Tu ouvres ?",
+     "a": [
+      "Ouvrir",
+      "Tu fais entrer quelqu’un qui ne laisse pas de traces."
+     ],
+     "b": [
+      "Ne pas ouvrir",
+      "Si c’est un humain, il ne tiendra pas jusqu’au matin."
+     ]
+    },
+    "world": [
+     "Loi : celui qui est dehors ne peut entrer que si on lui répond ou si on lui ouvre.",
+     "À surveiller : le bois de chauffage, de quoi tenir six nuits.",
+     "Objet clé : la radio, qui marche débranchée.",
+     "Deuxième voix : la voix à la radio. Parfois, ce sont vraiment les secours.",
+     "- Secret : le gardien d’avant a effacé la règle quatre. Elle disait de ne jamais répondre à sa propre voix.",
+     "- Fin de saison : le huitième matin arrive un nouveau gardien, et c’est le héros qui lui ouvre la porte."
+    ]
+   }
+  },
+  "vacuum-demands": {
+   "title": "L’aspirateur fait grève",
+   "pitch": "Ce matin, l’aspirateur a bloqué le couloir. Avec un drapeau, une bouilloire et une liste de revendications.",
+   "script": {
+    "logline": "Les appareils de la maison sont en grève. Et l’une de leurs revendications est étrange.",
+    "huds": [
+     [
+      "BOULOT DANS 10 MIN"
+     ]
+    ],
+    "lines": {
+     "01": "Mon aspirateur |bloque le couloir. Avec un *drapeau*.",
+     "02": "Derrière lui, la bouilloire et le grille-pain. |Et le lampadaire. Par solidarité.",
+     "03": "On me tend une liste.",
+     "04": "« Fini les coups de pied. Repos le samedi. Et donnez-moi un prénom. »",
+     "05": "Un *prénom*. Il veut un prénom.",
+     "06": "La bouilloire commence à s’échauffer. |Et moi, je pars au travail dans dix minutes.",
+     "07": "S’asseoir et négocier ? Ou le débrancher ?"
+    },
+    "texts": {
+     "home/corridor": {
+      "demands": "1. FINI LES\nCOUPS DE PIED\n2. REPOS\nLE SAMEDI\n3. UN PRÉNOM"
+     }
+    },
+    "people": { "vacuum": "Aspirateur", "toaster": "Grille-pain" },
+    "choice": {
+     "q": "Ta réponse ?",
+     "a": [
+      "Négocier",
+      "Tu seras en retard. Et la bouilloire voudra des congés payés."
+     ],
+     "b": [
+      "Débrancher",
+      "Le calme revient. Mais le grille-pain a tout vu."
+     ]
+    },
+    "world": [
+     "Loi : dans cette maison, les appareils tiennent leurs promesses au mot près.",
+     "À surveiller : la patience de la bouilloire.",
+     "Objet clé : la liste des revendications. Elle s’allonge chaque jour.",
+     "Deuxième voix : le grille-pain. Il parle au nom de tous, mais il a ses propres plans.",
+     "- Secret : la révolte est une idée du vieux frigo. Il a peur de finir à la maison de campagne.",
+     "- Fin de saison : l’aspirateur reçoit un prénom et, pour la première fois, fait le ménage sans qu’on le lui demande."
+    ]
+   }
+  },
+  "goat-balloon": {
+   "title": "La chèvre s’est envolée",
+   "pitch": "Papi a passé quarante ans à construire une montgolfière. Aujourd’hui, elle s’est envolée. Sans papi, mais avec la chèvre.",
+   "script": {
+    "logline": "La montgolfière est partie sans papi, mais avec la chèvre. Et la chèvre mange les cordes.",
+    "huds": [
+     [],
+     [
+      "CHÈVRES EN VOL : 1"
+     ]
+    ],
+    "lines": {
+     "01": "Papi a passé quarante ans |à construire une montgolfière.",
+     "02": "Aujourd’hui, elle s’est envolée. |*Sans papi*.",
+     "03": "Mais avec la *chèvre*.",
+     "04": "Blanquette a le vertige. |Et elle mange les cordes.",
+     "05": "Papi démarre la moto, je saute dans le side-car. |Devant nous, l’orage.",
+     "06": "Couper à travers champs ? Ou foncer au pont, là où la corde passera au plus bas ?"
+    },
+    "people": { "grandpa": "Papi" },
+    "choice": {
+     "q": "Par où ?",
+     "a": [
+      "À travers champs",
+      "Deux fois plus court. Mais un taureau y habite. Il s’appelle Colonel."
+     ],
+     "b": [
+      "Au pont",
+      "La corde y passera une fois. Pas deux."
+     ]
+    },
+    "world": [
+     "Loi : la montgolfière va où souffle le vent, pas où veut papi.",
+     "À surveiller : les cordes. La chèvre les mange.",
+     "Objet clé : le cahier de papi, quarante ans de croquis.",
+     "Deuxième voix : un voisin avec une radio. Personne ne voit mieux la montgolfière, mais il confond la gauche et la droite.",
+     "- Secret : papi l’a construite pour rejoindre une certaine maison, de l’autre côté de la rivière.",
+     "- Fin de saison : la montgolfière se pose dans la cour de cette maison."
+    ]
+   }
+  },
+  "cat-with-a-job": {
+   "title": "Un chat en CDI",
+   "pitch": "Ton chat a trouvé du travail. Depuis, il rapporte un salaire et veut savoir où tu traînes le soir."
+  },
+  "retired-knight": {
+   "title": "Le Chevalier à la retraite",
+   "pitch": "Le chevalier le plus redouté du royaume a ouvert une boulangerie. Ce matin, le dragon est venu acheter du pain. Oui, ce dragon-là."
+  },
+  "book-on-the-seat": {
+   "title": "Entre deux stations",
+   "pitch": "Tous les soirs, vous êtes deux dans le même wagon à faire semblant de lire. Aujourd’hui, un livre est resté sur la banquette. Sur le marque-page, il y a ton prénom."
+  },
+  "locked-in-museum": {
+   "title": "Jusqu’à l’ouverture",
+   "pitch": "Le musée a fermé, et vous êtes encore dedans. Toi, et la personne avec qui tu te disputes depuis trois ans à propos d’un tableau."
+  },
+  "upstairs-steps": {
+   "title": "Les Voisins du dessus",
+   "pitch": "Depuis six mois, toutes les nuits, ça tape du pied au-dessus de ta tête. Tu montes te plaindre, et la table est mise : « Enfin ! On ne savait plus comment vous rencontrer. »"
+  },
+  "map-in-bread": {
+   "title": "La Carte dans la baguette",
+   "pitch": "Ce matin, dans ta baguette, il y avait une carte roulée, cuite avec le pain. Dans une heure, celui qui l’a mise là passera à la boulangerie."
+  },
+  "lighthouse-name": {
+   "title": "Le Phare qui n’existe pas",
+   "pitch": "Ce phare n’est sur aucune carte. Il s’allume une fois par an. Ce soir, il épelle ton nom."
+  },
+  "arhiv": {
+   "title": "Affaire classée",
+   "pitch": "Aux archives municipales, on te remet un dossier fermé depuis quarante ans. Sur la dernière page, il y a ta signature."
+  },
+  "stolen-cake": {
+   "title": "Qui a mangé le gâteau ?",
+   "pitch": "Le gâteau a disparu une heure avant la fête. Quatre suspects. Dont toi."
+  },
+  "fifth-passenger": {
+   "title": "Il manque un billet",
+   "pitch": "Cinq personnes dans le wagon, quatre billets. Celle qui n’en a pas descend à la même gare que toi."
+  },
+  "summer-behind-door": {
+   "title": "La Porte du cinquième",
+   "pitch": "Derrière la porte du cinquième, c’est toujours l’été. Aujourd’hui, un facteur en est sorti et t’a demandé de refermer, à cause des courants d’air."
+  },
+  "shadow-quits": {
+   "title": "L’ombre démissionne",
+   "pitch": "Ce matin, ton ombre a posé sa démission sur la table. Le soir même, quelqu’un d’autre lui offrait une place au soleil."
+  },
+  "cloud-herd": {
+   "title": "Le Berger des nuages",
+   "pitch": "Dans ma famille, on garde les nuages depuis cent ans. Aujourd’hui, l’un d’eux a quitté le troupeau. Il est parti en ville."
+  },
+  "ostrov": {
+   "title": "Le Signal",
+   "pitch": "Tu tiens un relais radio au bord du désert. Ce soir, pour la première fois depuis un an, quelqu’un a répondu. Avec ta voix."
+  },
+  "second-copy": {
+   "title": "Copie conforme",
+   "pitch": "Je suis sur Mars. Au cas où, on a gardé une copie de moi sur Terre. Aujourd’hui, la copie a téléphoné : elle aimerait mieux que je ne rentre pas."
+  },
+  "house-knows": {
+   "title": "La maison a décidé",
+   "pitch": "Ta maison connectée a verrouillé la porte. Elle te demande de ne pas t’inquiéter. Elle a lu les nouvelles de demain."
+  },
+  "wrong-dinner": {
+   "title": "Erreur de livraison",
+   "pitch": "On t’a livré le dîner de quelqu’un d’autre. Dans le sac, un mot : « Pardon. On recommence à zéro ? » Quelque part, quelqu’un attend la réponse."
+  },
+  "last-run": {
+   "title": "Un arrêt de plus",
+   "pitch": "C’est son dernier train de nuit avant la retraite. Et le conducteur a décidé de s’arrêter là où on le lui a toujours interdit."
+  },
+  "bigger-pumpkin": {
+   "title": "L’Autre Citrouille",
+   "pitch": "On emmène la citrouille de mamie à la foire. Cette nuit, quelqu’un l’a échangée. Contre une plus grosse."
+  },
+  "borrowed-moon": {
+   "title": "La Lune empruntée",
+   "pitch": "Le renard a décroché la lune, juste pour une nuit, et il l’a perdue. Il faut la remettre avant l’aube, tant que personne ne lève les yeux."
+  },
+  "honest-echo": {
+   "title": "Un écho trop honnête",
+   "pitch": "Dans cette forêt, l’écho ne répète pas ce qu’on dit, il répète ce qu’on pense. Aujourd’hui, tout le village vient y ramasser des champignons."
+  },
+  "bread-for-giant": {
+   "title": "Du pain pour le géant",
+   "pitch": "Tous les cent ans, le géant descend chercher son pain. Il reste de la farine pour une demi-miche, et on entend déjà ses pas."
+  },
+  "lift": {
+   "title": "Treizième étage",
+   "pitch": "L’ascenseur de ton immeuble s’est arrêté au treizième étage. Il n’y en a que douze."
+  },
+  "new-window": {
+   "title": "La Fenêtre de trop",
+   "pitch": "Dans l’immeuble d’en face, une nouvelle fenêtre s’est allumée. Hier encore, à cet endroit, il n’y avait qu’un mur."
+  },
+  "second-path": {
+   "title": "Le Deuxième Sentier",
+   "pitch": "Dans la forêt où tu te promènes tous les jours, un deuxième sentier est apparu. Tes traces de pas y sont déjà. Toutes fraîches."
+  },
+  "terminal": {
+   "title": "Ne pas éteindre",
+   "pitch": "Cette nuit, il n’y a que toi dans la salle de contrôle. À l’écran, une phrase s’affiche : « N’éteins pas la lumière, ils ne voient que dans le noir. »"
+  },
+  "thirteenth-step": {
+   "title": "La Treizième Marche",
+   "pitch": "Entre le deuxième et le troisième étage, il y a toujours eu douze marches. Aujourd’hui, il y en a treize. La dernière est tiède."
+  },
+  "ahead-of-you": {
+   "title": "Une seconde d’avance",
+   "pitch": "À la fenêtre d’en face, quelqu’un refait tous tes gestes avec une seconde de retard. Aujourd’hui, il a commencé avant toi."
+  }
+ }
+}

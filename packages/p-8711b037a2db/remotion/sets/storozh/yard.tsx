@@ -3,6 +3,8 @@
 
 import React from 'react';
 import { fonts } from '../../lib/kit';
+import { Say, Written } from '../../lib/say';
+import { Texture } from '../../lib/texture';
 import { H, W, rng, snow } from '../../looks/scene';
 import { C, Defs } from './room';
 
@@ -137,7 +139,7 @@ export const Yard: React.FC<YardState & { p?: string }> = ({ there, steps = 0, h
           <path d={`M ${f.x} 944 V 1130 M ${f.x - 96} 1050 H ${f.x + 96}`} {...lead} strokeWidth={6} fill="none" />
           <rect x={f.x + 6} y={984} width={84} height={30} fill="#efe6cf" {...lead} strokeWidth={4} />
           <text x={f.x + 48} y={1005} textAnchor="middle" style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 14, letterSpacing: '0.02em' }} fill="#2a241c">
-            СТОРОЖ
+            <Say ru="СТОРОЖ" en="WATCHMAN" />
           </text>
           <circle cx={f.x} cy={f.head} r={48} fill="hsl(352 78% 32%)" {...lead} />
           <g fill="hsl(40 80% 88%)" opacity={eyes}>
@@ -177,7 +179,7 @@ export const Yard: React.FC<YardState & { p?: string }> = ({ there, steps = 0, h
         <rect key={i} x={k.x - k.r} y={k.y - k.r} width={k.r * 1.6} height={k.r * 1.6} fill="#f4f8fb" opacity={0.85} transform={`rotate(45 ${k.x} ${k.y})`} />
       ))}
       {/* полосы в стекле и свет фонаря в руке */}
-      <rect width={W} height={H} filter={`url(#${p}-streak)`} style={{ mixBlendMode: 'multiply' }} opacity={0.7} />
+      <Texture name="streak" style={{ mixBlendMode: 'multiply' }} opacity={0.7} />
       <ellipse cx={540} cy={1840} rx={760} ry={560} fill={`url(#${p}-lantern)`} style={{ mixBlendMode: 'screen' }} />
     </svg>
   );
@@ -194,7 +196,7 @@ const LOGS = (() => {
   return out;
 })();
 
-const JOURNAL = ['Дрова принёс.', 'Во дворе теперь', 'двое.'];
+const JOURNAL = [['Дрова принёс.', 'Brought the wood.'], ['Во дворе теперь', 'In the yard now'], ['двое.', 'there are two.']] as const;
 
 /** Мир «сарай»: поленница из торцов-кругляшей, стол, вторая рация и раскрытый журнал. `ink` — 0…1, запись проступает. */
 export const Shed: React.FC<{ dial: number; ink: number; p?: string }> = ({ dial, ink, p = 'sh' }) => {
@@ -214,7 +216,7 @@ export const Shed: React.FC<{ dial: number; ink: number; p?: string }> = ({ dial
       {Array.from({ length: 9 }, (_, i) => (
         <rect key={i} x={i * 122 - 8} y={-10} width={122} height={H + 20} fill={`hsl(24 ${26 + (i % 3) * 5}% ${12 + ((i * 7) % 5)}%)`} {...lead} strokeWidth={6} />
       ))}
-      <rect width={W} height={H} filter={`url(#${p}-streak)`} style={{ mixBlendMode: 'multiply' }} />
+      <Texture name="streak" style={{ mixBlendMode: 'multiply' }} />
 
       {/* поленница: торцы поленьев */}
       {LOGS.map((g, i) => (
@@ -246,13 +248,9 @@ export const Shed: React.FC<{ dial: number; ink: number; p?: string }> = ({ dial
         {[0, 1, 2, 3, 4].map((i) => (
           <path key={i} d={`M ${page.x + 20} ${page.y + 112 + i * 50} H ${page.x + page.w - 20}`} stroke="#c9bfa5" strokeWidth={2} />
         ))}
-        <text x={page.x + 26} y={page.y + 56} style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 30, letterSpacing: '0.05em' }} fill="#8a1f1a">
-          НОЧЬ 2
-        </text>
-        {JOURNAL.map((s, i) => (
-          <text key={i} x={page.x + 28} y={page.y + 108 + i * 50} style={{ fontFamily: hand, fontWeight: 600, fontSize: 42 }} fill="#1f2a44" opacity={ink}>
-            {s}
-          </text>
+        <Written x={page.x + 26} y={page.y + 56} w={page.w - 52} size={30} even={0.8} style={{ fontFamily: fonts.display, fontWeight: 800, letterSpacing: '0.05em' }} fill="#8a1f1a" ru="НОЧЬ 2" en="NIGHT 2" />
+        {JOURNAL.map(([ru, en], i) => (
+          <Written key={i} x={page.x + 28} y={page.y + 108 + i * 50} w={page.w - 52} line={50} size={42} even={0.48} style={{ fontFamily: hand, fontWeight: 600 }} fill="#1f2a44" opacity={ink} ru={ru} en={en} />
         ))}
       </g>
       <ellipse cx={540} cy={1500} rx={760} ry={700} fill={`url(#${p}-lantern)`} opacity={0.75} style={{ mixBlendMode: 'screen' }} />

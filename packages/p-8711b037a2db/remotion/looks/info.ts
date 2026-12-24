@@ -1,13 +1,13 @@
-// Облики одними данными (без картинки): для каталога модели (looks/catalog.json) и экранов знакомства.
+// The looks as data alone, without their pictures: what the types and the lists are made of. What each is good for is
+// told to the model by the skill (skill/looks/index.json).
 
-export type LookId = 'ink' | 'riso' | 'pixel' | 'papercut' | 'glass' | 'ascii';
-export const LOOK_IDS: LookId[] = ['ink', 'riso', 'pixel', 'papercut', 'glass', 'ascii'];
+/** Painted flat, each in a manner of its own (remotion/scenes). */
+export type FlatId = 'ink' | 'riso' | 'pixel' | 'papercut' | 'glass' | 'ascii' | 'toon';
+/** Places with light and depth, taken by a camera (remotion/depth). */
+export type DepthId = 'night' | 'puppet' | 'island' | 'tape' | 'station';
+export type LookId = FlatId | DepthId;
 
-export const LOOK_INFO: Record<LookId, { title: string; about: string }> = {
-  ink: { title: 'тушь', about: 'Размытые пятна туши на тёплой бумаге, один красный акцент. Атмосфера, пустота как приём; тихий хоррор, север, одиночество.' },
-  riso: { title: 'ризограф', about: 'Две-три краски с растром и сдвигом приводки. Яркий, плакатный, не тёмный; городские истории, приключения, триллер, сатира.' },
-  pixel: { title: 'пиксели', about: 'Пиксельная RPG: кадр 180×320, окно диалога, строка статуса. Язык игры ложится на развилки; игровые миры, ирония, «правила».' },
-  papercut: { title: 'бумага', about: 'Вырезанная бумага: листы с тенью друг на друге, красное на синем, движение шагами. Читается мгновенно; сказка, фольклор, притча.' },
-  glass: { title: 'витраж', about: 'Куски цветного стекла в свинце, комната из камня, свет только сквозь стекло. Свет — само событие; мистика, хоррор в старых стенах.' },
-  ascii: { title: 'терминал', about: 'Картинка из символов на янтарном экране, реплика печатается строкой терминала. Истории про систему, ИИ, архив; сложные сцены не читаются.' },
-};
+export const FLAT: FlatId[] = ['ink', 'riso', 'pixel', 'papercut', 'glass', 'ascii', 'toon'];
+export const DEEP: DepthId[] = ['night', 'puppet', 'island', 'tape', 'station'];
+export const LOOK_IDS: LookId[] = [...FLAT, ...DEEP];
+export const isDeep = (look?: string): look is DepthId => (DEEP as string[]).includes(look ?? '');

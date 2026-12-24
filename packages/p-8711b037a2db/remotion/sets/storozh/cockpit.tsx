@@ -3,6 +3,7 @@
 
 import React from 'react';
 import { fonts } from '../../lib/kit';
+import { Texture } from '../../lib/texture';
 import { H, W, rng } from '../../looks/scene';
 import { C, Defs } from './room';
 
@@ -76,7 +77,7 @@ export const Cockpit: React.FC<{ city: number; turn: number; t: number; p?: stri
             <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} fill={b.on ? `hsl(${32 + (i % 5) * 4} 92% ${54 + (i % 3) * 6}%)` : 'hsl(230 20% 18%)'} stroke={C.lead} strokeWidth={4} />
           ))}
         </g>
-        <rect x={GLASS.x} y={GLASS.y - 140} width={GLASS.w} height={GLASS.h + 140} filter={`url(#${p}-streak)`} style={{ mixBlendMode: 'multiply' }} opacity={0.7} />
+        <Texture name="streak" x={GLASS.x} y={GLASS.y - 140} width={GLASS.w} height={GLASS.h + 140} style={{ mixBlendMode: 'multiply' }} opacity={0.7} />
       </g>
       <path d={glass} fill="none" {...lead} strokeWidth={22} />
       <path d={`M ${GLASS.x + GLASS.w / 2} ${GLASS.y - 30} V ${GLASS.y + GLASS.h}`} {...lead} strokeWidth={16} />

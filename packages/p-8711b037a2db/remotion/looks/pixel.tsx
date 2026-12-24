@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { fonts, useTime } from '../lib/kit';
-import { G, H, TEXT, W, snow, type HookState } from './scene';
+import { G, H, W, snow, type HookState } from './scene';
 
 // Облик «пиксельная RPG»: кадр 180×320 «родных» пикселей, увеличенный в 6 раз без сглаживания; ограниченная
 // палитра, градиенты — шахматным дизерингом, реплика — в диалоговом окне, плашка — строка статуса.
@@ -180,19 +180,12 @@ export const PixelChrome: React.FC<{ t: number; dialog?: boolean; status?: boole
   );
 };
 
-/** Образец облика для знакомства (`look-pixel`). */
+/** Образец облика (`look-pixel`): только картинка, слов на ней нет. */
 export const PixelHook: React.FC = () => {
   const t = useTime();
   return (
     <AbsoluteFill style={{ background: C.black }}>
       <PixelScene t={t} />
-      <PixelChrome t={t} />
-      <div style={{ position: 'absolute', left: 14 * S, top: 44 * S, fontFamily: fonts.pixel, fontSize: 5 * S, lineHeight: 1, color: C.white, whiteSpace: 'pre' }}>
-        {TEXT.hud[0]}  {TEXT.hud[1]}
-      </div>
-      <div style={{ position: 'absolute', left: 138 * S, top: 44 * S, fontFamily: fonts.pixel, fontSize: 5 * S, lineHeight: 1, color: C.amber }}>60</div>
-      <div style={{ position: 'absolute', left: 16 * S, top: 212 * S, fontFamily: fonts.pixel, fontSize: 5 * S, lineHeight: 1, color: C.haze }}>РАЦИЯ</div>
-      <div style={{ position: 'absolute', left: 16 * S, top: 222 * S, fontFamily: fonts.pixel, fontSize: 8 * S, lineHeight: 1, color: C.white }}>{TEXT.sub}</div>
     </AbsoluteFill>
   );
 };

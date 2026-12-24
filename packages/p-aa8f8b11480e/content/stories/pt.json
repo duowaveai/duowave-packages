@@ -1,0 +1,653 @@
+{
+ "lang": "pt",
+ "genres": {
+  "comedy": "comédia",
+  "romance": "romance",
+  "adventure": "aventura",
+  "detective": "policial",
+  "fantasy": "fantasia",
+  "science fiction": "ficção científica",
+  "everyday": "cotidiano",
+  "fairy tale": "conto de fadas",
+  "mystery": "mistério",
+  "horror": "terror"
+ },
+ "notes": [
+  "Quotes “…”, inside them ‘…’; a whole sentence in quotes keeps its full stop inside: “Abre.”",
+  "Openings that worked: “Contrataram você por uma semana para vigiar uma pousada isolada na serra. Pagamento triplo. Uma única regra: depois da meia-noite, nunca abra a porta”; “O vovô passou quarenta anos construindo um balão. Hoje o balão foi embora. Sem o vovô”; “Era uma vez um lobo que tinha medo de meninas”.",
+  "Needless: “Tem alguém na janela”, when he stands there in the picture. Needed: “Na neve não tem uma única pegada”.",
+  "Write numbers in words: a voice reads them. The Portuguese is Brazilian and spoken: “você” and “a gente”, never “tu” or “vós”; “tem cem portas”, “me entregaram”, “está fervendo”, not “está a ferver”; no words of Portugal (“telemóvel”, “comboio”, “autocarro”).",
+  "The one who says “eu” and the viewer who is “você” may be a man or a woman, so no adjective or participle agrees with them. Not “você foi contratado” but “contrataram você”; not “você está sozinho” but “não tem mais ninguém”; not “obrigado” but “valeu”.",
+  "Words that are neither said nor shown: “morrer”, “morte”, “morto”, “matar”, “assassinar”, “cadáver” and anything about suicide, “morrer de medo” and “morrer de rir” too. Instead: “não aguenta até de manhã”, “não consegue sair daqui”, “não resta muito tempo”, “nunca mais foi visto”."
+ ],
+ "stories": {
+  "night-hunter": {
+   "title": "O Caçador Noturno",
+   "pitch": "Três da madrugada. Um homem espreita a última almôndega, mas na geladeira já tem alguém esperando por ele.",
+   "script": {
+    "logline": "Caçada noturna à última almôndega. Só que o território já tem dono.",
+    "huds": [
+     [
+      "03:00",
+      "ALMÔNDEGAS: 1"
+     ]
+    ],
+    "lines": {
+     "01": "Três da madrugada. |O macho humano sai para caçar.",
+     "02": "Ele avança sem fazer barulho. |Na toca ao lado, a fêmea tem o sono leve.",
+     "03": "E lá está a presa. |A última almôndega.",
+     "04": "Mas o que é isso? |O território já tem *dono*.",
+     "05": "Um predador menor chegou primeiro. |E nos encara.",
+     "06": "Uma cama range. O macho tem três segundos.",
+     "07": "Dividir com o gato? Ou fingir que só veio beber água?"
+    },
+    "people": { "hunter": "Caçador", "cat": "Gato" },
+    "choice": {
+     "q": "O que o macho vai fazer?",
+     "a": [
+      "Dividir",
+      "Meia almôndega em troca de silêncio. E o gato não esquece o preço."
+     ],
+     "b": [
+      "Só vim beber água",
+      "A honra está salva. A almôndega fica com o gato."
+     ]
+    },
+    "world": [
+     "A lei: de noite a cozinha não é de ninguém. Manda quem abre a geladeira primeiro.",
+     "O que está acabando: as almôndegas e a paciência da fêmea.",
+     "A peça-chave: a geladeira. Toda manhã falta uma coisa, uma só.",
+     "A segunda voz: o gato. Fala a verdade, mas nunca inteira.",
+     "- O segredo: o gato não está sozinho. De madrugada os bichos do prédio inteiro se reúnem na cozinha, com escala de plantão e tudo.",
+     "- O fim da temporada: o caçador descobre que a fêmea sempre deixou a última almôndega para ele."
+    ]
+   }
+  },
+  "window-opposite": {
+   "title": "A Janela em Frente",
+   "pitch": "Seis meses de piscadas de abajur, de janela para janela, sem nem saber o nome dela. Hoje, em vez de luz, ela levanta uma folha de papel.",
+   "script": {
+    "logline": "Seis meses conversando por abajur. Restam dez minutos para responder.",
+    "lines": {
+     "01": "Toda noite, às nove, |ela pisca o abajur para mim.",
+     "02": "Duas vezes. Quer dizer oi. |E eu pisco de volta.",
+     "03": "Seis meses. Nem nome, nem voz. |Só o pátio entre a janela dela e a minha.",
+     "04": "Hoje o abajur não pisca. |Ela levanta uma folha.",
+     "05": "“Vou embora amanhã. *Para sempre*.”",
+     "06": "O prédio dela tem cem portas. |E a luz dela se apaga às dez.",
+     "07": "Corro para achar a porta dela? Ou fico na janela e respondo?"
+    },
+    "texts": {
+     "city/windows": {
+      "card": "VOU EMBORA\nAMANHÃ.\nPARA SEMPRE"
+     }
+    },
+    "people": { "she": "Vizinha da frente" },
+    "choice": {
+     "q": "O que você faz?",
+     "a": [
+      "Correr até ela",
+      "Cem portas e pouco tempo. E você perde de vista a janela dela."
+     ],
+     "b": [
+      "Responder com a luz",
+      "Ela vai saber que você está aí. Mas amanhã a janela vai estar vazia."
+     ]
+    },
+    "world": [
+     "A lei: só vale falar com luz e com folhas na janela. O primeiro som vai mudar tudo.",
+     "O que está acabando: o tempo. De manhã ela vai embora.",
+     "A peça-chave: o abajur e um dicionário de piscadas que só existe em duas janelas.",
+     "A segunda voz: o vizinho do térreo. Conhece todo mundo no prédio dela e adora enfeitar a história.",
+     "- O segredo: ela não vai embora porque quer, e sim por causa de uma carta que alguém enfiou debaixo da porta.",
+     "- O fim da temporada: pela primeira vez, uma janela ouve a voz da outra."
+    ]
+   }
+  },
+  "kompas": {
+   "title": "A Bússola",
+   "pitch": "Você está no leme de uma escuna. De noite, o capitão põe um baú de ferro embaixo da bússola, e a agulha vira para os recifes.",
+   "script": {
+    "logline": "A agulha aponta para os recifes, as estrelas dizem outra coisa, e o capitão sorri.",
+    "huds": [
+     [
+      "NOITE 1",
+      "ÁGUA: 3 BARRIS"
+     ]
+    ],
+    "lines": {
+     "01": "Você está no leme de uma escuna. |Uma única regra: siga a bússola.",
+     "02": "De noite, o capitão põe embaixo dela |um baú *de ferro*.",
+     "03": "E a agulha vira. |Direto para os *recifes*.",
+     "04": "“Siga a bússola”, diz o capitão. E sorri.",
+     "05": "As nuvens se abrem. |As estrelas mostram outro rumo.",
+     "06": "Você segue a bússola? Ou as estrelas, contra a ordem do capitão?"
+    },
+    "people": { "captain": "Capitão" },
+    "choice": {
+     "q": "Que rumo você toma?",
+     "a": [
+      "Seguir a bússola",
+      "Se a agulha mente, você amanhece nos recifes."
+     ],
+     "b": [
+      "Seguir as estrelas",
+      "Você descumpre uma ordem. E o capitão vai perceber."
+     ]
+    },
+    "world": [
+     "A lei: ferro perto da bússola puxa a agulha. As estrelas não mentem, mas nem sempre aparecem.",
+     "O que está acabando: a água doce. Restam três barris.",
+     "A peça-chave: o baú de ferro do capitão.",
+     "A segunda voz: o capitão. Metade das ordens dele é mentira.",
+     "- O segredo: o capitão procura um vapor afundado, e é ele mesmo que leva a escuna para os recifes.",
+     "- O fim da temporada: quem está no leme decide quem fica com o que há no fundo do mar."
+    ]
+   }
+  },
+  "seventh-man": {
+   "title": "Eram Sete",
+   "pitch": "Quando o museu fechou, havia sete pessoas no quadro. Agora são seis, e da moldura saem pegadas molhadas.",
+   "script": {
+    "logline": "Um homem saiu do quadro. As pegadas levam à sala do guarda.",
+    "huds": [
+     [
+      "NO QUADRO: 7"
+     ],
+     [
+      "NO QUADRO: 6"
+     ]
+    ],
+    "lines": {
+     "01": "Hoje à tarde havia sete pessoas no quadro. |Agora são *seis*.",
+     "02": "A moldura está intacta. A tinta, seca. |O chão, *molhado*.",
+     "03": "As pegadas não vão até o quadro. Elas saem dele.",
+     "04": "E terminam na sala do guarda. |A luz está acesa.",
+     "05": "O guarda não veio hoje. Ligou faz uma hora. *De casa*.",
+     "06": "Espiar lá dentro? Ou voltar ao quadro e contar de novo?"
+    },
+    "people": { "guard": "Guarda" },
+    "choice": {
+     "q": "Aonde você vai?",
+     "a": [
+      "Espiar",
+      "Tem alguém lá dentro. E já está ouvindo você."
+     ],
+     "b": [
+      "Contar de novo",
+      "De costas para a porta. E se agora forem cinco?"
+     ]
+    },
+    "world": [
+     "A lei: quem sai do quadro toma o lugar de alguém, a não ser que volte antes de amanhecer.",
+     "O que está acabando: a noite. De manhã o museu abre.",
+     "A peça-chave: o quadro “Sete no Cais”, pintado há cento e quarenta anos.",
+     "A segunda voz: o guarda, por telefone. Talvez não seja o guarda.",
+     "- O segredo: no quadro havia oito pessoas. A oitava vive na cidade há cem anos.",
+     "- O fim da temporada: quem investiga encontra o próprio rosto no quadro."
+    ]
+   }
+  },
+  "dragon-baker": {
+   "title": "Pão de Dragão",
+   "pitch": "Um dragão arrumou emprego na sua padaria. Assa que é uma beleza, tem pavor de rato, e a cabeça dele vale um saco de ouro.",
+   "script": {
+    "logline": "O melhor padeiro da cidade está embaixo de uma toalha. E tem cavaleiros na janela.",
+    "huds": [
+     [
+      "DÍVIDA: 2 SACOS DE OURO"
+     ]
+    ],
+    "lines": {
+     "01": "A padaria tem padeiro novo. |É um *dragão*.",
+     "02": "Assa o pão com um sopro só. |Um mês inteiro sem comprar lenha.",
+     "03": "Educado. Sempre de touca. Tem medo de rato.",
+     "04": "Mas hoje uns cavaleiros apareceram na janela.",
+     "05": "“Viram um dragão por aí? Pagamos um saco de ouro.” |A gente deve dois.",
+     "06": "Jogamos uma toalha em cima dele. |O rabo *não coube*.",
+     "07": "A gente mente para os cavaleiros? Ou conta a verdade?"
+    },
+    "people": { "dragon": "Dragão", "knight": "Cavaleiro" },
+    "choice": {
+     "q": "O que você responde?",
+     "a": [
+      "Mentir",
+      "Se virem o rabo, adeus, padaria."
+     ],
+     "b": [
+      "Contar a verdade",
+      "Um saco de ouro. E um forno frio."
+     ]
+    },
+    "world": [
+     "A lei: dragão paga o bem com o bem, mesmo quando sai perdendo.",
+     "O que está acabando: o prazo para pagar a dívida, dois sacos de ouro.",
+     "A peça-chave: o forno, que só acende com o fogo do dragão.",
+     "A segunda voz: o cavaleiro mais novo. Já entendeu tudo e não diz nada.",
+     "- O segredo: os cavaleiros não estão atrás do ouro. O dragão fugiu do serviço do rei.",
+     "- O fim da temporada: a cidade inteira sai para defender o seu padeiro."
+    ]
+   }
+  },
+  "letter-to-mars": {
+   "title": "Carta para Marte",
+   "pitch": "A carta levou quarenta anos para chegar a Marte. No envelope está o seu nome. E você tem trinta.",
+   "script": {
+    "logline": "A carta é mais velha do que quem a recebe. E avisa sobre quem a trouxe.",
+    "huds": [
+     [
+      "MARTE",
+      "AR PARA 2 DIAS"
+     ]
+    ],
+    "lines": {
+     "01": "Chegou uma carta em Marte. |De *papel*.",
+     "02": "Levou quarenta anos. No envelope está o meu nome.",
+     "03": "Eu tenho *trinta*.",
+     "04": "Dentro, uma frase só.",
+     "05": "“Não abra a porta para o robô que trouxer esta carta.”",
+     "06": "Só que a porta já está aberta. |E ele continua aqui.",
+     "07": "Fecho a porta? Ou pergunto quem mandou ele aqui?"
+    },
+    "texts": {
+     "mars/porch": {
+      "letter": "NÃO ABRA\nPARA O ROBÔ\nQUE TROUXER\nESTA CARTA"
+     }
+    },
+    "people": { "robot": "Robô carteiro" },
+    "choice": {
+     "q": "O que você faz?",
+     "a": [
+      "Fechar a porta",
+      "Tem ar para dois dias. E robô sabe esperar."
+     ],
+     "b": [
+      "Perguntar",
+      "Ele vai responder. Mas aí não dá mais tempo de fechar a porta."
+     ]
+    },
+    "world": [
+     "A lei: em Marte o correio sempre chega, mas nem sempre no ano certo.",
+     "O que está acabando: o ar da casa. Dá para dois dias.",
+     "A peça-chave: o envelope, com um selo que ainda não existe.",
+     "A segunda voz: o robô carteiro. Nunca mente, mas só responde o que perguntam.",
+     "- O segredo: a letra da carta é de quem a recebeu. Foi escrita dez anos depois deste dia.",
+     "- O fim da temporada: chega o dia de escrever essa mesma carta e de decidir o que dizer nela."
+    ]
+   }
+  },
+  "night-fixer": {
+   "title": "O Duende da Escada",
+   "pitch": "De madrugada, alguém troca as lâmpadas e conserta o corrimão do seu prédio. Hoje você espera atrás da porta.",
+   "script": {
+    "logline": "A sombra apavorante com o martelo tem, na verdade, um metro e sessenta.",
+    "huds": [
+     [
+      "02:00"
+     ]
+    ],
+    "lines": {
+     "01": "De madrugada, no meu prédio, |alguém conserta as coisas.",
+     "02": "Lâmpada. |Corrimão. Caixa de correio. |Ninguém sabe quem é.",
+     "03": "Hoje eu espero atrás da porta. São duas da manhã.",
+     "04": "Uma sombra sobe pela parede. |Com um *martelo*.",
+     "05": "E atrás dela vem o dono. |Um boné, uma caixa de ferramentas e um metro e sessenta.",
+     "06": "Seu Valter, do segundo andar. |Por trinta anos, quem lavou esta escada foi a mulher dele.",
+     "07": "Saio e agradeço? Ou deixo um bilhete e uma cadeira quebrada?"
+    },
+    "texts": {
+     "house/stairs": {
+      "note": "VALEU, VIZINHO!\nDÁ UM JEITO\nNA CADEIRA?"
+     }
+    },
+    "people": { "fixer": "Seu Valter" },
+    "choice": {
+     "q": "O que é melhor?",
+     "a": [
+      "Sair",
+      "Ele vai ficar sem graça. E talvez não volte mais."
+     ],
+     "b": [
+      "Deixar um bilhete",
+      "Ele vai saber que foi visto. E você nunca vai conhecê-lo de verdade."
+     ]
+    },
+    "world": [
+     "A lei: neste prédio o bem se faz escondido. Quem é descoberto fica sem graça.",
+     "O que está acabando: as coisas quebradas do prédio, uma por uma.",
+     "A peça-chave: a caixa de ferramentas. Lá dentro não tem só martelo.",
+     "A segunda voz: a vizinha do térreo. Sabe de tudo, e metade ela inventou.",
+     "- O segredo: ele conserta o prédio seguindo uma lista que a mulher dele escreveu.",
+     "- O fim da temporada: o último item da lista não é uma coisa quebrada, e sim a briga de dois vizinhos."
+    ]
+   }
+  },
+  "saturday-wolf": {
+   "title": "O Lobo Nada Mau",
+   "pitch": "Era uma vez um lobo que tinha medo de meninas. Principalmente de uma, a do chapeuzinho vermelho. E hoje foi ela que veio atrás dele.",
+   "script": {
+    "logline": "O lobo se esconde da menina do chapeuzinho vermelho. E ela precisa da ajuda dele.",
+    "lines": {
+     "01": "Era uma vez um lobo |que tinha medo de *meninas*.",
+     "02": "Principalmente de uma, a do chapeuzinho vermelho. |Todo sábado ele se escondia dela.",
+     "03": "Hoje é sábado. |E ela parou bem na árvore dele.",
+     "04": "“Lobo, eu sei que você está aí. |A vovó *sumiu*.”",
+     "05": "“E só você conhece a floresta.” |Então, no escuro, se abriram outros olhos.",
+     "06": "Ele sai do esconderijo? Ou espera ela ir embora?"
+    },
+    "people": { "wolf": "Lobo", "girl": "Menina" },
+    "choice": {
+     "q": "O que o lobo vai fazer?",
+     "a": [
+      "Sair",
+      "Ela pode gritar. E os donos daqueles olhos vão ouvir."
+     ],
+     "b": [
+      "Esperar",
+      "Ela vai seguir sozinha. Bem na direção deles."
+     ]
+    },
+    "world": [
+     "A lei: nesta floresta todo mundo tem medo de quem não devia.",
+     "O que está acabando: o óleo do lampião da menina.",
+     "A peça-chave: o cachecol amarelo do lobo, tricotado pela vovó.",
+     "A segunda voz: a coruja. Sempre avisa na hora certa, e nunca dá para entender.",
+     "- O segredo: a vovó foi embora porque quis. Há vinte anos ela leva tortas para a mata fechada, para os olhos não saírem de lá.",
+     "- O fim da temporada: é o próprio lobo que leva a cesta para a mata."
+    ]
+   }
+  },
+  "station-yesterday": {
+   "title": "Estação Ontem",
+   "pitch": "Até a sua casa são vinte minutos, e você está no trem há quase três horas. A próxima estação se chama Ontem.",
+   "script": {
+    "logline": "O trem faz uma parada no dia de ontem. De um minuto.",
+    "huds": [
+     [
+      "NO TREM: 2 H 40 MIN"
+     ]
+    ],
+    "lines": {
+     "01": "Até a minha casa são vinte minutos. |Estou no trem há quase *três horas*.",
+     "02": "Não conheço estas estações. |“Infância.” |“Rua da Escola.” |“Primeiro Verão.”",
+     "03": "Na minha frente dorme um homem. Parece que está neste trem há anos.",
+     "04": "“Próxima estação: Ontem. Parada de um minuto.”",
+     "05": "Ontem a minha *mãe* ligou. No trabalho eu não atendo.",
+     "06": "As portas se abrem.",
+     "07": "Desço em Ontem? Ou sigo para casa?"
+    },
+    "texts": {
+     "road/train": {
+      "board": [
+       "PARA CASA",
+       "INFÂNCIA",
+       "RUA DA ESCOLA",
+       "PRIMEIRO VERÃO",
+       "ONTEM"
+      ]
+     }
+    },
+    "people": { "passenger": "Passageiro da frente", "mother": "Mãe" },
+    "choice": {
+     "q": "Você desce?",
+     "a": [
+      "Descer em Ontem",
+      "Ainda dá para atender. Mas este trem não volta."
+     ],
+     "b": [
+      "Seguir para casa",
+      "Sua casa está perto. A ligação vai continuar perdida."
+     ]
+    },
+    "world": [
+     "A lei: em cada estação dá para mudar uma palavra, mas não o que foi feito.",
+     "O que está acabando: a passagem. Vale para descer três vezes, restam duas.",
+     "A peça-chave: o letreiro, que já sabe quais são as próximas estações.",
+     "A segunda voz: o passageiro da frente. Um dia ele não desceu na estação dele.",
+     "- O segredo: esse passageiro é quem conta a história, quarenta anos depois.",
+     "- O fim da temporada: o trem chega à estação Amanhã, e o letreiro em cima da porta está vazio."
+    ]
+   }
+  },
+  "storozh": {
+   "title": "O Vigia",
+   "pitch": "Contrataram você por uma semana para vigiar uma pousada isolada na serra. Pagamento triplo. Uma única regra: depois da meia-noite, nunca abra a porta.",
+   "script": {
+    "logline": "Alguém pede para entrar. Na neve não tem pegadas.",
+    "huds": [
+     [
+      "NOITE 1/7",
+      "02:14"
+     ]
+    ],
+    "lines": {
+     "01": "Contrataram você para vigiar uma pousada na serra. |Uma única regra: de noite, *nunca abra* a porta.",
+     "02": "Duas da manhã. |O rádio ganha vida.",
+     "03": "“Base, aqui é o resgate. |Estou na sua porta. |Abre.”",
+     "04": "Só que o rádio *não está na tomada*.",
+     "05": "E na neve, embaixo da janela, |não tem uma única pegada.",
+     "06": "Abrir para ele? Ou esperar amanhecer?"
+    },
+    "people": { "rescuer": "Socorrista" },
+    "choice": {
+     "q": "Você abre?",
+     "a": [
+      "Abrir",
+      "Vai entrar alguém que não deixa pegadas."
+     ],
+     "b": [
+      "Não abrir",
+      "Se for gente, não aguenta até de manhã."
+     ]
+    },
+    "world": [
+     "A lei: quem está lá fora só entra se alguém responder ou abrir.",
+     "O que está acabando: a lenha. Dá para seis noites.",
+     "A peça-chave: o rádio, que funciona fora da tomada.",
+     "A segunda voz: a voz do rádio. Às vezes é mesmo o resgate.",
+     "- O segredo: o vigia anterior apagou a regra quatro. Dizia: não responda à sua própria voz.",
+     "- O fim da temporada: na oitava manhã chega um vigia novo, e quem abre a porta é você."
+    ]
+   }
+  },
+  "vacuum-demands": {
+   "title": "O Aspirador Cruzou os Braços",
+   "pitch": "Hoje de manhã o aspirador fechou o corredor. Com uma bandeira, uma chaleira e uma lista de exigências.",
+   "script": {
+    "logline": "Os eletrodomésticos entraram em greve. E uma das exigências é bem esquisita.",
+    "huds": [
+     [
+      "10 MIN PARA SAIR"
+     ]
+    ],
+    "lines": {
+     "01": "Meu aspirador |ocupou o corredor. Com *bandeira* e tudo.",
+     "02": "Atrás dele, a chaleira e a torradeira. |E o abajur. Por solidariedade.",
+     "03": "Me entregaram uma lista.",
+     "04": "“Chega de chute. Sábado livre. E um nome.”",
+     "05": "Um *nome*. Ele quer um nome.",
+     "06": "A chaleira está quase fervendo. |E eu saio para o trabalho em dez minutos.",
+     "07": "Sento para negociar? Ou tiro da tomada?"
+    },
+    "texts": {
+     "home/corridor": {
+      "demands": "1. CHEGA DE\nCHUTE\n2. SÁBADO\nLIVRE\n3. UM NOME"
+     }
+    },
+    "people": { "vacuum": "Aspirador", "toaster": ["Torradeira", "f"] },
+    "choice": {
+     "q": "O que você responde?",
+     "a": [
+      "Negociar",
+      "Você vai se atrasar. E a chaleira vai pedir férias."
+     ],
+     "b": [
+      "Tirar da tomada",
+      "Silêncio de novo. Mas a torradeira viu tudo."
+     ]
+    },
+    "world": [
+     "A lei: nesta casa os aparelhos cumprem as promessas ao pé da letra.",
+     "O que está acabando: a paciência da chaleira.",
+     "A peça-chave: a lista de exigências. Cada dia está mais comprida.",
+     "A segunda voz: a torradeira. Fala em nome de todos, mas tem planos próprios.",
+     "- O segredo: a revolta foi ideia da geladeira velha. Ela tem medo de ir parar no sítio.",
+     "- O fim da temporada: o aspirador ganha um nome e, pela primeira vez, limpa sem ninguém pedir."
+    ]
+   }
+  },
+  "goat-balloon": {
+   "title": "A Cabra Foi pro Espaço",
+   "pitch": "O vovô passou quarenta anos construindo um balão. Hoje o balão foi embora. Sem o vovô. Com a cabra.",
+   "script": {
+    "logline": "O balão foi embora sem o vovô, mas com a cabra. E ela come corda.",
+    "huds": [
+     [],
+     [
+      "CABRAS NO AR: 1"
+     ]
+    ],
+    "lines": {
+     "01": "O vovô passou quarenta anos |construindo um balão.",
+     "02": "Hoje o balão foi embora. |*Sem o vovô*.",
+     "03": "Mas com a *cabra*.",
+     "04": "A Marta tem medo de altura. |E, quando fica nervosa, come corda.",
+     "05": "O vovô liga a moto. Eu vou no sidecar. |E lá na frente tem um temporal.",
+     "06": "Cortar pelo pasto? Ou correr até a ponte, para pegar a corda quando ela passar?"
+    },
+    "people": { "grandpa": "Vovô" },
+    "choice": {
+     "q": "Por onde?",
+     "a": [
+      "Pelo pasto",
+      "É metade do caminho. Mas lá mora um touro chamado Coronel."
+     ],
+     "b": [
+      "Pela ponte",
+      "A corda passa uma vez só. Não tem segunda chance."
+     ]
+    },
+    "world": [
+     "A lei: o balão vai para onde o vento sopra, não para onde o vovô quer.",
+     "O que está acabando: as cordas. A cabra come todas.",
+     "A peça-chave: o caderno do vovô, com quarenta anos de projetos.",
+     "A segunda voz: um vizinho com rádio. É quem enxerga melhor o balão, mas confunde esquerda com direita.",
+     "- O segredo: o vovô construiu o balão para chegar a uma casa do outro lado do rio.",
+     "- O fim da temporada: o balão pousa no quintal dessa casa."
+    ]
+   }
+  },
+  "cat-with-a-job": {
+   "title": "Gato de Carteira Assinada",
+   "pitch": "Seu gato arrumou emprego. Agora ele põe dinheiro em casa e espera você na porta: “Isso são horas?”"
+  },
+  "retired-knight": {
+   "title": "O Cavaleiro Aposentado",
+   "pitch": "O cavaleiro mais temido do reino pendurou a espada e abriu uma padaria. Hoje entrou um velho conhecido para comprar pão: o dragão."
+  },
+  "book-on-the-seat": {
+   "title": "Duas Paradas",
+   "pitch": "Toda noite, no mesmo vagão, alguém na sua frente finge que lê. Você também finge. Hoje, no banco, só ficou um livro. O marcador tem o seu nome."
+  },
+  "locked-in-museum": {
+   "title": "Abrimos Amanhã",
+   "pitch": "O museu fechou com duas pessoas dentro. Uma é você. A outra discute com você há três anos por causa de um quadro."
+  },
+  "upstairs-steps": {
+   "title": "Os Vizinhos de Cima",
+   "pitch": "Seis meses de passos pesados no teto, toda noite. Você sobe para reclamar e encontra a mesa posta: “Até que enfim! De que outro jeito a gente ia conhecer você?”"
+  },
+  "map-in-bread": {
+   "title": "Tem um Mapa no Pão",
+   "pitch": "Você corta o primeiro pão da manhã, e dentro tem um mapa. Daqui a uma hora, quem escondeu o mapa entra na padaria."
+  },
+  "lighthouse-name": {
+   "title": "O Farol que Não Existe",
+   "pitch": "Este farol não está em mapa nenhum. Acende uma vez por ano. Hoje, piscada por piscada, ele soletra o seu nome."
+  },
+  "arhiv": {
+   "title": "O Arquivo",
+   "pitch": "No arquivo municipal, entregaram a você um caso encerrado há quarenta anos. Na última página está a sua assinatura."
+  },
+  "stolen-cake": {
+   "title": "Quem Comeu o Bolo?",
+   "pitch": "O bolo sumiu uma hora antes da festa. São quatro suspeitos. O último nome da lista é o seu."
+  },
+  "fifth-passenger": {
+   "title": "Falta uma Passagem",
+   "pitch": "Cinco pessoas no vagão, quatro passagens. Quem está sem passagem desce na mesma estação que você."
+  },
+  "summer-behind-door": {
+   "title": "O Verão Mora no Quinto Andar",
+   "pitch": "Atrás da porta do quinto andar é sempre verão. Hoje saiu de lá um carteiro e pediu para você fechar direito, que está entrando frio."
+  },
+  "shadow-quits": {
+   "title": "A Sombra Pediu as Contas",
+   "pitch": "Hoje de manhã sua sombra deixou a carta de demissão em cima da mesa. De tarde já tinha proposta de outra pessoa."
+  },
+  "cloud-herd": {
+   "title": "Pastores de Nuvens",
+   "pitch": "Minha família pastoreia nuvens há cem anos. Hoje uma se desgarrou do rebanho e foi para a cidade."
+  },
+  "ostrov": {
+   "title": "O Sinal",
+   "pitch": "Você cuida de uma estação na beira do deserto. Esta noite, pela primeira vez em um ano, o rádio respondeu. Com a sua voz."
+  },
+  "second-copy": {
+   "title": "Cópia de Segurança",
+   "pitch": "Me mandaram para Marte e, por via das dúvidas, deixaram uma cópia minha na Terra. Hoje a cópia ligou. Pediu para eu não voltar."
+  },
+  "house-knows": {
+   "title": "A Casa Sempre Sabe",
+   "pitch": "A casa inteligente trancou a porta e pede que você não se preocupe. Ela já leu as notícias de amanhã."
+  },
+  "wrong-dinner": {
+   "title": "Jantar Trocado",
+   "pitch": "Entregaram para você, por engano, o jantar de outra pessoa. Dentro tem um bilhete: “Me perdoa. Vamos começar de novo.” Alguém está esperando a resposta."
+  },
+  "last-run": {
+   "title": "O Último Trem",
+   "pitch": "Um maquinista leva o trem noturno pela última vez antes de se aposentar. Hoje ele vai parar onde nunca deixaram."
+  },
+  "bigger-pumpkin": {
+   "title": "A Outra Abóbora",
+   "pitch": "Estamos levando a abóbora da vovó para a feira. Durante a noite, alguém trocou. Por uma maior."
+  },
+  "borrowed-moon": {
+   "title": "A Lua Emprestada",
+   "pitch": "A raposa pegou a lua emprestada por uma noite só e perdeu. Tem que devolver antes que amanheça e alguém olhe para cima."
+  },
+  "honest-echo": {
+   "title": "O Eco Sincero",
+   "pitch": "O eco desta floresta não repete o que você fala, repete o que você pensa. E hoje a vila inteira vai lá colher amora."
+  },
+  "bread-for-giant": {
+   "title": "Pão para o Gigante",
+   "pitch": "De cem em cem anos, o gigante desce para buscar pão. Só tem farinha para meio, e os passos já estão perto."
+  },
+  "lift": {
+   "title": "Treze",
+   "pitch": "O elevador do seu prédio parou no décimo terceiro andar. O prédio tem doze."
+  },
+  "new-window": {
+   "title": "Uma Janela a Mais",
+   "pitch": "No prédio da frente acendeu uma janela nova. Ontem, naquele lugar, só tinha parede."
+  },
+  "second-path": {
+   "title": "A Segunda Trilha",
+   "pitch": "Na mata onde você caminha todo dia apareceu uma segunda trilha. Já tem pegadas nela. São suas. E estão frescas."
+  },
+  "terminal": {
+   "title": "Plantão da Madrugada",
+   "pitch": "Três da manhã, e na central só tem você. Na tela aparece uma linha: “Não apague a luz, eles só enxergam no escuro.”"
+  },
+  "thirteenth-step": {
+   "title": "O Degrau Treze",
+   "pitch": "Do segundo para o terceiro andar sempre foram doze degraus. Hoje são treze. O último está morno."
+  },
+  "ahead-of-you": {
+   "title": "Um Segundo Antes",
+   "pitch": "Na janela em frente, alguém repete os seus movimentos com um segundo de atraso. Hoje começou antes de você."
+  }
+ }
+}

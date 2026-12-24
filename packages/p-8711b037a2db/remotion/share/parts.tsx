@@ -3,6 +3,7 @@ import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoCon
 import { Circled, fonts } from '../lib/kit';
 import { DARK, Divi, LIME } from './Divi';
 import { words } from '../lib/words';
+import { fitLine, writing } from '../lib/writing';
 
 // Знак, плашка и заставка копии для отправки (решения 4–6 и 17 плана «Ленты»): только в том, что уходит наружу.
 // Кадр 1080×1920; движок рендерит копию в масштабе 2/3 (720p). Каждая часть есть и отдельно — прозрачной картинкой
@@ -40,11 +41,16 @@ export const Mark: React.FC<{ position: 'left' | 'right' }> = ({ position }) => 
 /** «Пиши в комментариях: ① или ②» — белая капсула. */
 export const PlaqueBadge: React.FC<{ lang: ShareLang; style?: React.CSSProperties }> = ({ lang, style }) => {
   const c = (n: number) => <Circled n={n} size={46} color={DARK} stroke={4} font={fonts.ui} />;
+  const { dir, joined, tall, fonts: letters } = writing(lang);
+  // Left of the sign: some languages take more words to ask for the same.
+  // Letters that climb high above their line are written smaller: the plate is as tall as its circles.
+  const size = fitLine(`${words(lang).comment} ${words(lang).or}`, 40, 560, 0.56, 0) * (tall > 1.5 ? 0.78 : 1);
   return (
     <div
+      lang={lang}
       style={{
-        display: 'inline-flex', alignItems: 'center', gap: 12, padding: '20px 32px', borderRadius: 999, background: '#fff', color: DARK,
-        fontFamily: fonts.ui, fontWeight: 600, fontSize: 40, lineHeight: 1, letterSpacing: '-0.01em', whiteSpace: 'nowrap', boxShadow: '0 6px 24px rgba(0,0,0,.35)', ...style,
+        display: 'inline-flex', alignItems: 'center', gap: 12, padding: tall > 1.5 ? '20px 48px' : '20px 32px', borderRadius: 999, background: '#fff', color: DARK, direction: dir,
+        fontFamily: letters.ui, fontWeight: 600, fontSize: size, lineHeight: tall > 1.2 ? 1.15 : 1, letterSpacing: joined ? 0 : '-0.01em', whiteSpace: 'nowrap', boxShadow: '0 6px 24px rgba(0,0,0,.35)', ...style,
       }}
     >
       <span>{words(lang).comment}</span>

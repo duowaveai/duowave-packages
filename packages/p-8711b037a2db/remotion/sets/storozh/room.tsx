@@ -3,6 +3,8 @@
 
 import React from 'react';
 import { fonts } from '../../lib/kit';
+import { Written } from '../../lib/say';
+import { Texture } from '../../lib/texture';
 import { G, H, W, figurePath, rng } from '../../looks/scene';
 
 // Декорации серии в облике «витраж» (styles/stained-glass.md). Два «мира» по 1080×1920: комната с окном и рацией и
@@ -39,14 +41,6 @@ const QUARRIES = (() => {
 /** Общие фильтры и обрезки; id с префиксом, чтобы миры не путались между собой. */
 export const Defs: React.FC<{ p: string }> = ({ p }) => (
   <defs>
-    <filter id={`${p}-stone`} x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.035" numOctaves={4} seed={7} />
-      <feColorMatrix values="0 0 0 0 0.8  0 0 0 0 0.76  0 0 0 0 0.7  0 0 0 0.7 -0.28" />
-    </filter>
-    <filter id={`${p}-streak`} x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.05 0.004" numOctaves={3} seed={15} />
-      <feColorMatrix values="0 0 0 0 0.2  0 0 0 0 0.2  0 0 0 0 0.25  0 0 0 1.3 -0.5" />
-    </filter>
     <filter id={`${p}-bloom`} x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation={34} />
     </filter>
@@ -71,7 +65,7 @@ export const Defs: React.FC<{ p: string }> = ({ p }) => (
 export const Stone: React.FC<{ p: string }> = ({ p }) => (
   <>
     <rect width={W} height={H} fill={C.stone} />
-    <rect width={W} height={H} filter={`url(#${p}-stone)`} opacity={0.5} />
+    <Texture name="stone" opacity={0.5} />
     <g stroke="#131210" strokeWidth={5} opacity={0.8}>
       {Array.from({ length: 17 }, (_, i) => (
         <path key={i} d={`M 0 ${i * 118 + 40} H ${W}`} />
@@ -108,7 +102,7 @@ const Panes: React.FC<{ p: string; lit: number; near: number; eyes: number; ther
           </g>
         </g>
       </g>
-      <rect x={win.x} y={win.y - 140} width={win.w} height={win.h + 140} filter={`url(#${p}-streak)`} style={{ mixBlendMode: 'multiply' }} />
+      <Texture name="streak" x={win.x} y={win.y - 140} width={win.w} height={win.h + 140} style={{ mixBlendMode: 'multiply' }} />
     </g>
   );
 };
@@ -150,7 +144,7 @@ export const GlassRoom: React.FC<RoomState & { p?: string }> = ({ lit, near = 0,
 
       {/* стол; на нём — цветное пятно от окна, зеркально и размыто */}
       <rect x={0} y={table} width={W} height={H - table} fill="#191715" />
-      <rect x={0} y={table} width={W} height={H - table} filter={`url(#${p}-stone)`} opacity={0.35} />
+      <Texture name="stone" y={table} width={W} height={H - table} opacity={0.35} />
       <g clipPath={`url(#${p}-table)`}>
         <g filter={`url(#${p}-floor)`} opacity={0.75 * lit} style={{ mixBlendMode: 'screen' }} transform={`translate(-60 ${table + 620}) scale(1.1 -0.62) translate(0 ${-win.y})`}>
           <Panes p={p} lit={1} near={near} eyes={0} there={there} />
@@ -183,10 +177,13 @@ export const GlassRoom: React.FC<RoomState & { p?: string }> = ({ lit, near = 0,
   );
 };
 
-const RULES = ['1. Печь топить до утра.', '2. Генератор — раз в сутки.', '3. Журнал — каждый час.', '', '5. После полуночи', '    дверь не открывать.'];
+const RULES = [
+  ['1. Печь топить до утра.', '1. Keep the stove burning.'], ['2. Генератор — раз в сутки.', '2. Generator: once a day.'], ['3. Журнал — каждый час.', '3. Logbook: every hour.'], ['', ''],
+  ['5. После полуночи', '5. After midnight never'], ['дверь не открывать.', 'open the door.'],
+] as const;
 
 /** Мир «дверь»: тяжёлая дверь в каменной стене, на ней — инструкция сторожа; четвёртый пункт стёрт. */
-export const DoorRoom: React.FC<{ lamp: number; p?: string; rule4?: string; rule4Show?: number; rule4Font?: string }> = ({ lamp, p = 'dr', rule4, rule4Show = 0, rule4Font }) => {
+export const DoorRoom: React.FC<{ lamp: number; p?: string; rule4?: React.ReactNode; rule4Show?: number; rule4Font?: string }> = ({ lamp, p = 'dr', rule4, rule4Show = 0, rule4Font }) => {
   const d = { x: 250, y: 380, w: 580, h: 1160 };
   const arch = `M ${d.x} ${d.y + d.h} V ${d.y + 180} Q ${d.x + d.w / 2} ${d.y - 130} ${d.x + d.w} ${d.y + 180} V ${d.y + d.h} Z`;
   const note = { x: 372, y: 640, w: 336, h: 392 };
@@ -211,7 +208,7 @@ export const DoorRoom: React.FC<{ lamp: number; p?: string; rule4?: string; rule
         {Array.from({ length: 6 }, (_, i) => (
           <rect key={i} x={d.x + (i * d.w) / 6} y={d.y - 140} width={d.w / 6} height={d.h + 140} fill={`hsl(24 ${26 + (i % 3) * 5}% ${13 + ((i * 7) % 5)}%)`} stroke={C.lead} strokeWidth={7} />
         ))}
-        <rect x={d.x} y={d.y - 140} width={d.w} height={d.h + 140} filter={`url(#${p}-streak)`} style={{ mixBlendMode: 'multiply' }} />
+        <Texture name="streak" x={d.x} y={d.y - 140} width={d.w} height={d.h + 140} style={{ mixBlendMode: 'multiply' }} />
       </g>
       <path d={arch} fill="none" stroke={C.lead} strokeWidth={22} />
       {/* железные полосы, кольцо, засов */}
@@ -228,16 +225,12 @@ export const DoorRoom: React.FC<{ lamp: number; p?: string; rule4?: string; rule
       <g transform={`rotate(-2 ${note.x + note.w / 2} ${note.y + note.h / 2})`}>
         <rect x={note.x + 6} y={note.y + 8} width={note.w} height={note.h} fill="#000" opacity={0.45} />
         <rect x={note.x} y={note.y} width={note.w} height={note.h} fill="#e9dfc4" />
-        <rect x={note.x} y={note.y} width={note.w} height={note.h} filter={`url(#${p}-stone)`} opacity={0.18} />
+        <Texture name="stone" x={note.x} y={note.y} width={note.w} height={note.h} opacity={0.18} />
         <circle cx={note.x + note.w / 2} cy={note.y + 16} r={8} fill="#7a2a22" />
-        <text x={note.x + 26} y={note.y + 70} style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 22, letterSpacing: '0.02em' }} fill="#2a241c">
-          ИНСТРУКЦИЯ СТОРОЖА
-        </text>
+        <Written x={note.x + 26} y={note.y + 70} w={note.w - 52} size={22} even={0.76} style={{ fontFamily: fonts.display, fontWeight: 800, letterSpacing: '0.02em' }} fill="#2a241c" ru="ИНСТРУКЦИЯ СТОРОЖА" en="WATCHMAN’S RULES" />
         <path d={`M ${note.x + 26} ${note.y + 86} H ${note.x + note.w - 26}`} stroke="#2a241c" strokeWidth={3} />
-        {RULES.map((s, i) => (
-          <text key={i} x={note.x + 26} y={note.y + 136 + i * 44} style={{ fontFamily: fonts.ui, fontWeight: i >= 4 ? 800 : 600, fontSize: 22, whiteSpace: 'pre' }} fill={i >= 4 ? '#8a1f1a' : '#2a241c'}>
-            {s}
-          </text>
+        {RULES.map(([ru, en], i) => (
+          <Written key={i} x={note.x + 26} y={note.y + 136 + i * 44} w={note.w - 48} line={44} size={22} even={0.54} step={i === 5 ? 26 : 0} style={{ fontFamily: fonts.ui, fontWeight: i >= 4 ? 800 : 600 }} fill={i >= 4 ? '#8a1f1a' : '#2a241c'} ru={ru} en={en} />
         ))}
         {/* пункт 4 стёрт: серая размазня и обрывок цифры; `rule4` проступает сквозь неё по `rule4Show` */}
         <text x={note.x + 26} y={note.y + 136 + 3 * 44} style={{ fontFamily: fonts.ui, fontWeight: 600, fontSize: 24 }} fill="#2a241c" opacity={0.55}>

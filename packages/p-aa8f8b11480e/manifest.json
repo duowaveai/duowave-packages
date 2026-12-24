@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "kind": "content",
+  "id": "p-aa8f8b11480e",
+  "version": "1.1.0",
+  "minGateway": "0.43.0",
+  "api": "^1",
+  "title": "Stories for the Feed",
+  "description": "What the Feed tells by: its stories in fourteen languages, scenes, looks, voices and the rules of writing. It comes with the app and updates by itself.",
+  "license": "Apache-2.0",
+  "runs": ["pc"]
+}

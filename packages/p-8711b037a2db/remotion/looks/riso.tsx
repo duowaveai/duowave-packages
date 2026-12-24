@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, interpolate } from 'remotion';
 import { fonts, useTime } from '../lib/kit';
-import { G, H, TEXT, W, figurePath, nearTransform, snow, type HookState } from './scene';
+import { G, H, W, figurePath, nearTransform, snow, type HookState } from './scene';
 
 // Облик «ризограф»: две краски на тёплой бумаге, каждая — своя «форма» со сдвигом приводки; краски умножаются
 // (синяя + красная ≈ чёрная), полутона — растром, контуров нет. Сериал «Компас» печатает тем же способом тремя
@@ -111,7 +111,7 @@ export const RisoScene: React.FC<HookState> = ({ t, there = 1, near = 0, dial: d
   );
 };
 
-/** Образец облика для знакомства (`look-riso`). */
+/** Образец облика (`look-riso`): только картинка, слов на ней нет. */
 export const RisoHook: React.FC = () => {
   const t = useTime();
   const zoom = interpolate(t, [0, 6], [1, 1.05]);
@@ -120,17 +120,6 @@ export const RisoHook: React.FC = () => {
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: '55% 40%' }}>
         <RisoScene t={t} />
       </AbsoluteFill>
-      <div style={{ position: 'absolute', left: 64, top: 244, display: 'flex', gap: 22, fontFamily: fonts.display, fontWeight: 800, fontSize: 40, letterSpacing: '0.05em', color: PAPER }}>
-        {TEXT.hud.map((s, i) => (
-          <span key={i}>
-            {i ? '· ' : ''}
-            {s}
-          </span>
-        ))}
-      </div>
-      <div style={{ position: 'absolute', left: 60, width: 870, top: 1290, textAlign: 'center', fontFamily: fonts.display, fontWeight: 900, fontSize: 112, letterSpacing: '0.03em', lineHeight: 1, color: PAPER }}>
-        {TEXT.sub}
-      </div>
     </AbsoluteFill>
   );
 };

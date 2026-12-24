@@ -11,6 +11,115 @@
   "suffit",
   "assez"
  ],
+ "cancel": [
+  "annul"
+ ],
+ "pause": [
+  "pause",
+  "attend",
+  "fige"
+ ],
+ "again": [
+  "encore une fois",
+  "recommenc",
+  "depuis le début",
+  "depuis le debut",
+  "du début",
+  "du debut",
+  "au début",
+  "au debut",
+  "rejou",
+  "répèt",
+  "repet",
+  "à nouveau",
+  "de nouveau"
+ ],
+ "back": [
+  "précéd",
+  "preced",
+  "retour",
+  "arrière",
+  "arriere",
+  "reviens"
+ ],
+ "skip": [
+  "suiv",
+  "suite",
+  "continu",
+  "encore",
+  "avanc",
+  "passe",
+  "saute",
+  "prochain"
+ ],
+ "play": [
+  "lecture",
+  "joue",
+  "lance",
+  "continu",
+  "repren",
+  "play",
+  "démarr",
+  "demarr"
+ ],
+ "sound": [
+  "son",
+  "audio"
+ ],
+ "mute": [
+  "muet",
+  "silenc"
+ ],
+ "open": [
+  "ouvr",
+  "montre",
+  "affich",
+  "fais voir"
+ ],
+ "film": [
+  "vidéo",
+  "video",
+  "film",
+  "épisode",
+  "episode",
+  "le",
+  "la",
+  "les",
+  "l",
+  "un",
+  "une",
+  "du",
+  "de",
+  "des",
+  "au",
+  "en",
+  "dans",
+  "avec",
+  "moi",
+  "met",
+  "mets",
+  "mettez",
+  "remets",
+  "active",
+  "activez",
+  "sur",
+  "s",
+  "il",
+  "te",
+  "vous",
+  "plaît",
+  "plait"
+ ],
+ "settings": [
+  "réglage",
+  "reglage",
+  "paramètre",
+  "parametre"
+ ],
+ "mine": [
+  "mes",
+  "liste"
+ ],
  "whatsNew": [
   "quoi de neuf",
   "quoi de nouveau",
@@ -265,5 +374,147 @@
   "quarante": 40,
   "cinquante": 50,
   "cent": 100
+ },
+ "voices": {
+  "who": [
+   "qui "
+  ],
+  "reads": [
+   "lit ",
+   "lis",
+   "lire",
+   "lise",
+   "parl",
+   "doubl",
+   "sonne"
+  ],
+  "other": [
+   "autre",
+   "chang",
+   "différent",
+   "remplac"
+  ],
+  "undo": [
+   "remets",
+   "remet",
+   "comme avant",
+   "reviens",
+   "rétabl",
+   "précédent"
+  ],
+  "too": [
+   "trop"
+  ],
+  "roles": [
+   "par rôle",
+   "selon les rôles",
+   "voix différentes",
+   "sa propre voix"
+  ],
+  "single": [
+   "une seule voix",
+   "voix unique"
+  ],
+  "older": [
+   "âgé",
+   "vieux",
+   "vieill",
+   "mûr"
+  ],
+  "younger": [
+   "jeune",
+   "rajeun"
+  ],
+  "man": [
+   "homme",
+   "masculin"
+  ],
+  "woman": [
+   "femme",
+   "féminin"
+  ],
+  "child": [
+   "enfant",
+   "gamin"
+  ],
+  "merrier": [
+   "gai",
+   "joyeu",
+   "enjou",
+   "vif",
+   "vive",
+   "drôle"
+  ],
+  "calmer": [
+   "calme",
+   "posé",
+   "sérieu",
+   "sévèr",
+   "dou",
+   "tranquill"
+  ],
+  "rougher": [
+   "rauque",
+   "rude",
+   "bourru",
+   "rugueu",
+   "enrou"
+  ],
+  "lower": [
+   "grave",
+   "bas ",
+   "basse",
+   "profond"
+  ],
+  "higher": [
+   "aigu",
+   "haut"
+  ],
+  "filler": [
+   "fais",
+   "fait",
+   "mets",
+   "donne",
+   "rends",
+   "que",
+   "la",
+   "le",
+   "les",
+   "l",
+   "d",
+   "un",
+   "une",
+   "de",
+   "du",
+   "des",
+   "à",
+   "a",
+   "au",
+   "aux",
+   "pour",
+   "par",
+   "avec",
+   "soit",
+   "est",
+   "son",
+   "sa",
+   "lui",
+   "plus",
+   "peu",
+   "s",
+   "il",
+   "te",
+   "plaît",
+   "je",
+   "veux",
+   "et",
+   "en",
+   "dans",
+   "maintenant",
+   "épisode",
+   "série",
+   "ce",
+   "cette"
+  ]
  }
 }

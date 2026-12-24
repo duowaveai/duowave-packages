@@ -1,0 +1,408 @@
+{
+  "scenes": [
+    {
+      "id": "city/windows",
+      "mood": "dusk",
+      "title": { "ru": "Окно напротив", "en": "The window opposite" },
+      "about": "A winter evening, the house across the yard seen from my window. In the middle of the wall is her window: she stands there with a lamp that blinks. On my sill stand my own lamp and a cup. She can hold up a sheet with words.",
+      "states": {
+        "her": { "about": "she stands at her window", "default": 1 },
+        "lamp": { "about": "her lamp: 0 dark, 1 lit; switch it back and forth and it blinks", "default": 1 },
+        "mine": { "about": "my lamp on the sill is lit", "default": 0 },
+        "card": { "about": "she holds up a sheet of paper", "default": 0 },
+        "read": { "about": "the words on her sheet before the eyes, large", "default": 0 },
+        "lights": { "about": "other windows of the house are lit", "default": 1 },
+        "snow": { "about": "it snows", "default": 1 }
+      },
+      "spots": {
+        "all": { "about": "the whole house across the yard", "fx": 540, "fy": 960, "s": 1 },
+        "her": { "about": "her window close", "fx": 540, "fy": 740, "s": 2.4 },
+        "house": { "about": "the middle of the house, her window among the others", "fx": 540, "fy": 720, "s": 1.5 },
+        "sill": { "about": "my sill with my lamp and cup", "fx": 380, "fy": 1500, "s": 1.6 }
+      },
+      "texts": {
+        "card": {
+          "about": "what she wrote, up to 40 letters in two to four short lines with a line break between them",
+          "default": {
+            "ru": "НЕ ВЫХОДИ\nЗАВТРА\nВ ВОСЕМЬ",
+            "en": "DO NOT\nGO OUT\nAT EIGHT",
+            "de": "GEH MORGEN\nUM ACHT\nNICHT RAUS",
+            "es": "NO SALGAS\nMAÑANA\nA LAS OCHO",
+            "fr": "NE SORS PAS\nDEMAIN\nÀ HUIT HEURES",
+            "pt": "NÃO SAIA\nAMANHÃ\nÀS OITO",
+            "uk": "НЕ ВИХОДЬ\nЗАВТРА\nО ВОСЬМІЙ",
+            "tr": "YARIN\nSEKİZDE\nÇIKMA",
+            "bn": "কাল আটটায়\nবাইরে\nযেও না",
+            "hi": "कल आठ बजे\nबाहर मत\nनिकलना",
+            "id": "BESOK\nJAM DELAPAN\nJANGAN KELUAR",
+            "tl": "HUWAG LUMABAS\nBUKAS\nNG ALAS-OTSO",
+            "ur": "کل آٹھ بجے\nباہر مت\nنکلنا",
+            "vi": "TÁM GIỜ MAI\nĐỪNG\nRA NGOÀI"
+          }
+        }
+      },
+      "sheets": [
+        { "id": "sky", "z": 0.05, "soft": true, "items": [{ "rect": [-60, -60, 1200, 1100], "c": "cool", "t": 0.3 }, { "rect": [-60, 130, 1200, 700], "c": "cool", "t": 0.42 }] },
+        { "id": "stars", "z": 0.05, "particles": { "kind": "stars", "n": 26, "box": [0, 20, 1080, 170], "c": "light", "t": 0.95 } },
+        { "id": "far", "z": 0.1, "items": [{ "poly": [[-60, 400], [-60, 190], [70, 190], [70, 140], [190, 140], [190, 230], [820, 230], [820, 110], [930, 110], [930, 180], [1140, 180], [1140, 400]], "c": "cool", "t": 0.2 }] },
+        { "id": "house", "z": 0.2, "items": [
+          { "rect": [-60, 268, 1200, 1500], "c": "warm", "t": 0.3 }, { "rect": [-60, 268, 60, 14], "c": "warm", "t": 0.36, "rep": { "n": [10, 24], "step": [130, 56], "odd": 62 } },
+          { "rect": [-60, 236, 1200, 44], "c": "warm", "t": 0.44 }, { "blob": [[-80, 244], [200, 214], [540, 226], [860, 210], [1160, 240], [1160, 262], [-80, 262]], "c": "cool", "t": 0.96 }
+        ] },
+        { "id": "dark-windows", "z": 0.21, "items": [
+          { "rect": [40, 330, 168, 226, 6], "c": "warm", "t": 0.5, "rep": { "n": [2, 5], "step": [186, 290] } },
+          { "rect": [54, 344, 140, 198], "c": "cool", "t": 0.14, "rep": { "n": [2, 5], "step": [186, 290] } },
+          { "rect": [688, 330, 168, 226, 6], "c": "warm", "t": 0.5, "rep": { "n": [2, 5], "step": [186, 290] } },
+          { "rect": [702, 344, 140, 198], "c": "cool", "t": 0.14, "rep": { "n": [2, 5], "step": [186, 290] } }
+        ] },
+        { "id": "lit-windows", "z": 0.21, "move": [{ "by": "lights", "a": 1 }], "items": [
+          { "rect": [54, 344, 140, 198], "c": "light", "t": 0.62 }, { "poly": [[54, 344], [104, 344], [54, 542]], "c": "warm", "t": 0.62 },
+          { "poly": [[194, 344], [144, 344], [194, 542]], "c": "warm", "t": 0.62 }, { "rect": [240, 924, 140, 198], "c": "light", "t": 0.46 },
+          { "circle": [310, 1036, 30], "c": "warm", "t": 0.24 }, { "blob": [[262, 1122], [280, 1070], [340, 1070], [358, 1122]], "c": "warm", "t": 0.24 },
+          { "rect": [888, 634, 140, 198], "c": "light", "t": 0.7 }, { "poly": [[958, 660], [1000, 740], [980, 740], [1010, 800], [906, 800], [936, 740], [916, 740]], "c": "leaf", "t": 0.36 },
+          { "circle": [940, 770, 7], "c": "accent", "t": 0.5 }, { "circle": [974, 720, 7], "c": "accent", "t": 0.5 }, { "circle": [978, 782, 7], "c": "accent", "t": 0.5 },
+          { "rect": [702, 1214, 140, 198], "c": "light", "t": 0.5 }, { "rect": [702, 344, 140, 198], "c": "cool", "t": 0.62 }, { "rect": [730, 430, 84, 56, 8], "c": "cool", "t": 0.86 }
+        ] },
+        { "id": "crosses", "z": 0.21, "items": [
+          { "line": [[124, 344], [124, 542]], "w": 9, "c": "warm", "t": 0.5, "rep": { "n": [2, 5], "step": [186, 290] } },
+          { "line": [[772, 344], [772, 542]], "w": 9, "c": "warm", "t": 0.5, "rep": { "n": [2, 5], "step": [186, 290] } },
+          { "blob": [[36, 560], [124, 546], [212, 560], [212, 572], [36, 572]], "c": "cool", "t": 0.96, "rep": { "n": [2, 5], "step": [186, 290] } },
+          { "blob": [[684, 560], [772, 546], [860, 560], [860, 572], [684, 572]], "c": "cool", "t": 0.96, "rep": { "n": [2, 5], "step": [186, 290] } }
+        ] },
+        { "id": "room", "z": 0.21, "items": [{ "rect": [398, 556, 284, 360, 8], "c": "warm", "t": 0.62 }, { "rect": [418, 576, 244, 320], "c": "warm", "t": 0.16 }, { "rect": [430, 610, 70, 90, 4], "c": "warm", "t": 0.28 }] },
+        { "id": "room-lit", "z": 0.21, "move": [{ "by": "lamp", "a": 1 }], "items": [{ "rect": [418, 576, 244, 320], "c": "light", "t": 0.78 }, { "rect": [430, 610, 70, 90, 4], "c": "accent", "t": 0.6 }, { "circle": [465, 650, 20], "c": "light", "t": 0.9 }] },
+        { "id": "her", "z": 0.21, "person": { "pose": "hold", "top": "dress", "hair": "bob", "mood": "calm", "paint": { "top": ["accent", 0.44], "hair": ["warm", 0.08] } }, "at": [556, 1096], "h": 440, "move": [{ "by": "her", "a": 1 }], "idle": [{ "k": "sway", "deg": 0.8, "sec": 4 }] },
+        { "id": "her-lamp", "z": 0.21, "items": [
+          { "ellipse": [452, 892, 26, 7], "c": "grey", "t": 0.2 }, { "line": [[452, 890], [452, 830]], "w": 7, "c": "grey", "t": 0.2 },
+          { "poly": [[434, 780], [470, 780], [486, 836], [418, 836]], "c": "accent", "t": 0.62 }
+        ] },
+        { "id": "her-lamp-lit", "z": 0.21, "move": [{ "by": "lamp", "a": 1 }], "items": [{ "poly": [[434, 780], [470, 780], [486, 836], [418, 836]], "c": "light", "t": 0.96 }] },
+        { "id": "card", "z": 0.21, "paper": true, "move": [{ "by": "card", "a": 1, "to": 0.4 }, { "by": "card", "y": -22 }], "items": [
+          { "poly": [[494, 846], [628, 838], [632, 930], [498, 936]], "c": "grey", "t": 0.98 }, { "line": [[512, 866], [610, 861]], "w": 6, "c": "grey", "t": 0.2 },
+          { "line": [[512, 886], [616, 881]], "w": 6, "c": "grey", "t": 0.2 }, { "line": [[514, 906], [580, 903]], "w": 6, "c": "grey", "t": 0.2 }
+        ] },
+        { "id": "under", "z": 0.21, "items": [
+          { "rect": [398, 910, 284, 420], "c": "warm", "t": 0.3 }, { "rect": [386, 896, 308, 26, 4], "c": "warm", "t": 0.62 },
+          { "blob": [[382, 896], [540, 880], [698, 896], [698, 908], [382, 908]], "c": "cool", "t": 0.96 }, { "rect": [456, 1000, 168, 226, 6], "c": "warm", "t": 0.5 },
+          { "rect": [470, 1014, 140, 198], "c": "cool", "t": 0.14 }, { "line": [[540, 1014], [540, 1212]], "w": 9, "c": "warm", "t": 0.5 },
+          { "rect": [456, 1290, 168, 226, 6], "c": "warm", "t": 0.5 }, { "rect": [470, 1304, 140, 198], "c": "cool", "t": 0.14 },
+          { "line": [[540, 1304], [540, 1502]], "w": 9, "c": "warm", "t": 0.5 }, { "blob": [[452, 1230], [540, 1216], [628, 1230], [628, 1242], [452, 1242]], "c": "cool", "t": 0.96 }
+        ] },
+        { "id": "frame-line", "z": 0.21, "items": [{ "line": [[618, 576], [618, 896]], "w": 9, "c": "warm", "t": 0.62 }] },
+        { "id": "glow", "z": 0.22, "light": { "at": [500, 780], "r": 420, "o": 0.42, "by": "lamp" } },
+        { "id": "snow-far", "z": 0.3, "particles": { "kind": "snow", "n": 90, "box": [0, 0, 1080, 1920], "c": "cool", "t": 1, "size": 0.7, "speed": 0.6, "by": "snow" } },
+        { "id": "snow", "z": 0.6, "particles": { "kind": "snow", "n": 44, "box": [0, 0, 1080, 1920], "c": "cool", "t": 1, "size": 1.7, "speed": 1.1, "seed": 5, "by": "snow" } },
+        { "id": "frame", "z": 0.9, "items": [
+          { "rect": [-140, -60, 190, 1760], "c": "cool", "t": 0.12 }, { "rect": [1030, -60, 190, 1760], "c": "cool", "t": 0.12 }, { "rect": [-140, -90, 1360, 126], "c": "cool", "t": 0.12 },
+          { "rect": [-140, 1590, 1360, 400], "c": "cool", "t": 0.2 }, { "rect": [-140, 1580, 1360, 34, 8], "c": "cool", "t": 0.36 }
+        ] },
+        { "id": "my-lamp", "z": 0.9, "thing": { "name": "lamp", "face": false, "paint": { "shade": ["warm", 0.5] } }, "at": [236, 1600], "h": 400 },
+        { "id": "my-lamp-lit", "z": 0.9, "move": [{ "by": "mine", "a": 1 }], "items": [{ "poly": [[176, 1200], [296, 1200], [348, 1352], [124, 1352]], "c": "light", "t": 0.9 }] },
+        { "id": "my-light", "z": 0.9, "light": { "at": [236, 1300], "r": 560, "o": 0.55, "by": "mine" } },
+        { "id": "cup", "z": 0.92, "items": [
+          { "rect": [782, 1488, 116, 112, 18], "c": "accent", "t": 0.5 }, { "curve": [[896, 1510], [944, 1522], [940, 1562], [894, 1572]], "w": 17, "c": "accent", "t": 0.5 },
+          { "ellipse": [840, 1490, 56, 12], "c": "accent", "t": 0.28 }
+        ] },
+        { "id": "steam", "z": 0.92, "particles": { "kind": "steam", "n": 7, "box": [760, 1280, 160, 210], "c": "grey", "t": 1, "size": 0.8 } },
+        { "id": "paper", "front": true, "paper": true, "move": [{ "by": "read", "a": 1, "to": 0.3 }, { "by": "read", "y": -70, "r": -2 }], "items": [{ "poly": [[150, 590], [900, 560], [914, 1210], [164, 1226]], "c": "grey", "t": 0.97 }, { "poly": [[900, 560], [840, 562], [902, 624]], "c": "grey", "t": 0.78 }] },
+        { "id": "words", "front": true, "text": { "key": "card", "at": [530, 896], "size": 104, "c": "accent", "t": 0.36, "w": 660 }, "move": [{ "by": "read", "a": 1, "to": 0.3 }, { "by": "read", "y": -70, "r": -2 }] }
+      ]
+    },
+    {
+      "id": "city/office",
+      "mood": "cold",
+      "title": { "ru": "Ночная смена", "en": "The night shift" },
+      "about": "An office or an archive at night: shelves with folders on the left, a desk with an old monitor, a lamp and a telephone, a glass door on the right with a dark corridor behind it, a round clock. A clerk sits at the desk. Somebody may stand in the corridor. A folder can be opened and a page read close by.",
+      "states": {
+        "me": { "about": "the clerk sits at the desk", "default": 1 },
+        "screen": { "about": "which of the screen’s lines is shown, from 0", "default": 0, "max": 5 },
+        "light": { "about": "the ceiling lamp is lit", "default": 1 },
+        "blink": { "about": "the ceiling lamp flickers", "default": 0 },
+        "door": { "about": "the glass door is open", "default": 0 },
+        "someone": { "about": "a dark figure stands in the corridor", "default": 0 },
+        "phone": { "about": "the telephone rings", "default": 0 },
+        "file": { "about": "an open folder lies on the desk", "default": 0 },
+        "read": { "about": "a page of the folder before the eyes, large", "default": 0 }
+      },
+      "spots": {
+        "all": { "about": "the whole room", "fx": 540, "fy": 960, "s": 1 },
+        "screen": { "about": "the monitor with its line", "fx": 640, "fy": 1000, "s": 2.3 },
+        "me": { "about": "the clerk’s face", "fx": 330, "fy": 940, "s": 2.4 },
+        "door": { "about": "the glass door and the corridor", "fx": 900, "fy": 760, "s": 1.9 },
+        "shelves": { "about": "the shelves with folders", "fx": 200, "fy": 500, "s": 1.8 },
+        "phone": { "about": "the telephone", "fx": 900, "fy": 1220, "s": 2.4 },
+        "file": { "about": "the folder on the desk", "fx": 460, "fy": 1330, "s": 2.2 }
+      },
+      "texts": {
+        "screen": {
+          "about": "the lines on the monitor, up to 12 letters each, a list; the state screen chooses one",
+          "default": {
+            "ru": "ЖДИТЕ",
+            "en": "WAIT",
+            "de": "WARTEN",
+            "es": "ESPERA",
+            "fr": "ATTENDEZ",
+            "pt": "AGUARDE",
+            "uk": "ЧЕКАЙТЕ",
+            "tr": "BEKLEYİN",
+            "bn": "অপেক্ষা করুন",
+            "hi": "रुकिए",
+            "id": "TUNGGU",
+            "tl": "MAGHINTAY",
+            "ur": "انتظار کریں",
+            "vi": "CHỜ ĐÃ"
+          }
+        },
+        "page": {
+          "about": "the page of the folder, up to 60 letters in two to four short lines with a line break between them",
+          "default": {
+            "ru": "ДЕЛО №13\nЗАКРЫТО\nНЕ ОТКРЫВАТЬ",
+            "en": "CASE 13\nCLOSED\nDO NOT OPEN",
+            "de": "AKTE 13\nGESCHLOSSEN\nNICHT ÖFFNEN",
+            "es": "CASO 13\nCERRADO\nNO ABRIR",
+            "fr": "AFFAIRE 13\nCLASSÉE\nNE PAS OUVRIR",
+            "pt": "CASO 13\nENCERRADO\nNÃO ABRIR",
+            "uk": "СПРАВА 13\nЗАКРИТА\nНЕ ВІДКРИВАТИ",
+            "tr": "DOSYA 13\nKAPANDI\nAÇMAYIN",
+            "bn": "মামলা 13\nবন্ধ\nখুলবেন না",
+            "hi": "मामला 13\nबंद\nन खोलें",
+            "id": "KASUS 13\nDITUTUP\nJANGAN DIBUKA",
+            "tl": "KASO 13\nSARADO NA\nHUWAG BUKSAN",
+            "ur": "کیس 13\nبند\nمت کھولیں",
+            "vi": "VỤ 13\nĐÃ KHÉP\nĐỪNG MỞ"
+          }
+        }
+      },
+      "sheets": [
+        { "id": "wall", "z": 0.2, "soft": true, "items": [{ "rect": [-80, -80, 1240, 1500], "c": "leaf", "t": 0.4 }, { "rect": [-80, 900, 1240, 500], "c": "leaf", "t": 0.3 }, { "rect": [-80, 892, 1240, 14], "c": "leaf", "t": 0.52 }] },
+        { "id": "corridor", "z": 0.08, "items": [
+          { "rect": [740, 380, 330, 900], "c": "cool", "t": 0.1 }, { "poly": [[740, 1280], [1070, 1280], [960, 1010], [850, 1010]], "c": "cool", "t": 0.2 },
+          { "poly": [[850, 520], [960, 520], [960, 1010], [850, 1010]], "c": "cool", "t": 0.16 }, { "rect": [876, 560, 58, 14], "c": "light", "t": 0.7 },
+          { "poly": [[740, 380], [850, 520], [850, 1010], [740, 1280]], "c": "cool", "t": 0.13 }, { "poly": [[1070, 380], [960, 520], [960, 1010], [1070, 1280]], "c": "cool", "t": 0.08 }
+        ] },
+        { "id": "someone", "z": 0.1, "still": true, "person": { "pose": "stand", "top": "coat", "hat": "brim", "hair": "short", "look": "back", "paint": { "top": ["cool", 0.03], "hat": ["cool", 0.02], "legs": ["cool", 0.02], "hair": ["cool", 0.03], "skin": ["cool", 0.04], "shoes": ["cool", 0.02] } }, "at": [905, 1130], "h": 520, "move": [{ "by": "someone", "a": 1 }, { "by": "someone", "s": 1.12 }] },
+        { "id": "someone-eyes", "z": 0.1, "move": [{ "by": "someone", "a": 1, "from": 0.5 }], "idle": [{ "k": "blink", "every": 3.1, "len": 2.8 }], "items": [{ "ellipse": [888, 676, 8, 11], "c": "light", "t": 0.96 }, { "ellipse": [922, 676, 8, 11], "c": "light", "t": 0.96 }] },
+        { "id": "door", "z": 0.22, "pivot": [1062, 840], "move": [{ "by": "door", "sx": 0.24 }], "items": [
+          { "rect": [748, 390, 314, 900, 6], "c": "cool", "t": 0.4, "o": 0.42 }, { "d": "M748 390H1062V1290H748ZM788 440V1000H1022V440Z", "rule": "evenodd", "c": "warm", "t": 0.36 },
+          { "rect": [788, 1050, 234, 190, 6], "c": "warm", "t": 0.3 }, { "circle": [782, 1026, 15], "c": "light", "t": 0.6 },
+          { "line": [[830, 470], [960, 960]], "w": 14, "c": "cool", "t": 0.8, "o": 0.35 }
+        ] },
+        { "id": "frame", "z": 0.23, "items": [{ "d": "M716 1296V356H1094V1296", "w": 34, "c": "warm", "t": 0.24 }] },
+        { "id": "clock", "z": 0.24, "items": [
+          { "circle": [560, 420, 78], "c": "grey", "t": 0.16 }, { "circle": [560, 420, 62], "c": "grey", "t": 0.96 }, { "line": [[560, 420], [560, 376]], "w": 9, "c": "grey", "t": 0.06 },
+          { "line": [[560, 420], [586, 436]], "w": 9, "c": "grey", "t": 0.06 }
+        ] },
+        { "id": "second", "z": 0.24, "pivot": [560, 420], "idle": [{ "k": "spin", "sec": 60 }], "items": [{ "line": [[560, 432], [560, 366]], "w": 4, "c": "accent", "t": 0.44 }] },
+        { "id": "shelves", "z": 0.26, "items": [
+          { "rect": [-80, 130, 500, 960], "c": "warm", "t": 0.22 }, { "rect": [-80, 300, 500, 20], "c": "warm", "t": 0.4 }, { "rect": [-80, 480, 500, 20], "c": "warm", "t": 0.4 },
+          { "rect": [-80, 660, 500, 20], "c": "warm", "t": 0.4 }, { "rect": [-80, 840, 500, 20], "c": "warm", "t": 0.4 }, { "rect": [400, 110, 26, 980], "c": "warm", "t": 0.36 },
+          { "rect": [-80, 110, 506, 26], "c": "warm", "t": 0.36 }, { "rect": [-60, 154, 37, 146, 4], "c": "accent", "t": 0.5 }, { "rect": [-18, 161, 37, 139, 4], "c": "cool", "t": 0.34 },
+          { "rect": [24, 168, 37, 132, 4], "c": "warm", "t": 0.6 }, { "rect": [66, 154, 37, 146, 4], "c": "warm", "t": 0.42 }, { "rect": [108, 161, 37, 139, 4], "c": "leaf", "t": 0.44 },
+          { "rect": [150, 168, 37, 132, 4], "c": "accent", "t": 0.3 }, { "rect": [192, 154, 37, 146, 4], "c": "cool", "t": 0.56 }, { "rect": [234, 161, 37, 139, 4], "c": "warm", "t": 0.4 },
+          { "rect": [276, 168, 37, 132, 4], "c": "warm", "t": 0.62 }, { "rect": [318, 154, 37, 146, 4], "c": "leaf", "t": 0.36 }, { "rect": [360, 161, 37, 139, 4], "c": "accent", "t": 0.5 },
+          { "rect": [-60, 334, 47, 146, 4], "c": "accent", "t": 0.42 }, { "rect": [-8, 341, 47, 139, 4], "c": "cool", "t": 0.6 }, { "rect": [44, 348, 47, 132, 4], "c": "warm", "t": 0.36 },
+          { "rect": [96, 334, 47, 146, 4], "c": "warm", "t": 0.5 }, { "rect": [148, 341, 47, 139, 4], "c": "leaf", "t": 0.3 }, { "rect": [200, 348, 47, 132, 4], "c": "accent", "t": 0.62 },
+          { "rect": [252, 334, 47, 146, 4], "c": "cool", "t": 0.44 }, { "rect": [60, 514, 41, 146, 4], "c": "accent", "t": 0.56 }, { "rect": [106, 521, 41, 139, 4], "c": "cool", "t": 0.38 },
+          { "rect": [152, 528, 41, 132, 4], "c": "warm", "t": 0.62 }, { "rect": [198, 514, 41, 146, 4], "c": "warm", "t": 0.34 }, { "rect": [244, 521, 41, 139, 4], "c": "leaf", "t": 0.48 },
+          { "rect": [290, 528, 41, 132, 4], "c": "accent", "t": 0.4 }, { "rect": [336, 514, 41, 146, 4], "c": "cool", "t": 0.58 },
+          { "rect": [-60, 694, 43, 146, 4], "c": "accent", "t": 0.36 }, { "rect": [-12, 701, 43, 139, 4], "c": "cool", "t": 0.5 }, { "rect": [36, 708, 43, 132, 4], "c": "warm", "t": 0.42 },
+          { "rect": [84, 694, 43, 146, 4], "c": "warm", "t": 0.62 }, { "rect": [132, 701, 43, 139, 4], "c": "leaf", "t": 0.3 }, { "rect": [180, 708, 43, 132, 4], "c": "accent", "t": 0.46 },
+          { "rect": [228, 694, 43, 146, 4], "c": "cool", "t": 0.4 }, { "rect": [276, 701, 43, 139, 4], "c": "warm", "t": 0.58 }, { "rect": [324, 708, 43, 132, 4], "c": "warm", "t": 0.36 },
+          { "poly": [[320, 520], [380, 500], [410, 640], [350, 660]], "c": "warm", "t": 0.56 }
+        ] },
+        { "id": "ceiling", "z": 0.28, "items": [{ "line": [[430, -80], [430, 170]], "w": 7, "c": "grey", "t": 0.1 }, { "poly": [[330, 230], [530, 230], [480, 160], [380, 160]], "c": "grey", "t": 0.2 }] },
+        { "id": "tube", "z": 0.28, "move": [{ "by": "light", "a": 1 }], "idle": [{ "k": "flicker", "a": 0.95, "hz": 13, "by": "blink" }], "items": [{ "rect": [346, 224, 168, 20, 10], "c": "light", "t": 0.98 }] },
+        { "id": "clerk", "z": 0.44, "person": { "pose": "think", "top": "shirt", "hair": "short", "glasses": true, "legs": false, "mood": "calm", "paint": { "top": ["light", 0.7], "hair": ["warm", 0.16], "belt": null, "collar": ["cool", 0.3] } }, "at": [330, 1720], "h": 890, "move": [{ "by": "me", "a": 1 }], "idle": [{ "k": "breathe", "sec": 3 }], "joints": { "head": [{ "by": "someone", "r": 8 }, { "k": "sway", "deg": 1.4, "sec": 5 }] } },
+        { "id": "desk", "z": 0.6, "items": [
+          { "rect": [-100, 1300, 1280, 720], "c": "warm", "t": 0.34 }, { "rect": [-100, 1284, 1280, 42, 8], "c": "warm", "t": 0.5 },
+          { "rect": [60, 1420, 380, 200, 10], "c": "warm", "t": 0.28 }, { "rect": [220, 1500, 70, 20, 8], "c": "light", "t": 0.5 }
+        ] },
+        { "id": "monitor", "z": 0.64, "paper": true, "items": [
+          { "poly": [[560, 1296], [720, 1296], [700, 1220], [580, 1220]], "c": "grey", "t": 0.4 }, { "rect": [520, 1270, 240, 26, 8], "c": "grey", "t": 0.5 },
+          { "rect": [470, 850, 340, 384, 34], "c": "grey", "t": 0.62 }, { "rect": [500, 884, 280, 250, 24], "c": "grey", "t": 0.04 }, { "circle": [772, 1190, 9], "c": "leaf", "t": 0.6 },
+          { "rect": [510, 1170, 60, 12, 5], "c": "grey", "t": 0.42, "rep": { "n": [3], "step": [70, 0] } }
+        ] },
+        { "id": "lines", "z": 0.65, "idle": [{ "k": "flicker", "a": 0.3, "hz": 8 }], "items": [
+          { "rect": [524, 912, 90, 9, 3], "c": "leaf", "t": 0.56, "rep": { "n": [2, 2], "step": [104, 26] } },
+          { "rect": [524, 1076, 150, 9, 3], "c": "leaf", "t": 0.5, "rep": { "n": [1, 2], "step": [0, 26] } }
+        ] },
+        { "id": "screen-word", "z": 0.65, "text": { "key": "screen", "by": "screen", "at": [640, 1018], "size": 52, "font": "mono", "c": "leaf", "t": 0.76, "w": 250 } },
+        { "id": "cursor", "z": 0.65, "idle": [{ "k": "blink", "every": 0.9, "len": 0.5 }], "items": [{ "rect": [690, 1072, 22, 34], "c": "leaf", "t": 0.76 }] },
+        { "id": "lamp", "z": 0.66, "items": [
+          { "ellipse": [118, 1292, 82, 20], "c": "accent", "t": 0.3 }, { "line": [[118, 1284], [90, 1120], [170, 1010]], "w": 16, "c": "accent", "t": 0.36 },
+          { "poly": [[120, 990], [190, 940], [290, 1040], [170, 1110]], "c": "accent", "t": 0.44 }, { "ellipse": [232, 1070, 58, 26], "c": "light", "t": 0.95 }
+        ] },
+        { "id": "mug", "z": 0.7, "items": [{ "rect": [480, 1240, 74, 76, 10], "c": "cool", "t": 0.6 }, { "d": "M556 1256C590 1252 590 1298 556 1294", "w": 13, "c": "cool", "t": 0.6 }] },
+        { "id": "steam", "z": 0.7, "particles": { "kind": "steam", "n": 5, "box": [450, 1110, 130, 130], "c": "grey", "t": 1, "size": 0.7 } },
+        { "id": "phone", "z": 0.7, "items": [
+          { "blob": [[820, 1296], [836, 1210], [880, 1190], [960, 1190], [1000, 1210], [1016, 1296]], "c": "accent", "t": 0.4 }, { "circle": [918, 1250, 32], "c": "grey", "t": 0.92 },
+          { "circle": [918, 1250, 12], "c": "accent", "t": 0.3 }
+        ] },
+        { "id": "receiver", "z": 0.71, "pivot": [918, 1170], "idle": [{ "k": "sway", "deg": 7, "sec": 0.12, "by": "phone" }, { "k": "bob", "y": 6, "sec": 0.16, "by": "phone" }], "items": [{ "blob": [[806, 1196], [812, 1150], [866, 1140], [970, 1140], [1024, 1150], [1030, 1196], [986, 1200], [966, 1172], [870, 1172], [850, 1200]], "c": "accent", "t": 0.3 }] },
+        { "id": "ring", "z": 0.71, "light": { "at": [918, 1210], "r": 260, "c": "accent", "t": 0.5, "o": 0.5, "by": "phone" }, "idle": [{ "k": "blink", "every": 0.7, "len": 0.4, "by": "phone" }] },
+        { "id": "file", "z": 0.72, "move": [{ "by": "file", "a": 1 }], "items": [
+          { "poly": [[360, 1430], [560, 1410], [580, 1330], [400, 1340]], "c": "light", "t": 0.4 }, { "poly": [[560, 1410], [740, 1432], [720, 1340], [580, 1330]], "c": "light", "t": 0.46 },
+          { "poly": [[384, 1420], [556, 1402], [574, 1336], [414, 1346]], "c": "grey", "t": 0.97 }, { "poly": [[566, 1402], [716, 1420], [700, 1348], [584, 1336]], "c": "grey", "t": 0.94 },
+          { "line": [[430, 1370], [548, 1360]], "w": 6, "c": "cool", "t": 0.4 }, { "line": [[424, 1392], [540, 1382]], "w": 6, "c": "cool", "t": 0.4 },
+          { "rect": [612, 1356, 52, 40, 3], "c": "warm", "t": 0.5 }
+        ] },
+        { "id": "night", "shade": { "a": 0.3 } }, { "id": "off", "shade": { "a": 0.55, "by": "light", "inv": true } },
+        { "id": "tube-light", "z": 0.3, "light": { "at": [430, 260], "r": 760, "o": 0.34, "by": "light" }, "idle": [{ "k": "flicker", "a": 0.95, "hz": 13, "by": "blink" }] },
+        { "id": "lamp-light", "z": 0.7, "light": { "at": [232, 1160], "r": 420, "o": 0.5 } },
+        { "id": "screen-light", "z": 0.7, "light": { "at": [640, 1010], "r": 330, "c": "leaf", "t": 0.7, "o": 0.3 } },
+        { "id": "paper", "z": 0.9, "front": true, "paper": true, "move": [{ "by": "read", "a": 1, "to": 0.3 }, { "by": "read", "y": -60, "r": 2 }], "items": [
+          { "poly": [[176, 560], [900, 576], [886, 1250], [164, 1230]], "c": "grey", "t": 0.97 }, { "line": [[230, 660], [470, 666]], "w": 8, "c": "cool", "t": 0.5 },
+          { "line": [[230, 1130], [840, 1144]], "w": 5, "c": "cool", "t": 0.7 }, { "line": [[230, 1176], [700, 1186]], "w": 5, "c": "cool", "t": 0.7 },
+          { "d": "M770 1080a62 62 0 1 0 0.1 0Z", "w": 11, "c": "accent", "t": 0.44 }, { "line": [[724, 1168], [818, 1112]], "w": 14, "c": "accent", "t": 0.44 }
+        ] },
+        { "id": "words", "front": true, "z": 0.9, "text": { "key": "page", "at": [534, 880], "size": 84, "c": "cool", "t": 0.2, "w": 620 }, "move": [{ "by": "read", "a": 1, "to": 0.3 }, { "by": "read", "y": -60, "r": 2 }] }
+      ]
+    },
+    {
+      "id": "city/street",
+      "mood": "night",
+      "title": { "ru": "Вечерняя улица", "en": "An evening street" },
+      "about": "A narrow old street in the evening: tall houses with a few lit windows, a lit shop window full of clocks with a sign above it on the left, a bright wall and a street lamp on the right, wet cobbles. A man in a hat stands under the lamp with a long shadow. His shadow can get up on the wall and live its own life. A tram may pass, it may rain, a cat may sit by the shop.",
+      "states": {
+        "man": { "about": "the man in the hat stands under the lamp", "default": 1 },
+        "shadow": { "about": "his long shadow lies on the ground", "default": 1 },
+        "rises": { "about": "the shadow has got up on the wall by itself and waves", "default": 0 },
+        "leaves": { "about": "the shadow walks away along the wall with a suitcase", "default": 0 },
+        "lamp": { "about": "the street lamp is lit", "default": 1 },
+        "shop": { "about": "the shop window is lit", "default": 1 },
+        "cat": { "about": "a cat sits by the shop", "default": 0 },
+        "woman": { "about": "a woman with an umbrella walks by", "default": 0 },
+        "rain": { "about": "rain", "default": 0 },
+        "tram": { "about": "a tram passes at the far end: 0 not yet, 1 gone by", "default": 0 }
+      },
+      "spots": {
+        "all": { "about": "the whole street", "fx": 540, "fy": 960, "s": 1 },
+        "man": { "about": "the man under the lamp", "fx": 640, "fy": 1080, "s": 1.9 },
+        "wall": { "about": "the bright wall where the shadow is", "fx": 880, "fy": 800, "s": 1.7 },
+        "shop": { "about": "the shop window with the clocks", "fx": 210, "fy": 860, "s": 1.8 },
+        "lamp": { "about": "the street lamp", "fx": 760, "fy": 330, "s": 2 },
+        "cat": { "about": "the cat", "fx": 330, "fy": 1230, "s": 2.4 },
+        "ground": { "about": "the wet cobbles", "fx": 520, "fy": 1450, "s": 1.6 }
+      },
+      "texts": {
+        "sign": {
+          "about": "the sign over the shop, up to 12 letters",
+          "default": {
+            "ru": "ЧАСЫ",
+            "en": "CLOCKS",
+            "de": "UHREN",
+            "es": "RELOJES",
+            "fr": "HORLOGES",
+            "pt": "RELÓGIOS",
+            "uk": "ГОДИННИКИ",
+            "tr": "SAATLER",
+            "bn": "ঘড়ির দোকান",
+            "hi": "घड़ियाँ",
+            "id": "JAM",
+            "tl": "MGA ORASAN",
+            "ur": "گھڑیاں",
+            "vi": "ĐỒNG HỒ"
+          }
+        }
+      },
+      "sheets": [
+        { "id": "sky", "z": 0.02, "soft": true, "items": [{ "rect": [-80, -80, 1240, 1400], "c": "cool", "t": 0.14 }, { "rect": [-80, 420, 1240, 900], "c": "cool", "t": 0.24 }] },
+        { "id": "stars", "z": 0.02, "particles": { "kind": "stars", "n": 26, "box": [340, 0, 460, 420], "c": "light", "t": 0.95 } },
+        { "id": "moon", "z": 0.03, "items": [{ "circle": [520, 210, 62], "c": "light", "t": 0.92 }, { "circle": [500, 194, 12], "c": "light", "t": 0.78 }, { "circle": [540, 232, 16], "c": "light", "t": 0.78 }] },
+        { "id": "far", "z": 0.08, "items": [
+          { "rect": [420, 520, 250, 720], "c": "cool", "t": 0.32 }, { "rect": [410, 506, 270, 26], "c": "cool", "t": 0.25 },
+          { "rect": [454, 580, 62, 96, 4], "c": "cool", "t": 0.2, "rep": { "n": [2, 3], "step": [120, 170] } }, { "rect": [574, 580, 62, 96, 4], "c": "light", "t": 0.6 },
+          { "rect": [454, 920, 62, 96, 4], "c": "light", "t": 0.6 }, { "poly": [[404, 510], [545, 400], [686, 510]], "c": "cool", "t": 0.26 },
+          { "rect": [596, 410, 34, 80], "c": "cool", "t": 0.26 }
+        ] },
+        { "id": "tram", "z": 0.1, "move": [{ "by": "tram", "a": 1, "to": 0.04 }, { "by": "tram", "a": -1, "from": 0.96 }, { "by": "tram", "x": 1050 }], "pivot": [0, 0], "items": [
+          { "rect": [300, 1010, 470, 190, 22], "c": "accent", "t": 0.4 }, { "rect": [300, 1100, 470, 16], "c": "light", "t": 0.7 },
+          { "rect": [326, 1034, 78, 60, 8], "c": "light", "t": 0.9, "rep": { "n": [5], "step": [86, 0] } }, { "circle": [400, 1206, 26], "c": "grey", "t": 0.06 },
+          { "circle": [670, 1206, 26], "c": "grey", "t": 0.06 }, { "line": [[520, 1010], [560, 950], [500, 920]], "w": 9, "c": "grey", "t": 0.1 },
+          { "circle": [748, 1160, 14], "c": "light", "t": 0.98 }
+        ] },
+        { "id": "house-left", "z": 0.2, "items": [
+          { "rect": [-120, -80, 520, 1360], "c": "warm", "t": 0.3 }, { "rect": [376, -80, 30, 1360], "c": "warm", "t": 0.22 }, { "rect": [-120, 560, 520, 26], "c": "warm", "t": 0.42 },
+          { "rect": [60, 60, 96, 170, 6], "c": "warm", "t": 0.14, "rep": { "n": [2, 2], "step": [170, 250] } }, { "rect": [230, 60, 96, 170, 6], "c": "light", "t": 0.62 },
+          { "line": [[278, 60], [278, 230]], "w": 7, "c": "warm", "t": 0.2 }, { "line": [[230, 140], [326, 140]], "w": 7, "c": "warm", "t": 0.2 },
+          { "rect": [44, 236, 128, 18, 4], "c": "warm", "t": 0.44, "rep": { "n": [2, 2], "step": [170, 250] } }
+        ] },
+        { "id": "shop", "z": 0.22, "items": [
+          { "rect": [-120, 690, 500, 560], "c": "leaf", "t": 0.24 }, { "rect": [-20, 740, 370, 400, 6], "c": "cool", "t": 0.1 }, { "rect": [-120, 1150, 500, 100], "c": "leaf", "t": 0.18 },
+          { "rect": [-120, 1240, 520, 24], "c": "leaf", "t": 0.32 }
+        ] },
+        { "id": "shop-lit", "z": 0.22, "move": [{ "by": "shop", "a": 1 }], "items": [
+          { "rect": [-20, 740, 370, 400, 6], "c": "light", "t": 0.62 }, { "rect": [-20, 990, 370, 12], "c": "warm", "t": 0.3 }, { "rect": [-20, 1130, 370, 12], "c": "warm", "t": 0.3 },
+          { "circle": [70, 860, 78], "c": "warm", "t": 0.3 }, { "circle": [70, 860, 62], "c": "light", "t": 0.94 }, { "line": [[70, 860], [45, 839]], "w": 9, "c": "cool", "t": 0.1 },
+          { "line": [[70, 860], [87, 815]], "w": 6, "c": "cool", "t": 0.1 }, { "circle": [236, 830, 54], "c": "warm", "t": 0.3 }, { "circle": [236, 830, 43], "c": "light", "t": 0.94 },
+          { "line": [[236, 830], [257, 822]], "w": 6, "c": "cool", "t": 0.1 }, { "line": [[236, 830], [236, 863]], "w": 4, "c": "cool", "t": 0.1 },
+          { "circle": [300, 930, 40], "c": "warm", "t": 0.3 }, { "circle": [300, 930, 32], "c": "light", "t": 0.94 }, { "line": [[300, 930], [315, 938]], "w": 5, "c": "cool", "t": 0.1 },
+          { "line": [[300, 930], [279, 918]], "w": 3, "c": "cool", "t": 0.1 }, { "circle": [170, 940, 32], "c": "warm", "t": 0.3 }, { "circle": [170, 940, 26], "c": "light", "t": 0.94 },
+          { "line": [[170, 940], [172, 927]], "w": 4, "c": "cool", "t": 0.1 }, { "line": [[170, 940], [190, 940]], "w": 3, "c": "cool", "t": 0.1 },
+          { "rect": [50, 1040, 64, 92, 10], "c": "warm", "t": 0.4 }, { "circle": [82, 1072, 24], "c": "warm", "t": 0.3 }, { "circle": [82, 1072, 19], "c": "light", "t": 0.94 },
+          { "line": [[82, 1072], [87, 1063]], "w": 4, "c": "cool", "t": 0.1 }, { "line": [[82, 1072], [77, 1086]], "w": 3, "c": "cool", "t": 0.1 },
+          { "rect": [150, 1020, 46, 112, 8], "c": "accent", "t": 0.4 }, { "circle": [173, 1050, 18], "c": "warm", "t": 0.3 }, { "circle": [173, 1050, 14], "c": "light", "t": 0.94 },
+          { "line": [[173, 1050], [166, 1046]], "w": 4, "c": "cool", "t": 0.1 }, { "line": [[173, 1050], [183, 1044]], "w": 3, "c": "cool", "t": 0.1 },
+          { "circle": [286, 1072, 50], "c": "warm", "t": 0.3 }, { "circle": [286, 1072, 40], "c": "light", "t": 0.94 }, { "line": [[286, 1072], [279, 1092]], "w": 6, "c": "cool", "t": 0.1 },
+          { "line": [[286, 1072], [281, 1041]], "w": 4, "c": "cool", "t": 0.1 }
+        ] },
+        { "id": "frame", "z": 0.23, "items": [{ "line": [[166, 740], [166, 1140]], "w": 12, "c": "leaf", "t": 0.24 }, { "d": "M-34 726H364V1154H-34ZM-20 740V1140H350V740Z", "rule": "evenodd", "c": "leaf", "t": 0.34 }] },
+        { "id": "awning", "z": 0.26, "items": [
+          { "poly": [[-130, 690], [380, 690], [418, 762], [-130, 762]], "c": "accent", "t": 0.42 },
+          { "poly": [[-20, 690], [50, 690], [54, 762], [-24, 762]], "c": "grey", "t": 0.94, "rep": { "n": [3], "step": [146, 0] } },
+          { "blob": [[-130, 756], [418, 756], [410, 784], [330, 772], [250, 788], [170, 772], [90, 788], [10, 772], [-70, 788], [-130, 776]], "c": "accent", "t": 0.34 }
+        ] },
+        { "id": "sign", "z": 0.27, "paper": true, "items": [{ "rect": [14, 596, 352, 82, 10], "c": "warm", "t": 0.16 }, { "rect": [22, 604, 336, 66, 8], "c": "warm", "t": 0.22 }] },
+        { "id": "sign-word", "z": 0.27, "text": { "key": "sign", "at": [190, 638], "size": 54, "w": 310, "c": "light", "t": 0.86 } },
+        { "id": "house-right", "z": 0.2, "items": [
+          { "rect": [690, -80, 500, 1360], "c": "warm", "t": 0.62 }, { "rect": [676, -80, 26, 1360], "c": "warm", "t": 0.5 }, { "rect": [690, 440, 500, 22], "c": "warm", "t": 0.74 },
+          { "rect": [800, 90, 100, 190, 8], "c": "cool", "t": 0.16, "rep": { "n": [2], "step": [190, 0] } },
+          { "rect": [786, 284, 128, 20, 4], "c": "warm", "t": 0.78, "rep": { "n": [2], "step": [190, 0] } }, { "rect": [690, 1200, 500, 80], "c": "warm", "t": 0.46 },
+          { "blob": [[960, 500], [1040, 480], [1080, 540], [1010, 580]], "c": "warm", "t": 0.56 }
+        ] },
+        { "id": "wall-shadow", "z": 0.21, "o": 0.86, "soft": true, "pivot": [890, 1200], "move": [{ "by": "rises", "a": 1, "to": 0.5 }, { "by": "rises", "sy": 1.06 }, { "by": "leaves", "x": 230 }], "idle": [{ "k": "sway", "deg": 1.6, "sec": 2.6 }], "items": [
+          { "circle": [890, 640, 58], "c": "cool", "t": 0.08 }, { "poly": [[806, 620], [974, 620], [950, 596], [936, 540], [844, 540], [830, 596]], "c": "cool", "t": 0.08 },
+          { "blob": [[830, 710], [950, 710], [990, 900], [980, 1090], [800, 1090], [790, 900]], "c": "cool", "t": 0.08 },
+          { "line": [[860, 1080], [850, 1200]], "w": 46, "c": "cool", "t": 0.08 }, { "line": [[922, 1080], [936, 1200]], "w": 46, "c": "cool", "t": 0.08 },
+          { "line": [[822, 750], [784, 900], [800, 1010]], "w": 40, "c": "cool", "t": 0.08 }
+        ] },
+        { "id": "wall-hand", "z": 0.21, "o": 0.86, "soft": true, "pivot": [958, 750], "move": [{ "by": "rises", "a": 1, "to": 0.5 }, { "by": "leaves", "a": -1, "to": 0.2 }], "idle": [{ "k": "sway", "deg": 12, "sec": 1.1 }], "items": [{ "line": [[958, 750], [1020, 640], [990, 520]], "w": 40, "c": "cool", "t": 0.08 }, { "circle": [988, 506, 28], "c": "cool", "t": 0.08 }] },
+        { "id": "wall-case", "z": 0.21, "o": 0.86, "soft": true, "move": [{ "by": "leaves", "a": 1, "to": 0.2 }, { "by": "leaves", "x": 230 }], "idle": [{ "k": "bob", "y": 7, "sec": 0.7 }], "items": [
+          { "line": [[958, 750], [1000, 890], [1000, 960]], "w": 40, "c": "cool", "t": 0.08 }, { "rect": [930, 970, 150, 110, 12], "c": "cool", "t": 0.08 },
+          { "line": [[980, 970], [980, 946], [1030, 946], [1030, 970]], "w": 11, "c": "cool", "t": 0.08 }
+        ] },
+        { "id": "ground", "z": 0.36, "soft": true, "items": [
+          { "rect": [-80, 1250, 1240, 800], "c": "cool", "t": 0.2 }, { "rect": [-80, 1250, 1240, 60], "c": "cool", "t": 0.34 }, { "rect": [-80, 1306, 1240, 14], "c": "cool", "t": 0.12 },
+          { "rect": [-60, 1350, 130, 44, 18], "c": "cool", "t": 0.26, "rep": { "n": [8, 7], "step": [160, 86], "odd": 80 } }
+        ] },
+        { "id": "wet", "z": 0.37, "soft": true, "items": [
+          { "ellipse": [300, 1500, 190, 26], "c": "light", "t": 0.5, "o": 0.4 }, { "ellipse": [720, 1640, 210, 30], "c": "light", "t": 0.6, "o": 0.4 },
+          { "ellipse": [160, 1760, 150, 24], "c": "cool", "t": 0.5, "o": 0.5 }
+        ] },
+        { "id": "long-shadow", "z": 0.38, "o": 0.85, "soft": true, "move": [{ "by": "shadow", "a": 1 }, { "by": "rises", "a": -1, "to": 0.4 }], "items": [
+          { "blob": [[600, 1366], [690, 1366], [560, 1520], [440, 1680], [330, 1790], [240, 1800], [330, 1690], [470, 1520]], "c": "cool", "t": 0.03 },
+          { "ellipse": [236, 1816, 74, 30], "c": "cool", "t": 0.03 }
+        ] },
+        { "id": "cat", "z": 0.42, "thing": { "name": "cat", "paint": { "fur": ["grey", 0.14], "chest": ["grey", 0.9] } }, "at": [340, 1330], "h": 200, "move": [{ "by": "cat", "a": 1 }] },
+        { "id": "woman", "z": 0.4, "person": { "pose": "walk", "look": "side", "top": "coat", "hair": "long", "paint": { "top": ["accent", 0.44], "hair": ["warm", 0.24], "legs": ["cool", 0.12] } }, "at": [470, 1356], "h": 640, "flip": true, "move": [{ "by": "woman", "a": 1, "to": 0.2 }, { "by": "woman", "x": -70 }], "idle": [{ "k": "bob", "y": 6, "sec": 0.7 }] },
+        { "id": "umbrella", "z": 0.41, "move": [{ "by": "woman", "a": 1, "to": 0.2 }, { "by": "woman", "x": -70 }], "idle": [{ "k": "bob", "y": 6, "sec": 0.7 }], "items": [
+          { "line": [[436, 900], [436, 640]], "w": 10, "c": "grey", "t": 0.1 },
+          { "d": "M270 700C290 560 582 560 602 700C574 676 546 676 519 700C492 676 463 676 436 700C409 676 380 676 353 700C326 676 298 676 270 700Z", "c": "light", "t": 0.56 }
+        ] },
+        { "id": "post", "z": 0.44, "items": [
+          { "line": [[760, 1420], [760, 420]], "w": 22, "c": "grey", "t": 0.1 }, { "rect": [732, 1330, 56, 96, 10], "c": "grey", "t": 0.1 },
+          { "line": [[760, 440], [760, 360]], "w": 14, "c": "grey", "t": 0.1 }, { "line": [[700, 470], [820, 470]], "w": 10, "c": "grey", "t": 0.1 },
+          { "poly": [[716, 360], [804, 360], [828, 240], [692, 240]], "c": "grey", "t": 0.3 }, { "poly": [[680, 244], [840, 244], [760, 178]], "c": "grey", "t": 0.1 },
+          { "rect": [706, 354, 108, 14, 4], "c": "grey", "t": 0.1 }
+        ] },
+        { "id": "glass", "z": 0.44, "move": [{ "by": "lamp", "a": 1 }], "idle": [{ "k": "flicker", "a": 0.08, "hz": 5 }], "items": [{ "poly": [[722, 354], [798, 354], [818, 248], [702, 248]], "c": "light", "t": 0.96 }] },
+        { "id": "man", "z": 0.5, "person": { "pose": "stand", "top": "coat", "hat": "brim", "hair": "short", "moustache": true, "paint": { "top": ["warm", 0.4], "hat": ["warm", 0.24], "legs": ["cool", 0.14], "collar": ["light", 0.6] } }, "at": [640, 1400], "h": 700, "move": [{ "by": "man", "a": 1 }], "idle": [{ "k": "breathe", "sec": 3 }], "joints": { "head": [{ "by": "rises", "r": 9 }] } },
+        { "id": "evening", "shade": { "a": 0.3 } }, { "id": "lamp-off", "shade": { "a": 0.4, "by": "lamp", "inv": true } },
+        { "id": "cone", "z": 0.45, "o": 0.22, "blend": "screen", "soft": true, "move": [{ "by": "lamp", "a": 1 }], "items": [{ "poly": [[704, 366], [816, 366], [1130, 1460], [390, 1460]], "c": "light", "t": 0.8 }] },
+        { "id": "lamp-light", "z": 0.45, "light": { "at": [760, 300], "r": 640, "o": 0.5, "by": "lamp" } },
+        { "id": "shop-light", "z": 0.3, "light": { "at": [170, 940], "r": 420, "o": 0.34, "by": "shop" } },
+        { "id": "rain", "z": 0.9, "particles": { "kind": "rain", "n": 80, "box": [0, 0, 1080, 1920], "c": "cool", "t": 0.94, "by": "rain" } }
+      ]
+    }
+  ]
+}

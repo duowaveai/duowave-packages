@@ -1,0 +1,230 @@
+{
+  "scenes": [
+    {
+      "id": "mars/porch",
+      "mood": "warm",
+      "title": { "ru": "Крыльцо на Марсе", "en": "A porch on Mars" },
+      "about": "Mars, a peach sky with two moons, red hills. On the right a round white house with a door, a porch and a mailbox. On the left an old postman robot on one wheel, in a red cap, it holds out a letter. A young woman may stand in the doorway.",
+      "states": {
+        "robot": { "about": "the postman robot is here", "default": 1 },
+        "near": { "about": "the robot has rolled up to the door", "default": 0 },
+        "letter": { "about": "a letter in the robot's hand", "default": 1 },
+        "open": { "about": "the door is open and light comes out", "default": 0 },
+        "me": { "about": "a young woman stands in the doorway (the door must be open)", "default": 0 },
+        "eyes": { "about": "the robot's eyes are red", "default": 0 },
+        "read": { "about": "the letter before the eyes, large", "default": 0 },
+        "dust": { "about": "a dust storm", "default": 0 }
+      },
+      "spots": {
+        "all": { "about": "the porch, the robot and the hills", "fx": 540, "fy": 960, "s": 1 },
+        "robot": { "about": "the robot", "fx": 260, "fy": 1090, "s": 1.6 },
+        "eyes": { "about": "the robot's face close", "fx": 270, "fy": 860, "s": 3 },
+        "letter": { "about": "the hand with the letter", "fx": 560, "fy": 970, "s": 2.4 },
+        "door": { "about": "the door of the house", "fx": 830, "fy": 1010, "s": 1.7 },
+        "sky": { "about": "the sky with two moons", "fx": 660, "fy": 360, "s": 1.6 }
+      },
+      "texts": {
+        "letter": {
+          "about": "the letter, up to 60 letters in two to four short lines with a line break between them",
+          "default": {
+            "ru": "НЕ ОТКРЫВАЙ\nРОБОТУ,\nКОТОРЫЙ ЭТО\nПРИНЕСЁТ",
+            "en": "DO NOT OPEN\nTO THE ROBOT\nWHO BRINGS\nTHIS",
+            "de": "NICHT ÖFFNEN,\nWENN DER ROBOTER\nDAS HIER BRINGT",
+            "es": "NO LE ABRAS\nAL ROBOT\nQUE TRAE ESTO",
+            "fr": "N’OUVRE PAS\nAU ROBOT\nQUI APPORTE ÇA",
+            "pt": "NÃO ABRA\nPARA O ROBÔ\nQUE TROUXE ISTO",
+            "uk": "НЕ ВІДЧИНЯЙ\nРОБОТОВІ,\nЯКИЙ ЦЕ\nПРИНЕСЕ",
+            "tr": "BUNU GETİREN\nROBOTA\nKAPIYI AÇMA",
+            "bn": "যে রোবট\nএটা আনবে\nতাকে দরজা\nখুলো না",
+            "hi": "जो रोबोट\nयह लाए\nउसके लिए\nमत खोलना",
+            "id": "JANGAN BUKA\nUNTUK ROBOT\nPEMBAWA INI",
+            "tl": "HUWAG PAGBUKSAN\nANG ROBOT\nNA MAY DALA NITO",
+            "ur": "جو روبوٹ\nیہ لائے\nاسے دروازہ\nمت کھولنا",
+            "vi": "ĐỪNG MỞ CỬA\nCHO ROBOT\nMANG THƯ NÀY"
+          }
+        }
+      },
+      "sheets": [
+        { "id": "sky", "z": 0.02, "soft": true, "items": [{ "rect": [-60, -60, 1200, 1400], "c": "warm", "t": 0.76 }, { "rect": [-60, 420, 1200, 900], "c": "warm", "t": 0.86 }, { "rect": [-60, 720, 1200, 600], "c": "warm", "t": 0.94 }] },
+        { "id": "moons", "z": 0.04, "items": [
+          { "circle": [640, 300, 66], "c": "grey", "t": 0.96 }, { "circle": [620, 286, 14], "c": "grey", "t": 0.78 }, { "circle": [660, 322, 9], "c": "grey", "t": 0.78 },
+          { "circle": [840, 420, 34], "c": "grey", "t": 0.96 }, { "circle": [848, 412, 8], "c": "grey", "t": 0.78 }, { "circle": [220, 520, 46], "c": "light", "t": 0.96 }
+        ] },
+        { "id": "far", "z": 0.12, "items": [{ "poly": [[-60, 1240], [-60, 960], [90, 860], [190, 930], [330, 800], [470, 930], [600, 880], [760, 980], [920, 860], [1140, 990], [1140, 1240]], "c": "warm", "t": 0.62 }] },
+        { "id": "hills", "z": 0.2, "items": [{ "blob": [[-90, 1300], [-80, 1060], [120, 1020], [330, 1090], [560, 1040], [760, 1100], [980, 1050], [1170, 1090], [1170, 1300]], "c": "warm", "t": 0.5 }] },
+        { "id": "ground", "z": 0.4, "soft": true, "items": [
+          { "rect": [-60, 1200, 1200, 820], "c": "warm", "t": 0.42 }, { "ellipse": [180, 1560, 170, 40], "c": "warm", "t": 0.32 }, { "ellipse": [186, 1548, 150, 28], "c": "warm", "t": 0.28 },
+          { "ellipse": [640, 1690, 230, 50], "c": "warm", "t": 0.32 }, { "ellipse": [646, 1676, 206, 36], "c": "warm", "t": 0.28 }, { "ellipse": [420, 1330, 70, 16], "c": "warm", "t": 0.34 },
+          { "blob": [[60, 1380], [90, 1350], [130, 1356], [146, 1384]], "c": "warm", "t": 0.56 }
+        ] },
+        { "id": "house", "z": 0.4, "items": [
+          { "blob": [[500, 1320], [512, 1000], [610, 760], [820, 640], [1040, 690], [1220, 900], [1240, 1320]], "c": "cool", "t": 0.88 },
+          { "blob": [[960, 676], [1100, 740], [1230, 920], [1240, 1320], [1080, 1320], [1090, 960]], "c": "cool", "t": 0.72 },
+          { "curve": [[560, 850], [820, 800], [1140, 830]], "w": 9, "c": "cool", "t": 0.7 }, { "line": [[830, 640], [830, 540]], "w": 12, "c": "grey", "t": 0.4 },
+          { "circle": [830, 528, 17], "c": "accent", "t": 0.48 }, { "circle": [606, 1010, 54], "c": "cool", "t": 0.5 }, { "circle": [606, 1010, 38], "c": "light", "t": 0.7 },
+          { "rect": [700, 806, 262, 514, 60], "c": "cool", "t": 0.5 }, { "rect": [722, 830, 218, 490, 44], "c": "light", "t": 0.86 }
+        ] },
+        { "id": "me", "z": 0.4, "person": { "pose": "hold", "top": "shirt", "hair": "curly", "mood": "wide", "paint": { "top": ["leaf", 0.46], "legs": ["cool", 0.3], "hair": ["warm", 0.1] } }, "at": [842, 1318], "h": 440, "move": [{ "by": "me", "a": 1 }], "idle": [{ "k": "breathe", "sec": 2.4 }] },
+        { "id": "door", "z": 0.41, "pivot": [940, 1080], "move": [{ "by": "open", "sx": 0.14 }], "items": [
+          { "rect": [722, 830, 218, 490, 44], "c": "accent", "t": 0.46 }, { "rect": [752, 872, 158, 120, 30], "c": "accent", "t": 0.3 },
+          { "rect": [766, 886, 130, 92, 22], "c": "cool", "t": 0.3 }, { "circle": [756, 1100, 15], "c": "light", "t": 0.7 }
+        ] },
+        { "id": "door-light", "z": 0.42, "light": { "at": [830, 1120], "r": 460, "o": 0.45, "by": "open" } },
+        { "id": "porch", "z": 0.44, "items": [
+          { "rect": [650, 1318, 380, 34, 8], "c": "cool", "t": 0.62 }, { "rect": [610, 1350, 460, 36, 8], "c": "cool", "t": 0.5 },
+          { "line": [[600, 1386], [600, 1190]], "w": 17, "c": "warm", "t": 0.24 }, { "rect": [536, 1136, 126, 74, 32], "c": "cool", "t": 0.34 },
+          { "rect": [640, 1096, 11, 54], "c": "accent", "t": 0.5 }, { "rect": [640, 1096, 38, 24], "c": "accent", "t": 0.5 }
+        ] },
+        { "id": "robot", "z": 0.56, "thing": { "name": "postman", "alarm": true }, "at": [250, 1420], "h": 700, "move": [{ "by": "robot", "a": 1 }, { "by": "near", "x": 150, "y": 10 }], "idle": [{ "k": "sway", "deg": 0.9, "sec": 2.2 }], "joints": { "alarm": [{ "by": "eyes", "a": 1 }], "wheel": [{ "by": "near", "r": 220 }] } },
+        { "id": "letter", "z": 0.57, "paper": true, "pivot": [250, 1420], "move": [{ "by": "robot", "a": 1 }, { "by": "letter", "a": 1, "to": 0.4 }, { "by": "near", "x": 150, "y": 10 }], "idle": [{ "k": "sway", "deg": 0.9, "sec": 2.2 }], "items": [
+          { "poly": [[566, 1006], [704, 974], [724, 1066], [588, 1100]], "c": "grey", "t": 0.97 }, { "line": [[566, 1006], [652, 1040], [704, 974]], "w": 6, "c": "grey", "t": 0.5 },
+          { "circle": [652, 1040, 15], "c": "accent", "t": 0.42 }
+        ] },
+        { "id": "dust-air", "z": 0.7, "particles": { "kind": "streaks", "n": 46, "box": [0, 200, 1080, 1500], "c": "warm", "t": 0.94, "speed": 0.5, "by": "dust" } },
+        { "id": "dust", "shade": { "a": 0.4, "by": "dust", "c": "warm", "t": 0.5 } },
+        { "id": "stones", "z": 0.9, "items": [
+          { "blob": [[-60, 1960], [-50, 1810], [60, 1750], [190, 1800], [240, 1960]], "c": "warm", "t": 0.18 },
+          { "blob": [[840, 1980], [870, 1840], [980, 1790], [1120, 1830], [1150, 1980]], "c": "warm", "t": 0.18 }
+        ] },
+        { "id": "paper", "front": true, "paper": true, "move": [{ "by": "read", "a": 1, "to": 0.3 }, { "by": "read", "y": -70, "r": 2 }], "items": [
+          { "poly": [[140, 560], [910, 590], [896, 1240], [128, 1216]], "c": "grey", "t": 0.96 }, { "line": [[130, 890], [902, 916]], "w": 5, "c": "grey", "t": 0.8 },
+          { "line": [[520, 576], [510, 1226]], "w": 5, "c": "grey", "t": 0.82 }, { "circle": [810, 1140, 46], "c": "accent", "t": 0.4 }
+        ] },
+        { "id": "words", "front": true, "text": { "key": "letter", "at": [518, 896], "size": 84, "c": "cool", "t": 0.12, "w": 680 }, "move": [{ "by": "read", "a": 1, "to": 0.3 }, { "by": "read", "y": -70, "r": 2 }] }
+      ]
+    },
+    {
+      "id": "mars/station",
+      "mood": "cold",
+      "title": { "ru": "Внутри станции", "en": "Inside the station" },
+      "about": "Inside a small lonely station on Mars at night: a big round window with the red desert and stars, an old radio set with knobs and a green line on its screen, a big call screen on the wall, a hatch with a small round window on the right, a pot with a plant. The keeper of the station in an orange suit sits at the desk with their back to us or looks round. On the call screen can appear the same person as the keeper.",
+      "states": {
+        "me": { "about": "the keeper sits at the desk", "default": 1 },
+        "looks": { "about": "the keeper has turned round to us, frightened", "default": 0 },
+        "radio": { "about": "the radio has come alive, the line on its screen jumps", "default": 0 },
+        "call": { "about": "the call screen is on: a face just like the keeper’s", "default": 0 },
+        "figure": { "about": "somebody in a space suit stands outside the window", "default": 0 },
+        "storm": { "about": "a dust storm outside", "default": 0 },
+        "hatch": { "about": "the hatch is open, red light behind it", "default": 0 },
+        "alarm": { "about": "the red alarm lamp turns", "default": 0 },
+        "light": { "about": "the light in the station is on", "default": 1 }
+      },
+      "spots": {
+        "all": { "about": "the whole room", "fx": 540, "fy": 960, "s": 1 },
+        "window": { "about": "the round window and the desert", "fx": 340, "fy": 560, "s": 1.8 },
+        "screen": { "about": "the call screen", "fx": 820, "fy": 420, "s": 2 },
+        "radio": { "about": "the radio", "fx": 760, "fy": 1130, "s": 2.3 },
+        "me": { "about": "the keeper’s head", "fx": 350, "fy": 1010, "s": 2.2 },
+        "hatch": { "about": "the hatch", "fx": 940, "fy": 860, "s": 1.9 }
+      },
+      "texts": {
+        "board": {
+          "about": "the words under the call screen, up to 14 letters",
+          "default": {
+            "ru": "ЗЕМЛЯ",
+            "en": "EARTH",
+            "de": "ERDE",
+            "es": "TIERRA",
+            "fr": "TERRE",
+            "pt": "TERRA",
+            "uk": "ЗЕМЛЯ",
+            "tr": "DÜNYA",
+            "bn": "পৃথিবী",
+            "hi": "पृथ्वी",
+            "id": "BUMI",
+            "tl": "DAIGDIG",
+            "ur": "زمین",
+            "vi": "TRÁI ĐẤT"
+          }
+        }
+      },
+      "sheets": [
+        { "id": "sky", "z": 0.03, "items": [{ "rect": [20, 240, 640, 660], "c": "cool", "t": 0.08 }, { "circle": [480, 370, 26], "c": "light", "t": 0.92 }, { "circle": [236, 330, 15], "c": "light", "t": 0.8 }] },
+        { "id": "stars", "z": 0.03, "particles": { "kind": "stars", "n": 40, "box": [50, 260, 580, 330], "c": "light", "t": 0.95 } },
+        { "id": "desert", "z": 0.05, "items": [
+          { "blob": [[0, 820], [40, 640], [150, 590], [240, 650], [360, 600], [470, 560], [560, 640], [680, 620], [700, 900], [0, 900]], "c": "warm", "t": 0.28 },
+          { "blob": [[0, 950], [0, 720], [160, 690], [340, 730], [520, 690], [700, 730], [700, 950]], "c": "accent", "t": 0.38 }, { "ellipse": [230, 800, 60, 12], "c": "accent", "t": 0.26 },
+          { "ellipse": [470, 830, 80, 14], "c": "accent", "t": 0.26 }
+        ] },
+        { "id": "figure", "z": 0.06, "still": true, "person": { "pose": "stand", "look": "front", "top": "shirt", "hat": "helmet", "wide": 1.3, "paint": { "top": ["grey", 0.94], "legs": ["grey", 0.88], "hat": ["grey", 0.96], "shoes": ["grey", 0.7] } }, "at": [360, 830], "h": 330, "move": [{ "by": "figure", "a": 1, "to": 0.4 }, { "by": "figure", "s": 1.24, "y": 60 }] },
+        { "id": "dust", "z": 0.07, "particles": { "kind": "streaks", "n": 34, "box": [20, 260, 640, 620], "c": "accent", "t": 0.62, "by": "storm" } },
+        { "id": "dust-veil", "z": 0.07, "o": 0.6, "soft": true, "move": [{ "by": "storm", "a": 1 }], "items": [{ "rect": [20, 240, 640, 660], "c": "accent", "t": 0.44 }] },
+        { "id": "behind-hatch", "z": 0.08, "items": [
+          { "rect": [830, 560, 260, 700], "c": "accent", "t": 0.3 }, { "rect": [830, 960, 260, 300], "c": "accent", "t": 0.22 },
+          { "line": [[860, 600], [860, 1240]], "w": 9, "c": "accent", "t": 0.46 }, { "line": [[1040, 600], [1040, 1240]], "w": 9, "c": "accent", "t": 0.46 }
+        ] },
+        { "id": "hatch", "z": 0.2, "pivot": [1092, 900], "move": [{ "by": "hatch", "x": 250 }], "items": [
+          { "rect": [828, 552, 264, 706, 40], "c": "cool", "t": 0.56 }, { "rect": [850, 576, 220, 658, 32], "c": "cool", "t": 0.64 }, { "circle": [960, 740, 66], "c": "cool", "t": 0.4 },
+          { "circle": [960, 740, 48], "c": "cool", "t": 0.1 }, { "rect": [916, 900, 88, 26, 10], "c": "accent", "t": 0.44 },
+          { "d": "M960 960a62 62 0 1 0 0.1 0Z", "w": 17, "c": "grey", "t": 0.3 }, { "line": [[960, 970], [960, 1080]], "w": 13, "c": "grey", "t": 0.3 },
+          { "line": [[906, 1024], [1014, 1024]], "w": 13, "c": "grey", "t": 0.3 }
+        ] },
+        { "id": "wall", "z": 0.24, "items": [
+          {
+            "d": "M-100 -100H1180V1500H-100ZM340 250a320 320 0 1 0 0.1 0ZM868 552H1052C1078 552 1092 570 1092 592V1218C1092 1240 1078 1258 1052 1258H868C842 1258 828 1240 828 1218V592C828 570 842 552 868 552Z",
+            "rule": "evenodd",
+            "c": "cool",
+            "t": 0.42
+          },
+          { "d": "M340 232a338 338 0 1 0 0.1 0Z", "w": 44, "c": "cool", "t": 0.62 }, { "d": "M340 256a314 314 0 1 0 0.1 0Z", "w": 9, "c": "cool", "t": 0.26 },
+          { "circle": [678, 570, 11], "c": "cool", "t": 0.3 }, { "circle": [579, 809, 11], "c": "cool", "t": 0.3 }, { "circle": [340, 908, 11], "c": "cool", "t": 0.3 },
+          { "circle": [101, 809, 11], "c": "cool", "t": 0.3 }, { "circle": [2, 570, 11], "c": "cool", "t": 0.3 }, { "circle": [101, 331, 11], "c": "cool", "t": 0.3 },
+          { "circle": [340, 232, 11], "c": "cool", "t": 0.3 }, { "circle": [579, 331, 11], "c": "cool", "t": 0.3 }, { "d": "M808 1270V540H1112V1270", "w": 26, "c": "cool", "t": 0.3 },
+          { "line": [[-100, 150], [1180, 150]], "w": 9, "c": "cool", "t": 0.3 }, { "line": [[740, 150], [740, 1500]], "w": 7, "c": "cool", "t": 0.34 },
+          { "line": [[-100, 1010], [740, 1010]], "w": 7, "c": "cool", "t": 0.34 }, { "circle": [716, 1040, 8], "c": "cool", "t": 0.28 }, { "circle": [716, 180, 8], "c": "cool", "t": 0.28 },
+          { "line": [[-100, 60], [1180, 60]], "w": 44, "c": "cool", "t": 0.52 }, { "line": [[-100, 100], [1180, 100]], "w": 20, "c": "accent", "t": 0.4 }
+        ] },
+        { "id": "cross", "z": 0.25, "o": 0.9, "items": [{ "line": [[340, 250], [340, 890]], "w": 13, "c": "cool", "t": 0.6 }, { "line": [[22, 570], [658, 570]], "w": 13, "c": "cool", "t": 0.6 }] },
+        { "id": "screen", "z": 0.28, "paper": true, "items": [
+          { "rect": [690, 226, 330, 270, 22], "c": "grey", "t": 0.12 }, { "rect": [708, 244, 294, 200, 14], "c": "cool", "t": 0.05 },
+          { "line": [[720, 200], [760, 226]], "w": 12, "c": "grey", "t": 0.14 }, { "line": [[990, 200], [950, 226]], "w": 12, "c": "grey", "t": 0.14 }
+        ] },
+        { "id": "word", "z": 0.28, "text": { "key": "board", "at": [855, 470], "size": 34, "font": "mono", "c": "leaf", "t": 0.76, "w": 290 } },
+        { "id": "screen-lit", "z": 0.285, "move": [{ "by": "call", "a": 1 }], "idle": [{ "k": "flicker", "a": 0.16, "hz": 9 }], "items": [{ "rect": [708, 244, 294, 200, 14], "c": "leaf", "t": 0.66 }] },
+        { "id": "caller", "z": 0.29, "move": [{ "by": "call", "a": 1 }], "idle": [{ "k": "shift", "x": 3, "sec": 1.3 }], "items": [
+          { "blob": [[760, 444], [776, 396], [830, 380], [884, 396], [902, 444]], "c": "accent", "t": 0.46 }, { "ellipse": [831, 336, 44, 50], "c": "warm", "t": 0.78 },
+          { "d": "M786 332C780 270 880 264 878 330C866 306 806 300 786 332Z", "c": "warm", "t": 0.2 }, { "circle": [815, 336, 6], "c": "grey", "t": 0.04 },
+          { "circle": [847, 336, 6], "c": "grey", "t": 0.04 }, { "ellipse": [831, 362, 9, 7], "c": "accent", "t": 0.26 }
+        ] },
+        { "id": "lines", "z": 0.295, "o": 0.4, "move": [{ "by": "call", "a": 1 }], "paper": true, "items": [{ "rect": [708, 254, 294, 5], "c": "cool", "t": 0.1, "rep": { "n": [1, 12], "step": [0, 16] } }] },
+        { "id": "alarm", "z": 0.3, "items": [{ "rect": [900, 512, 60, 16, 4], "c": "grey", "t": 0.2 }, { "d": "M906 512C906 470 954 470 954 512Z", "c": "accent", "t": 0.36 }] },
+        { "id": "alarm-light", "z": 0.3, "light": { "at": [930, 496], "r": 900, "c": "accent", "t": 0.46, "o": 0.62, "by": "alarm" }, "idle": [{ "k": "blink", "every": 1, "len": 0.5, "by": "alarm" }] },
+        { "id": "plant", "z": 0.32, "idle": [{ "k": "sway", "deg": 1, "sec": 4 }], "pivot": [128, 1240], "items": [
+          { "rect": [64, 1180, 130, 120, 12], "c": "warm", "t": 0.5 }, { "rect": [54, 1170, 150, 30, 8], "c": "warm", "t": 0.62 },
+          { "curve": [[128, 1176], [120, 1080], [70, 1020]], "w": 13, "c": "leaf", "t": 0.4 }, { "curve": [[130, 1176], [146, 1060], [196, 1000]], "w": 13, "c": "leaf", "t": 0.4 },
+          { "curve": [[128, 1176], [130, 1040], [124, 970]], "w": 13, "c": "leaf", "t": 0.46 }, { "ellipse": [60, 1008, 36, 18], "c": "leaf", "t": 0.5 },
+          { "ellipse": [204, 990, 36, 18], "c": "leaf", "t": 0.5 }, { "ellipse": [122, 956, 20, 36], "c": "leaf", "t": 0.56 }, { "ellipse": [160, 1076, 30, 14], "c": "leaf", "t": 0.44 }
+        ] },
+        { "id": "floor", "z": 0.42, "soft": true, "items": [
+          { "rect": [-100, 1490, 1280, 600], "c": "cool", "t": 0.24 }, { "rect": [-100, 1486, 1280, 16], "c": "cool", "t": 0.4 },
+          { "rect": [-60, 1560, 1200, 7], "c": "cool", "t": 0.18, "rep": { "n": [1, 5], "step": [0, 84] } }
+        ] },
+        { "id": "desk", "z": 0.44, "items": [
+          { "rect": [-100, 1290, 1280, 60, 10], "c": "cool", "t": 0.72 }, { "rect": [-100, 1340, 1280, 160], "c": "cool", "t": 0.5 },
+          { "rect": [-100, 1340, 1280, 14], "c": "cool", "t": 0.34 }, { "rect": [560, 1380, 180, 80, 10], "c": "cool", "t": 0.42 },
+          { "rect": [780, 1380, 180, 80, 10], "c": "cool", "t": 0.42 }, { "rect": [630, 1412, 40, 14, 6], "c": "grey", "t": 0.86 }, { "rect": [850, 1412, 40, 14, 6], "c": "grey", "t": 0.86 }
+        ] },
+        { "id": "radio", "z": 0.46, "items": [
+          { "line": [[930, 1050], [1000, 840]], "w": 9, "c": "grey", "t": 0.16 }, { "circle": [1002, 834, 10], "c": "accent", "t": 0.44 },
+          { "rect": [560, 1040, 420, 250, 26], "c": "warm", "t": 0.34 }, { "rect": [578, 1058, 384, 214, 18], "c": "warm", "t": 0.42 },
+          { "rect": [604, 1084, 190, 110, 12], "c": "grey", "t": 0.04 }, { "circle": [870, 1120, 46], "c": "grey", "t": 0.16 }, { "circle": [870, 1120, 32], "c": "warm", "t": 0.7 },
+          { "line": [[870, 1120], [890, 1096]], "w": 9, "c": "grey", "t": 0.1 }, { "circle": [836, 1212, 19], "c": "grey", "t": 0.2, "rep": { "n": [3], "step": [48, 0] } },
+          { "rect": [612, 1214, 176, 7, 3], "c": "grey", "t": 0.2, "rep": { "n": [1, 3], "step": [0, 16] } }
+        ] },
+        { "id": "flat-line", "z": 0.465, "move": [{ "by": "radio", "a": -1, "to": 0.1 }], "items": [{ "line": [[616, 1140], [782, 1140]], "w": 6, "c": "leaf", "t": 0.6 }] },
+        { "id": "wave", "z": 0.465, "move": [{ "by": "radio", "a": 1 }], "pivot": [700, 1140], "idle": [{ "k": "breathe", "s": 0.12, "sec": 0.31 }, { "k": "flicker", "a": 0.3, "hz": 9 }], "items": [{ "line": [[616, 1140], [640, 1140], [652, 1104], [668, 1176], [684, 1096], [700, 1184], [716, 1110], [730, 1164], [744, 1140], [782, 1140]], "w": 6, "c": "leaf", "t": 0.8 }] },
+        { "id": "radio-lamp", "z": 0.465, "move": [{ "by": "radio", "a": 1 }], "idle": [{ "k": "blink", "every": 0.6, "len": 0.35 }], "items": [{ "circle": [936, 1078, 12], "c": "accent", "t": 0.5 }] },
+        { "id": "mug", "z": 0.47, "items": [{ "rect": [486, 1216, 62, 74, 10], "c": "light", "t": 0.6 }, { "d": "M486 1232C456 1230 456 1272 486 1270", "w": 11, "c": "light", "t": 0.6 }] },
+        { "id": "back", "z": 0.6, "person": { "pose": "hold", "look": "back", "top": "shirt", "hair": "short", "legs": false, "wide": 1.25, "paint": { "top": ["accent", 0.48], "hair": ["warm", 0.2], "belt": ["grey", 0.3], "collar": ["grey", 0.9] } }, "at": [340, 2010], "h": 1090, "move": [{ "by": "me", "a": 1 }, { "by": "looks", "a": -1, "to": 0.15 }], "idle": [{ "k": "breathe", "sec": 3 }], "joints": { "head": [{ "by": "radio", "r": 8 }, { "by": "call", "r": 9 }, { "k": "sway", "deg": 1.4, "sec": 5 }] } },
+        { "id": "turned", "z": 0.6, "person": { "pose": "hold", "look": "front", "top": "shirt", "hair": "short", "mood": "wide", "legs": false, "wide": 1.25, "paint": { "top": ["accent", 0.48], "hair": ["warm", 0.2], "belt": ["grey", 0.3], "collar": ["grey", 0.9] } }, "at": [340, 2010], "h": 1090, "move": [{ "by": "me", "a": 1 }, { "by": "looks", "a": 1, "to": 0.15 }], "idle": [{ "k": "breathe", "sec": 1.4 }] },
+        { "id": "chair", "z": 0.66, "move": [{ "by": "me", "a": 1 }], "items": [{ "rect": [120, 1560, 440, 420, 50], "c": "cool", "t": 0.24 }, { "rect": [150, 1590, 380, 400, 40], "c": "cool", "t": 0.3 }] },
+        { "id": "night", "shade": { "a": 0.28 } }, { "id": "off", "shade": { "a": 0.56, "by": "light", "inv": true } },
+        { "id": "ceiling", "z": 0.3, "light": { "at": [420, 80], "r": 880, "o": 0.3, "by": "light" } },
+        { "id": "window-light", "z": 0.3, "light": { "at": [340, 640], "r": 460, "c": "accent", "t": 0.6, "o": 0.3 } },
+        { "id": "screen-light", "z": 0.3, "light": { "at": [855, 350], "r": 520, "c": "leaf", "t": 0.76, "o": 0.5, "by": "call" }, "idle": [{ "k": "flicker", "a": 0.14, "hz": 9 }] },
+        { "id": "radio-light", "z": 0.5, "light": { "at": [700, 1140], "r": 380, "c": "leaf", "t": 0.76, "o": 0.44, "by": "radio" } },
+        { "id": "hatch-light", "z": 0.3, "light": { "at": [960, 900], "r": 620, "c": "accent", "t": 0.5, "o": 0.5, "by": "hatch" } }
+      ]
+    }
+  ]
+}

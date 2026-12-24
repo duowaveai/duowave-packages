@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { fonts, useTime } from '../lib/kit';
-import { G, H, TEXT, W, rng, snow, type HookState } from './scene';
+import { G, H, W, rng, snow, type HookState } from './scene';
 
 // Облик «терминал»: один янтарный экран, картинка — настоящие символы на сетке, выбранные по плотности; тёмное —
 // пусто, яркое — плотные знаки. Один второй цвет — холодный белый у шкалы рации.
@@ -111,27 +111,12 @@ export const CrtGlass: React.FC = () => (
   </>
 );
 
-/** Образец облика для знакомства (`look-ascii`): реплика печатается, как вывод терминала. */
+/** Образец облика (`look-ascii`): только картинка, слов на ней нет. */
 export const AsciiHook: React.FC = () => {
   const t = useTime();
-  const typed = TEXT.sub.slice(0, Math.max(0, Math.floor((t - 0.6) * 12)));
-  const cursor = Math.floor(t * 3) % 2 === 0 ? '█' : NB;
   return (
     <AbsoluteFill style={{ background: BG }}>
       <AsciiScene t={t} glass={false} />
-      {/* строка состояния — инверсное видео */}
-      <div style={{ position: 'absolute', left: 60, top: 240, padding: '8px 18px', background: AMBER, color: BG, fontFamily: fonts.mono, fontWeight: 700, fontSize: 40, letterSpacing: '0.04em', boxShadow: '0 0 28px rgba(255,150,0,.55)' }}>
-        {TEXT.hud.join('  ')}
-      </div>
-      {/* LOG: реплика печатается, как вывод терминала */}
-      <div style={{ position: 'absolute', left: 0, top: 1236, width: W, height: 200, background: BG }} />
-      <div style={{ position: 'absolute', left: 60, top: 1244, width: 870, borderTop: `3px dashed rgba(255,176,0,.45)` }} />
-      <div style={{ position: 'absolute', left: 60, top: 1268, fontFamily: fonts.mono, fontWeight: 700, fontSize: 34, color: BG, background: AMBER, padding: '2px 12px' }}>РАЦИЯ</div>
-      <div style={{ position: 'absolute', left: 60, top: 1330, fontFamily: fonts.mono, fontWeight: 700, fontSize: 76, lineHeight: 1, color: AMBER, whiteSpace: 'pre', textShadow: '0 0 14px rgba(255,150,0,.8)' }}>
-        {'> '}
-        {typed}
-        {cursor}
-      </div>
       <CrtGlass />
     </AbsoluteFill>
   );

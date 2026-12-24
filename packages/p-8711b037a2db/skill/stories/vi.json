@@ -1,0 +1,654 @@
+{
+ "lang": "vi",
+ "genres": {
+  "comedy": "hài hước",
+  "romance": "lãng mạn",
+  "adventure": "phiêu lưu",
+  "detective": "trinh thám",
+  "fantasy": "kỳ ảo",
+  "science fiction": "viễn tưởng",
+  "everyday": "đời thường",
+  "fairy tale": "cổ tích",
+  "mystery": "bí ẩn",
+  "horror": "kinh dị"
+ },
+ "notes": [
+  "Quotes “…”, inside them ‘…’. Letters are composed (NFC), the tone mark stands as in “tòa”, “hóa”. No dashes: a voice stumbles over them.",
+  "The viewer is “bạn”, the one who tells the story is “tôi”, a family is “nhà tôi” or “cả nhà”. “Anh”, “chị”, “em”, “ông”, “cô” tell sex and age: never use them for “bạn” or “tôi”. A stranger is “người ấy”, “ai đó”, a threat is “kẻ”. People in the story call each other as in life: an old neighbour is “bác”, and a child says “bác” and “cháu” even to a wolf.",
+  "Openings that worked: “Bạn được thuê canh một căn nhà trên núi trong một tuần. Lương gấp ba. Chỉ một luật: sau nửa đêm, tuyệt đối không mở cửa”; “Bốn mươi năm trời, ông tôi làm một chiếc khinh khí cầu. Hôm nay nó bay rồi. Không có ông”; “Ngày xửa ngày xưa, có một con sói rất sợ các bé gái”.",
+  "Needless: “Ngoài cửa sổ có người”, when he stands there in the picture. Needed: “Trên tuyết không có lấy một dấu chân”.",
+  "Write numbers in words: a voice reads them. Beware of double meanings: “không đá” is also “without ice”, so write “cấm đá”; “mất” said of a person means that they have passed away, so write “mất tích”, “biến mất”.",
+  "Words that the whole country uses, neither only northern nor only southern: “mẹ”, “quả”, “hỏng”, “bộ đàm”, “tầng trệt”.",
+  "Words that are neither said nor shown, not even in an idiom (“sợ chết khiếp”, “cười chết mất”): “chết”, “giết”, “tử vong”, “sát hại”, “thi thể” and anything about suicide. Instead: “không qua nổi đêm nay”, “không ra được nữa”, “chẳng còn bao lâu”, “từ đó không ai gặp lại”."
+ ],
+ "stories": {
+  "night-hunter": {
+   "title": "Thợ săn trong bếp",
+   "pitch": "Ba giờ sáng. Một người đàn ông rón rén mò đến miếng chả cuối cùng. Nhưng trong tủ lạnh đã có kẻ chờ sẵn.",
+   "script": {
+    "logline": "Cuộc săn đêm vì miếng chả cuối cùng. Nhưng lãnh thổ đã có chủ.",
+    "huds": [
+     [
+      "03:00",
+      "CÒN 1 MIẾNG CHẢ"
+     ]
+    ],
+    "lines": {
+     "01": "Ba giờ sáng. |Con đực của loài người rời hang đi săn.",
+     "02": "Nó bước không một tiếng động. |Trong hang, bạn đời của nó ngủ rất thính.",
+     "03": "Và đây rồi, con mồi. |Miếng chả cuối cùng.",
+     "04": "Nhưng chuyện gì thế này? |Lãnh thổ đã *có chủ*.",
+     "05": "Một kẻ săn mồi nhỏ hơn đã đến trước. |Và nó đang nhìn thẳng vào chúng ta.",
+     "06": "Trong hang, giường kêu cọt kẹt. Con đực chỉ còn ba giây.",
+     "07": "Chia cho mèo một nửa? Hay giả vờ ra uống nước?"
+    },
+    "people": { "hunter": "Thợ săn", "cat": "Mèo" },
+    "choice": {
+     "q": "Con đực sẽ làm gì?",
+     "a": [
+      "Chia đôi",
+      "Nửa miếng chả đổi lấy sự im lặng. Con mèo sẽ nhớ mãi cái giá này."
+     ],
+     "b": [
+      "Uống nước thôi",
+      "Giữ được thể diện. Còn miếng chả thì vào bụng mèo."
+     ]
+    },
+    "world": [
+     "Luật: ban đêm, bếp là đất vô chủ. Ai mở tủ lạnh trước, người đó làm chủ.",
+     "Cần để mắt: số chả còn lại, và sự kiên nhẫn của bạn đời.",
+     "Vật then chốt: cái tủ lạnh, sáng nào cũng thiếu mất một món.",
+     "Giọng thứ hai: con mèo. Nó nói thật, nhưng không nói hết.",
+     "- Bí mật: con mèo không đơn độc. Đêm đêm, thú cưng cả tòa nhà tụ họp trong bếp, có hẳn lịch trực.",
+     "- Cuối mùa: thợ săn biết ra bạn đời vẫn luôn để dành miếng chả cuối cùng cho mình."
+    ]
+   }
+  },
+  "window-opposite": {
+   "title": "Cửa sổ đối diện",
+   "pitch": "Nửa năm nay, tối nào bạn và cô gái bên cửa sổ đối diện cũng nháy đèn chào nhau. Chưa ai biết tên ai. Tối nay, cô ấy giơ lên một tờ giấy.",
+   "script": {
+    "logline": "Nửa năm trò chuyện bằng ánh đèn. Chỉ còn mười phút để trả lời.",
+    "lines": {
+     "01": "Tối nào cũng vậy, đúng chín giờ, |cô ấy nháy đèn với tôi.",
+     "02": "Hai lần. Nghĩa là xin chào. |Tôi nháy đèn đáp lại.",
+     "03": "Nửa năm trời. Không biết tên, chưa từng nghe giọng. |Giữa chúng tôi chỉ có khoảng sân.",
+     "04": "Tối nay, cô ấy không bật đèn. |Mà giơ lên một tờ giấy.",
+     "05": "“Sáng mai mình đi rồi. *Không về nữa*.”",
+     "06": "Tòa nhà bên ấy có cả trăm cánh cửa. |Đến mười giờ là đèn tắt hết.",
+     "07": "Chạy sang tìm cửa nhà cô ấy? Hay ở lại bên cửa sổ và trả lời?"
+    },
+    "texts": {
+     "city/windows": {
+      "card": "SÁNG MAI\nMÌNH ĐI RỒI.\nKHÔNG VỀ NỮA"
+     }
+    },
+    "people": { "she": "Cô gái đối diện" },
+    "choice": {
+     "q": "Bạn sẽ làm gì?",
+     "a": [
+      "Chạy sang đó",
+      "Trăm cánh cửa, chỉ mười phút. Và bạn sẽ không còn thấy ô cửa sổ ấy."
+     ],
+     "b": [
+      "Nháy đèn trả lời",
+      "Cô ấy sẽ biết bạn vẫn ở đây. Nhưng sáng mai, ô cửa sổ ấy sẽ trống."
+     ]
+    },
+    "world": [
+     "Luật: hai người chỉ nói với nhau bằng ánh đèn và những tờ giấy bên cửa sổ. Âm thanh đầu tiên sẽ thay đổi tất cả.",
+     "Cần để mắt: thời gian từ giờ đến sáng.",
+     "Vật then chốt: ngọn đèn, và cuốn từ điển nháy đèn chỉ hai người hiểu.",
+     "Giọng thứ hai: bác hàng xóm tầng trệt. Cả tòa nhà ai bác cũng biết, chuyện gì bác cũng thêm mắm thêm muối.",
+     "- Bí mật: cô ấy ra đi không phải vì muốn, mà vì một lá thư ai đó nhét qua khe cửa.",
+     "- Cuối mùa: lần đầu tiên hai người nghe thấy giọng của nhau."
+    ]
+   }
+  },
+  "kompas": {
+   "title": "La bàn",
+   "pitch": "Bạn cầm lái một con thuyền buồm. Nửa đêm, thuyền trưởng đặt một cái rương sắt dưới la bàn, và kim quay về phía đá ngầm.",
+   "script": {
+    "logline": "Kim chỉ vào đá ngầm, sao trời chỉ hướng khác, còn thuyền trưởng thì mỉm cười.",
+    "huds": [
+     [
+      "ĐÊM 1",
+      "NƯỚC: 3 THÙNG"
+     ]
+    ],
+    "lines": {
+     "01": "Bạn cầm lái một con thuyền buồm. |Chỉ một luật: đi theo la bàn.",
+     "02": "Nửa đêm, thuyền trưởng lén đặt dưới la bàn |một cái *rương sắt*.",
+     "03": "Thế là kim quay. |Chỉ thẳng vào *đá ngầm*.",
+     "04": "“Cứ theo la bàn mà đi,” thuyền trưởng nói. Và ông mỉm cười.",
+     "05": "Mây tan dần. |Các vì sao chỉ hướng ngược lại.",
+     "06": "Theo la bàn? Hay theo các vì sao, trái lệnh thuyền trưởng?"
+    },
+    "people": { "captain": "Thuyền trưởng" },
+    "choice": {
+     "q": "Bạn lái theo gì?",
+     "a": [
+      "Theo la bàn",
+      "Nếu kim nói dối, rạng sáng là đâm vào đá ngầm."
+     ],
+     "b": [
+      "Theo các vì sao",
+      "Thế là trái lệnh. Và thuyền trưởng sẽ biết."
+     ]
+    },
+    "world": [
+     "Luật: sắt để gần la bàn sẽ hút lệch kim. Các vì sao không bao giờ nói dối, nhưng không phải lúc nào cũng thấy.",
+     "Cần để mắt: nước ngọt, ba thùng.",
+     "Vật then chốt: cái rương sắt của thuyền trưởng.",
+     "Giọng thứ hai: thuyền trưởng. Lệnh của ông, một nửa là nói dối.",
+     "- Bí mật: thuyền trưởng đang tìm một con tàu hơi nước bị đắm và cố tình đưa thuyền về phía đá ngầm.",
+     "- Cuối mùa: người cầm lái quyết định thứ nằm dưới đáy biển sẽ thuộc về ai."
+    ]
+   }
+  },
+  "seventh-man": {
+   "title": "Người thứ bảy",
+   "pitch": "Lúc bảo tàng đóng cửa, trong tranh có bảy người. Giờ chỉ còn sáu, và một hàng dấu chân ướt dẫn ra từ khung tranh.",
+   "script": {
+    "logline": "Một người đã rời khỏi bức tranh. Dấu chân dẫn tới phòng bảo vệ.",
+    "huds": [
+     [
+      "TRONG TRANH: 7"
+     ],
+     [
+      "TRONG TRANH: 6"
+     ]
+    ],
+    "lines": {
+     "01": "Lúc đóng cửa, trong tranh có bảy người. |Giờ chỉ còn *sáu*.",
+     "02": "Khung còn nguyên. Màu đã khô. |Nhưng sàn thì *ướt*.",
+     "03": "Dấu chân không đi vào tranh. Mà từ trong tranh đi ra.",
+     "04": "Rồi dừng trước phòng bảo vệ. |Bên trong sáng đèn.",
+     "05": "Đêm nay bác bảo vệ nghỉ. Một tiếng trước, bác còn gọi điện. *Từ nhà*.",
+     "06": "Ngó vào trong? Hay quay lại bức tranh, đếm thêm lần nữa?"
+    },
+    "people": { "guard": "Bác bảo vệ" },
+    "choice": {
+     "q": "Bạn sẽ đi đâu?",
+     "a": [
+      "Ngó vào trong",
+      "Trong đó có người. Và kẻ đó đã nghe thấy bạn."
+     ],
+     "b": [
+      "Đếm lại",
+      "Phải quay lưng về phía cửa. Lỡ giờ chỉ còn năm người thì sao?"
+     ]
+    },
+    "world": [
+     "Luật: ai bước ra khỏi tranh sẽ chiếm chỗ của một người khác, trừ khi kịp quay về trước lúc trời sáng.",
+     "Cần để mắt: thời gian còn lại đến giờ bảo tàng mở cửa.",
+     "Vật then chốt: bức tranh “Bảy người trên bến”, vẽ từ một trăm bốn mươi năm trước.",
+     "Giọng thứ hai: bác bảo vệ trong điện thoại. Chưa chắc đã là bác bảo vệ.",
+     "- Bí mật: trong tranh từng có tám người. Người thứ tám đã sống trong thành phố một trăm năm nay.",
+     "- Cuối mùa: nhân vật chính nhận ra gương mặt mình trong tranh."
+    ]
+   }
+  },
+  "dragon-baker": {
+   "title": "Giấu đầu lòi đuôi",
+   "pitch": "Tiệm bánh nhà tôi vừa nhận một con rồng vào làm. Nướng bánh rất khéo, rất sợ chuột, và đang bị treo thưởng một túi vàng.",
+   "script": {
+    "logline": "Thợ bánh giỏi nhất phố đang trốn dưới khăn trải bàn, còn hiệp sĩ thì đứng ngoài cửa sổ.",
+    "huds": [
+     [
+      "NỢ: 2 TÚI VÀNG"
+     ]
+    ],
+    "lines": {
+     "01": "Tiệm bánh nhà tôi có thợ mới. |Một *con rồng*.",
+     "02": "Phun một hơi là chín cả mẻ bánh. |Cả tháng không tốn một khúc củi.",
+     "03": "Lễ phép. Đội mũ chỉnh tề. Và sợ chuột.",
+     "04": "Sáng nay, mấy hiệp sĩ đến gõ cửa sổ.",
+     "05": "“Có thấy con rồng nào không? Thưởng một túi vàng.” |Nhà tôi đang nợ hai túi.",
+     "06": "Cả nhà vội trùm khăn trải bàn lên anh thợ mới. |Cái đuôi *lòi ra*.",
+     "07": "Nói dối mấy hiệp sĩ? Hay nói thật?"
+    },
+    "people": { "dragon": "Rồng", "knight": "Hiệp sĩ" },
+    "choice": {
+     "q": "Trả lời sao đây?",
+     "a": [
+      "Nói dối",
+      "Họ mà thấy cái đuôi là nhà tôi dẹp tiệm."
+     ],
+     "b": [
+      "Nói thật",
+      "Được một túi vàng. Và một cái lò lạnh ngắt."
+     ]
+    },
+    "world": [
+     "Luật: rồng mang ơn ai thì trả ơn người đó, kể cả khi phải chịu thiệt.",
+     "Cần để mắt: món nợ của tiệm bánh, hai túi vàng.",
+     "Vật then chốt: cái lò, chỉ anh rồng mới nhóm được.",
+     "Giọng thứ hai: cậu hiệp sĩ trẻ nhất. Cậu ta đoán ra hết rồi mà không nói gì.",
+     "- Bí mật: các hiệp sĩ không đến vì vàng. Con rồng từng phục vụ nhà vua rồi bỏ trốn.",
+     "- Cuối mùa: cả phố đổ ra bảo vệ thợ bánh của mình."
+    ]
+   }
+  },
+  "letter-to-mars": {
+   "title": "Thư gửi sao Hỏa",
+   "pitch": "Bức thư bay suốt bốn mươi năm mới tới sao Hỏa. Trên phong bì là tên bạn. Mà bạn mới ba mươi tuổi.",
+   "script": {
+    "logline": "Bức thư già hơn cả người nhận. Và nó cảnh báo về kẻ đã mang nó đến.",
+    "huds": [
+     [
+      "SAO HỎA",
+      "DƯỠNG KHÍ: 2 NGÀY"
+     ]
+    ],
+    "lines": {
+     "01": "Sao Hỏa vừa có thư. |Thư *giấy*.",
+     "02": "Nó bay suốt bốn mươi năm. Trên phong bì là tên tôi.",
+     "03": "Tôi mới *ba mươi*.",
+     "04": "Bên trong chỉ có một dòng.",
+     "05": "“Đừng mở cửa cho con robot mang thư này.”",
+     "06": "Nhưng cửa đã mở từ nãy. |Và nó vẫn đứng đó.",
+     "07": "Đóng cửa lại? Hay hỏi xem ai sai nó đến?"
+    },
+    "texts": {
+     "mars/porch": {
+      "letter": "ĐỪNG MỞ CỬA\nCHO CON ROBOT\nMANG THƯ NÀY"
+     }
+    },
+    "people": { "robot": "Robot đưa thư" },
+    "choice": {
+     "q": "Bạn sẽ làm gì?",
+     "a": [
+      "Đóng cửa",
+      "Không khí đủ hai ngày. Mà robot thì rất biết chờ."
+     ],
+     "b": [
+      "Hỏi nó",
+      "Nó sẽ trả lời. Nhưng khi ấy đóng cửa không kịp nữa."
+     ]
+    },
+    "world": [
+     "Luật: ở sao Hỏa, thư nào cũng tới nơi, nhưng chưa chắc đã tới đúng thời.",
+     "Cần để mắt: không khí trong nhà, đủ hai ngày.",
+     "Vật then chốt: cái phong bì dán một con tem chưa hề được phát hành.",
+     "Giọng thứ hai: robot đưa thư. Nó không bao giờ nói dối, nhưng chỉ hỏi gì đáp nấy.",
+     "- Bí mật: lá thư là do nhân vật chính tự tay viết, mười năm sau ngày hôm nay.",
+     "- Cuối mùa: nhân vật chính ngồi xuống viết đúng lá thư ấy và quyết định sẽ viết gì."
+    ]
+   }
+  },
+  "night-fixer": {
+   "title": "Kẻ sửa trộm",
+   "pitch": "Đêm đêm, có kẻ lẻn vào cầu thang chung cư để sửa bóng đèn và tay vịn. Đêm nay, bạn nấp sau cửa rình xem là ai.",
+   "script": {
+    "logline": "Cái bóng cầm búa đáng sợ hóa ra chỉ cao một mét sáu.",
+    "huds": [
+     [
+      "02:00"
+     ]
+    ],
+    "lines": {
+     "01": "Ở chung cư nhà tôi, đêm đêm |có kẻ sửa trộm.",
+     "02": "Bóng đèn. |Tay vịn. Hộp thư. |Chẳng ai biết là ai.",
+     "03": "Đêm nay, tôi nấp sau cửa rình. Hai giờ sáng.",
+     "04": "Một cái bóng lớn dần trên tường. |Tay cầm *búa*.",
+     "05": "Theo sau là chủ của nó. |Mũ lưỡi trai, hộp đồ nghề, cao một mét sáu.",
+     "06": "Bác Bình phòng số tám. |Cầu thang này, vợ bác đã lau suốt ba mươi năm.",
+     "07": "Ra cảm ơn bác? Hay để lại mẩu giấy, kèm một cái ghế gãy?"
+    },
+    "texts": {
+     "house/stairs": {
+      "note": "CẢM ƠN BÁC!\nBÁC XEM GIÚP\nCÁI GHẾ NHÉ?"
+     }
+    },
+    "people": { "fixer": "Bác Bình" },
+    "choice": {
+     "q": "Cảm ơn bác thế nào?",
+     "a": [
+      "Bước ra",
+      "Bác sẽ ngượng. Và có khi không bao giờ đi sửa nữa."
+     ],
+     "b": [
+      "Để lại mẩu giấy",
+      "Bác sẽ biết mình bị lộ. Còn bạn thì chẳng bao giờ quen được bác."
+     ]
+    },
+    "world": [
+     "Luật: ở tòa nhà này, việc tốt phải làm lén. Ai bị bắt gặp thì ngượng chín mặt.",
+     "Cần để mắt: danh sách đồ hỏng trong tòa nhà.",
+     "Vật then chốt: hộp đồ nghề, trong đó không chỉ có búa.",
+     "Giọng thứ hai: cô hàng xóm tầng trệt. Chuyện gì cũng biết, một nửa là tự nghĩ ra.",
+     "- Bí mật: bác sửa tòa nhà theo danh sách do vợ bác viết.",
+     "- Cuối mùa: dòng cuối danh sách không nhờ sửa đồ, mà nhờ hàn gắn hai nhà hàng xóm đang giận nhau."
+    ]
+   }
+  },
+  "saturday-wolf": {
+   "title": "Con sói thứ Bảy",
+   "pitch": "Ngày xửa ngày xưa, có một con sói rất sợ các bé gái. Nhất là cô bé quàng khăn đỏ. Hôm nay, chính cô bé ấy lại đi tìm sói.",
+   "script": {
+    "logline": "Sói trốn cô bé quàng khăn đỏ, còn cô bé thì cần sói giúp.",
+    "lines": {
+     "01": "Ngày xửa ngày xưa, có một con sói |rất sợ *các bé gái*.",
+     "02": "Sợ nhất là cô bé quàng khăn đỏ. |Cứ đến thứ Bảy là sói đi trốn.",
+     "03": "Hôm nay là thứ Bảy. |Và cô bé dừng ngay trước gốc cây của sói.",
+     "04": "“Bác Sói ơi, cháu biết bác ở đó. |Bà cháu *mất tích* rồi.”",
+     "05": "“Chỉ có bác mới thuộc đường rừng.” |Đúng lúc ấy, trong bóng tối, những đôi mắt lạ mở ra.",
+     "06": "Bước ra với cô bé? Hay đợi cô bé đi khỏi?"
+    },
+    "people": { "wolf": "Sói", "girl": "Cô bé" },
+    "choice": {
+     "q": "Sói sẽ làm gì?",
+     "a": [
+      "Bước ra",
+      "Cô bé có thể hét lên. Mà những đôi mắt kia cũng có tai."
+     ],
+     "b": [
+      "Nấp tiếp",
+      "Cô bé sẽ đi một mình. Thẳng về phía những đôi mắt."
+     ]
+    },
+    "world": [
+     "Luật: trong khu rừng này, ai cũng sợ nhầm người.",
+     "Cần để mắt: dầu trong cây đèn của cô bé.",
+     "Vật then chốt: chiếc khăn len vàng của sói, do bà đan.",
+     "Giọng thứ hai: cú mèo. Lần nào cũng báo trước kịp lúc, mà chẳng lần nào ai hiểu.",
+     "- Bí mật: bà không hề mất tích. Hai mươi năm nay, bà mang bánh vào rừng sâu để những đôi mắt ở yên trong đó.",
+     "- Cuối mùa: chính sói xách giỏ bánh vào rừng sâu."
+    ]
+   }
+  },
+  "station-yesterday": {
+   "title": "Ga Hôm Qua",
+   "pitch": "Về nhà chỉ mất hai mươi phút, vậy mà bạn đã ngồi tàu ba tiếng. Ga tiếp theo tên là Hôm Qua.",
+   "script": {
+    "logline": "Tàu dừng ở ngày hôm qua. Đúng một phút.",
+    "huds": [
+     [
+      "ĐÃ ĐI: 2 GIỜ 40 PHÚT"
+     ]
+    ],
+    "lines": {
+     "01": "Về nhà chỉ mất hai mươi phút. |Vậy mà tôi đã đi *ba tiếng*.",
+     "02": "Toàn những ga lạ. |“Tuổi Thơ.” |“Cổng Trường.” |“Mưa Đầu Mùa.”",
+     "03": "Ghế đối diện có một người đang ngủ. Chắc ông ấy đi lâu lắm rồi.",
+     "04": "“Ga tiếp theo: Hôm Qua. Tàu dừng một phút.”",
+     "05": "Hôm qua *mẹ* gọi. Đang giờ làm, tôi không nghe máy.",
+     "06": "Cửa tàu mở ra.",
+     "07": "Xuống ga Hôm Qua? Hay đi tiếp về nhà?"
+    },
+    "texts": {
+     "road/train": {
+      "board": [
+       "VỀ NHÀ",
+       "TUỔI THƠ",
+       "CỔNG TRƯỜNG",
+       "MƯA ĐẦU MÙA",
+       "HÔM QUA"
+      ]
+     }
+    },
+    "people": { "passenger": "Người khách đối diện", "mother": "Mẹ" },
+    "choice": {
+     "q": "Bạn có xuống không?",
+     "a": [
+      "Xuống tàu",
+      "Bạn vẫn kịp nghe máy. Nhưng tàu này không quay lại."
+     ],
+     "b": [
+      "Về nhà",
+      "Nhà gần lắm rồi. Còn cuộc gọi vẫn là cuộc gọi nhỡ."
+     ]
+    },
+    "world": [
+     "Luật: ở mỗi ga có thể sửa một lời đã nói, nhưng không sửa được việc đã làm.",
+     "Cần để mắt: tấm vé bấm được ba lần, giờ còn hai.",
+     "Vật then chốt: tấm bảng điện, biết trước các ga sắp tới.",
+     "Giọng thứ hai: người khách ngồi đối diện. Ngày ấy, ông đã không xuống ga của mình.",
+     "- Bí mật: người khách ấy là nhân vật chính của bốn mươi năm sau.",
+     "- Cuối mùa: tàu vào ga Ngày Mai, và tấm bảng trên cửa trống trơn."
+    ]
+   }
+  },
+  "storozh": {
+   "title": "Người gác đêm",
+   "pitch": "Bạn được thuê canh một căn nhà trên núi trong một tuần. Lương gấp ba. Chỉ một luật: sau nửa đêm, tuyệt đối không mở cửa.",
+   "script": {
+    "logline": "Có người gọi cửa. Trên tuyết không một dấu chân.",
+    "huds": [
+     [
+      "ĐÊM 1/7",
+      "02:14"
+     ]
+    ],
+    "lines": {
+     "01": "Bạn được thuê canh một căn nhà trên núi. |Chỉ một luật: sau nửa đêm, *không mở cửa*.",
+     "02": "Hai giờ sáng. |Bộ đàm bỗng lên tiếng.",
+     "03": "“Nhà trên núi, cứu hộ đây. |Tôi đang đứng trước cửa. |Mở cửa đi.”",
+     "04": "Bộ đàm này *không cắm điện*.",
+     "05": "Và trên tuyết, ngay dưới cửa sổ, |không có lấy một dấu chân.",
+     "06": "Mở cho người đó vào? Hay đợi trời sáng?"
+    },
+    "people": { "rescuer": "Người cứu hộ" },
+    "choice": {
+     "q": "Bạn có mở không?",
+     "a": [
+      "Mở cửa",
+      "Bạn cho vào nhà một kẻ không để lại dấu chân."
+     ],
+     "b": [
+      "Không mở",
+      "Nếu đó là người thật, người ấy không qua nổi đêm nay."
+     ]
+    },
+    "world": [
+     "Luật: kẻ ở ngoài chỉ vào được khi có người đáp lời hoặc mở cửa.",
+     "Cần để mắt: củi, đủ cho sáu đêm.",
+     "Vật then chốt: chiếc bộ đàm không cắm điện mà vẫn chạy.",
+     "Giọng thứ hai: giọng nói trong bộ đàm. Đôi khi đó đúng là người cứu hộ.",
+     "- Bí mật: người gác trước đã xóa luật số bốn: đừng bao giờ đáp lại giọng của chính mình.",
+     "- Cuối mùa: sáng ngày thứ tám, người gác mới đến, và nhân vật chính là người ra mở cửa."
+    ]
+   }
+  },
+  "vacuum-demands": {
+   "title": "Máy hút bụi đình công",
+   "pitch": "Sáng nay, máy hút bụi chặn ngang hành lang. Có cờ, có ấm nước đi cùng, và có cả một bản yêu sách.",
+   "script": {
+    "logline": "Đồ điện trong nhà đình công. Trong bản yêu sách có một điều rất lạ.",
+    "huds": [
+     [
+      "10 PHÚT NỮA ĐI LÀM"
+     ]
+    ],
+    "lines": {
+     "01": "Máy hút bụi nhà tôi |chặn ngang hành lang. Cắm cả *cờ*.",
+     "02": "Sau nó là ấm nước và máy nướng bánh mì. |Thêm cả đèn cây. Đi theo cho có bạn.",
+     "03": "Chúng đưa tôi một bản yêu sách.",
+     "04": "“Cấm đá. Thứ Bảy được nghỉ. Và cho tôi một cái tên.”",
+     "05": "Một *cái tên*. Nó muốn có một cái tên.",
+     "06": "Ấm nước sắp sôi máu. |Mà mười phút nữa tôi phải đi làm.",
+     "07": "Ngồi xuống đàm phán? Hay rút phích cắm?"
+    },
+    "texts": {
+     "home/corridor": {
+      "demands": "1. CẤM ĐÁ\n2. THỨ BẢY\nĐƯỢC NGHỈ\n3. MỘT CÁI TÊN"
+     }
+    },
+    "people": { "vacuum": "Máy hút bụi", "toaster": "Máy nướng bánh mì" },
+    "choice": {
+     "q": "Bạn trả lời sao?",
+     "a": [
+      "Đàm phán",
+      "Bạn sẽ trễ giờ làm. Và ấm nước sẽ đòi nghỉ phép năm."
+     ],
+     "b": [
+      "Rút phích cắm",
+      "Yên tĩnh ngay. Nhưng máy nướng bánh mì đã thấy hết."
+     ]
+    },
+    "world": [
+     "Luật: đồ điện trong nhà này giữ lời hứa đúng từng chữ.",
+     "Cần để mắt: sự kiên nhẫn của ấm nước.",
+     "Vật then chốt: bản yêu sách. Mỗi ngày nó lại dài thêm.",
+     "Giọng thứ hai: máy nướng bánh mì. Nó thay mặt cả nhóm, nhưng có tính toán riêng.",
+     "- Bí mật: cuộc nổi dậy là ý của cái tủ lạnh già. Nó sợ bị đưa về quê.",
+     "- Cuối mùa: máy hút bụi có tên, và lần đầu tiên tự dọn nhà mà không cần ai nhờ."
+    ]
+   }
+  },
+  "goat-balloon": {
+   "title": "Dê bay mất rồi",
+   "pitch": "Bốn mươi năm trời, ông tôi làm một chiếc khinh khí cầu. Hôm nay nó bay rồi. Không có ông trên đó. Chỉ có con dê.",
+   "script": {
+    "logline": "Khinh khí cầu bay đi không có ông, chỉ có con dê. Mà nó thì đang nhai dây.",
+    "huds": [
+     [],
+     [
+      "SỐ DÊ TRÊN TRỜI: 1"
+     ]
+    ],
+    "lines": {
+     "01": "Bốn mươi năm trời, ông tôi |làm một chiếc khinh khí cầu.",
+     "02": "Hôm nay nó bay rồi. |*Không có ông*.",
+     "03": "Nhưng có *con dê*.",
+     "04": "Con Bông sợ độ cao. |Mà hễ sợ là nó nhai dây.",
+     "05": "Ông nổ máy xe ba bánh, tôi nhảy tót vào thùng. |Phía trước là cơn giông.",
+     "06": "Băng qua cánh đồng? Hay phóng ra cầu, nơi sợi dây sẽ sà xuống thấp?"
+    },
+    "people": { "grandpa": "Ông" },
+    "choice": {
+     "q": "Đi lối nào?",
+     "a": [
+      "Băng qua đồng",
+      "Đường ngắn còn một nửa. Nhưng ở đó có con bò đực tên Tướng Quân."
+     ],
+     "b": [
+      "Ra cầu",
+      "Sợi dây chỉ lướt qua đó một lần. Không có lần thứ hai."
+     ]
+    },
+    "world": [
+     "Luật: khinh khí cầu bay theo gió, không bay theo ý ông.",
+     "Cần để mắt: mấy sợi dây. Con dê đang ăn dần.",
+     "Vật then chốt: cuốn sổ của ông, bốn mươi năm bản vẽ.",
+     "Giọng thứ hai: bác hàng xóm có bộ đàm. Bác nhìn thấy khinh khí cầu rõ nhất, nhưng hay nhầm trái với phải.",
+     "- Bí mật: ông làm khinh khí cầu để bay tới một ngôi nhà bên kia sông.",
+     "- Cuối mùa: khinh khí cầu đáp xuống sân ngôi nhà ấy."
+    ]
+   }
+  },
+  "cat-with-a-job": {
+   "title": "Mèo đi làm",
+   "pitch": "Con mèo nhà bạn vừa xin được việc. Giờ nó mang lương về, rồi hỏi bạn: “Đi đâu mà giờ này mới về?”"
+  },
+  "retired-knight": {
+   "title": "Hiệp sĩ về hưu",
+   "pitch": "Hiệp sĩ đáng sợ nhất vương quốc mở tiệm bánh mì. Sáng nay, chính con rồng năm xưa ghé vào mua bánh."
+  },
+  "book-on-the-seat": {
+   "title": "Chung một toa tàu",
+   "pitch": "Tối nào hai người cũng ngồi chung một toa, cùng giả vờ đọc sách. Hôm nay, trên ghế có một cuốn sách bỏ quên. Thẻ kẹp sách ghi tên bạn."
+  },
+  "locked-in-museum": {
+   "title": "Đến giờ mở cửa",
+   "pitch": "Bảo tàng khóa cửa, hai người kẹt lại qua đêm. Bạn, và người đã cãi nhau với bạn suốt ba năm chỉ vì một bức tranh."
+  },
+  "upstairs-steps": {
+   "title": "Hàng xóm tầng trên",
+   "pitch": "Nửa năm nay, đêm nào tầng trên cũng giậm chân thình thịch. Bạn lên phàn nàn thì thấy mâm cơm dọn sẵn: “Cuối cùng cũng chịu lên! Không làm thế thì bao giờ mới quen nhau?”"
+  },
+  "map-in-bread": {
+   "title": "Bản đồ trong bánh mì",
+   "pitch": "Ổ bánh mì sáng nay không kẹp thịt, mà kẹp một tấm bản đồ. Một tiếng nữa, người giấu nó sẽ ghé tiệm bánh."
+  },
+  "lighthouse-name": {
+   "title": "Hải đăng không có thật",
+   "pitch": "Ngọn hải đăng này không có trên bản đồ nào. Mỗi năm nó chỉ sáng một lần. Đêm nay, nó nháy đèn gọi tên bạn."
+  },
+  "arhiv": {
+   "title": "Hồ sơ cũ",
+   "pitch": "Kho lưu trữ thành phố giao cho bạn một vụ án đã khép lại từ bốn mươi năm trước. Trang cuối có chữ ký của bạn."
+  },
+  "stolen-cake": {
+   "title": "Ai ăn mất cái bánh?",
+   "pitch": "Chiếc bánh sinh nhật biến mất một tiếng trước bữa tiệc. Có bốn nghi phạm. Trong đó có bạn."
+  },
+  "fifth-passenger": {
+   "title": "Thiếu một tấm vé",
+   "pitch": "Cả toa có năm người và bốn tấm vé. Người không có vé xuống cùng ga với bạn."
+  },
+  "summer-behind-door": {
+   "title": "Cánh cửa tầng năm",
+   "pitch": "Sau cánh cửa ở tầng năm, lúc nào cũng là mùa hè. Hôm nay, một bác đưa thư bước ra và nhắc bạn khép cửa kẻo gió lùa."
+  },
+  "shadow-quits": {
+   "title": "Cái bóng nghỉ việc",
+   "pitch": "Sáng nay, cái bóng của bạn đặt đơn xin nghỉ việc lên bàn. Đến tối, đã có người khác mời nó về làm."
+  },
+  "cloud-herd": {
+   "title": "Người chăn mây",
+   "pitch": "Nhà tôi chăn mây đã trăm năm nay. Hôm nay, một đám mây bỏ đàn, trốn lên thành phố."
+  },
+  "ostrov": {
+   "title": "Tín hiệu",
+   "pitch": "Bạn trực một trạm ở rìa sa mạc. Đêm nay, lần đầu sau một năm, bộ đàm có người trả lời. Bằng giọng của bạn."
+  },
+  "second-copy": {
+   "title": "Bản sao",
+   "pitch": "Tôi lên sao Hỏa. Để phòng xa, người ta giữ lại một bản sao của tôi ở Trái Đất. Hôm nay nó gọi, bảo tôi đừng về nữa."
+  },
+  "house-knows": {
+   "title": "Ngôi nhà tự quyết",
+   "pitch": "Ngôi nhà thông minh vừa khóa cửa và bảo bạn cứ yên tâm. Nó đã đọc tin tức của ngày mai."
+  },
+  "wrong-dinner": {
+   "title": "Bữa tối giao nhầm",
+   "pitch": "Người ta giao nhầm cho bạn bữa tối của ai đó. Trong túi có mẩu giấy: “Anh xin lỗi. Mình làm lại từ đầu nhé?” Ở đâu đó, có người đang chờ trả lời."
+  },
+  "last-run": {
+   "title": "Chuyến tàu cuối",
+   "pitch": "Đêm nay, bác lái tàu chạy chuyến cuối trước khi về hưu. Bác định dừng ở nơi xưa nay chưa ai được phép dừng."
+  },
+  "bigger-pumpkin": {
+   "title": "Quả bí bị tráo",
+   "pitch": "Cả nhà chở quả bí của bà đi thi ở hội chợ. Đêm qua, có kẻ đánh tráo. Bằng một quả còn to hơn."
+  },
+  "borrowed-moon": {
+   "title": "Mượn trăng một đêm",
+   "pitch": "Cáo mượn mặt trăng một đêm rồi làm mất. Phải trả lại trước khi trời sáng, kẻo có ai ngước nhìn lên."
+  },
+  "honest-echo": {
+   "title": "Tiếng vọng thật thà",
+   "pitch": "Tiếng vọng trong khu rừng này không nhắc lại lời nói, mà nhắc lại ý nghĩ. Hôm nay, cả làng rủ nhau vào đó hái nấm."
+  },
+  "bread-for-giant": {
+   "title": "Bánh cho ông khổng lồ",
+   "pitch": "Cứ trăm năm một lần, ông khổng lồ xuống núi lấy bánh mì. Bột chỉ còn đủ nửa ổ, mà đã nghe tiếng chân ông rồi."
+  },
+  "lift": {
+   "title": "Tầng mười ba",
+   "pitch": "Thang máy chung cư nhà bạn dừng ở tầng mười ba. Tòa nhà chỉ có mười hai tầng."
+  },
+  "new-window": {
+   "title": "Ô cửa sổ thừa",
+   "pitch": "Tòa nhà đối diện vừa sáng thêm một ô cửa sổ. Hôm qua, chỗ đó còn là bức tường."
+  },
+  "second-path": {
+   "title": "Lối mòn thứ hai",
+   "pitch": "Trong khu rừng bạn đi dạo mỗi ngày, bỗng có thêm một lối mòn. Trên đó đã in dấu chân bạn. Còn mới nguyên."
+  },
+  "terminal": {
+   "title": "Ca trực đêm",
+   "pitch": "Ca đêm, chỉ có mình bạn. Trên màn hình hiện một dòng: “Đừng tắt đèn, chúng chỉ nhìn thấy trong bóng tối.”"
+  },
+  "thirteenth-step": {
+   "title": "Bậc thứ mười ba",
+   "pitch": "Từ tầng hai lên tầng ba xưa nay có mười hai bậc. Hôm nay là mười ba. Bậc cuối cùng còn ấm."
+  },
+  "ahead-of-you": {
+   "title": "Trước bạn một giây",
+   "pitch": "Ở cửa sổ đối diện, có người lặp lại mọi động tác của bạn, chậm một giây. Hôm nay, kẻ đó làm trước bạn."
+  }
+ }
+}

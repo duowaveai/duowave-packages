@@ -1,3974 +1,1306 @@
-// «Лента» на главном экране (docs/plans/feed.md): виджет стола прямо под колонкой (`under`), его можно передвинуть.
-// Вид — по макету «Лента — макет экранов» (язык DuoWave: белые карточки с тонкой линией, лаймовое главное действие,
-// чёрное второе, крупные лёгкие заголовки Inter Tight) на токенах темы пульта — светлой и тёмной.
-//
-// Пока лента не начата — знакомство одним экраном: история, голос, как снимать, кто пишет, память и все «да» одним
-// листом, — и «Начать». Потом — лента: сериалы, ролик 9:16 с меткой «Ваш выбор», развилка, «Нравится» / «Не нравится»
-// с причинами, «Далее» с ценой и поле команд — те же слова, что колонке («Лента, дальше»). Пока серия снимается —
-// процесс создания: первая серия — светлая карточка с «Миром сериала» и шагами, следующая — тёмная панель с кадром
-// прошлой серии и теми же шагами (сценарий → голос → картинка → проверка). Отправка идёт своей дорожкой рядом.
-//
-// Ролики и кадры окно играет из папки приложения (useMedia — движок показа шлюза: перемотка, ключ за «Ленту»), во весь
-// экран открывает просмотрщиком пульта (openMedia) с той же секунды, ход работы видит задачами шлюза (useTask),
-// отправляет через пульт (share), записывает свой голос через пульт (record). Само окно в сеть не ходит.
+// Made by panel/build.mjs out of panel/: change it there.
 import { h } from "preact";
-import { useEffect, useRef, useState } from "preact/hooks";
-import { Switch, ask, askRights, definePlugin, icons, openMedia, record, rights, share, t, useApi, useLocale, useMedia, usePanelState, useTask } from "@duowave/panel-sdk";
+import sdk, { Switch, ask, askRights, definePlugin, icons, mediaUrl, record, rights, saveSettings, share, t, useApi, useLocale, usePanelState, useSettings, useTask } from "@duowave/panel-sdk";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 
-const ID = "p-8711b037a2db"; // id пакета — случайный (README, «Правила каталога»)
-
-// Тексты окна на языке пульта (docs/plans/i18n.md): берутся при рисовании — tx(ключ, параметры); useLocale в корне
-// окна перерисовывает их, когда человек сменил язык. Чего нет на языке пульта — по-английски, затем по-русски. Не здесь
-// — данные: слова для движка (api.call), заголовки задач (TASKS) и ASKING; тексты движка показываются как пришли.
-const T = {
-  ru: {
-    appTitle: "Лента",
-    // Долгие задачи, пока идут (TASKS)
-    taskShooting: "Снимается серия",
-    taskShareFile: "Готовим файл к отправке",
-    taskCard: "Рисуем карточку",
-    taskRevoice: "Переозвучиваем",
-    taskOwnVoice: "Ставим вашу запись",
-    taskTelegram: "Публикуем в Telegram",
-    taskWatch: "Готовим ссылку",
-    // Примеры команд в поле
-    hint1: "дальше",
-    hint2: "мрачнее и короче",
-    hint3: "первый",
-    hint4: "не нравится, скучно",
-    hint5: "про кота-детектива",
-    // Общее
-    sizeMb: "{n} МБ",
-    sizeGb: "{n} ГБ",
-    percent: "{n} %",
-    seconds: "{n} с",
-    priceCredits: "≈ 700 кредитов",
-    priceFree: "бесплатно",
-    timeDirector: "10–25 мин",
-    timeUsual: "≈ 2 мин",
-    busyWait: "Сейчас идёт: {what}. Дождитесь — или нажмите «Отменить».",
-    afterAllow: "покажу после «Разрешить»",
-    allow: "Разрешить",
-    connect: "Подключить",
-    cloud: "облако",
-    inCloud: "в облаке",
-    back: "Назад",
-    cancel: "Отменить",
-    cancelling: "Отменяю…",
-    close: "Закрыть",
-    done: "Готово",
-    episodeOf: "«{title}», серия {n}",
-    episodeN: "Серия {n}",
-    modeDirector: "режиссёр",
-    modeUsual: "обычный режим",
-    howToShoot: "Как снимать",
-    whoWrites: "Кто пишет сценарий",
-    memoryToggle: "учитывать интересы из памяти дома",
-    newSeries: "Новый сериал",
-    shootFirst: "Снять первую серию",
-    settingsTitle: "Настройки «Ленты»",
-    rightsTitle: "«Ленте» нужно ваше «да»",
-    // Модель
-    modelNone: "моделей пока нет — серию писать некому",
-    modelAria: "Модель, которая пишет серии",
-    modelSmart: "Как у «Мозга»: «Умная»",
-    modelFast: "«Быстрая» «Мозга»",
-    modelGone: "{model} — нет среди подключённых",
-    // Голоса
-    voiceNone: "Голосов на компьютере пока нет",
-    voiceAdd: "Установить голос",
-    voiceKeyHint: "Там же — ключ ElevenLabs («Облачные голоса»): голоса из облака без сервера голоса, серия — около 650 знаков тарифа.",
-    voiceGone: "«{name}» на этом компьютере нет — выберите голос",
-    voiceOnComputer: "на компьютере",
-    voicePublish: "можно публиковать",
-    voiceSelfOnly: "только для себя",
-    voiceMore: { one: "Ещё {count} голос", few: "Ещё {count} голоса", many: "Ещё {count} голосов" },
-    // Как снимать
-    modeDataTitle: "Обычно",
-    modeDataText: "Готовые облики и декорации, серия — за пару минут.",
-    modeDataMeta: "пишет ваш «Мозг» · шесть обликов",
-    modeDirectorTitle: "Режиссёр",
-    modeDirectorText: "Модель рисует каждую серию кодом: свои декорации, свет, камера.",
-    modeDirectorMeta: "10–25 мин · нужна сильная модель",
-    modeDirectorBadge: "картинка богаче",
-    // Знакомство
-    storyLabel: "О чём история",
-    storyLanguage: "Язык истории",
-    storyMore: "Ещё три",
-    storyOwnPlaceholder: "Или своя завязка: «про кота, который ищет дом»",
-    storyOwnAria: "Своя завязка",
-    setupNeedYes: "без «да» «Лента» не сможет писать и озвучивать",
-    setupLabel: "Лента · знакомство",
-    setupTitle: "Ваш первый сериал",
-    setupLead: "Мини-сериалы, которые снимает ваш компьютер: вы выбираете развилку — история идёт дальше.",
-    setupVoice: "Чей голос рассказывает",
-    setupNoModel: "Без модели серию не написать: подключите её — «Подключить» выше.",
-    setupBusy: "Сейчас идёт: {what}. Новый сериал начнётся после неё.",
-    setupStarting: "Начинаю…",
-    setupStart: "Начать",
-    setupVoiceHint: "Голосом: «Лента, начни» · «Лента, история про…» · «Лента, режиссёр»",
-    // Шаги съёмки
-    stepScriptDirector: "Режиссёр пишет серию",
-    stepScript: "Сценарий",
-    stepScriptDoneNext: "учёл ваш выбор и оценки",
-    stepScriptDoneFirst: "реплики и развилка",
-    stepVoice: "Голос",
-    stepVoiceBy: "читает {name}",
-    stepVoiceDone: "реплики озвучены",
-    stepRender: "Рендер",
-    stepPicture: "Картинка",
-    stepPictureDone: "кадры готовы",
-    stepCheck: "Проверка",
-    stepCheckWhat: "длина, звук, кадр",
-    // Первая серия
-    buildingLabel: "Лента · первая серия",
-    buildingTitle: "Снимаю «{title}», серию 1",
-    buildingSeries: "сериал",
-    buildingWorld: "Мир сериала",
-    buildingWorldPending: "Модель придумывает мир…",
-    buildingAway: "Можно заниматься своим — серия появится здесь, колонка скажет, когда готово.",
-    buildingHere: "собирает этот компьютер",
-    buildingVoice: "голос — {name}",
-    // Следующая серия
-    nextFork: "обе ветки серии {n}",
-    nextPicked: "выбрали {mark} {title}",
-    nextLiked: "нравится",
-    nextDisliked: "не нравится",
-    nextPrevious: "прошлая серия",
-    nextTitleDirector: "Режиссёр снимает следующую серию",
-    nextTitle: "Снимаю следующую серию",
-    nextElapsed: "идёт {time}",
-    nextUsualDirector: "обычно 10–25 мин",
-    nextUsual: "обычно 1,5–2 мин",
-    // Плеер
-    playerArchived: "Ролик удалён: хранится только текст",
-    playerNone: "Ролика нет",
-    playerMine: "ВАШ ВЫБОР",
-    playerFull: "Во весь экран",
-    // Отправка
-    shareLine: "Реплика {n} из {total}",
-    shareTitle: "Поделиться серией {n}",
-    shareWhat: "Что отправить",
-    shareVideo: "Ролик",
-    shareCard: "Карточка",
-    shareVideoTitle: "Копия ролика для отправки",
-    shareCardTitle: "Карточка серии",
-    shareVideoSub: "«{title}», серия {n} · 720p, пройдёт и в Telegram",
-    shareCardSub: "Одна картинка 1080×1920: кадр развилки, название, ДиВи",
-    shareSelfOnly: "Голос «{name}» — только для себя ({license}): для роликов с монетизацией он не подходит. Отправить можно — решать вам.",
-    shareThisVoice: "этот",
-    shareNoLicense: "лицензия не выяснена",
-    shareRevoice: "Переозвучить: {name}",
-    shareOwnVoice: "Своим голосом",
-    shareAsIs: "Отправить как есть",
-    sharePrepareVideo: "Приготовить ролик",
-    sharePrepareCard: "Приготовить карточку",
-    sharePrepareThen: "потом — куда отправить",
-    shareTelegram: "В Telegram-канал",
-    shareWatch: "Ссылка «смотри и выбирай»",
-    shareBusy: "Сейчас идёт: {what} — отправить можно после неё.",
-    shareWatchExists: "Ссылка уже есть: адрес шлюза + {path}",
-    // ElevenLabs
-    elevenNoKey: "ключа ElevenLabs в шлюзе пока нет",
-    elevenNoAnswer: "ElevenLabs не ответил: {problem}",
-    elevenOn: "ElevenLabs подключён",
-    elevenVoices: { one: "{count} голос — в списке выше", few: "{count} голоса — в списке выше", many: "{count} голосов — в списке выше" },
-    elevenLoading: "загружаю голоса…",
-    elevenLeft: {
-      one: "Остался {left} знак из {limit} · серия — около 650",
-      few: "Осталось {left} знака из {limit} · серия — около 650",
-      many: "Осталось {left} знаков из {limit} · серия — около 650",
-    },
-    elevenAbout: " — голоса по вашему ключу, без сервера голоса на компьютере. Серия — около 650 знаков тарифа.",
-    elevenWhere: "Ключ хранит шлюз, «Лента» его не видит: вставьте его в пульте — «Персонаж» → «Голос» → «Облачные голоса».",
-    elevenOpenVoice: "Открыть «Голос»",
-    elevenChecking: "Проверяю…",
-    elevenCheck: "Проверить",
-    // Голоса сериала
-    castGone: "{name} — нет сейчас",
-    castSelf: "для себя",
-    castTitle: "Голоса сериала «{title}»",
-    castNarrator: "Рассказчик",
-    castSecond: "Второй голос",
-    castSecondAuto: "пара рассказчику",
-    castCharacter: "«{name}»",
-    castByNarrator: "рассказчик",
-    castFromNext: "Со следующей серии; готовые серии — «Переозвучить».",
-    castNone: "Персонажей с голосами модель подбирает в первой серии; можно и словами: «Лента, голос рации Адам».",
-    // Настройки
-    settingsForgetAllQ: "Забыть всё о вкусе?",
-    settingsForgetWishesQ: "Забыть пожелания?",
-    settingsForgetRatingsQ: "Забыть оценки?",
-    settingsForgetText: "Вернуть нельзя: лента начнёт подбирать заново.",
-    settingsForget: "Забыть",
-    settingsVoice: "Голос",
-    settingsMemory: "Память",
-    settingsMemoryCloud: "модель в облаке: интересы уйдут туда вместе с просьбой",
-    settingsAhead: "Заранее",
-    settingsAheadText: "снимать следующую сразу после выбора",
-    settingsNight: "К утру",
-    settingsNightText: "ночью снять серию, если развилка выбрана",
-    settingsKeep: "Хранить",
-    settingsKeepAria: "Сколько серий хранить роликами",
-    settingsKeepText: { one: "серию роликами · сейчас {size}", few: "серии роликами · сейчас {size}", many: "серий роликами · сейчас {size}" },
-    settingsTaste: "Что лента о вас знает",
-    settingsTasteNone: "Пока ничего: оцените пару серий.",
-    settingsForgetRatings: "Забыть оценки",
-    settingsForgetWishes: "Забыть пожелания",
-    settingsForgetAll: "Забыть всё",
-    settingsTasteWhere: "Хранится в папке «Ленты», в память DuoWave не попадает, пока вы не включите это сами.",
-    settingsSpent: {
-      one: "Потрачено: ~{credits} кредит ElevenLabs · токенов модели {tokensIn} → {tokensOut}",
-      few: "Потрачено: ~{credits} кредита ElevenLabs · токенов модели {tokensIn} → {tokensOut}",
-      many: "Потрачено: ~{credits} кредитов ElevenLabs · токенов модели {tokensIn} → {tokensOut}",
-    },
-    settingsNewStory: "Новая история",
-    // Лента
-    feedDoneTelegram: "Опубликовано в Telegram: {to}",
-    feedDoneWatch: "Ссылка «смотри и выбирай»: адрес шлюза + {path} — 30 дней; голоса придут сюда.",
-    feedSeries: "Сериалы",
-    feedFailed: "{title}: не получилось — {error}",
-    feedInterrupted: "{title}: прервалась — {error}",
-    feedRestarted: "шлюз перезапустился",
-    feedSilent: "немой черновик",
-    feedVoiceIt: "Озвучить",
-    feedFork: "Развилка — угадайте верный вариант",
-    feedYourChoice: "Ваш выбор",
-    feedVotes: "Голоса по ссылке: ① {a} · ② {b}",
-    feedLike: "Нравится",
-    feedDislike: "Не нравится",
-    feedWhatsWrong: "Что не так",
-    feedPrev: "Прошлая серия",
-    feedNext: "Следующая серия",
-    feedPosition: "{n} из {total}",
-    feedEmpty: "Серий пока нет: «Снять первую серию» — и через пару минут она будет здесь.",
-    feedSeasonEnd: "Сезон окончен",
-    feedGuessed: "угадано {right} из {total}",
-    feedSeason2: "Второй сезон",
-    feedSeason2Sub: "Тот же мир и облик, новая загадка.",
-    feedOtherStory: "Другая история",
-    feedOtherStorySub: "Три новых варианта — по вашему вкусу.",
-    feedAsk: "Напишите или скажите колонке: «Лента, {hint}»",
-    feedAskAria: "Команда или пожелание «Ленте»",
-    feedSend: "Отправить",
-    feedShare: "Поделиться",
-    feedGo: "Далее",
-    feedShooting: "снимается",
-    feedChooseFirst: "сначала выбор",
-    feedOpenFull: "Открыть во весь экран",
-    feedCapShooting: "Колонка скажет, когда серия будет готова.",
-    feedCapWaiting: "Угадайте вариант, оцените серию — и жмите «Далее». Сама лента дальше не идёт.",
-    feedCapChosen: "Серия {n} покажет обе ветки — узнаете, угадали ли.",
-    feedCapWish: "Пожелание к следующей серии — в поле выше.",
-    feedNoAnswer: "«Лента» не отвечает: {problem}",
-  },
-  en: {
-    appTitle: "Feed",
-    // Long tasks while they run (TASKS)
-    taskShooting: "Shooting an episode",
-    taskShareFile: "Preparing the file to send",
-    taskCard: "Drawing the card",
-    taskRevoice: "Re-voicing",
-    taskOwnVoice: "Adding your recording",
-    taskTelegram: "Publishing to Telegram",
-    taskWatch: "Preparing the link",
-    // Command examples in the field
-    hint1: "next",
-    hint2: "darker and shorter",
-    hint3: "first",
-    hint4: "don't like it, boring",
-    hint5: "about a detective cat",
-    // Common
-    sizeMb: "{n} MB",
-    sizeGb: "{n} GB",
-    percent: "{n}%",
-    seconds: "{n} s",
-    priceCredits: "≈ 700 credits",
-    priceFree: "free",
-    timeDirector: "10–25 min",
-    timeUsual: "≈ 2 min",
-    busyWait: "Now running: {what}. Wait for it — or press “Cancel”.",
-    afterAllow: "shown after “Allow”",
-    allow: "Allow",
-    connect: "Connect",
-    cloud: "cloud",
-    inCloud: "in the cloud",
-    back: "Back",
-    cancel: "Cancel",
-    cancelling: "Cancelling…",
-    close: "Close",
-    done: "Done",
-    episodeOf: "“{title}”, episode {n}",
-    episodeN: "Episode {n}",
-    modeDirector: "director",
-    modeUsual: "normal mode",
-    howToShoot: "How to shoot",
-    whoWrites: "Who writes the script",
-    memoryToggle: "use interests from the home memory",
-    newSeries: "New series",
-    shootFirst: "Shoot the first episode",
-    settingsTitle: "“Feed” settings",
-    rightsTitle: "“Feed” needs your “yes”",
-    // Model
-    modelNone: "no models yet — nobody to write the episode",
-    modelAria: "The model that writes the episodes",
-    modelSmart: "Same as “Brain”: “Smart”",
-    modelFast: "“Fast” from “Brain”",
-    modelGone: "{model} — not connected",
-    // Voices
-    voiceNone: "No voices on this computer yet",
-    voiceAdd: "Add a voice",
-    voiceKeyHint: "The ElevenLabs key is there too (“Cloud voices”): voices from the cloud without a voice server, about 650 plan characters per episode.",
-    voiceGone: "“{name}” isn't on this computer — choose a voice",
-    voiceOnComputer: "on this computer",
-    voicePublish: "OK to publish",
-    voiceSelfOnly: "for yourself only",
-    voiceMore: { one: "{count} more voice", other: "{count} more voices" },
-    // How to shoot
-    modeDataTitle: "Normal",
-    modeDataText: "Ready-made looks and sets, an episode in a couple of minutes.",
-    modeDataMeta: "written by your “Brain” · six looks",
-    modeDirectorTitle: "Director",
-    modeDirectorText: "The model draws each episode in code: its own sets, light, camera.",
-    modeDirectorMeta: "10–25 min · needs a strong model",
-    modeDirectorBadge: "richer picture",
-    // Getting started
-    storyLabel: "What the story is about",
-    storyLanguage: "Story language",
-    storyMore: "Three more",
-    storyOwnPlaceholder: "Or your own premise: “about a cat looking for a home”",
-    storyOwnAria: "Your own premise",
-    setupNeedYes: "without your “yes”, “Feed” can't write or voice episodes",
-    setupLabel: "Feed · getting started",
-    setupTitle: "Your first series",
-    setupLead: "Mini-series shot by your computer: you choose at the fork — and the story goes on.",
-    setupVoice: "Whose voice tells the story",
-    setupNoModel: "An episode can't be written without a model: connect one — “Connect” above.",
-    setupBusy: "Now running: {what}. The new series will start after it.",
-    setupStarting: "Starting…",
-    setupStart: "Start",
-    setupVoiceHint: "By voice: “Feed, start” · “Feed, a story about…” · “Feed, director”",
-    // Shooting steps
-    stepScriptDirector: "The director writes the episode",
-    stepScript: "Script",
-    stepScriptDoneNext: "with your choice and ratings",
-    stepScriptDoneFirst: "lines and the fork",
-    stepVoice: "Voice",
-    stepVoiceBy: "read by {name}",
-    stepVoiceDone: "lines voiced",
-    stepRender: "Render",
-    stepPicture: "Picture",
-    stepPictureDone: "frames ready",
-    stepCheck: "Check",
-    stepCheckWhat: "length, sound, frame",
-    // First episode
-    buildingLabel: "Feed · first episode",
-    buildingTitle: "Shooting “{title}”, episode 1",
-    buildingSeries: "series",
-    buildingWorld: "The world of the series",
-    buildingWorldPending: "The model is making up the world…",
-    buildingAway: "You can do other things — the episode will appear here, and the speaker will say when it's ready.",
-    buildingHere: "made on this computer",
-    buildingVoice: "voice — {name}",
-    // Next episode
-    nextFork: "both branches of episode {n}",
-    nextPicked: "you chose {mark} {title}",
-    nextLiked: "liked",
-    nextDisliked: "disliked",
-    nextPrevious: "previous episode",
-    nextTitleDirector: "The director is shooting the next episode",
-    nextTitle: "Shooting the next episode",
-    nextElapsed: "running {time}",
-    nextUsualDirector: "usually 10–25 min",
-    nextUsual: "usually 1.5–2 min",
-    // Player
-    playerArchived: "Video deleted: only the text is kept",
-    playerNone: "No video",
-    playerMine: "YOUR CHOICE",
-    playerFull: "Full screen",
-    // Sharing
-    shareLine: "Line {n} of {total}",
-    shareTitle: "Share episode {n}",
-    shareWhat: "What to send",
-    shareVideo: "Video",
-    shareCard: "Card",
-    shareVideoTitle: "A copy of the video to send",
-    shareCardTitle: "Episode card",
-    shareVideoSub: "“{title}”, episode {n} · 720p, works in Telegram too",
-    shareCardSub: "One 1080×1920 picture: the fork frame, the title, Deevi",
-    shareSelfOnly: "The voice “{name}” is for yourself only ({license}): it doesn't suit monetized videos. You can still send it — it's up to you.",
-    shareThisVoice: "this one",
-    shareNoLicense: "license unknown",
-    shareRevoice: "Re-voice: {name}",
-    shareOwnVoice: "In your own voice",
-    shareAsIs: "Send as is",
-    sharePrepareVideo: "Prepare the video",
-    sharePrepareCard: "Prepare the card",
-    sharePrepareThen: "then — where to send it",
-    shareTelegram: "To the Telegram channel",
-    shareWatch: "“Watch and choose” link",
-    shareBusy: "Now running: {what} — you can send after it.",
-    shareWatchExists: "The link already exists: gateway address + {path}",
-    // ElevenLabs
-    elevenNoKey: "no ElevenLabs key in the gateway yet",
-    elevenNoAnswer: "ElevenLabs didn't answer: {problem}",
-    elevenOn: "ElevenLabs connected",
-    elevenVoices: { one: "{count} voice — in the list above", other: "{count} voices — in the list above" },
-    elevenLoading: "loading voices…",
-    elevenLeft: "{left} of {limit} characters left · about 650 per episode",
-    elevenAbout: " — voices on your own key, without a voice server on this computer. About 650 plan characters per episode.",
-    elevenWhere: "The gateway keeps the key, and “Feed” doesn't see it: paste it in the panel — “Character” → “Voice” → “Cloud voices”.",
-    elevenOpenVoice: "Open “Voice”",
-    elevenChecking: "Checking…",
-    elevenCheck: "Check",
-    // Series voices
-    castGone: "{name} — not available now",
-    castSelf: "for yourself",
-    castTitle: "Voices of “{title}”",
-    castNarrator: "Narrator",
-    castSecond: "Second voice",
-    castSecondAuto: "the narrator’s pair",
-    castCharacter: "“{name}”",
-    castByNarrator: "narrator",
-    castFromNext: "From the next episode on; for finished episodes — “Re-voice”.",
-    castNone: "The model picks voiced characters in the first episode; you can also say it: “Feed, radio voice Adam”.",
-    // Settings
-    settingsForgetAllQ: "Forget everything about your taste?",
-    settingsForgetWishesQ: "Forget your wishes?",
-    settingsForgetRatingsQ: "Forget your ratings?",
-    settingsForgetText: "This can't be undone: the feed will start picking from scratch.",
-    settingsForget: "Forget",
-    settingsVoice: "Voice",
-    settingsMemory: "Memory",
-    settingsMemoryCloud: "the model is in the cloud: your interests will go there with the request",
-    settingsAhead: "Ahead",
-    settingsAheadText: "shoot the next one right after you choose",
-    settingsNight: "By morning",
-    settingsNightText: "shoot an episode at night if the fork is chosen",
-    settingsKeep: "Keep",
-    settingsKeepAria: "How many episodes to keep as videos",
-    settingsKeepText: { one: "episode as video · now {size}", other: "episodes as videos · now {size}" },
-    settingsTaste: "What the feed knows about you",
-    settingsTasteNone: "Nothing yet: rate a couple of episodes.",
-    settingsForgetRatings: "Forget ratings",
-    settingsForgetWishes: "Forget wishes",
-    settingsForgetAll: "Forget everything",
-    settingsTasteWhere: "Kept in the “Feed” folder; it doesn't go into DuoWave memory unless you turn that on yourself.",
-    settingsSpent: {
-      one: "Spent: ~{credits} ElevenLabs credit · model tokens {tokensIn} → {tokensOut}",
-      other: "Spent: ~{credits} ElevenLabs credits · model tokens {tokensIn} → {tokensOut}",
-    },
-    settingsNewStory: "New story",
-    // Feed
-    feedDoneTelegram: "Published to Telegram: {to}",
-    feedDoneWatch: "“Watch and choose” link: gateway address + {path} — for 30 days; votes will come here.",
-    feedSeries: "Series",
-    feedFailed: "{title}: failed — {error}",
-    feedInterrupted: "{title}: interrupted — {error}",
-    feedRestarted: "the gateway restarted",
-    feedSilent: "silent draft",
-    feedVoiceIt: "Voice it",
-    feedFork: "Fork — guess the right option",
-    feedYourChoice: "Your choice",
-    feedVotes: "Votes from the link: ① {a} · ② {b}",
-    feedLike: "Like",
-    feedDislike: "Dislike",
-    feedWhatsWrong: "What's wrong",
-    feedPrev: "Previous episode",
-    feedNext: "Next episode",
-    feedPosition: "{n} of {total}",
-    feedEmpty: "No episodes yet: press “Shoot the first episode” — it will be here in a couple of minutes.",
-    feedSeasonEnd: "Season over",
-    feedGuessed: "{right} of {total} guessed",
-    feedSeason2: "Second season",
-    feedSeason2Sub: "The same world and look, a new mystery.",
-    feedOtherStory: "Another story",
-    feedOtherStorySub: "Three new options — to your taste.",
-    feedAsk: "Type it or tell the speaker: “Feed, {hint}”",
-    feedAskAria: "A command or a wish for “Feed”",
-    feedSend: "Send",
-    feedShare: "Share",
-    feedGo: "Next",
-    feedShooting: "shooting",
-    feedChooseFirst: "choose first",
-    feedOpenFull: "Open full screen",
-    feedCapShooting: "The speaker will say when the episode is ready.",
-    feedCapWaiting: "Guess the option, rate the episode — then press “Next”. The feed doesn't move on by itself.",
-    feedCapChosen: "Episode {n} will show both branches — you'll see if you guessed right.",
-    feedCapWish: "Wishes for the next episode go in the field above.",
-    feedNoAnswer: "“Feed” isn't answering: {problem}",
-  },
-  de: {
-    appTitle: "Feed",
-    taskShooting: "Folge wird gedreht",
-    taskShareFile: "Datei wird zum Senden vorbereitet",
-    taskCard: "Karte wird gezeichnet",
-    taskRevoice: "Wird neu vertont",
-    taskOwnVoice: "Ihre Aufnahme wird eingefügt",
-    taskTelegram: "Wird in Telegram veröffentlicht",
-    taskWatch: "Link wird vorbereitet",
-    hint1: "weiter",
-    hint2: "düsterer und kürzer",
-    hint3: "erste",
-    hint4: "gefällt mir nicht, langweilig",
-    hint5: "über einen Detektivkater",
-    sizeMb: "{n} MB",
-    sizeGb: "{n} GB",
-    percent: "{n} %",
-    seconds: "{n} s",
-    priceCredits: "≈ 700 Credits",
-    priceFree: "kostenlos",
-    timeDirector: "10–25 Min.",
-    timeUsual: "≈ 2 Min.",
-    busyWait: "Gerade läuft: {what}. Warten Sie, bis es fertig ist, oder drücken Sie „Abbrechen“.",
-    afterAllow: "sichtbar nach „Erlauben“",
-    allow: "Erlauben",
-    connect: "Verbinden",
-    cloud: "Cloud",
-    inCloud: "in der Cloud",
-    back: "Zurück",
-    cancel: "Abbrechen",
-    cancelling: "Wird abgebrochen…",
-    close: "Schließen",
-    done: "Fertig",
-    episodeOf: "„{title}“, Folge {n}",
-    episodeN: "Folge {n}",
-    modeDirector: "Regie",
-    modeUsual: "normaler Modus",
-    howToShoot: "Wie gedreht wird",
-    whoWrites: "Wer das Drehbuch schreibt",
-    memoryToggle: "Interessen aus dem Gedächtnis des Zuhauses nutzen",
-    newSeries: "Neue Serie",
-    shootFirst: "Erste Folge drehen",
-    settingsTitle: "Einstellungen von „Feed“",
-    rightsTitle: "„Feed“ braucht Ihr „Ja“",
-    modelNone: "noch keine Modelle, niemand kann die Folge schreiben",
-    modelAria: "Das Modell, das die Folgen schreibt",
-    modelSmart: "Wie im „Gehirn“: „Schlau“",
-    modelFast: "„Schnell“ aus dem „Gehirn“",
-    modelGone: "{model} ist nicht verbunden",
-    voiceNone: "Noch keine Stimmen auf diesem Computer",
-    voiceAdd: "Stimme hinzufügen",
-    voiceKeyHint: "Dort ist auch der ElevenLabs-Schlüssel („Cloud-Stimmen“): Stimmen aus der Cloud ohne Stimmserver, etwa 650 Tarifzeichen pro Folge.",
-    voiceGone: "„{name}“ ist nicht auf diesem Computer. Wählen Sie eine Stimme",
-    voiceOnComputer: "auf diesem Computer",
-    voicePublish: "darf veröffentlicht werden",
-    voiceSelfOnly: "nur für Sie selbst",
-    voiceMore: {"one":"{count} weitere Stimme","other":"{count} weitere Stimmen"},
-    modeDataTitle: "Normal",
-    modeDataText: "Fertige Looks und Kulissen, eine Folge in ein paar Minuten.",
-    modeDataMeta: "schreibt Ihr „Gehirn“ · sechs Looks",
-    modeDirectorTitle: "Regie",
-    modeDirectorText: "Das Modell zeichnet jede Folge in Code: eigene Kulissen, eigenes Licht, eigene Kamera.",
-    modeDirectorMeta: "10–25 Min. · braucht ein starkes Modell",
-    modeDirectorBadge: "reicheres Bild",
-    storyLabel: "Worum es in der Geschichte geht",
-    storyLanguage: "Sprache der Geschichte",
-    storyMore: "Drei weitere",
-    storyOwnPlaceholder: "Oder eine eigene Idee: „über eine Katze, die ein Zuhause sucht“",
-    storyOwnAria: "Eigene Idee",
-    setupNeedYes: "ohne Ihr „Ja“ kann „Feed“ keine Folgen schreiben oder vertonen",
-    setupLabel: "Feed · erste Schritte",
-    setupTitle: "Ihre erste Serie",
-    setupLead: "Miniserien, die Ihr Computer dreht: Sie wählen an der Gabelung, und die Geschichte geht weiter.",
-    setupVoice: "Wessen Stimme erzählt",
-    setupNoModel: "Ohne Modell lässt sich keine Folge schreiben: Verbinden Sie eines über „Verbinden“ oben.",
-    setupBusy: "Gerade läuft: {what}. Die neue Serie beginnt danach.",
-    setupStarting: "Wird gestartet…",
-    setupStart: "Starten",
-    setupVoiceHint: "Per Stimme: „Feed, starte“ · „Feed, eine Geschichte über…“ · „Feed, Regie“",
-    stepScriptDirector: "Die Regie schreibt die Folge",
-    stepScript: "Drehbuch",
-    stepScriptDoneNext: "mit Ihrer Wahl und Ihren Bewertungen",
-    stepScriptDoneFirst: "Sätze und die Gabelung",
-    stepVoice: "Stimme",
-    stepVoiceBy: "gelesen von {name}",
-    stepVoiceDone: "Sätze vertont",
-    stepRender: "Rendern",
-    stepPicture: "Bild",
-    stepPictureDone: "Bilder fertig",
-    stepCheck: "Prüfung",
-    stepCheckWhat: "Länge, Ton, Bild",
-    buildingLabel: "Feed · erste Folge",
-    buildingTitle: "„{title}“ wird gedreht, Folge 1",
-    buildingSeries: "Serie",
-    buildingWorld: "Die Welt der Serie",
-    buildingWorldPending: "Das Modell denkt sich die Welt aus…",
-    buildingAway: "Sie können sich anderen Dingen widmen. Die Folge erscheint hier, und der Lautsprecher sagt Bescheid, wenn sie fertig ist.",
-    buildingHere: "entsteht auf diesem Computer",
-    buildingVoice: "Stimme: {name}",
-    nextFork: "beide Zweige von Folge {n}",
-    nextPicked: "Sie haben {mark} {title} gewählt",
-    nextLiked: "gefällt",
-    nextDisliked: "gefällt nicht",
-    nextPrevious: "vorige Folge",
-    nextTitleDirector: "Die Regie dreht die nächste Folge",
-    nextTitle: "Die nächste Folge wird gedreht",
-    nextElapsed: "läuft seit {time}",
-    nextUsualDirector: "meist 10–25 Min.",
-    nextUsual: "meist 1,5–2 Min.",
-    playerArchived: "Video gelöscht: Nur der Text ist noch da",
-    playerNone: "Kein Video",
-    playerMine: "IHRE WAHL",
-    playerFull: "Vollbild",
-    shareLine: "Satz {n} von {total}",
-    shareTitle: "Folge {n} teilen",
-    shareWhat: "Was gesendet wird",
-    shareVideo: "Video",
-    shareCard: "Karte",
-    shareVideoTitle: "Eine Kopie des Videos zum Senden",
-    shareCardTitle: "Karte zur Folge",
-    shareVideoSub: "„{title}“, Folge {n} · 720p, klappt auch in Telegram",
-    shareCardSub: "Ein Bild in 1080×1920: das Bild der Gabelung, der Titel, Deevi",
-    shareSelfOnly: "Die Stimme „{name}“ ist nur für Sie selbst ({license}): Für monetarisierte Videos taugt sie nicht. Senden können Sie trotzdem, die Entscheidung liegt bei Ihnen.",
-    shareThisVoice: "diese",
-    shareNoLicense: "Lizenz unbekannt",
-    shareRevoice: "Neu vertonen: {name}",
-    shareOwnVoice: "Mit eigener Stimme",
-    shareAsIs: "So senden",
-    sharePrepareVideo: "Video vorbereiten",
-    sharePrepareCard: "Karte vorbereiten",
-    sharePrepareThen: "danach: wohin senden",
-    shareTelegram: "In den Telegram-Kanal",
-    shareWatch: "Link „Schauen und wählen“",
-    shareBusy: "Gerade läuft: {what}. Senden können Sie danach.",
-    shareWatchExists: "Den Link gibt es schon: Adresse des Gateways + {path}",
-    elevenNoKey: "noch kein ElevenLabs-Schlüssel im Gateway",
-    elevenNoAnswer: "ElevenLabs hat nicht geantwortet: {problem}",
-    elevenOn: "ElevenLabs verbunden",
-    elevenVoices: {"one":"{count} Stimme in der Liste oben","other":"{count} Stimmen in der Liste oben"},
-    elevenLoading: "Stimmen werden geladen…",
-    elevenLeft: "Noch {left} von {limit} Zeichen · etwa 650 pro Folge",
-    elevenAbout: ": Stimmen mit Ihrem eigenen Schlüssel, ohne Stimmserver auf diesem Computer. Etwa 650 Tarifzeichen pro Folge.",
-    elevenWhere: "Den Schlüssel verwahrt das Gateway, „Feed“ sieht ihn nicht: Fügen Sie ihn im Panel ein, unter „Charakter“ → „Stimme“ → „Cloud-Stimmen“.",
-    elevenOpenVoice: "„Stimme“ öffnen",
-    elevenChecking: "Wird geprüft…",
-    elevenCheck: "Prüfen",
-    castGone: "{name} ist gerade nicht verfügbar",
-    castSelf: "für Sie selbst",
-    castTitle: "Stimmen von „{title}“",
-    castNarrator: "Erzähler",
-    castSecond: "Zweite Stimme",
-    castSecondAuto: "passend zum Erzähler",
-    castCharacter: "„{name}“",
-    castByNarrator: "Erzähler",
-    castFromNext: "Ab der nächsten Folge; fertige Folgen über „Neu vertonen“.",
-    castNone: "Figuren mit eigener Stimme wählt das Modell in der ersten Folge. Sie können es auch sagen: „Feed, Funkgerät Stimme Adam“.",
-    settingsForgetAllQ: "Alles über Ihren Geschmack vergessen?",
-    settingsForgetWishesQ: "Ihre Wünsche vergessen?",
-    settingsForgetRatingsQ: "Ihre Bewertungen vergessen?",
-    settingsForgetText: "Das lässt sich nicht rückgängig machen: Der Feed fängt mit der Auswahl von vorn an.",
-    settingsForget: "Vergessen",
-    settingsVoice: "Stimme",
-    settingsMemory: "Gedächtnis",
-    settingsMemoryCloud: "das Modell ist in der Cloud: Ihre Interessen gehen mit der Anfrage dorthin",
-    settingsAhead: "Im Voraus",
-    settingsAheadText: "die nächste Folge gleich nach Ihrer Wahl drehen",
-    settingsNight: "Bis zum Morgen",
-    settingsNightText: "nachts eine Folge drehen, wenn an der Gabelung gewählt wurde",
-    settingsKeep: "Behalten",
-    settingsKeepAria: "Wie viele Folgen als Video behalten werden",
-    settingsKeepText: {"one":"Folge als Video · jetzt {size}","other":"Folgen als Video · jetzt {size}"},
-    settingsTaste: "Was der Feed über Sie weiß",
-    settingsTasteNone: "Noch nichts: Bewerten Sie ein paar Folgen.",
-    settingsForgetRatings: "Bewertungen vergessen",
-    settingsForgetWishes: "Wünsche vergessen",
-    settingsForgetAll: "Alles vergessen",
-    settingsTasteWhere: "Liegt im Ordner von „Feed“ und gelangt nicht ins DuoWave-Gedächtnis, solange Sie das nicht selbst einschalten.",
-    settingsSpent: {"one":"Verbraucht: ~{credits} ElevenLabs-Credit · Modell-Tokens {tokensIn} → {tokensOut}","other":"Verbraucht: ~{credits} ElevenLabs-Credits · Modell-Tokens {tokensIn} → {tokensOut}"},
-    settingsNewStory: "Neue Geschichte",
-    feedDoneTelegram: "In Telegram veröffentlicht: {to}",
-    feedDoneWatch: "Link „Schauen und wählen“: Adresse des Gateways + {path}, 30 Tage gültig; die Stimmen landen hier.",
-    feedSeries: "Serien",
-    feedFailed: "{title}: hat nicht geklappt: {error}",
-    feedInterrupted: "{title}: abgebrochen: {error}",
-    feedRestarted: "das Gateway wurde neu gestartet",
-    feedSilent: "stummer Entwurf",
-    feedVoiceIt: "Vertonen",
-    feedFork: "Gabelung: Raten Sie die richtige Option",
-    feedYourChoice: "Ihre Wahl",
-    feedVotes: "Stimmen über den Link: ① {a} · ② {b}",
-    feedLike: "Gefällt mir",
-    feedDislike: "Gefällt mir nicht",
-    feedWhatsWrong: "Was stört",
-    feedPrev: "Vorige Folge",
-    feedNext: "Nächste Folge",
-    feedPosition: "{n} von {total}",
-    feedEmpty: "Noch keine Folgen: Drücken Sie „Erste Folge drehen“, in ein paar Minuten ist sie hier.",
-    feedSeasonEnd: "Staffel zu Ende",
-    feedGuessed: "{right} von {total} erraten",
-    feedSeason2: "Zweite Staffel",
-    feedSeason2Sub: "Dieselbe Welt, derselbe Look, ein neues Rätsel.",
-    feedOtherStory: "Andere Geschichte",
-    feedOtherStorySub: "Drei neue Vorschläge nach Ihrem Geschmack.",
-    feedAsk: "Schreiben Sie es oder sagen Sie dem Lautsprecher: „Feed, {hint}“",
-    feedAskAria: "Ein Befehl oder ein Wunsch an „Feed“",
-    feedSend: "Senden",
-    feedShare: "Teilen",
-    feedGo: "Weiter",
-    feedShooting: "wird gedreht",
-    feedChooseFirst: "erst wählen",
-    feedOpenFull: "Im Vollbild öffnen",
-    feedCapShooting: "Der Lautsprecher sagt Bescheid, wenn die Folge fertig ist.",
-    feedCapWaiting: "Raten Sie die Option, bewerten Sie die Folge und drücken Sie dann „Weiter“. Von selbst geht der Feed nicht weiter.",
-    feedCapChosen: "Folge {n} zeigt beide Zweige, dann sehen Sie, ob Sie richtig lagen.",
-    feedCapWish: "Wünsche für die nächste Folge gehören ins Feld oben.",
-    feedNoAnswer: "„Feed“ antwortet nicht: {problem}",
-  },
-  es: {
-    appTitle: "Feed",
-    taskShooting: "Rodando un episodio",
-    taskShareFile: "Preparando el archivo para enviar",
-    taskCard: "Dibujando la tarjeta",
-    taskRevoice: "Cambiando la voz",
-    taskOwnVoice: "Añadiendo tu grabación",
-    taskTelegram: "Publicando en Telegram",
-    taskWatch: "Preparando el enlace",
-    hint1: "siguiente",
-    hint2: "más oscuro y más corto",
-    hint3: "la primera",
-    hint4: "no me gusta, aburrido",
-    hint5: "sobre un gato detective",
-    sizeMb: "{n} MB",
-    sizeGb: "{n} GB",
-    percent: "{n} %",
-    seconds: "{n} s",
-    priceCredits: "≈ 700 créditos",
-    priceFree: "gratis",
-    timeDirector: "10–25 min",
-    timeUsual: "≈ 2 min",
-    busyWait: "Ahora en curso: {what}. Espera a que termine o pulsa «Cancelar».",
-    afterAllow: "se muestra tras «Permitir»",
-    allow: "Permitir",
-    connect: "Conectar",
-    cloud: "nube",
-    inCloud: "en la nube",
-    back: "Atrás",
-    cancel: "Cancelar",
-    cancelling: "Cancelando…",
-    close: "Cerrar",
-    done: "Listo",
-    episodeOf: "«{title}», episodio {n}",
-    episodeN: "Episodio {n}",
-    modeDirector: "director",
-    modeUsual: "modo normal",
-    howToShoot: "Cómo rodar",
-    whoWrites: "Quién escribe el guion",
-    memoryToggle: "usar los intereses de la memoria de la casa",
-    newSeries: "Serie nueva",
-    shootFirst: "Rodar el primer episodio",
-    settingsTitle: "Ajustes del «Feed»",
-    rightsTitle: "El «Feed» necesita tu «sí»",
-    modelNone: "aún no hay modelos: nadie puede escribir el episodio",
-    modelAria: "El modelo que escribe los episodios",
-    modelSmart: "El mismo que en «Cerebro»: «Listo»",
-    modelFast: "«Rápido» de «Cerebro»",
-    modelGone: "{model}: no conectado",
-    voiceNone: "Aún no hay voces en esta computadora",
-    voiceAdd: "Añadir una voz",
-    voiceKeyHint: "Ahí también está la clave de ElevenLabs («Voces en la nube»): voces desde la nube sin servidor de voz, unos 650 caracteres del plan por episodio.",
-    voiceGone: "«{name}» no está en esta computadora: elige una voz",
-    voiceOnComputer: "en esta computadora",
-    voicePublish: "se puede publicar",
-    voiceSelfOnly: "solo para ti",
-    voiceMore: {"one":"{count} voz más","other":"{count} voces más"},
-    modeDataTitle: "Normal",
-    modeDataText: "Estilos y escenarios ya hechos, un episodio en un par de minutos.",
-    modeDataMeta: "lo escribe tu «Cerebro» · seis estilos",
-    modeDirectorTitle: "Director",
-    modeDirectorText: "El modelo dibuja cada episodio en código: sus propios escenarios, luz y cámara.",
-    modeDirectorMeta: "10–25 min · necesita un modelo potente",
-    modeDirectorBadge: "imagen más rica",
-    storyLabel: "De qué va la historia",
-    storyLanguage: "Idioma de la historia",
-    storyMore: "Tres más",
-    storyOwnPlaceholder: "O tu propia idea: «sobre un gato que busca un hogar»",
-    storyOwnAria: "Tu propia idea",
-    setupNeedYes: "sin tu «sí», el «Feed» no puede escribir ni poner voz a los episodios",
-    setupLabel: "Feed · primeros pasos",
-    setupTitle: "Tu primera serie",
-    setupLead: "Miniseries que rueda tu computadora: tú eliges en la encrucijada y la historia sigue.",
-    setupVoice: "Qué voz cuenta la historia",
-    setupNoModel: "Sin un modelo no se puede escribir un episodio: conecta uno con «Conectar», arriba.",
-    setupBusy: "Ahora en curso: {what}. La serie nueva empezará después.",
-    setupStarting: "Empezando…",
-    setupStart: "Empezar",
-    setupVoiceHint: "Por voz: «Feed, empieza» · «Feed, una historia sobre…» · «Feed, director»",
-    stepScriptDirector: "El director escribe el episodio",
-    stepScript: "Guion",
-    stepScriptDoneNext: "con tu elección y tus valoraciones",
-    stepScriptDoneFirst: "diálogos y encrucijada",
-    stepVoice: "Voz",
-    stepVoiceBy: "lo lee {name}",
-    stepVoiceDone: "diálogos con voz",
-    stepRender: "Render",
-    stepPicture: "Imagen",
-    stepPictureDone: "fotogramas listos",
-    stepCheck: "Revisión",
-    stepCheckWhat: "duración, sonido, encuadre",
-    buildingLabel: "Feed · primer episodio",
-    buildingTitle: "Rodando «{title}», episodio 1",
-    buildingSeries: "serie",
-    buildingWorld: "El mundo de la serie",
-    buildingWorldPending: "El modelo está inventando el mundo…",
-    buildingAway: "Puedes hacer otras cosas: el episodio aparecerá aquí y el altavoz avisará cuando esté listo.",
-    buildingHere: "hecho en esta computadora",
-    buildingVoice: "voz: {name}",
-    nextFork: "las dos ramas del episodio {n}",
-    nextPicked: "elegiste {mark} {title}",
-    nextLiked: "te gustó",
-    nextDisliked: "no te gustó",
-    nextPrevious: "episodio anterior",
-    nextTitleDirector: "El director está rodando el siguiente episodio",
-    nextTitle: "Rodando el siguiente episodio",
-    nextElapsed: "en curso desde hace {time}",
-    nextUsualDirector: "suele tardar 10–25 min",
-    nextUsual: "suele tardar 1,5–2 min",
-    playerArchived: "Video borrado: solo se guarda el texto",
-    playerNone: "Sin video",
-    playerMine: "TU ELECCIÓN",
-    playerFull: "Pantalla completa",
-    shareLine: "Línea {n} de {total}",
-    shareTitle: "Compartir el episodio {n}",
-    shareWhat: "Qué enviar",
-    shareVideo: "Video",
-    shareCard: "Tarjeta",
-    shareVideoTitle: "Una copia del video para enviar",
-    shareCardTitle: "Tarjeta del episodio",
-    shareVideoSub: "«{title}», episodio {n} · 720p, también funciona en Telegram",
-    shareCardSub: "Una imagen de 1080×1920: el fotograma de la encrucijada, el título, Deevi",
-    shareSelfOnly: "La voz «{name}» es solo para ti ({license}): no sirve para videos monetizados. Aun así puedes enviarlo, tú decides.",
-    shareThisVoice: "esta",
-    shareNoLicense: "licencia desconocida",
-    shareRevoice: "Cambiar la voz: {name}",
-    shareOwnVoice: "Con tu propia voz",
-    shareAsIs: "Enviar tal cual",
-    sharePrepareVideo: "Preparar el video",
-    sharePrepareCard: "Preparar la tarjeta",
-    sharePrepareThen: "después, a dónde enviarlo",
-    shareTelegram: "Al canal de Telegram",
-    shareWatch: "Enlace «Mira y elige»",
-    shareBusy: "Ahora en curso: {what}. Podrás enviar después.",
-    shareWatchExists: "El enlace ya existe: dirección de la pasarela + {path}",
-    elevenNoKey: "aún no hay clave de ElevenLabs en la pasarela",
-    elevenNoAnswer: "ElevenLabs no respondió: {problem}",
-    elevenOn: "ElevenLabs conectado",
-    elevenVoices: {"one":"{count} voz, en la lista de arriba","other":"{count} voces, en la lista de arriba"},
-    elevenLoading: "cargando voces…",
-    elevenLeft: "Quedan {left} de {limit} caracteres · unos 650 por episodio",
-    elevenAbout: ": voces con tu propia clave, sin servidor de voz en esta computadora. Unos 650 caracteres del plan por episodio.",
-    elevenWhere: "La clave la guarda la pasarela y el «Feed» no la ve: pégala en el panel, en «Personaje» → «Voz» → «Voces en la nube».",
-    elevenOpenVoice: "Abrir «Voz»",
-    elevenChecking: "Comprobando…",
-    elevenCheck: "Comprobar",
-    castGone: "{name}: no disponible ahora",
-    castSelf: "para ti",
-    castTitle: "Voces de «{title}»",
-    castNarrator: "Narrador",
-    castSecond: "Segunda voz",
-    castSecondAuto: "la pareja del narrador",
-    castCharacter: "«{name}»",
-    castByNarrator: "narrador",
-    castFromNext: "A partir del siguiente episodio; para los episodios ya hechos, «Cambiar la voz».",
-    castNone: "El modelo elige los personajes con voz en el primer episodio; también puedes decirlo: «Feed, voz de la radio Adam».",
-    settingsForgetAllQ: "¿Olvidar todo sobre tus gustos?",
-    settingsForgetWishesQ: "¿Olvidar tus deseos?",
-    settingsForgetRatingsQ: "¿Olvidar tus valoraciones?",
-    settingsForgetText: "No se puede deshacer: el Feed empezará a elegir desde cero.",
-    settingsForget: "Olvidar",
-    settingsVoice: "Voz",
-    settingsMemory: "Memoria",
-    settingsMemoryCloud: "el modelo está en la nube: tus intereses irán allí con la petición",
-    settingsAhead: "Por adelantado",
-    settingsAheadText: "rodar el siguiente justo después de que elijas",
-    settingsNight: "Para la mañana",
-    settingsNightText: "rodar un episodio de noche si la encrucijada está elegida",
-    settingsKeep: "Guardar",
-    settingsKeepAria: "Cuántos episodios guardar como video",
-    settingsKeepText: {"one":"episodio como video · ahora {size}","other":"episodios como video · ahora {size}"},
-    settingsTaste: "Lo que el Feed sabe de ti",
-    settingsTasteNone: "Nada todavía: valora un par de episodios.",
-    settingsForgetRatings: "Olvidar valoraciones",
-    settingsForgetWishes: "Olvidar deseos",
-    settingsForgetAll: "Olvidar todo",
-    settingsTasteWhere: "Se guarda en la carpeta del «Feed»; no pasa a la memoria de DuoWave a menos que tú lo actives.",
-    settingsSpent: {"one":"Gastado: ~{credits} crédito de ElevenLabs · tokens del modelo {tokensIn} → {tokensOut}","other":"Gastado: ~{credits} créditos de ElevenLabs · tokens del modelo {tokensIn} → {tokensOut}"},
-    settingsNewStory: "Historia nueva",
-    feedDoneTelegram: "Publicado en Telegram: {to}",
-    feedDoneWatch: "Enlace «Mira y elige»: dirección de la pasarela + {path}, durante 30 días; los votos llegarán aquí.",
-    feedSeries: "Series",
-    feedFailed: "{title}: falló, {error}",
-    feedInterrupted: "{title}: interrumpido, {error}",
-    feedRestarted: "la pasarela se reinició",
-    feedSilent: "borrador sin sonido",
-    feedVoiceIt: "Poner voz",
-    feedFork: "Encrucijada: adivina la opción correcta",
-    feedYourChoice: "Tu elección",
-    feedVotes: "Votos del enlace: ① {a} · ② {b}",
-    feedLike: "Me gusta",
-    feedDislike: "No me gusta",
-    feedWhatsWrong: "Qué falla",
-    feedPrev: "Episodio anterior",
-    feedNext: "Episodio siguiente",
-    feedPosition: "{n} de {total}",
-    feedEmpty: "Aún no hay episodios: pulsa «Rodar el primer episodio» y en un par de minutos estará aquí.",
-    feedSeasonEnd: "Fin de la temporada",
-    feedGuessed: "Acertaste {right} de {total}",
-    feedSeason2: "Segunda temporada",
-    feedSeason2Sub: "El mismo mundo y el mismo estilo, un misterio nuevo.",
-    feedOtherStory: "Otra historia",
-    feedOtherStorySub: "Tres opciones nuevas, a tu gusto.",
-    feedAsk: "Escríbelo o díselo al altavoz: «Feed, {hint}»",
-    feedAskAria: "Un comando o un deseo para el «Feed»",
-    feedSend: "Enviar",
-    feedShare: "Compartir",
-    feedGo: "Siguiente",
-    feedShooting: "rodando",
-    feedChooseFirst: "primero elige",
-    feedOpenFull: "Abrir en pantalla completa",
-    feedCapShooting: "El altavoz avisará cuando el episodio esté listo.",
-    feedCapWaiting: "Adivina la opción, valora el episodio y luego pulsa «Siguiente». El Feed no avanza solo.",
-    feedCapChosen: "El episodio {n} mostrará las dos ramas: verás si acertaste.",
-    feedCapWish: "Los deseos para el siguiente episodio van en el campo de arriba.",
-    feedNoAnswer: "El «Feed» no responde: {problem}",
-  },
-  fr: {
-    appTitle: "Fil",
-    taskShooting: "Tournage d’un épisode",
-    taskShareFile: "Préparation du fichier à envoyer",
-    taskCard: "Dessin de la carte",
-    taskRevoice: "Nouveau doublage",
-    taskOwnVoice: "Ajout de votre enregistrement",
-    taskTelegram: "Publication sur Telegram",
-    taskWatch: "Préparation du lien",
-    hint1: "la suite",
-    hint2: "plus sombre et plus court",
-    hint3: "la première",
-    hint4: "pas aimé, ennuyeux",
-    hint5: "sur un chat détective",
-    sizeMb: "{n} Mo",
-    sizeGb: "{n} Go",
-    percent: "{n} %",
-    seconds: "{n} s",
-    priceCredits: "≈ 700 crédits",
-    priceFree: "gratuit",
-    timeDirector: "10 à 25 min",
-    timeUsual: "≈ 2 min",
-    busyWait: "En cours : {what}. Attendez la fin, ou appuyez sur « Annuler ».",
-    afterAllow: "visible après « Autoriser »",
-    allow: "Autoriser",
-    connect: "Connecter",
-    cloud: "cloud",
-    inCloud: "dans le cloud",
-    back: "Retour",
-    cancel: "Annuler",
-    cancelling: "Annulation…",
-    close: "Fermer",
-    done: "Terminé",
-    episodeOf: "« {title} », épisode {n}",
-    episodeN: "Épisode {n}",
-    modeDirector: "réalisateur",
-    modeUsual: "mode normal",
-    howToShoot: "Comment tourner",
-    whoWrites: "Qui écrit le scénario",
-    memoryToggle: "tenir compte des centres d’intérêt de la mémoire de la maison",
-    newSeries: "Nouvelle série",
-    shootFirst: "Tourner le premier épisode",
-    settingsTitle: "Réglages du « Fil »",
-    rightsTitle: "Le « Fil » a besoin de votre accord",
-    modelNone: "aucun modèle pour l’instant, personne pour écrire l’épisode",
-    modelAria: "Le modèle qui écrit les épisodes",
-    modelSmart: "Comme le « Cerveau » : « Intelligent »",
-    modelFast: "« Rapide » du « Cerveau »",
-    modelGone: "{model} n’est pas connecté",
-    voiceNone: "Aucune voix sur cet ordinateur pour l’instant",
-    voiceAdd: "Ajouter une voix",
-    voiceKeyHint: "La clé ElevenLabs se trouve au même endroit (« Voix cloud ») : des voix dans le cloud sans serveur vocal, environ 650 caractères du forfait par épisode.",
-    voiceGone: "« {name} » n’est pas sur cet ordinateur : choisissez une voix",
-    voiceOnComputer: "sur cet ordinateur",
-    voicePublish: "publiable",
-    voiceSelfOnly: "pour vous seulement",
-    voiceMore: {"one":"{count} autre voix","other":"{count} autres voix"},
-    modeDataTitle: "Normal",
-    modeDataText: "Des styles et des décors prêts à l’emploi, un épisode en quelques minutes.",
-    modeDataMeta: "écrit par votre « Cerveau » · six styles",
-    modeDirectorTitle: "Réalisateur",
-    modeDirectorText: "Le modèle dessine chaque épisode en code : ses propres décors, sa lumière, sa caméra.",
-    modeDirectorMeta: "10 à 25 min · demande un modèle puissant",
-    modeDirectorBadge: "image plus riche",
-    storyLabel: "De quoi parle l’histoire",
-    storyLanguage: "Langue de l’histoire",
-    storyMore: "Trois autres",
-    storyOwnPlaceholder: "Ou votre propre point de départ : « un chat qui cherche une maison »",
-    storyOwnAria: "Votre propre point de départ",
-    setupNeedYes: "sans votre accord, le « Fil » ne peut ni écrire ni doubler les épisodes",
-    setupLabel: "Fil · premiers pas",
-    setupTitle: "Votre première série",
-    setupLead: "Des mini-séries tournées par votre ordinateur : vous choisissez à l’embranchement, et l’histoire continue.",
-    setupVoice: "Quelle voix raconte l’histoire",
-    setupNoModel: "Impossible d’écrire un épisode sans modèle : connectez-en un avec « Connecter » ci-dessus.",
-    setupBusy: "En cours : {what}. La nouvelle série commencera ensuite.",
-    setupStarting: "Démarrage…",
-    setupStart: "Commencer",
-    setupVoiceHint: "À la voix : « Fil, commence » · « Fil, une histoire sur… » · « Fil, réalisateur »",
-    stepScriptDirector: "Le réalisateur écrit l’épisode",
-    stepScript: "Scénario",
-    stepScriptDoneNext: "avec votre choix et vos notes",
-    stepScriptDoneFirst: "répliques et embranchement",
-    stepVoice: "Voix",
-    stepVoiceBy: "lu par {name}",
-    stepVoiceDone: "répliques doublées",
-    stepRender: "Rendu",
-    stepPicture: "Image",
-    stepPictureDone: "images prêtes",
-    stepCheck: "Vérification",
-    stepCheckWhat: "durée, son, image",
-    buildingLabel: "Fil · premier épisode",
-    buildingTitle: "Tournage de « {title} », épisode 1",
-    buildingSeries: "série",
-    buildingWorld: "L’univers de la série",
-    buildingWorldPending: "Le modèle invente l’univers…",
-    buildingAway: "Vous pouvez faire autre chose : l’épisode apparaîtra ici, et l’enceinte vous dira quand il sera prêt.",
-    buildingHere: "fabriqué sur cet ordinateur",
-    buildingVoice: "voix : {name}",
-    nextFork: "les deux branches de l’épisode {n}",
-    nextPicked: "vous avez choisi {mark} {title}",
-    nextLiked: "aimé",
-    nextDisliked: "pas aimé",
-    nextPrevious: "épisode précédent",
-    nextTitleDirector: "Le réalisateur tourne l’épisode suivant",
-    nextTitle: "Tournage de l’épisode suivant",
-    nextElapsed: "depuis {time}",
-    nextUsualDirector: "en général 10 à 25 min",
-    nextUsual: "en général 1,5 à 2 min",
-    playerArchived: "Vidéo supprimée : seul le texte est conservé",
-    playerNone: "Pas de vidéo",
-    playerMine: "VOTRE CHOIX",
-    playerFull: "Plein écran",
-    shareLine: "Réplique {n} sur {total}",
-    shareTitle: "Partager l’épisode {n}",
-    shareWhat: "Quoi envoyer",
-    shareVideo: "Vidéo",
-    shareCard: "Carte",
-    shareVideoTitle: "Une copie de la vidéo à envoyer",
-    shareCardTitle: "Carte de l’épisode",
-    shareVideoSub: "« {title} », épisode {n} · 720p, passe aussi sur Telegram",
-    shareCardSub: "Une image 1080×1920 : l’image de l’embranchement, le titre, Deevi",
-    shareSelfOnly: "La voix « {name} » est pour vous seulement ({license}) : elle ne convient pas aux vidéos monétisées. Vous pouvez quand même l’envoyer, c’est à vous de voir.",
-    shareThisVoice: "celle-ci",
-    shareNoLicense: "licence inconnue",
-    shareRevoice: "Redoubler : {name}",
-    shareOwnVoice: "Avec votre propre voix",
-    shareAsIs: "Envoyer tel quel",
-    sharePrepareVideo: "Préparer la vidéo",
-    sharePrepareCard: "Préparer la carte",
-    sharePrepareThen: "ensuite, où l’envoyer",
-    shareTelegram: "Vers la chaîne Telegram",
-    shareWatch: "Lien « Regarde et choisis »",
-    shareBusy: "En cours : {what}. Vous pourrez envoyer ensuite.",
-    shareWatchExists: "Le lien existe déjà : adresse de la passerelle + {path}",
-    elevenNoKey: "pas encore de clé ElevenLabs dans la passerelle",
-    elevenNoAnswer: "ElevenLabs n’a pas répondu : {problem}",
-    elevenOn: "ElevenLabs connecté",
-    elevenVoices: {"one":"{count} voix, dans la liste ci-dessus","other":"{count} voix, dans la liste ci-dessus"},
-    elevenLoading: "chargement des voix…",
-    elevenLeft: "Il reste {left} caractères sur {limit} · environ 650 par épisode",
-    elevenAbout: " : des voix avec votre propre clé, sans serveur vocal sur cet ordinateur. Environ 650 caractères du forfait par épisode.",
-    elevenWhere: "La clé est gardée par la passerelle, le « Fil » ne la voit pas : collez-la dans le panneau, « Personnage » → « Voix » → « Voix cloud ».",
-    elevenOpenVoice: "Ouvrir « Voix »",
-    elevenChecking: "Vérification…",
-    elevenCheck: "Vérifier",
-    castGone: "{name} n’est pas disponible",
-    castSelf: "pour vous",
-    castTitle: "Les voix de « {title} »",
-    castNarrator: "Narrateur",
-    castSecond: "Deuxième voix",
-    castSecondAuto: "en duo avec le narrateur",
-    castCharacter: "« {name} »",
-    castByNarrator: "narrateur",
-    castFromNext: "À partir de l’épisode suivant ; pour les épisodes terminés, utilisez « Redoubler ».",
-    castNone: "Le modèle choisit les personnages qui parlent dans le premier épisode ; vous pouvez aussi le dire : « Fil, voix de la radio Adam ».",
-    settingsForgetAllQ: "Oublier tout ce qui concerne vos goûts ?",
-    settingsForgetWishesQ: "Oublier vos souhaits ?",
-    settingsForgetRatingsQ: "Oublier vos notes ?",
-    settingsForgetText: "Impossible d’annuler : le fil recommencera à choisir de zéro.",
-    settingsForget: "Oublier",
-    settingsVoice: "Voix",
-    settingsMemory: "Mémoire",
-    settingsMemoryCloud: "le modèle est dans le cloud : vos centres d’intérêt y partiront avec la demande",
-    settingsAhead: "En avance",
-    settingsAheadText: "tourner l’épisode suivant dès votre choix",
-    settingsNight: "Pour le matin",
-    settingsNightText: "tourner un épisode la nuit si l’embranchement est choisi",
-    settingsKeep: "Garder",
-    settingsKeepAria: "Combien d’épisodes garder en vidéo",
-    settingsKeepText: {"one":"épisode en vidéo · actuellement {size}","other":"épisodes en vidéo · actuellement {size}"},
-    settingsTaste: "Ce que le fil sait de vous",
-    settingsTasteNone: "Rien pour l’instant : notez deux ou trois épisodes.",
-    settingsForgetRatings: "Oublier les notes",
-    settingsForgetWishes: "Oublier les souhaits",
-    settingsForgetAll: "Tout oublier",
-    settingsTasteWhere: "Conservé dans le dossier du « Fil » ; rien ne va dans la mémoire de DuoWave, sauf si vous l’activez vous-même.",
-    settingsSpent: {"one":"Dépensé : ~{credits} crédit ElevenLabs · jetons du modèle {tokensIn} → {tokensOut}","other":"Dépensé : ~{credits} crédits ElevenLabs · jetons du modèle {tokensIn} → {tokensOut}"},
-    settingsNewStory: "Nouvelle histoire",
-    feedDoneTelegram: "Publié sur Telegram : {to}",
-    feedDoneWatch: "Lien « Regarde et choisis » : adresse de la passerelle + {path}, valable 30 jours ; les votes arriveront ici.",
-    feedSeries: "Séries",
-    feedFailed: "{title} : échec, {error}",
-    feedInterrupted: "{title} : interrompu, {error}",
-    feedRestarted: "la passerelle a redémarré",
-    feedSilent: "brouillon muet",
-    feedVoiceIt: "Doubler",
-    feedFork: "Embranchement : devinez la bonne option",
-    feedYourChoice: "Votre choix",
-    feedVotes: "Votes depuis le lien : ① {a} · ② {b}",
-    feedLike: "J’aime",
-    feedDislike: "Je n’aime pas",
-    feedWhatsWrong: "Qu’est-ce qui ne va pas",
-    feedPrev: "Épisode précédent",
-    feedNext: "Épisode suivant",
-    feedPosition: "{n} sur {total}",
-    feedEmpty: "Pas encore d’épisode : appuyez sur « Tourner le premier épisode », il sera là dans quelques minutes.",
-    feedSeasonEnd: "Fin de la saison",
-    feedGuessed: "{right} sur {total} devinés",
-    feedSeason2: "Deuxième saison",
-    feedSeason2Sub: "Le même univers et le même style, un nouveau mystère.",
-    feedOtherStory: "Une autre histoire",
-    feedOtherStorySub: "Trois nouvelles options, selon vos goûts.",
-    feedAsk: "Écrivez-le ou dites à l’enceinte : « Fil, {hint} »",
-    feedAskAria: "Une commande ou un souhait pour le « Fil »",
-    feedSend: "Envoyer",
-    feedShare: "Partager",
-    feedGo: "Suivant",
-    feedShooting: "tournage en cours",
-    feedChooseFirst: "choisissez d’abord",
-    feedOpenFull: "Ouvrir en plein écran",
-    feedCapShooting: "L’enceinte vous dira quand l’épisode sera prêt.",
-    feedCapWaiting: "Devinez l’option, notez l’épisode, puis appuyez sur « Suivant ». Le fil n’avance pas tout seul.",
-    feedCapChosen: "L’épisode {n} montrera les deux branches : vous saurez si vous avez deviné juste.",
-    feedCapWish: "Vos souhaits pour l’épisode suivant vont dans le champ ci-dessus.",
-    feedNoAnswer: "Le « Fil » ne répond pas : {problem}",
-  },
-  pt: {
-    appTitle: "Feed",
-    taskShooting: "Gravando um episódio",
-    taskShareFile: "Preparando o arquivo para enviar",
-    taskCard: "Desenhando o cartão",
-    taskRevoice: "Dublando de novo",
-    taskOwnVoice: "Adicionando a sua gravação",
-    taskTelegram: "Publicando no Telegram",
-    taskWatch: "Preparando o link",
-    hint1: "próximo",
-    hint2: "mais sombrio e mais curto",
-    hint3: "primeira",
-    hint4: "não gostei, chato",
-    hint5: "sobre um gato detetive",
-    sizeMb: "{n} MB",
-    sizeGb: "{n} GB",
-    percent: "{n}%",
-    seconds: "{n} s",
-    priceCredits: "≈ 700 créditos",
-    priceFree: "grátis",
-    timeDirector: "10–25 min",
-    timeUsual: "≈ 2 min",
-    busyWait: "Em andamento: {what}. Espere terminar ou toque em “Cancelar”.",
-    afterAllow: "aparece depois de “Permitir”",
-    allow: "Permitir",
-    connect: "Conectar",
-    cloud: "nuvem",
-    inCloud: "na nuvem",
-    back: "Voltar",
-    cancel: "Cancelar",
-    cancelling: "Cancelando…",
-    close: "Fechar",
-    done: "Pronto",
-    episodeOf: "“{title}”, episódio {n}",
-    episodeN: "Episódio {n}",
-    modeDirector: "diretor",
-    modeUsual: "modo normal",
-    howToShoot: "Como gravar",
-    whoWrites: "Quem escreve o roteiro",
-    memoryToggle: "usar os interesses da memória da casa",
-    newSeries: "Nova série",
-    shootFirst: "Gravar o primeiro episódio",
-    settingsTitle: "Configurações do “Feed”",
-    rightsTitle: "O “Feed” precisa do seu “sim”",
-    modelNone: "ainda não há modelos, ninguém para escrever o episódio",
-    modelAria: "O modelo que escreve os episódios",
-    modelSmart: "O mesmo do “Cérebro”: “Inteligente”",
-    modelFast: "“Rápido” do “Cérebro”",
-    modelGone: "{model}: não conectado",
-    voiceNone: "Ainda não há vozes neste computador",
-    voiceAdd: "Adicionar uma voz",
-    voiceKeyHint: "A chave da ElevenLabs também fica lá (“Vozes na nuvem”): vozes da nuvem sem servidor de voz, cerca de 650 caracteres do plano por episódio.",
-    voiceGone: "“{name}” não está neste computador: escolha uma voz",
-    voiceOnComputer: "neste computador",
-    voicePublish: "pode publicar",
-    voiceSelfOnly: "só para você",
-    voiceMore: {"one":"mais {count} voz","other":"mais {count} vozes"},
-    modeDataTitle: "Normal",
-    modeDataText: "Estilos e cenários prontos, um episódio em poucos minutos.",
-    modeDataMeta: "escrito pelo seu “Cérebro” · seis estilos",
-    modeDirectorTitle: "Diretor",
-    modeDirectorText: "O modelo desenha cada episódio em código: cenários, luz e câmera próprios.",
-    modeDirectorMeta: "10–25 min · precisa de um modelo forte",
-    modeDirectorBadge: "imagem mais rica",
-    storyLabel: "Sobre o que é a história",
-    storyLanguage: "Idioma da história",
-    storyMore: "Mais três",
-    storyOwnPlaceholder: "Ou a sua própria ideia: “sobre um gato procurando um lar”",
-    storyOwnAria: "A sua própria ideia",
-    setupNeedYes: "sem o seu “sim”, o “Feed” não consegue escrever nem dublar episódios",
-    setupLabel: "Feed · primeiros passos",
-    setupTitle: "A sua primeira série",
-    setupLead: "Minisséries gravadas pelo seu computador: você escolhe na encruzilhada e a história continua.",
-    setupVoice: "De quem é a voz que conta a história",
-    setupNoModel: "Sem um modelo não dá para escrever um episódio: conecte um em “Conectar”, lá em cima.",
-    setupBusy: "Em andamento: {what}. A nova série começa depois.",
-    setupStarting: "Começando…",
-    setupStart: "Começar",
-    setupVoiceHint: "Por voz: “Feed, começar” · “Feed, uma história sobre…” · “Feed, diretor”",
-    stepScriptDirector: "O diretor escreve o episódio",
-    stepScript: "Roteiro",
-    stepScriptDoneNext: "com a sua escolha e avaliações",
-    stepScriptDoneFirst: "falas e a encruzilhada",
-    stepVoice: "Voz",
-    stepVoiceBy: "narrado por {name}",
-    stepVoiceDone: "falas dubladas",
-    stepRender: "Renderização",
-    stepPicture: "Imagem",
-    stepPictureDone: "quadros prontos",
-    stepCheck: "Verificação",
-    stepCheckWhat: "duração, som, quadro",
-    buildingLabel: "Feed · primeiro episódio",
-    buildingTitle: "Gravando “{title}”, episódio 1",
-    buildingSeries: "série",
-    buildingWorld: "O mundo da série",
-    buildingWorldPending: "O modelo está inventando o mundo…",
-    buildingAway: "Pode fazer outras coisas: o episódio vai aparecer aqui, e a caixa de som avisa quando estiver pronto.",
-    buildingHere: "feito neste computador",
-    buildingVoice: "voz: {name}",
-    nextFork: "os dois caminhos do episódio {n}",
-    nextPicked: "você escolheu {mark} {title}",
-    nextLiked: "gostou",
-    nextDisliked: "não gostou",
-    nextPrevious: "episódio anterior",
-    nextTitleDirector: "O diretor está gravando o próximo episódio",
-    nextTitle: "Gravando o próximo episódio",
-    nextElapsed: "em andamento há {time}",
-    nextUsualDirector: "normalmente 10–25 min",
-    nextUsual: "normalmente 1,5–2 min",
-    playerArchived: "Vídeo apagado: só o texto foi guardado",
-    playerNone: "Sem vídeo",
-    playerMine: "SUA ESCOLHA",
-    playerFull: "Tela cheia",
-    shareLine: "Fala {n} de {total}",
-    shareTitle: "Compartilhar o episódio {n}",
-    shareWhat: "O que enviar",
-    shareVideo: "Vídeo",
-    shareCard: "Cartão",
-    shareVideoTitle: "Uma cópia do vídeo para enviar",
-    shareCardTitle: "Cartão do episódio",
-    shareVideoSub: "“{title}”, episódio {n} · 720p, funciona também no Telegram",
-    shareCardSub: "Uma imagem 1080×1920: o quadro da encruzilhada, o título, Deevi",
-    shareSelfOnly: "A voz “{name}” é só para você ({license}): não serve para vídeos monetizados. Você ainda pode enviar, a decisão é sua.",
-    shareThisVoice: "esta",
-    shareNoLicense: "licença desconhecida",
-    shareRevoice: "Dublar de novo: {name}",
-    shareOwnVoice: "Com a sua própria voz",
-    shareAsIs: "Enviar como está",
-    sharePrepareVideo: "Preparar o vídeo",
-    sharePrepareCard: "Preparar o cartão",
-    sharePrepareThen: "depois, para onde enviar",
-    shareTelegram: "Para o canal do Telegram",
-    shareWatch: "Link “Assista e escolha”",
-    shareBusy: "Em andamento: {what}. Dá para enviar depois.",
-    shareWatchExists: "O link já existe: endereço do gateway + {path}",
-    elevenNoKey: "ainda não há chave da ElevenLabs no gateway",
-    elevenNoAnswer: "A ElevenLabs não respondeu: {problem}",
-    elevenOn: "ElevenLabs conectada",
-    elevenVoices: {"one":"{count} voz, na lista acima","other":"{count} vozes, na lista acima"},
-    elevenLoading: "carregando vozes…",
-    elevenLeft: "restam {left} de {limit} caracteres · cerca de 650 por episódio",
-    elevenAbout: ": vozes com a sua própria chave, sem servidor de voz neste computador. Cerca de 650 caracteres do plano por episódio.",
-    elevenWhere: "Quem guarda a chave é o gateway, e o “Feed” não a vê: cole-a no painel em “Personagem” → “Voz” → “Vozes na nuvem”.",
-    elevenOpenVoice: "Abrir “Voz”",
-    elevenChecking: "Verificando…",
-    elevenCheck: "Verificar",
-    castGone: "{name}: indisponível agora",
-    castSelf: "só para você",
-    castTitle: "Vozes de “{title}”",
-    castNarrator: "Narrador",
-    castSecond: "Segunda voz",
-    castSecondAuto: "o par do narrador",
-    castCharacter: "“{name}”",
-    castByNarrator: "narrador",
-    castFromNext: "A partir do próximo episódio; para os episódios prontos, use “Dublar de novo”.",
-    castNone: "O modelo escolhe os personagens com voz no primeiro episódio; você também pode dizer: “Feed, voz do rádio Adam”.",
-    settingsForgetAllQ: "Esquecer tudo sobre o seu gosto?",
-    settingsForgetWishesQ: "Esquecer os seus pedidos?",
-    settingsForgetRatingsQ: "Esquecer as suas avaliações?",
-    settingsForgetText: "Não dá para desfazer: o Feed vai começar a escolher do zero.",
-    settingsForget: "Esquecer",
-    settingsVoice: "Voz",
-    settingsMemory: "Memória",
-    settingsMemoryCloud: "o modelo está na nuvem: os seus interesses vão junto com o pedido",
-    settingsAhead: "Com antecedência",
-    settingsAheadText: "gravar o próximo logo depois da sua escolha",
-    settingsNight: "Até de manhã",
-    settingsNightText: "gravar um episódio à noite se a encruzilhada já foi escolhida",
-    settingsKeep: "Guardar",
-    settingsKeepAria: "Quantos episódios guardar como vídeo",
-    settingsKeepText: {"one":"episódio como vídeo · agora {size}","other":"episódios como vídeo · agora {size}"},
-    settingsTaste: "O que o Feed sabe sobre você",
-    settingsTasteNone: "Nada ainda: avalie alguns episódios.",
-    settingsForgetRatings: "Esquecer avaliações",
-    settingsForgetWishes: "Esquecer pedidos",
-    settingsForgetAll: "Esquecer tudo",
-    settingsTasteWhere: "Fica guardado na pasta do “Feed”; não vai para a memória do DuoWave, a não ser que você mesmo ative isso.",
-    settingsSpent: {"one":"Gasto: ~{credits} crédito da ElevenLabs · tokens do modelo {tokensIn} → {tokensOut}","other":"Gasto: ~{credits} créditos da ElevenLabs · tokens do modelo {tokensIn} → {tokensOut}"},
-    settingsNewStory: "Nova história",
-    feedDoneTelegram: "Publicado no Telegram: {to}",
-    feedDoneWatch: "Link “Assista e escolha”: endereço do gateway + {path}, válido por 30 dias; os votos chegam aqui.",
-    feedSeries: "Séries",
-    feedFailed: "{title}: falhou ({error})",
-    feedInterrupted: "{title}: interrompido ({error})",
-    feedRestarted: "o gateway reiniciou",
-    feedSilent: "rascunho sem som",
-    feedVoiceIt: "Dublar",
-    feedFork: "Encruzilhada: adivinhe a opção certa",
-    feedYourChoice: "Sua escolha",
-    feedVotes: "Votos pelo link: ① {a} · ② {b}",
-    feedLike: "Gostei",
-    feedDislike: "Não gostei",
-    feedWhatsWrong: "O que não agradou",
-    feedPrev: "Episódio anterior",
-    feedNext: "Próximo episódio",
-    feedPosition: "{n} de {total}",
-    feedEmpty: "Ainda não há episódios: toque em “Gravar o primeiro episódio” e em poucos minutos ele aparece aqui.",
-    feedSeasonEnd: "Fim da temporada",
-    feedGuessed: "{right} de {total} acertos",
-    feedSeason2: "Segunda temporada",
-    feedSeason2Sub: "O mesmo mundo e estilo, um novo mistério.",
-    feedOtherStory: "Outra história",
-    feedOtherStorySub: "Três novas opções, do seu gosto.",
-    feedAsk: "Digite ou diga à caixa de som: “Feed, {hint}”",
-    feedAskAria: "Um comando ou um pedido para o “Feed”",
-    feedSend: "Enviar",
-    feedShare: "Compartilhar",
-    feedGo: "Próximo",
-    feedShooting: "gravando",
-    feedChooseFirst: "escolha primeiro",
-    feedOpenFull: "Abrir em tela cheia",
-    feedCapShooting: "A caixa de som avisa quando o episódio estiver pronto.",
-    feedCapWaiting: "Adivinhe a opção, avalie o episódio e depois toque em “Próximo”. O Feed não avança sozinho.",
-    feedCapChosen: "O episódio {n} vai mostrar os dois caminhos: você vai ver se acertou.",
-    feedCapWish: "Pedidos para o próximo episódio vão no campo acima.",
-    feedNoAnswer: "O “Feed” não está respondendo: {problem}",
-  },
-  uk: {
-    appTitle: "Стрічка",
-    taskShooting: "Знімаю серію",
-    taskShareFile: "Готую файл до надсилання",
-    taskCard: "Малюю картку",
-    taskRevoice: "Переозвучую",
-    taskOwnVoice: "Додаю ваш запис",
-    taskTelegram: "Публікую в Telegram",
-    taskWatch: "Готую посилання",
-    hint1: "далі",
-    hint2: "темніше й коротше",
-    hint3: "перший",
-    hint4: "не подобається, нудно",
-    hint5: "про кота-детектива",
-    sizeMb: "{n} МБ",
-    sizeGb: "{n} ГБ",
-    percent: "{n}%",
-    seconds: "{n} с",
-    priceCredits: "≈ 700 кредитів",
-    priceFree: "безплатно",
-    timeDirector: "10–25 хв",
-    timeUsual: "≈ 2 хв",
-    busyWait: "Зараз триває: {what}. Дочекайтеся або натисніть «Скасувати».",
-    afterAllow: "з’явиться після «Дозволити»",
-    allow: "Дозволити",
-    connect: "Підключити",
-    cloud: "хмара",
-    inCloud: "у хмарі",
-    back: "Назад",
-    cancel: "Скасувати",
-    cancelling: "Скасовую…",
-    close: "Закрити",
-    done: "Готово",
-    episodeOf: "«{title}», серія {n}",
-    episodeN: "Серія {n}",
-    modeDirector: "режисер",
-    modeUsual: "звичайний режим",
-    howToShoot: "Як знімати",
-    whoWrites: "Хто пише сценарій",
-    memoryToggle: "враховувати інтереси з пам’яті дому",
-    newSeries: "Новий серіал",
-    shootFirst: "Зняти першу серію",
-    settingsTitle: "Налаштування «Стрічки»",
-    rightsTitle: "«Стрічці» потрібне ваше «так»",
-    modelNone: "моделей ще немає, серію нікому написати",
-    modelAria: "Модель, яка пише серії",
-    modelSmart: "Як у «Мозку»: «Розумна»",
-    modelFast: "«Швидка» з «Мозку»",
-    modelGone: "{model} не підключено",
-    voiceNone: "На цьому комп’ютері ще немає голосів",
-    voiceAdd: "Додати голос",
-    voiceKeyHint: "Там само й ключ ElevenLabs («Хмарні голоси»): голоси з хмари без голосового сервера, близько 650 символів тарифу на серію.",
-    voiceGone: "«{name}» немає на цьому комп’ютері, виберіть голос",
-    voiceOnComputer: "на цьому комп’ютері",
-    voicePublish: "можна публікувати",
-    voiceSelfOnly: "лише для себе",
-    voiceMore: {"one":"ще {count} голос","few":"ще {count} голоси","many":"ще {count} голосів"},
-    modeDataTitle: "Звичайний",
-    modeDataText: "Готові стилі й декорації, серія за кілька хвилин.",
-    modeDataMeta: "пише ваш «Мозок» · шість стилів",
-    modeDirectorTitle: "Режисер",
-    modeDirectorText: "Модель малює кожну серію кодом: свої декорації, світло, камера.",
-    modeDirectorMeta: "10–25 хв · потрібна сильна модель",
-    modeDirectorBadge: "багатша картинка",
-    storyLabel: "Про що історія",
-    storyLanguage: "Мова історії",
-    storyMore: "Ще три",
-    storyOwnPlaceholder: "Або своя зав’язка: «про кота, що шукає дім»",
-    storyOwnAria: "Своя зав’язка",
-    setupNeedYes: "без вашого «так» «Стрічка» не може писати й озвучувати серії",
-    setupLabel: "Стрічка · перші кроки",
-    setupTitle: "Ваш перший серіал",
-    setupLead: "Міні-серіали, які знімає ваш комп’ютер: ви обираєте на розвилці, і історія триває.",
-    setupVoice: "Чий голос розповідає історію",
-    setupNoModel: "Без моделі серію не написати: підключіть її кнопкою «Підключити» вгорі.",
-    setupBusy: "Зараз триває: {what}. Новий серіал почнеться після цього.",
-    setupStarting: "Запускаю…",
-    setupStart: "Почати",
-    setupVoiceHint: "Голосом: «Стрічко, почни» · «Стрічко, історія про…» · «Стрічко, режисер»",
-    stepScriptDirector: "Режисер пише серію",
-    stepScript: "Сценарій",
-    stepScriptDoneNext: "з вашим вибором і оцінками",
-    stepScriptDoneFirst: "репліки й розвилка",
-    stepVoice: "Голос",
-    stepVoiceBy: "читає {name}",
-    stepVoiceDone: "репліки озвучено",
-    stepRender: "Рендеринг",
-    stepPicture: "Картинка",
-    stepPictureDone: "кадри готові",
-    stepCheck: "Перевірка",
-    stepCheckWhat: "тривалість, звук, кадр",
-    buildingLabel: "Стрічка · перша серія",
-    buildingTitle: "Знімаю «{title}», серія 1",
-    buildingSeries: "серіал",
-    buildingWorld: "Світ серіалу",
-    buildingWorldPending: "Модель вигадує світ…",
-    buildingAway: "Можна займатися іншим: серія з’явиться тут, а колонка скаже, коли вона буде готова.",
-    buildingHere: "зроблено на цьому комп’ютері",
-    buildingVoice: "голос: {name}",
-    nextFork: "обидві гілки серії {n}",
-    nextPicked: "ви обрали {mark} {title}",
-    nextLiked: "сподобалася",
-    nextDisliked: "не сподобалася",
-    nextPrevious: "попередня серія",
-    nextTitleDirector: "Режисер знімає наступну серію",
-    nextTitle: "Знімаю наступну серію",
-    nextElapsed: "триває {time}",
-    nextUsualDirector: "зазвичай 10–25 хв",
-    nextUsual: "зазвичай 1,5–2 хв",
-    playerArchived: "Відео видалено, залишився лише текст",
-    playerNone: "Немає відео",
-    playerMine: "ВАШ ВИБІР",
-    playerFull: "На весь екран",
-    shareLine: "Репліка {n} з {total}",
-    shareTitle: "Поділитися серією {n}",
-    shareWhat: "Що надіслати",
-    shareVideo: "Відео",
-    shareCard: "Картку",
-    shareVideoTitle: "Копія відео для надсилання",
-    shareCardTitle: "Картка серії",
-    shareVideoSub: "«{title}», серія {n} · 720p, підходить і для Telegram",
-    shareCardSub: "Одна картинка 1080×1920: кадр розвилки, назва, Deevi",
-    shareSelfOnly: "Голос «{name}» лише для себе ({license}): для монетизованих відео він не годиться. Надіслати все одно можна, вирішувати вам.",
-    shareThisVoice: "цей",
-    shareNoLicense: "ліцензія невідома",
-    shareRevoice: "Переозвучити: {name}",
-    shareOwnVoice: "Своїм голосом",
-    shareAsIs: "Надіслати як є",
-    sharePrepareVideo: "Підготувати відео",
-    sharePrepareCard: "Підготувати картку",
-    sharePrepareThen: "потім оберете, куди надіслати",
-    shareTelegram: "У Telegram-канал",
-    shareWatch: "Посилання «дивись і обирай»",
-    shareBusy: "Зараз триває: {what}. Надіслати можна після цього.",
-    shareWatchExists: "Посилання вже є: адреса шлюзу + {path}",
-    elevenNoKey: "у шлюзі ще немає ключа ElevenLabs",
-    elevenNoAnswer: "ElevenLabs не відповів: {problem}",
-    elevenOn: "ElevenLabs підключено",
-    elevenVoices: {"one":"{count} голос у списку вище","few":"{count} голоси у списку вище","many":"{count} голосів у списку вище"},
-    elevenLoading: "завантажую голоси…",
-    elevenLeft: "залишилося {left} з {limit} символів · близько 650 на серію",
-    elevenAbout: ": голоси на вашому ключі, без голосового сервера на цьому комп’ютері. Близько 650 символів тарифу на серію.",
-    elevenWhere: "Ключ зберігає шлюз, і «Стрічка» його не бачить: вставте його в пульті — «Персонаж» → «Голос» → «Хмарні голоси».",
-    elevenOpenVoice: "Відкрити «Голос»",
-    elevenChecking: "Перевіряю…",
-    elevenCheck: "Перевірити",
-    castGone: "{name} зараз недоступний",
-    castSelf: "для себе",
-    castTitle: "Голоси «{title}»",
-    castNarrator: "Оповідач",
-    castSecond: "Другий голос",
-    castSecondAuto: "пара до оповідача",
-    castCharacter: "«{name}»",
-    castByNarrator: "оповідач",
-    castFromNext: "З наступної серії. Для готових серій є «Переозвучити».",
-    castNone: "Персонажів із голосом модель обирає в першій серії. Можна й сказати: «Стрічко, голос рації Адам».",
-    settingsForgetAllQ: "Забути все про ваш смак?",
-    settingsForgetWishesQ: "Забути ваші побажання?",
-    settingsForgetRatingsQ: "Забути ваші оцінки?",
-    settingsForgetText: "Цього не скасувати: стрічка почне добирати з нуля.",
-    settingsForget: "Забути",
-    settingsVoice: "Голос",
-    settingsMemory: "Пам’ять",
-    settingsMemoryCloud: "модель у хмарі: ваші інтереси підуть туди разом із запитом",
-    settingsAhead: "Заздалегідь",
-    settingsAheadText: "знімати наступну одразу після вашого вибору",
-    settingsNight: "До ранку",
-    settingsNightText: "знімати серію вночі, якщо варіант на розвилці обрано",
-    settingsKeep: "Зберігати",
-    settingsKeepAria: "Скільки серій зберігати як відео",
-    settingsKeepText: {"one":"серію як відео · зараз {size}","few":"серії як відео · зараз {size}","many":"серій як відео · зараз {size}"},
-    settingsTaste: "Що стрічка знає про вас",
-    settingsTasteNone: "Поки нічого: оцініть кілька серій.",
-    settingsForgetRatings: "Забути оцінки",
-    settingsForgetWishes: "Забути побажання",
-    settingsForgetAll: "Забути все",
-    settingsTasteWhere: "Зберігається в теці «Стрічки» і не потрапляє в пам’ять DuoWave, якщо ви самі цього не ввімкнете.",
-    settingsSpent: {"one":"Витрачено: ~{credits} кредит ElevenLabs · токени моделі {tokensIn} → {tokensOut}","few":"Витрачено: ~{credits} кредити ElevenLabs · токени моделі {tokensIn} → {tokensOut}","many":"Витрачено: ~{credits} кредитів ElevenLabs · токени моделі {tokensIn} → {tokensOut}"},
-    settingsNewStory: "Нова історія",
-    feedDoneTelegram: "Опубліковано в Telegram: {to}",
-    feedDoneWatch: "Посилання «дивись і обирай»: адреса шлюзу + {path}. Діє 30 днів, голоси надходитимуть сюди.",
-    feedSeries: "Серіали",
-    feedFailed: "{title}: не вдалося ({error})",
-    feedInterrupted: "{title}: перервано ({error})",
-    feedRestarted: "шлюз перезапустився",
-    feedSilent: "німа чернетка",
-    feedVoiceIt: "Озвучити",
-    feedFork: "Розвилка: вгадайте правильний варіант",
-    feedYourChoice: "Ваш вибір",
-    feedVotes: "Голоси за посиланням: ① {a} · ② {b}",
-    feedLike: "Подобається",
-    feedDislike: "Не подобається",
-    feedWhatsWrong: "Що не так",
-    feedPrev: "Попередня серія",
-    feedNext: "Наступна серія",
-    feedPosition: "{n} з {total}",
-    feedEmpty: "Серій ще немає: натисніть «Зняти першу серію», і за кілька хвилин вона буде тут.",
-    feedSeasonEnd: "Сезон завершено",
-    feedGuessed: "Вгадано {right} з {total}",
-    feedSeason2: "Другий сезон",
-    feedSeason2Sub: "Той самий світ і стиль, нова загадка.",
-    feedOtherStory: "Інша історія",
-    feedOtherStorySub: "Три нові варіанти на ваш смак.",
-    feedAsk: "Напишіть або скажіть колонці: «Стрічко, {hint}»",
-    feedAskAria: "Команда або побажання для «Стрічки»",
-    feedSend: "Надіслати",
-    feedShare: "Поділитися",
-    feedGo: "Далі",
-    feedShooting: "знімається",
-    feedChooseFirst: "спершу оберіть",
-    feedOpenFull: "Відкрити на весь екран",
-    feedCapShooting: "Колонка скаже, коли серія буде готова.",
-    feedCapWaiting: "Вгадайте варіант, оцініть серію, потім натисніть «Далі». Сама стрічка далі не йде.",
-    feedCapChosen: "Серія {n} покаже обидві гілки, і ви побачите, чи вгадали.",
-    feedCapWish: "Побажання до наступної серії пишіть у полі вище.",
-    feedNoAnswer: "«Стрічка» не відповідає: {problem}",
-  },
-  tr: {
-    appTitle: "Akış",
-    taskShooting: "Bölüm çekiliyor",
-    taskShareFile: "Gönderilecek dosya hazırlanıyor",
-    taskCard: "Kart çiziliyor",
-    taskRevoice: "Yeniden seslendiriliyor",
-    taskOwnVoice: "Kaydın ekleniyor",
-    taskTelegram: "Telegram’da yayımlanıyor",
-    taskWatch: "Bağlantı hazırlanıyor",
-    hint1: "sonraki",
-    hint2: "daha karanlık ve daha kısa",
-    hint3: "birinci",
-    hint4: "beğenmedim, sıkıcı",
-    hint5: "dedektif bir kedi hakkında",
-    sizeMb: "{n} MB",
-    sizeGb: "{n} GB",
-    percent: "%{n}",
-    seconds: "{n} sn",
-    priceCredits: "≈ 700 kredi",
-    priceFree: "ücretsiz",
-    timeDirector: "10–25 dk",
-    timeUsual: "≈ 2 dk",
-    busyWait: "Şu an çalışıyor: {what}. Bitmesini bekle ya da “İptal”e bas.",
-    afterAllow: "“İzin ver”den sonra görünür",
-    allow: "İzin ver",
-    connect: "Bağla",
-    cloud: "bulut",
-    inCloud: "bulutta",
-    back: "Geri",
-    cancel: "İptal",
-    cancelling: "İptal ediliyor…",
-    close: "Kapat",
-    done: "Tamam",
-    episodeOf: "“{title}”, {n}. bölüm",
-    episodeN: "{n}. bölüm",
-    modeDirector: "yönetmen",
-    modeUsual: "normal mod",
-    howToShoot: "Nasıl çekilsin",
-    whoWrites: "Senaryoyu kim yazsın",
-    memoryToggle: "ev hafızasındaki ilgi alanlarını kullan",
-    newSeries: "Yeni dizi",
-    shootFirst: "İlk bölümü çek",
-    settingsTitle: "“Akış” ayarları",
-    rightsTitle: "“Akış” senden “evet” bekliyor",
-    modelNone: "henüz model yok, bölümü yazacak kimse yok",
-    modelAria: "Bölümleri yazan model",
-    modelSmart: "“Beyin” ile aynı: “Akıllı”",
-    modelFast: "“Beyin” bölümünden “Hızlı”",
-    modelGone: "{model} bağlı değil",
-    voiceNone: "Bu bilgisayarda henüz ses yok",
-    voiceAdd: "Ses ekle",
-    voiceKeyHint: "ElevenLabs anahtarı da orada (“Bulut sesleri”): ses sunucusu olmadan buluttan sesler, bölüm başına yaklaşık 650 plan karakteri.",
-    voiceGone: "“{name}” bu bilgisayarda yok, bir ses seç",
-    voiceOnComputer: "bu bilgisayarda",
-    voicePublish: "yayımlanabilir",
-    voiceSelfOnly: "yalnızca kişisel kullanım",
-    voiceMore: {"one":"{count} ses daha","other":"{count} ses daha"},
-    modeDataTitle: "Normal",
-    modeDataText: "Hazır görünümler ve dekorlar, birkaç dakikada bir bölüm.",
-    modeDataMeta: "senin “Beyin” modelin yazar · altı görünüm",
-    modeDirectorTitle: "Yönetmen",
-    modeDirectorText: "Model her bölümü kodla çizer: kendi dekorları, ışığı, kamerası.",
-    modeDirectorMeta: "10–25 dk · güçlü bir model gerekir",
-    modeDirectorBadge: "daha zengin görüntü",
-    storyLabel: "Hikâye ne hakkında",
-    storyLanguage: "Hikâyenin dili",
-    storyMore: "Üç tane daha",
-    storyOwnPlaceholder: "Ya da kendi fikrin: “yuva arayan bir kedi hakkında”",
-    storyOwnAria: "Kendi fikrin",
-    setupNeedYes: "“evet” demezsen “Akış” bölüm yazamaz ve seslendiremez",
-    setupLabel: "Akış · başlarken",
-    setupTitle: "İlk dizin",
-    setupLead: "Bilgisayarının çektiği mini diziler: yol ayrımında sen seçersin ve hikâye devam eder.",
-    setupVoice: "Hikâyeyi kimin sesi anlatsın",
-    setupNoModel: "Model olmadan bölüm yazılamaz: yukarıdaki “Bağla” ile bir model bağla.",
-    setupBusy: "Şu an çalışıyor: {what}. Yeni dizi ondan sonra başlayacak.",
-    setupStarting: "Başlatılıyor…",
-    setupStart: "Başlat",
-    setupVoiceHint: "Sesle: “Akış, başla” · “Akış, … hakkında bir hikâye” · “Akış, yönetmen”",
-    stepScriptDirector: "Yönetmen bölümü yazıyor",
-    stepScript: "Senaryo",
-    stepScriptDoneNext: "seçimin ve puanlarınla",
-    stepScriptDoneFirst: "replikler ve yol ayrımı",
-    stepVoice: "Ses",
-    stepVoiceBy: "okuyan: {name}",
-    stepVoiceDone: "replikler seslendirildi",
-    stepRender: "Çizim",
-    stepPicture: "Görüntü",
-    stepPictureDone: "kareler hazır",
-    stepCheck: "Kontrol",
-    stepCheckWhat: "süre, ses, kare",
-    buildingLabel: "Akış · ilk bölüm",
-    buildingTitle: "“{title}” çekiliyor, 1. bölüm",
-    buildingSeries: "dizi",
-    buildingWorld: "Dizinin dünyası",
-    buildingWorldPending: "Model dünyayı kuruyor…",
-    buildingAway: "Başka işlerine bakabilirsin: bölüm burada görünecek, hazır olunca hoparlör haber verecek.",
-    buildingHere: "bu bilgisayarda yapıldı",
-    buildingVoice: "ses: {name}",
-    nextFork: "{n}. bölümün iki kolu da",
-    nextPicked: "seçimin: {mark} {title}",
-    nextLiked: "beğenildi",
-    nextDisliked: "beğenilmedi",
-    nextPrevious: "önceki bölüm",
-    nextTitleDirector: "Yönetmen sonraki bölümü çekiyor",
-    nextTitle: "Sonraki bölüm çekiliyor",
-    nextElapsed: "{time} geçti",
-    nextUsualDirector: "genelde 10–25 dk",
-    nextUsual: "genelde 1,5–2 dk",
-    playerArchived: "Video silindi: yalnızca metin kaldı",
-    playerNone: "Video yok",
-    playerMine: "SENİN SEÇİMİN",
-    playerFull: "Tam ekran",
-    shareLine: "Replik {n}/{total}",
-    shareTitle: "{n}. bölümü paylaş",
-    shareWhat: "Ne gönderilsin",
-    shareVideo: "Video",
-    shareCard: "Kart",
-    shareVideoTitle: "Gönderilecek video kopyası",
-    shareCardTitle: "Bölüm kartı",
-    shareVideoSub: "“{title}”, {n}. bölüm · 720p, Telegram’da da açılır",
-    shareCardSub: "Tek bir 1080×1920 resim: yol ayrımı karesi, başlık, Deevi",
-    shareSelfOnly: "“{name}” sesi yalnızca kişisel kullanım için ({license}): para kazanılan videolara uygun değil. Yine de gönderebilirsin, karar senin.",
-    shareThisVoice: "bu ses",
-    shareNoLicense: "lisans bilinmiyor",
-    shareRevoice: "Yeniden seslendir: {name}",
-    shareOwnVoice: "Kendi sesinle",
-    shareAsIs: "Olduğu gibi gönder",
-    sharePrepareVideo: "Videoyu hazırla",
-    sharePrepareCard: "Kartı hazırla",
-    sharePrepareThen: "sonra nereye gönderileceğini seç",
-    shareTelegram: "Telegram kanalına",
-    shareWatch: "“İzle ve seç” bağlantısı",
-    shareBusy: "Şu an çalışıyor: {what}. Bitince gönderebilirsin.",
-    shareWatchExists: "Bağlantı zaten var: ağ geçidi adresi + {path}",
-    elevenNoKey: "ağ geçidinde henüz ElevenLabs anahtarı yok",
-    elevenNoAnswer: "ElevenLabs yanıt vermedi: {problem}",
-    elevenOn: "ElevenLabs bağlı",
-    elevenVoices: {"one":"{count} ses, yukarıdaki listede","other":"{count} ses, yukarıdaki listede"},
-    elevenLoading: "sesler yükleniyor…",
-    elevenLeft: "{limit} karakterden {left} kaldı · bölüm başına yaklaşık 650",
-    elevenAbout: " — kendi anahtarınla sesler, bu bilgisayarda ses sunucusu olmadan. Bölüm başına yaklaşık 650 plan karakteri.",
-    elevenWhere: "Anahtarı ağ geçidi saklar, “Akış” onu görmez: panele yapıştır, “Karakter” → “Ses” → “Bulut sesleri”.",
-    elevenOpenVoice: "“Ses” bölümünü aç",
-    elevenChecking: "Kontrol ediliyor…",
-    elevenCheck: "Kontrol et",
-    castGone: "{name} şu an kullanılamıyor",
-    castSelf: "kişisel",
-    castTitle: "“{title}” sesleri",
-    castNarrator: "Anlatıcı",
-    castSecond: "İkinci ses",
-    castSecondAuto: "anlatıcının eşi",
-    castCharacter: "“{name}”",
-    castByNarrator: "anlatıcı",
-    castFromNext: "Sonraki bölümden itibaren; bitmiş bölümler için “Yeniden seslendir”.",
-    castNone: "Seslendirilen karakterleri model ilk bölümde seçer; sen de söyleyebilirsin: “Akış, telsiz sesi Adam”.",
-    settingsForgetAllQ: "Zevkinle ilgili her şey unutulsun mu?",
-    settingsForgetWishesQ: "Dileklerin unutulsun mu?",
-    settingsForgetRatingsQ: "Puanların unutulsun mu?",
-    settingsForgetText: "Bu geri alınamaz: Akış seçmeye sıfırdan başlayacak.",
-    settingsForget: "Unut",
-    settingsVoice: "Ses",
-    settingsMemory: "Hafıza",
-    settingsMemoryCloud: "model bulutta: ilgi alanların istekle birlikte oraya gider",
-    settingsAhead: "Önceden",
-    settingsAheadText: "seçimden hemen sonra sonrakini çek",
-    settingsNight: "Sabaha",
-    settingsNightText: "yol ayrımı seçildiyse gece bir bölüm çek",
-    settingsKeep: "Sakla",
-    settingsKeepAria: "Kaç bölüm video olarak saklansın",
-    settingsKeepText: {"one":"bölüm video olarak · şu an {size}","other":"bölüm video olarak · şu an {size}"},
-    settingsTaste: "Akış senin hakkında ne biliyor",
-    settingsTasteNone: "Henüz bir şey yok: birkaç bölümü puanla.",
-    settingsForgetRatings: "Puanları unut",
-    settingsForgetWishes: "Dilekleri unut",
-    settingsForgetAll: "Her şeyi unut",
-    settingsTasteWhere: "“Akış” klasöründe saklanır; sen açmadıkça DuoWave hafızasına girmez.",
-    settingsSpent: {"one":"Harcanan: ~{credits} ElevenLabs kredisi · model token’ları {tokensIn} → {tokensOut}","other":"Harcanan: ~{credits} ElevenLabs kredisi · model token’ları {tokensIn} → {tokensOut}"},
-    settingsNewStory: "Yeni hikâye",
-    feedDoneTelegram: "Telegram’da yayımlandı: {to}",
-    feedDoneWatch: "“İzle ve seç” bağlantısı: ağ geçidi adresi + {path}, 30 gün geçerli; oylar buraya gelecek.",
-    feedSeries: "Dizi",
-    feedFailed: "{title}: başarısız oldu. {error}",
-    feedInterrupted: "{title}: yarıda kesildi. {error}",
-    feedRestarted: "ağ geçidi yeniden başladı",
-    feedSilent: "sessiz taslak",
-    feedVoiceIt: "Seslendir",
-    feedFork: "Yol ayrımı: doğru seçeneği tahmin et",
-    feedYourChoice: "Senin seçimin",
-    feedVotes: "Bağlantıdan gelen oylar: ① {a} · ② {b}",
-    feedLike: "Beğendim",
-    feedDislike: "Beğenmedim",
-    feedWhatsWrong: "Sorun ne",
-    feedPrev: "Önceki bölüm",
-    feedNext: "Sonraki bölüm",
-    feedPosition: "{n}/{total}",
-    feedEmpty: "Henüz bölüm yok: “İlk bölümü çek”e bas, birkaç dakikada burada olur.",
-    feedSeasonEnd: "Sezon bitti",
-    feedGuessed: "{total} tahminden {right} doğru",
-    feedSeason2: "İkinci sezon",
-    feedSeason2Sub: "Aynı dünya ve görünüm, yeni bir gizem.",
-    feedOtherStory: "Başka bir hikâye",
-    feedOtherStorySub: "Zevkine göre üç yeni seçenek.",
-    feedAsk: "Yaz ya da hoparlöre söyle: “Akış, {hint}”",
-    feedAskAria: "“Akış” için bir komut ya da dilek",
-    feedSend: "Gönder",
-    feedShare: "Paylaş",
-    feedGo: "Sonraki",
-    feedShooting: "çekiliyor",
-    feedChooseFirst: "önce seç",
-    feedOpenFull: "Tam ekran aç",
-    feedCapShooting: "Bölüm hazır olunca hoparlör haber verecek.",
-    feedCapWaiting: "Seçeneği tahmin et, bölümü puanla, sonra “Sonraki”ye bas. Akış kendiliğinden ilerlemez.",
-    feedCapChosen: "{n}. bölüm iki kolu da gösterecek: doğru tahmin edip etmediğini göreceksin.",
-    feedCapWish: "Sonraki bölüm için dileklerini yukarıdaki alana yaz.",
-    feedNoAnswer: "“Akış” yanıt vermiyor: {problem}",
-  },
-  bn: {
-    appTitle: "ফিড",
-    taskShooting: "এপিসোড শুট হচ্ছে",
-    taskShareFile: "পাঠানোর ফাইল তৈরি হচ্ছে",
-    taskCard: "কার্ড আঁকা হচ্ছে",
-    taskRevoice: "নতুন করে কণ্ঠ দেওয়া হচ্ছে",
-    taskOwnVoice: "আপনার রেকর্ডিং যোগ হচ্ছে",
-    taskTelegram: "Telegram-এ প্রকাশ হচ্ছে",
-    taskWatch: "লিংক তৈরি হচ্ছে",
-    hint1: "পরেরটা",
-    hint2: "আরও অন্ধকার আর ছোট",
-    hint3: "প্রথম",
-    hint4: "ভালো লাগেনি, বিরক্তিকর",
-    hint5: "নতুন গল্প যেখানে বিড়াল গোয়েন্দা",
-    sizeMb: "{n} MB",
-    sizeGb: "{n} GB",
-    percent: "{n}%",
-    seconds: "{n} সে",
-    priceCredits: "≈ 700 ক্রেডিট",
-    priceFree: "বিনামূল্যে",
-    timeDirector: "10–25 মিনিট",
-    timeUsual: "≈ 2 মিনিট",
-    busyWait: "এখন চলছে: {what}। শেষ হওয়া পর্যন্ত অপেক্ষা করুন, বা “বাতিল” চাপুন।",
-    afterAllow: "“অনুমতি দিন” চাপার পরে দেখা যাবে",
-    allow: "অনুমতি দিন",
-    connect: "যুক্ত করুন",
-    cloud: "ক্লাউড",
-    inCloud: "ক্লাউডে",
-    back: "পেছনে",
-    cancel: "বাতিল",
-    cancelling: "বাতিল হচ্ছে…",
-    close: "বন্ধ করুন",
-    done: "হয়ে গেছে",
-    episodeOf: "“{title}”, এপিসোড {n}",
-    episodeN: "এপিসোড {n}",
-    modeDirector: "ডিরেক্টর",
-    modeUsual: "সাধারণ মোড",
-    howToShoot: "কীভাবে শুট হবে",
-    whoWrites: "স্ক্রিপ্ট কে লিখবে",
-    memoryToggle: "বাড়ির মেমরি থেকে আগ্রহগুলো কাজে লাগান",
-    newSeries: "নতুন সিরিজ",
-    shootFirst: "প্রথম এপিসোড শুট করুন",
-    settingsTitle: "“ফিড” সেটিংস",
-    rightsTitle: "“ফিড”-এর জন্য আপনার “হ্যাঁ” দরকার",
-    modelNone: "এখনও কোনো মডেল নেই, এপিসোড লেখার কেউ নেই",
-    modelAria: "যে মডেল এপিসোড লেখে",
-    modelSmart: "“মস্তিষ্ক”-এর মতোই: “স্মার্ট”",
-    modelFast: "“মস্তিষ্ক”-এর “দ্রুত”",
-    modelGone: "{model} যুক্ত নেই",
-    voiceNone: "এই কম্পিউটারে এখনও কোনো কণ্ঠ নেই",
-    voiceAdd: "কণ্ঠ যোগ করুন",
-    voiceKeyHint: "ElevenLabs কী-ও সেখানেই আছে (“ক্লাউড কণ্ঠ”): ভয়েস সার্ভার ছাড়াই ক্লাউড থেকে কণ্ঠ, প্রতি এপিসোডে প্ল্যানের প্রায় 650 অক্ষর।",
-    voiceGone: "“{name}” এই কম্পিউটারে নেই, একটি কণ্ঠ বেছে নিন",
-    voiceOnComputer: "এই কম্পিউটারে",
-    voicePublish: "প্রকাশ করা যায়",
-    voiceSelfOnly: "শুধু নিজের জন্য",
-    voiceMore: {"one":"আরও {count}টি কণ্ঠ","other":"আরও {count}টি কণ্ঠ"},
-    modeDataTitle: "সাধারণ",
-    modeDataText: "তৈরি লুক আর সেট, কয়েক মিনিটে একটি এপিসোড।",
-    modeDataMeta: "লেখে আপনার “মস্তিষ্ক” · ছয়টি লুক",
-    modeDirectorTitle: "ডিরেক্টর",
-    modeDirectorText: "মডেল প্রতিটি এপিসোড কোডে আঁকে: নিজস্ব সেট, আলো, ক্যামেরা।",
-    modeDirectorMeta: "10–25 মিনিট · শক্তিশালী মডেল লাগে",
-    modeDirectorBadge: "আরও সমৃদ্ধ ছবি",
-    storyLabel: "গল্পটা কী নিয়ে",
-    storyLanguage: "গল্পের ভাষা",
-    storyMore: "আরও তিনটি",
-    storyOwnPlaceholder: "বা নিজের ভাবনা: “একটা বিড়াল ঘর খুঁজছে”",
-    storyOwnAria: "আপনার নিজের ভাবনা",
-    setupNeedYes: "আপনার “হ্যাঁ” ছাড়া “ফিড” এপিসোড লিখতে বা কণ্ঠ দিতে পারে না",
-    setupLabel: "ফিড · শুরু",
-    setupTitle: "আপনার প্রথম সিরিজ",
-    setupLead: "আপনার কম্পিউটারের বানানো মিনি-সিরিজ: মোড়ে আপনি বেছে নেন, আর গল্প এগিয়ে চলে।",
-    setupVoice: "কার কণ্ঠে গল্প বলা হবে",
-    setupNoModel: "মডেল ছাড়া এপিসোড লেখা যায় না: ওপরে “যুক্ত করুন” চেপে একটি মডেল যুক্ত করুন।",
-    setupBusy: "এখন চলছে: {what}। এটা শেষ হলে নতুন সিরিজ শুরু হবে।",
-    setupStarting: "শুরু হচ্ছে…",
-    setupStart: "শুরু করুন",
-    setupVoiceHint: "কণ্ঠে বলুন: “ফিড, শুরু করো” · “ফিড, এমন গল্প যেখানে…” · “ফিড, ডিরেক্টর”",
-    stepScriptDirector: "ডিরেক্টর এপিসোড লিখছেন",
-    stepScript: "স্ক্রিপ্ট",
-    stepScriptDoneNext: "আপনার পছন্দ আর রেটিং মেনে",
-    stepScriptDoneFirst: "লাইন আর মোড়",
-    stepVoice: "কণ্ঠ",
-    stepVoiceBy: "পড়ছেন {name}",
-    stepVoiceDone: "লাইনে কণ্ঠ দেওয়া হয়েছে",
-    stepRender: "রেন্ডার",
-    stepPicture: "ছবি",
-    stepPictureDone: "ফ্রেম তৈরি",
-    stepCheck: "যাচাই",
-    stepCheckWhat: "দৈর্ঘ্য, শব্দ, ফ্রেম",
-    buildingLabel: "ফিড · প্রথম এপিসোড",
-    buildingTitle: "“{title}”, এপিসোড 1 শুট হচ্ছে",
-    buildingSeries: "সিরিজ",
-    buildingWorld: "সিরিজের জগৎ",
-    buildingWorldPending: "মডেল জগৎটা কল্পনা করছে…",
-    buildingAway: "আপনি অন্য কাজ করতে পারেন: এপিসোড এখানে আসবে, আর তৈরি হলে স্পিকার জানাবে।",
-    buildingHere: "এই কম্পিউটারে তৈরি",
-    buildingVoice: "কণ্ঠ: {name}",
-    nextFork: "এপিসোড {n}-এর দুটো পথই",
-    nextPicked: "আপনি বেছেছেন {mark} {title}",
-    nextLiked: "ভালো লেগেছে",
-    nextDisliked: "ভালো লাগেনি",
-    nextPrevious: "আগের এপিসোড",
-    nextTitleDirector: "ডিরেক্টর পরের এপিসোড শুট করছেন",
-    nextTitle: "পরের এপিসোড শুট হচ্ছে",
-    nextElapsed: "চলছে {time}",
-    nextUsualDirector: "সাধারণত 10–25 মিনিট",
-    nextUsual: "সাধারণত 1.5–2 মিনিট",
-    playerArchived: "ভিডিও মুছে ফেলা হয়েছে: শুধু লেখা রাখা আছে",
-    playerNone: "ভিডিও নেই",
-    playerMine: "আপনার পছন্দ",
-    playerFull: "পূর্ণ স্ক্রিন",
-    shareLine: "{total}টির মধ্যে {n} নম্বর লাইন",
-    shareTitle: "এপিসোড {n} শেয়ার করুন",
-    shareWhat: "কী পাঠাবেন",
-    shareVideo: "ভিডিও",
-    shareCard: "কার্ড",
-    shareVideoTitle: "পাঠানোর জন্য ভিডিওর একটি কপি",
-    shareCardTitle: "এপিসোড কার্ড",
-    shareVideoSub: "“{title}”, এপিসোড {n} · 720p, Telegram-এও চলে",
-    shareCardSub: "1080×1920-এর একটি ছবি: মোড়ের ফ্রেম, শিরোনাম, Deevi",
-    shareSelfOnly: "“{name}” কণ্ঠটি শুধু নিজের জন্য ({license}): আয়ের ভিডিওতে এটা চলে না। তবু পাঠাতে পারেন, সিদ্ধান্ত আপনার।",
-    shareThisVoice: "এটাই",
-    shareNoLicense: "লাইসেন্স অজানা",
-    shareRevoice: "নতুন করে কণ্ঠ: {name}",
-    shareOwnVoice: "নিজের কণ্ঠে",
-    shareAsIs: "যেমন আছে পাঠান",
-    sharePrepareVideo: "ভিডিও তৈরি করুন",
-    sharePrepareCard: "কার্ড তৈরি করুন",
-    sharePrepareThen: "তারপর ঠিক করুন কোথায় পাঠাবেন",
-    shareTelegram: "Telegram চ্যানেলে",
-    shareWatch: "“দেখুন আর বেছে নিন” লিংক",
-    shareBusy: "এখন চলছে: {what}। এটা শেষ হলে পাঠাতে পারবেন।",
-    shareWatchExists: "লিংক আগেই আছে: গেটওয়ের ঠিকানা + {path}",
-    elevenNoKey: "গেটওয়েতে এখনও ElevenLabs কী নেই",
-    elevenNoAnswer: "ElevenLabs সাড়া দেয়নি: {problem}",
-    elevenOn: "ElevenLabs যুক্ত হয়েছে",
-    elevenVoices: {"one":"{count}টি কণ্ঠ, ওপরের তালিকায়","other":"{count}টি কণ্ঠ, ওপরের তালিকায়"},
-    elevenLoading: "কণ্ঠ লোড হচ্ছে…",
-    elevenLeft: "{limit}টির মধ্যে {left}টি অক্ষর বাকি · প্রতি এপিসোডে প্রায় 650",
-    elevenAbout: ": আপনার নিজের কী-তে কণ্ঠ, এই কম্পিউটারে ভয়েস সার্ভার ছাড়াই। প্রতি এপিসোডে প্ল্যানের প্রায় 650 অক্ষর।",
-    elevenWhere: "কী-টা গেটওয়ে রাখে, “ফিড” তা দেখতে পায় না: প্যানেলে বসান, “চরিত্র” → “কণ্ঠ” → “ক্লাউড কণ্ঠ”।",
-    elevenOpenVoice: "“কণ্ঠ” খুলুন",
-    elevenChecking: "যাচাই হচ্ছে…",
-    elevenCheck: "যাচাই করুন",
-    castGone: "{name} এখন পাওয়া যাচ্ছে না",
-    castSelf: "নিজের জন্য",
-    castTitle: "“{title}”-এর কণ্ঠগুলো",
-    castNarrator: "কথক",
-    castSecond: "দ্বিতীয় কণ্ঠ",
-    castSecondAuto: "কথকের জুড়ি",
-    castCharacter: "“{name}”",
-    castByNarrator: "কথক",
-    castFromNext: "পরের এপিসোড থেকে; তৈরি এপিসোডের জন্য “নতুন করে কণ্ঠ” ব্যবহার করুন।",
-    castNone: "প্রথম এপিসোডে মডেল নিজেই কণ্ঠের চরিত্র বাছে; আপনিও বলতে পারেন: “ফিড, রেডিওর কণ্ঠ Adam”।",
-    settingsForgetAllQ: "আপনার রুচি সম্পর্কে সব ভুলে যাবে?",
-    settingsForgetWishesQ: "আপনার ইচ্ছাগুলো ভুলে যাবে?",
-    settingsForgetRatingsQ: "আপনার রেটিংগুলো ভুলে যাবে?",
-    settingsForgetText: "এটা আর ফেরানো যাবে না: ফিড একদম শুরু থেকে বাছাই শুরু করবে।",
-    settingsForget: "ভুলে যান",
-    settingsVoice: "কণ্ঠ",
-    settingsMemory: "মেমরি",
-    settingsMemoryCloud: "মডেলটি ক্লাউডে: অনুরোধের সঙ্গে আপনার আগ্রহগুলোও সেখানে যাবে",
-    settingsAhead: "আগে থেকে",
-    settingsAheadText: "আপনি বেছে নেওয়ার সঙ্গে সঙ্গেই পরেরটা শুট করা",
-    settingsNight: "সকালের মধ্যে",
-    settingsNightText: "মোড়ে বেছে নেওয়া থাকলে রাতে একটি এপিসোড শুট করা",
-    settingsKeep: "রাখুন",
-    settingsKeepAria: "কটি এপিসোড ভিডিও হিসেবে রাখা হবে",
-    settingsKeepText: {"one":"এপিসোড ভিডিও হিসেবে · এখন {size}","other":"এপিসোড ভিডিও হিসেবে · এখন {size}"},
-    settingsTaste: "ফিড আপনার সম্পর্কে কী জানে",
-    settingsTasteNone: "এখনও কিছু না: কয়েকটা এপিসোডে রেটিং দিন।",
-    settingsForgetRatings: "রেটিং ভুলে যান",
-    settingsForgetWishes: "ইচ্ছা ভুলে যান",
-    settingsForgetAll: "সব ভুলে যান",
-    settingsTasteWhere: "“ফিড” ফোল্ডারে রাখা থাকে; আপনি নিজে চালু না করলে DuoWave-এর মেমরিতে যায় না।",
-    settingsSpent: {"one":"খরচ: ~{credits} ElevenLabs ক্রেডিট · মডেলের টোকেন {tokensIn} → {tokensOut}","other":"খরচ: ~{credits} ElevenLabs ক্রেডিট · মডেলের টোকেন {tokensIn} → {tokensOut}"},
-    settingsNewStory: "নতুন গল্প",
-    feedDoneTelegram: "Telegram-এ প্রকাশ হয়েছে: {to}",
-    feedDoneWatch: "“দেখুন আর বেছে নিন” লিংক: গেটওয়ের ঠিকানা + {path}, 30 দিনের জন্য; ভোটগুলো এখানে আসবে।",
-    feedSeries: "সিরিজ",
-    feedFailed: "{title}: ব্যর্থ, {error}",
-    feedInterrupted: "{title}: থেমে গেছে, {error}",
-    feedRestarted: "গেটওয়ে আবার চালু হয়েছে",
-    feedSilent: "নিঃশব্দ খসড়া",
-    feedVoiceIt: "কণ্ঠ দিন",
-    feedFork: "মোড়: সঠিক বিকল্পটা আন্দাজ করুন",
-    feedYourChoice: "আপনার পছন্দ",
-    feedVotes: "লিংক থেকে ভোট: ① {a} · ② {b}",
-    feedLike: "ভালো লেগেছে",
-    feedDislike: "ভালো লাগেনি",
-    feedWhatsWrong: "কী সমস্যা",
-    feedPrev: "আগের এপিসোড",
-    feedNext: "পরের এপিসোড",
-    feedPosition: "{total}টির মধ্যে {n}",
-    feedEmpty: "এখনও কোনো এপিসোড নেই: “প্রথম এপিসোড শুট করুন” চাপুন, কয়েক মিনিটে এখানে আসবে।",
-    feedSeasonEnd: "সিজন শেষ",
-    feedGuessed: "{total}টির মধ্যে {right}টি ঠিক আন্দাজ",
-    feedSeason2: "দ্বিতীয় সিজন",
-    feedSeason2Sub: "একই জগৎ আর লুক, নতুন রহস্য।",
-    feedOtherStory: "অন্য গল্প",
-    feedOtherStorySub: "আপনার রুচি মেনে তিনটি নতুন বিকল্প।",
-    feedAsk: "লিখুন বা স্পিকারকে বলুন: “ফিড, {hint}”",
-    feedAskAria: "“ফিড”-এর জন্য কমান্ড বা ইচ্ছা",
-    feedSend: "পাঠান",
-    feedShare: "শেয়ার করুন",
-    feedGo: "পরেরটা",
-    feedShooting: "শুট হচ্ছে",
-    feedChooseFirst: "আগে বেছে নিন",
-    feedOpenFull: "পূর্ণ স্ক্রিনে খুলুন",
-    feedCapShooting: "এপিসোড তৈরি হলে স্পিকার জানাবে।",
-    feedCapWaiting: "বিকল্পটা আন্দাজ করুন, এপিসোডে রেটিং দিন, তারপর “পরেরটা” চাপুন। ফিড নিজে থেকে এগোয় না।",
-    feedCapChosen: "এপিসোড {n}-এ দুটো পথই দেখানো হবে, দেখবেন ঠিক আন্দাজ করেছিলেন কি না।",
-    feedCapWish: "পরের এপিসোডের ইচ্ছা ওপরের ঘরে লিখুন।",
-    feedNoAnswer: "“ফিড” সাড়া দিচ্ছে না: {problem}",
-  },
-  hi: {
-    appTitle: "फ़ीड",
-    taskShooting: "एपिसोड शूट हो रहा है",
-    taskShareFile: "भेजने के लिए फ़ाइल तैयार हो रही है",
-    taskCard: "कार्ड बन रहा है",
-    taskRevoice: "दोबारा डबिंग",
-    taskOwnVoice: "आपकी रिकॉर्डिंग जुड़ रही है",
-    taskTelegram: "Telegram पर पब्लिश",
-    taskWatch: "लिंक तैयार हो रहा है",
-    hint1: "आगे",
-    hint2: "थोड़ा डार्क और छोटा",
-    hint3: "पहला",
-    hint4: "पसंद नहीं आया, बोरिंग",
-    hint5: "कहानी जिसमें बिल्ली जासूस है",
-    sizeMb: "{n} MB",
-    sizeGb: "{n} GB",
-    percent: "{n}%",
-    seconds: "{n} से.",
-    priceCredits: "≈ 700 क्रेडिट",
-    priceFree: "मुफ़्त",
-    timeDirector: "10–25 मिनट",
-    timeUsual: "≈ 2 मिनट",
-    busyWait: "अभी चल रहा है: {what}। इसके पूरा होने तक रुकिए या “रद्द करें” दबाइए।",
-    afterAllow: "“इजाज़त दें” के बाद दिखेगा",
-    allow: "इजाज़त दें",
-    connect: "जोड़ें",
-    cloud: "क्लाउड",
-    inCloud: "क्लाउड में",
-    back: "वापस",
-    cancel: "रद्द करें",
-    cancelling: "रद्द हो रहा है…",
-    close: "बंद करें",
-    done: "हो गया",
-    episodeOf: "“{title}”, एपिसोड {n}",
-    episodeN: "एपिसोड {n}",
-    modeDirector: "डायरेक्टर",
-    modeUsual: "सामान्य मोड",
-    howToShoot: "कैसे शूट करें",
-    whoWrites: "स्क्रिप्ट कौन लिखेगा",
-    memoryToggle: "घर की मेमोरी से रुचियाँ लें",
-    newSeries: "नई सीरीज़",
-    shootFirst: "पहला एपिसोड शूट करें",
-    settingsTitle: "“फ़ीड” की सेटिंग्स",
-    rightsTitle: "“फ़ीड” को आपकी “हाँ” चाहिए",
-    modelNone: "अभी कोई मॉडल नहीं — एपिसोड लिखने वाला कोई नहीं",
-    modelAria: "एपिसोड लिखने वाला मॉडल",
-    modelSmart: "“दिमाग़” जैसा ही: “स्मार्ट”",
-    modelFast: "“दिमाग़” का “तेज़”",
-    modelGone: "{model} — जुड़ा नहीं है",
-    voiceNone: "इस कंप्यूटर पर अभी कोई आवाज़ नहीं",
-    voiceAdd: "आवाज़ जोड़ें",
-    voiceKeyHint: "ElevenLabs की key भी वहीं है (“क्लाउड आवाज़ें”): वॉइस सर्वर के बिना क्लाउड से आवाज़ें, हर एपिसोड पर प्लान के लगभग 650 अक्षर।",
-    voiceGone: "“{name}” इस कंप्यूटर पर नहीं है — कोई आवाज़ चुनें",
-    voiceOnComputer: "इस कंप्यूटर पर",
-    voicePublish: "पब्लिश कर सकते हैं",
-    voiceSelfOnly: "सिर्फ़ अपने लिए",
-    voiceMore: {"one":"{count} और आवाज़","other":"{count} और आवाज़ें"},
-    modeDataTitle: "सामान्य",
-    modeDataText: "तैयार लुक और सेट, एपिसोड कुछ ही मिनट में।",
-    modeDataMeta: "आपका “दिमाग़” लिखता है · छह लुक",
-    modeDirectorTitle: "डायरेक्टर",
-    modeDirectorText: "मॉडल हर एपिसोड को कोड में बनाता है: अपने सेट, रोशनी, कैमरा।",
-    modeDirectorMeta: "10–25 मिनट · दमदार मॉडल चाहिए",
-    modeDirectorBadge: "बेहतर तस्वीर",
-    storyLabel: "कहानी किस बारे में है",
-    storyLanguage: "कहानी की भाषा",
-    storyMore: "तीन और",
-    storyOwnPlaceholder: "या अपनी कहानी: “एक बिल्ली जो घर ढूँढ रही है”",
-    storyOwnAria: "अपनी कहानी का आइडिया",
-    setupNeedYes: "आपकी “हाँ” के बिना “फ़ीड” एपिसोड न लिख सकता है, न डब कर सकता है",
-    setupLabel: "फ़ीड · शुरुआत",
-    setupTitle: "आपकी पहली सीरीज़",
-    setupLead: "आपका कंप्यूटर मिनी-सीरीज़ शूट करता है: दोराहे पर आप चुनते हैं, और कहानी आगे बढ़ती है।",
-    setupVoice: "कहानी किसकी आवाज़ में",
-    setupNoModel: "मॉडल के बिना एपिसोड नहीं लिखा जा सकता: ऊपर “जोड़ें” से कोई मॉडल जोड़ें।",
-    setupBusy: "अभी चल रहा है: {what}। नई सीरीज़ इसके बाद शुरू होगी।",
-    setupStarting: "शुरू हो रहा है…",
-    setupStart: "शुरू करें",
-    setupVoiceHint: "बोलकर: “फ़ीड, शुरू करो” · “फ़ीड, कहानी जिसमें…” · “फ़ीड, डायरेक्टर”",
-    stepScriptDirector: "डायरेक्टर एपिसोड लिख रहा है",
-    stepScript: "स्क्रिप्ट",
-    stepScriptDoneNext: "आपके चुनाव और रेटिंग के साथ",
-    stepScriptDoneFirst: "डायलॉग और दोराहा",
-    stepVoice: "आवाज़",
-    stepVoiceBy: "{name} की आवाज़ में",
-    stepVoiceDone: "डायलॉग डब हो गए",
-    stepRender: "रेंडर",
-    stepPicture: "तस्वीर",
-    stepPictureDone: "फ़्रेम तैयार",
-    stepCheck: "जाँच",
-    stepCheckWhat: "लंबाई, आवाज़, फ़्रेम",
-    buildingLabel: "फ़ीड · पहला एपिसोड",
-    buildingTitle: "“{title}” का पहला एपिसोड शूट हो रहा है",
-    buildingSeries: "सीरीज़",
-    buildingWorld: "सीरीज़ की दुनिया",
-    buildingWorldPending: "मॉडल दुनिया गढ़ रहा है…",
-    buildingAway: "आप दूसरे काम कर सकते हैं: एपिसोड यहीं आ जाएगा, और तैयार होने पर स्पीकर बता देगा।",
-    buildingHere: "इसी कंप्यूटर पर बना",
-    buildingVoice: "आवाज़: {name}",
-    nextFork: "एपिसोड {n} की दोनों राहें",
-    nextPicked: "आपने चुना {mark} {title}",
-    nextLiked: "पसंद आया",
-    nextDisliked: "पसंद नहीं आया",
-    nextPrevious: "पिछला एपिसोड",
-    nextTitleDirector: "डायरेक्टर अगला एपिसोड शूट कर रहा है",
-    nextTitle: "अगला एपिसोड शूट हो रहा है",
-    nextElapsed: "{time} से चल रहा है",
-    nextUsualDirector: "आम तौर पर 10–25 मिनट",
-    nextUsual: "आम तौर पर 1.5–2 मिनट",
-    playerArchived: "वीडियो हटा दिया गया: सिर्फ़ टेक्स्ट बचा है",
-    playerNone: "वीडियो नहीं है",
-    playerMine: "आपका चुनाव",
-    playerFull: "फ़ुल स्क्रीन",
-    shareLine: "डायलॉग {n}, कुल {total}",
-    shareTitle: "एपिसोड {n} शेयर करें",
-    shareWhat: "क्या भेजना है",
-    shareVideo: "वीडियो",
-    shareCard: "कार्ड",
-    shareVideoTitle: "भेजने के लिए वीडियो की कॉपी",
-    shareCardTitle: "एपिसोड कार्ड",
-    shareVideoSub: "“{title}”, एपिसोड {n} · 720p, Telegram में भी चलता है",
-    shareCardSub: "1080×1920 की एक तस्वीर: दोराहे का फ़्रेम, नाम, Deevi",
-    shareSelfOnly: "आवाज़ “{name}” सिर्फ़ अपने लिए है ({license}): कमाई वाले वीडियो के लिए ठीक नहीं। फिर भी भेज सकते हैं, फ़ैसला आपका।",
-    shareThisVoice: "यही वाली",
-    shareNoLicense: "लाइसेंस पता नहीं",
-    shareRevoice: "दोबारा डब करें: {name}",
-    shareOwnVoice: "अपनी आवाज़ में",
-    shareAsIs: "जैसा है वैसा भेजें",
-    sharePrepareVideo: "वीडियो तैयार करें",
-    sharePrepareCard: "कार्ड तैयार करें",
-    sharePrepareThen: "फिर चुनें कि कहाँ भेजना है",
-    shareTelegram: "Telegram चैनल पर",
-    shareWatch: "“देखो और चुनो” लिंक",
-    shareBusy: "अभी चल रहा है: {what} — इसके बाद भेज सकते हैं।",
-    shareWatchExists: "लिंक पहले से है: गेटवे का पता + {path}",
-    elevenNoKey: "गेटवे में अभी ElevenLabs की key नहीं है",
-    elevenNoAnswer: "ElevenLabs ने जवाब नहीं दिया: {problem}",
-    elevenOn: "ElevenLabs जुड़ गया",
-    elevenVoices: {"one":"{count} आवाज़ — ऊपर सूची में","other":"{count} आवाज़ें — ऊपर सूची में"},
-    elevenLoading: "आवाज़ें लोड हो रही हैं…",
-    elevenLeft: "{limit} में से {left} अक्षर बचे · हर एपिसोड पर लगभग 650",
-    elevenAbout: " — आपकी अपनी key पर आवाज़ें, इस कंप्यूटर पर वॉइस सर्वर के बिना। हर एपिसोड पर प्लान के लगभग 650 अक्षर।",
-    elevenWhere: "Key गेटवे रखता है, “फ़ीड” उसे नहीं देखता: इसे पैनल में डालें, “किरदार” → “आवाज़” → “क्लाउड आवाज़ें”।",
-    elevenOpenVoice: "“आवाज़” खोलें",
-    elevenChecking: "जाँच हो रही है…",
-    elevenCheck: "जाँचें",
-    castGone: "{name} — अभी उपलब्ध नहीं",
-    castSelf: "अपने लिए",
-    castTitle: "“{title}” की आवाज़ें",
-    castNarrator: "सूत्रधार",
-    castSecond: "दूसरी आवाज़",
-    castSecondAuto: "सूत्रधार की जोड़ी",
-    castCharacter: "“{name}”",
-    castByNarrator: "सूत्रधार",
-    castFromNext: "अगले एपिसोड से। तैयार एपिसोड के लिए “दोबारा डब करें”।",
-    castNone: "बोलने वाले किरदार मॉडल पहले एपिसोड में चुनता है। आप ख़ुद भी कह सकते हैं: “फ़ीड, रेडियो की आवाज़ एडम”।",
-    settingsForgetAllQ: "आपकी पसंद के बारे में सब भूल जाएँ?",
-    settingsForgetWishesQ: "आपकी इच्छाएँ भूल जाएँ?",
-    settingsForgetRatingsQ: "आपकी रेटिंग भूल जाएँ?",
-    settingsForgetText: "यह वापस नहीं होगा: फ़ीड शुरू से पसंद समझना शुरू करेगा।",
-    settingsForget: "भूल जाएँ",
-    settingsVoice: "आवाज़",
-    settingsMemory: "मेमोरी",
-    settingsMemoryCloud: "मॉडल क्लाउड में है: आपकी रुचियाँ अनुरोध के साथ वहाँ जाएँगी",
-    settingsAhead: "पहले से",
-    settingsAheadText: "आपके चुनते ही अगला एपिसोड शूट करें",
-    settingsNight: "सुबह तक",
-    settingsNightText: "दोराहा चुना हो तो रात में एपिसोड शूट करें",
-    settingsKeep: "रखें",
-    settingsKeepAria: "कितने एपिसोड वीडियो के रूप में रखें",
-    settingsKeepText: {"one":"एपिसोड वीडियो के रूप में · अभी {size}","other":"एपिसोड वीडियो के रूप में · अभी {size}"},
-    settingsTaste: "फ़ीड आपके बारे में क्या जानता है",
-    settingsTasteNone: "अभी कुछ नहीं: दो-एक एपिसोड को रेटिंग दें।",
-    settingsForgetRatings: "रेटिंग भूल जाएँ",
-    settingsForgetWishes: "इच्छाएँ भूल जाएँ",
-    settingsForgetAll: "सब भूल जाएँ",
-    settingsTasteWhere: "“फ़ीड” फ़ोल्डर में रखा जाता है। DuoWave की मेमोरी में तभी जाता है, जब आप ख़ुद इसे चालू करें।",
-    settingsSpent: {"one":"ख़र्च: ~{credits} ElevenLabs क्रेडिट · मॉडल टोकन {tokensIn} → {tokensOut}","other":"ख़र्च: ~{credits} ElevenLabs क्रेडिट · मॉडल टोकन {tokensIn} → {tokensOut}"},
-    settingsNewStory: "नई कहानी",
-    feedDoneTelegram: "Telegram पर पब्लिश हुआ: {to}",
-    feedDoneWatch: "“देखो और चुनो” लिंक: गेटवे का पता + {path}। 30 दिन तक चलेगा, वोट यहीं आएँगे।",
-    feedSeries: "सीरीज़",
-    feedFailed: "{title}: नहीं हो पाया — {error}",
-    feedInterrupted: "{title}: बीच में रुक गया — {error}",
-    feedRestarted: "गेटवे दोबारा शुरू हुआ",
-    feedSilent: "बिना आवाज़ का ड्राफ़्ट",
-    feedVoiceIt: "डब करें",
-    feedFork: "दोराहा: सही विकल्प का अंदाज़ा लगाइए",
-    feedYourChoice: "आपका चुनाव",
-    feedVotes: "लिंक से वोट: ① {a} · ② {b}",
-    feedLike: "पसंद आया",
-    feedDislike: "पसंद नहीं आया",
-    feedWhatsWrong: "क्या गड़बड़ है",
-    feedPrev: "पिछला एपिसोड",
-    feedNext: "अगला एपिसोड",
-    feedPosition: "{n} / {total}",
-    feedEmpty: "अभी कोई एपिसोड नहीं: “पहला एपिसोड शूट करें” दबाइए, कुछ ही मिनट में यहाँ आ जाएगा।",
-    feedSeasonEnd: "सीज़न ख़त्म",
-    feedGuessed: "{total} में से {right} सही",
-    feedSeason2: "दूसरा सीज़न",
-    feedSeason2Sub: "वही दुनिया और लुक, नया रहस्य।",
-    feedOtherStory: "दूसरी कहानी",
-    feedOtherStorySub: "तीन नए विकल्प, आपकी पसंद के हिसाब से।",
-    feedAsk: "लिखें या स्पीकर से कहें: “फ़ीड, {hint}”",
-    feedAskAria: "“फ़ीड” के लिए कमांड या इच्छा",
-    feedSend: "भेजें",
-    feedShare: "शेयर करें",
-    feedGo: "आगे",
-    feedShooting: "शूट हो रहा है",
-    feedChooseFirst: "पहले चुनें",
-    feedOpenFull: "फ़ुल स्क्रीन में खोलें",
-    feedCapShooting: "एपिसोड तैयार होने पर स्पीकर बता देगा।",
-    feedCapWaiting: "विकल्प का अंदाज़ा लगाइए, एपिसोड को रेटिंग दीजिए, फिर “आगे” दबाइए। फ़ीड अपने आप आगे नहीं बढ़ता।",
-    feedCapChosen: "एपिसोड {n} में दोनों राहें दिखेंगी: पता चल जाएगा कि आपका अंदाज़ा सही था या नहीं।",
-    feedCapWish: "अगले एपिसोड के लिए इच्छाएँ ऊपर वाले बॉक्स में लिखें।",
-    feedNoAnswer: "“फ़ीड” जवाब नहीं दे रहा: {problem}",
-  },
-  id: {
-    appTitle: "Feed",
-    taskShooting: "Membuat episode",
-    taskShareFile: "Menyiapkan file untuk dikirim",
-    taskCard: "Menggambar kartu",
-    taskRevoice: "Mengisi suara ulang",
-    taskOwnVoice: "Menambahkan rekamanmu",
-    taskTelegram: "Memublikasikan ke Telegram",
-    taskWatch: "Menyiapkan tautan",
-    hint1: "lanjut",
-    hint2: "lebih gelap dan lebih pendek",
-    hint3: "pertama",
-    hint4: "tidak suka, membosankan",
-    hint5: "tentang kucing detektif",
-    sizeMb: "{n} MB",
-    sizeGb: "{n} GB",
-    percent: "{n}%",
-    seconds: "{n} dtk",
-    priceCredits: "≈ 700 kredit",
-    priceFree: "gratis",
-    timeDirector: "10–25 menit",
-    timeUsual: "≈ 2 menit",
-    busyWait: "Sedang berjalan: {what}. Tunggu sampai selesai atau tekan “Batal”.",
-    afterAllow: "muncul setelah “Izinkan”",
-    allow: "Izinkan",
-    connect: "Hubungkan",
-    cloud: "cloud",
-    inCloud: "di cloud",
-    back: "Kembali",
-    cancel: "Batal",
-    cancelling: "Membatalkan…",
-    close: "Tutup",
-    done: "Selesai",
-    episodeOf: "“{title}”, episode {n}",
-    episodeN: "Episode {n}",
-    modeDirector: "sutradara",
-    modeUsual: "mode biasa",
-    howToShoot: "Cara membuat",
-    whoWrites: "Siapa yang menulis naskah",
-    memoryToggle: "pakai minat dari memori rumah",
-    newSeries: "Serial baru",
-    shootFirst: "Buat episode pertama",
-    settingsTitle: "Pengaturan “Feed”",
-    rightsTitle: "“Feed” butuh “ya” darimu",
-    modelNone: "belum ada model, jadi belum ada yang menulis episode",
-    modelAria: "Model yang menulis episode",
-    modelSmart: "Sama seperti “Otak”: “Pintar”",
-    modelFast: "“Cepat” dari “Otak”",
-    modelGone: "{model} tidak terhubung",
-    voiceNone: "Belum ada suara di komputer ini",
-    voiceAdd: "Tambah suara",
-    voiceKeyHint: "Kunci ElevenLabs juga ada di sana (“Suara cloud”): suara dari cloud tanpa server suara, sekitar 650 karakter paket per episode.",
-    voiceGone: "“{name}” tidak ada di komputer ini, pilih suara lain",
-    voiceOnComputer: "di komputer ini",
-    voicePublish: "boleh dipublikasikan",
-    voiceSelfOnly: "hanya untuk diri sendiri",
-    voiceMore: {"other":"{count} suara lagi"},
-    modeDataTitle: "Biasa",
-    modeDataText: "Gaya dan latar siap pakai, satu episode dalam beberapa menit.",
-    modeDataMeta: "ditulis oleh “Otak” · enam gaya",
-    modeDirectorTitle: "Sutradara",
-    modeDirectorText: "Model menggambar tiap episode dengan kode: latar, cahaya, dan kamera sendiri.",
-    modeDirectorMeta: "10–25 menit · perlu model yang kuat",
-    modeDirectorBadge: "gambar lebih kaya",
-    storyLabel: "Tentang apa ceritanya",
-    storyLanguage: "Bahasa cerita",
-    storyMore: "Tiga lagi",
-    storyOwnPlaceholder: "Atau idemu sendiri: “tentang kucing yang mencari rumah”",
-    storyOwnAria: "Idemu sendiri",
-    setupNeedYes: "tanpa “ya” darimu, “Feed” tidak bisa menulis atau mengisi suara episode",
-    setupLabel: "Feed · mulai",
-    setupTitle: "Serial pertamamu",
-    setupLead: "Mini-serial yang dibuat komputermu: kamu memilih di percabangan, dan ceritanya berlanjut.",
-    setupVoice: "Suara siapa yang bercerita",
-    setupNoModel: "Episode tidak bisa ditulis tanpa model: hubungkan satu lewat “Hubungkan” di atas.",
-    setupBusy: "Sedang berjalan: {what}. Serial baru dimulai setelah itu.",
-    setupStarting: "Memulai…",
-    setupStart: "Mulai",
-    setupVoiceHint: "Dengan suara: “Feed, mulai” · “Feed, cerita tentang…” · “Feed, sutradara”",
-    stepScriptDirector: "Sutradara menulis episode",
-    stepScript: "Naskah",
-    stepScriptDoneNext: "dengan pilihan dan penilaianmu",
-    stepScriptDoneFirst: "dialog dan percabangan",
-    stepVoice: "Suara",
-    stepVoiceBy: "dibacakan oleh {name}",
-    stepVoiceDone: "dialog sudah diisi suara",
-    stepRender: "Render",
-    stepPicture: "Gambar",
-    stepPictureDone: "bingkai siap",
-    stepCheck: "Pemeriksaan",
-    stepCheckWhat: "durasi, suara, bingkai",
-    buildingLabel: "Feed · episode pertama",
-    buildingTitle: "Membuat “{title}”, episode 1",
-    buildingSeries: "serial",
-    buildingWorld: "Dunia serial ini",
-    buildingWorldPending: "Model sedang merancang dunianya…",
-    buildingAway: "Kamu bisa mengerjakan hal lain. Episodenya akan muncul di sini, dan speaker akan memberi tahu kalau sudah siap.",
-    buildingHere: "dibuat di komputer ini",
-    buildingVoice: "suara: {name}",
-    nextFork: "kedua cabang episode {n}",
-    nextPicked: "kamu memilih {mark} {title}",
-    nextLiked: "disukai",
-    nextDisliked: "tidak disukai",
-    nextPrevious: "episode sebelumnya",
-    nextTitleDirector: "Sutradara sedang membuat episode berikutnya",
-    nextTitle: "Membuat episode berikutnya",
-    nextElapsed: "berjalan {time}",
-    nextUsualDirector: "biasanya 10–25 menit",
-    nextUsual: "biasanya 1,5–2 menit",
-    playerArchived: "Video dihapus: hanya teksnya yang disimpan",
-    playerNone: "Tidak ada video",
-    playerMine: "PILIHANMU",
-    playerFull: "Layar penuh",
-    shareLine: "Baris {n} dari {total}",
-    shareTitle: "Bagikan episode {n}",
-    shareWhat: "Apa yang dikirim",
-    shareVideo: "Video",
-    shareCard: "Kartu",
-    shareVideoTitle: "Salinan video untuk dikirim",
-    shareCardTitle: "Kartu episode",
-    shareVideoSub: "“{title}”, episode {n} · 720p, bisa juga di Telegram",
-    shareCardSub: "Satu gambar 1080×1920: bingkai percabangan, judul, Deevi",
-    shareSelfOnly: "Suara “{name}” hanya untuk diri sendiri ({license}): tidak cocok untuk video yang dimonetisasi. Kamu tetap bisa mengirimnya, keputusannya ada padamu.",
-    shareThisVoice: "suara ini",
-    shareNoLicense: "lisensi tidak diketahui",
-    shareRevoice: "Isi suara ulang: {name}",
-    shareOwnVoice: "Dengan suaramu sendiri",
-    shareAsIs: "Kirim apa adanya",
-    sharePrepareVideo: "Siapkan video",
-    sharePrepareCard: "Siapkan kartu",
-    sharePrepareThen: "lalu pilih ke mana dikirim",
-    shareTelegram: "Ke kanal Telegram",
-    shareWatch: "Tautan “Tonton dan pilih”",
-    shareBusy: "Sedang berjalan: {what}. Kamu bisa mengirim setelah itu.",
-    shareWatchExists: "Tautannya sudah ada: alamat gateway + {path}",
-    elevenNoKey: "belum ada kunci ElevenLabs di gateway",
-    elevenNoAnswer: "ElevenLabs tidak menjawab: {problem}",
-    elevenOn: "ElevenLabs terhubung",
-    elevenVoices: {"other":"{count} suara ada di daftar atas"},
-    elevenLoading: "memuat suara…",
-    elevenLeft: "Sisa {left} dari {limit} karakter · sekitar 650 per episode",
-    elevenAbout: " — suara dengan kuncimu sendiri, tanpa server suara di komputer ini. Sekitar 650 karakter paket per episode.",
-    elevenWhere: "Gateway yang menyimpan kuncinya, dan “Feed” tidak melihatnya: tempel di panel, di “Karakter” → “Suara” → “Suara cloud”.",
-    elevenOpenVoice: "Buka “Suara”",
-    elevenChecking: "Memeriksa…",
-    elevenCheck: "Periksa",
-    castGone: "{name} sedang tidak tersedia",
-    castSelf: "untuk diri sendiri",
-    castTitle: "Suara di “{title}”",
-    castNarrator: "Narator",
-    castSecond: "Suara kedua",
-    castSecondAuto: "pasangan narator",
-    castCharacter: "“{name}”",
-    castByNarrator: "narator",
-    castFromNext: "Mulai episode berikutnya; untuk episode yang sudah jadi, pakai “Isi suara ulang”.",
-    castNone: "Model memilih tokoh yang bersuara di episode pertama; kamu juga bisa bilang: “Feed, suara radio Adam”.",
-    settingsForgetAllQ: "Lupakan semua tentang seleramu?",
-    settingsForgetWishesQ: "Lupakan keinginanmu?",
-    settingsForgetRatingsQ: "Lupakan penilaianmu?",
-    settingsForgetText: "Ini tidak bisa dibatalkan: Feed akan mulai memilih dari nol.",
-    settingsForget: "Lupakan",
-    settingsVoice: "Suara",
-    settingsMemory: "Memori",
-    settingsMemoryCloud: "model ada di cloud: minatmu akan ikut terkirim bersama permintaan",
-    settingsAhead: "Lebih dulu",
-    settingsAheadText: "buat episode berikutnya begitu kamu memilih",
-    settingsNight: "Sebelum pagi",
-    settingsNightText: "buat episode di malam hari kalau percabangan sudah dipilih",
-    settingsKeep: "Simpan",
-    settingsKeepAria: "Berapa episode yang disimpan sebagai video",
-    settingsKeepText: {"other":"episode sebagai video · sekarang {size}"},
-    settingsTaste: "Apa yang Feed tahu tentangmu",
-    settingsTasteNone: "Belum ada: nilai dulu beberapa episode.",
-    settingsForgetRatings: "Lupakan penilaian",
-    settingsForgetWishes: "Lupakan keinginan",
-    settingsForgetAll: "Lupakan semuanya",
-    settingsTasteWhere: "Disimpan di folder “Feed”; tidak masuk ke memori DuoWave kecuali kamu sendiri yang menyalakannya.",
-    settingsSpent: {"other":"Terpakai: ~{credits} kredit ElevenLabs · token model {tokensIn} → {tokensOut}"},
-    settingsNewStory: "Cerita baru",
-    feedDoneTelegram: "Dipublikasikan ke Telegram: {to}",
-    feedDoneWatch: "Tautan “Tonton dan pilih”: alamat gateway + {path}, berlaku 30 hari; hasil suaranya masuk ke sini.",
-    feedSeries: "Serial",
-    feedFailed: "{title}: gagal, {error}",
-    feedInterrupted: "{title}: terputus, {error}",
-    feedRestarted: "gateway dimulai ulang",
-    feedSilent: "draf tanpa suara",
-    feedVoiceIt: "Isi suara",
-    feedFork: "Percabangan: tebak opsi yang benar",
-    feedYourChoice: "Pilihanmu",
-    feedVotes: "Suara dari tautan: ① {a} · ② {b}",
-    feedLike: "Suka",
-    feedDislike: "Tidak suka",
-    feedWhatsWrong: "Apa yang kurang",
-    feedPrev: "Episode sebelumnya",
-    feedNext: "Episode berikutnya",
-    feedPosition: "{n} dari {total}",
-    feedEmpty: "Belum ada episode: tekan “Buat episode pertama”, dan dalam beberapa menit episodenya muncul di sini.",
-    feedSeasonEnd: "Musim selesai",
-    feedGuessed: "{right} dari {total} tertebak",
-    feedSeason2: "Musim kedua",
-    feedSeason2Sub: "Dunia dan gaya yang sama, misteri baru.",
-    feedOtherStory: "Cerita lain",
-    feedOtherStorySub: "Tiga pilihan baru sesuai seleramu.",
-    feedAsk: "Ketik atau bilang ke speaker: “Feed, {hint}”",
-    feedAskAria: "Perintah atau keinginan untuk “Feed”",
-    feedSend: "Kirim",
-    feedShare: "Bagikan",
-    feedGo: "Lanjut",
-    feedShooting: "sedang dibuat",
-    feedChooseFirst: "pilih dulu",
-    feedOpenFull: "Buka layar penuh",
-    feedCapShooting: "Speaker akan memberi tahu kalau episodenya sudah siap.",
-    feedCapWaiting: "Tebak opsinya, nilai episodenya, lalu tekan “Lanjut”. Feed tidak berlanjut sendiri.",
-    feedCapChosen: "Episode {n} akan menampilkan kedua cabang, jadi kamu akan tahu tebakanmu benar atau tidak.",
-    feedCapWish: "Tulis keinginan untuk episode berikutnya di kolom atas.",
-    feedNoAnswer: "“Feed” tidak menjawab: {problem}",
-  },
-  tl: {
-    appTitle: "Feed",
-    taskShooting: "Kinukunan ang episode",
-    taskShareFile: "Inihahanda ang file na ipapadala",
-    taskCard: "Ginuguhit ang card",
-    taskRevoice: "Binobosesan ulit",
-    taskOwnVoice: "Idinadagdag ang recording mo",
-    taskTelegram: "Pag-publish sa Telegram",
-    taskWatch: "Inihahanda ang link",
-    hint1: "susunod",
-    hint2: "mas madilim at mas maikli",
-    hint3: "una",
-    hint4: "hindi ko gusto, boring",
-    hint5: "tungkol sa pusang detektib",
-    sizeMb: "{n} MB",
-    sizeGb: "{n} GB",
-    percent: "{n}%",
-    seconds: "{n} s",
-    priceCredits: "≈ 700 credit",
-    priceFree: "libre",
-    timeDirector: "10–25 min",
-    timeUsual: "≈ 2 min",
-    busyWait: "Tumatakbo ngayon: {what}. Hintayin ito, o pindutin ang “Kanselahin”.",
-    afterAllow: "lalabas pagkatapos ng “Payagan”",
-    allow: "Payagan",
-    connect: "Ikonekta",
-    cloud: "cloud",
-    inCloud: "sa cloud",
-    back: "Bumalik",
-    cancel: "Kanselahin",
-    cancelling: "Kinakansela…",
-    close: "Isara",
-    done: "Tapos na",
-    episodeOf: "“{title}”, episode {n}",
-    episodeN: "Episode {n}",
-    modeDirector: "direktor",
-    modeUsual: "normal mode",
-    howToShoot: "Paano kukunan",
-    whoWrites: "Sino ang susulat ng script",
-    memoryToggle: "gamitin ang mga hilig mula sa memorya ng bahay",
-    newSeries: "Bagong serye",
-    shootFirst: "Kunan ang unang episode",
-    settingsTitle: "Settings ng “Feed”",
-    rightsTitle: "Kailangan ng “Feed” ang “oo” mo",
-    modelNone: "wala pang modelo, walang susulat ng episode",
-    modelAria: "Ang modelong sumusulat ng mga episode",
-    modelSmart: "Pareho sa “Utak”: “Matalino”",
-    modelFast: "“Mabilis” mula sa “Utak”",
-    modelGone: "{model}: hindi nakakonekta",
-    voiceNone: "Wala pang boses sa computer na ito",
-    voiceAdd: "Magdagdag ng boses",
-    voiceKeyHint: "Nandoon din ang ElevenLabs key (“Mga boses sa cloud”): mga boses mula sa cloud nang walang voice server, mga 650 character ng plan kada episode.",
-    voiceGone: "Wala sa computer na ito ang “{name}”, pumili ng ibang boses",
-    voiceOnComputer: "sa computer na ito",
-    voicePublish: "puwedeng i-publish",
-    voiceSelfOnly: "para sa iyo lang",
-    voiceMore: {"one":"{count} pang boses","other":"{count} pang boses"},
-    modeDataTitle: "Normal",
-    modeDataText: "Handa nang itsura at mga set, isang episode sa loob ng ilang minuto.",
-    modeDataMeta: "isinusulat ng “Utak” mo · anim na itsura",
-    modeDirectorTitle: "Direktor",
-    modeDirectorText: "Iginuguhit ng modelo ang bawat episode sa code: sariling mga set, ilaw at camera.",
-    modeDirectorMeta: "10–25 min · kailangan ng malakas na modelo",
-    modeDirectorBadge: "mas magandang larawan",
-    storyLabel: "Tungkol saan ang kuwento",
-    storyLanguage: "Wika ng kuwento",
-    storyMore: "Tatlo pa",
-    storyOwnPlaceholder: "O sarili mong ideya: “tungkol sa pusang naghahanap ng tahanan”",
-    storyOwnAria: "Sarili mong ideya",
-    setupNeedYes: "kung wala ang “oo” mo, hindi makakasulat o makakapagboses ng episode ang “Feed”",
-    setupLabel: "Feed · pagsisimula",
-    setupTitle: "Ang una mong serye",
-    setupLead: "Mga mini-series na kinukunan ng computer mo: pipili ka sa sangandaan, at tuloy ang kuwento.",
-    setupVoice: "Kaninong boses ang magkukuwento",
-    setupNoModel: "Hindi maisusulat ang episode kung walang modelo: magkonekta ng isa gamit ang “Ikonekta” sa itaas.",
-    setupBusy: "Tumatakbo ngayon: {what}. Magsisimula ang bagong serye pagkatapos nito.",
-    setupStarting: "Sinisimulan…",
-    setupStart: "Simulan",
-    setupVoiceHint: "Sa boses: “Feed, simulan” · “Feed, kuwento tungkol sa…” · “Feed, direktor”",
-    stepScriptDirector: "Isinusulat ng direktor ang episode",
-    stepScript: "Script",
-    stepScriptDoneNext: "kasama ang pinili mo at mga rating",
-    stepScriptDoneFirst: "mga linya at ang sangandaan",
-    stepVoice: "Boses",
-    stepVoiceBy: "binabasa ni {name}",
-    stepVoiceDone: "nabosesan na ang mga linya",
-    stepRender: "Render",
-    stepPicture: "Larawan",
-    stepPictureDone: "handa na ang mga frame",
-    stepCheck: "Pagsusuri",
-    stepCheckWhat: "haba, tunog, frame",
-    buildingLabel: "Feed · unang episode",
-    buildingTitle: "Kinukunan ang “{title}”, episode 1",
-    buildingSeries: "serye",
-    buildingWorld: "Ang mundo ng serye",
-    buildingWorldPending: "Binubuo ng modelo ang mundo…",
-    buildingAway: "Puwede kang gumawa ng ibang bagay. Lalabas dito ang episode, at sasabihin ng speaker kapag handa na ito.",
-    buildingHere: "ginawa sa computer na ito",
-    buildingVoice: "boses: {name}",
-    nextFork: "parehong landas ng episode {n}",
-    nextPicked: "pinili mo ang {mark} {title}",
-    nextLiked: "nagustuhan",
-    nextDisliked: "hindi nagustuhan",
-    nextPrevious: "nakaraang episode",
-    nextTitleDirector: "Kinukunan ng direktor ang susunod na episode",
-    nextTitle: "Kinukunan ang susunod na episode",
-    nextElapsed: "tumatakbo nang {time}",
-    nextUsualDirector: "karaniwang 10–25 min",
-    nextUsual: "karaniwang 1.5–2 min",
-    playerArchived: "Binura ang video: text na lang ang natira",
-    playerNone: "Walang video",
-    playerMine: "PINILI MO",
-    playerFull: "Full screen",
-    shareLine: "Linya {n} sa {total}",
-    shareTitle: "Ibahagi ang episode {n}",
-    shareWhat: "Ano ang ipapadala",
-    shareVideo: "Video",
-    shareCard: "Card",
-    shareVideoTitle: "Kopya ng video na ipapadala",
-    shareCardTitle: "Card ng episode",
-    shareVideoSub: "“{title}”, episode {n} · 720p, gumagana rin sa Telegram",
-    shareCardSub: "Isang larawang 1080×1920: ang frame ng sangandaan, ang pamagat, si Deevi",
-    shareSelfOnly: "Para sa iyo lang ang boses na “{name}” ({license}): hindi ito bagay sa mga video na may kita. Puwede mo pa rin itong ipadala, ikaw ang bahala.",
-    shareThisVoice: "ito",
-    shareNoLicense: "hindi alam ang lisensya",
-    shareRevoice: "Bosesan ulit: {name}",
-    shareOwnVoice: "Sa sarili mong boses",
-    shareAsIs: "Ipadala nang ganito",
-    sharePrepareVideo: "Ihanda ang video",
-    sharePrepareCard: "Ihanda ang card",
-    sharePrepareThen: "tapos pipiliin kung saan ipapadala",
-    shareTelegram: "Sa Telegram channel",
-    shareWatch: "Link na “Manood at pumili”",
-    shareBusy: "Tumatakbo ngayon: {what}. Makakapagpadala ka pagkatapos nito.",
-    shareWatchExists: "May link na: address ng gateway + {path}",
-    elevenNoKey: "wala pang ElevenLabs key sa gateway",
-    elevenNoAnswer: "Hindi sumagot ang ElevenLabs: {problem}",
-    elevenOn: "Nakakonekta ang ElevenLabs",
-    elevenVoices: {"one":"{count} boses, nasa listahan sa itaas","other":"{count} boses, nasa listahan sa itaas"},
-    elevenLoading: "nilo-load ang mga boses…",
-    elevenLeft: "{left} sa {limit} character ang natitira · mga 650 kada episode",
-    elevenAbout: ": mga boses gamit ang sarili mong key, nang walang voice server sa computer na ito. Mga 650 character ng plan kada episode.",
-    elevenWhere: "Ang gateway ang nag-iingat ng key, at hindi ito nakikita ng “Feed”: i-paste ito sa panel, sa “Karakter” → “Boses” → “Mga boses sa cloud”.",
-    elevenOpenVoice: "Buksan ang “Boses”",
-    elevenChecking: "Sinusuri…",
-    elevenCheck: "Suriin",
-    castGone: "{name}: hindi available ngayon",
-    castSelf: "para sa iyo",
-    castTitle: "Mga boses ng “{title}”",
-    castNarrator: "Narrator",
-    castSecond: "Pangalawang boses",
-    castSecondAuto: "kapares ng narrator",
-    castCharacter: "“{name}”",
-    castByNarrator: "narrator",
-    castFromNext: "Simula sa susunod na episode. Para sa mga tapos nang episode, gamitin ang “Bosesan ulit”.",
-    castNone: "Ang modelo ang pipili ng mga karakter na may boses sa unang episode. Puwede mo rin itong sabihin: “Feed, boses ng radyo Adam”.",
-    settingsForgetAllQ: "Kalimutan ang lahat tungkol sa panlasa mo?",
-    settingsForgetWishesQ: "Kalimutan ang mga hiling mo?",
-    settingsForgetRatingsQ: "Kalimutan ang mga rating mo?",
-    settingsForgetText: "Hindi na ito maibabalik: magsisimula ulit sa simula ang pagpili ng feed.",
-    settingsForget: "Kalimutan",
-    settingsVoice: "Boses",
-    settingsMemory: "Memorya",
-    settingsMemoryCloud: "nasa cloud ang modelo: kasama sa request na ipapadala roon ang mga hilig mo",
-    settingsAhead: "Nang maaga",
-    settingsAheadText: "kunan agad ang susunod pagkapili mo",
-    settingsNight: "Pagdating ng umaga",
-    settingsNightText: "kumuha ng episode sa gabi kung napili na ang sangandaan",
-    settingsKeep: "Itago",
-    settingsKeepAria: "Ilang episode ang itatago bilang video",
-    settingsKeepText: {"one":"episode bilang video · ngayon {size}","other":"episode bilang video · ngayon {size}"},
-    settingsTaste: "Ano ang alam ng feed tungkol sa iyo",
-    settingsTasteNone: "Wala pa: mag-rate ng ilang episode.",
-    settingsForgetRatings: "Kalimutan ang mga rating",
-    settingsForgetWishes: "Kalimutan ang mga hiling",
-    settingsForgetAll: "Kalimutan lahat",
-    settingsTasteWhere: "Nakatago sa folder ng “Feed”. Hindi ito napupunta sa memorya ng DuoWave maliban kung ikaw mismo ang mag-on nito.",
-    settingsSpent: {"one":"Nagastos: ~{credits} credit ng ElevenLabs · token ng modelo {tokensIn} → {tokensOut}","other":"Nagastos: ~{credits} credit ng ElevenLabs · token ng modelo {tokensIn} → {tokensOut}"},
-    settingsNewStory: "Bagong kuwento",
-    feedDoneTelegram: "Na-publish sa Telegram: {to}",
-    feedDoneWatch: "Link na “Manood at pumili”: address ng gateway + {path}, sa loob ng 30 araw. Dito darating ang mga boto.",
-    feedSeries: "Serye",
-    feedFailed: "{title}: pumalya, {error}",
-    feedInterrupted: "{title}: naantala, {error}",
-    feedRestarted: "nag-restart ang gateway",
-    feedSilent: "tahimik na draft",
-    feedVoiceIt: "Bosesan",
-    feedFork: "Sangandaan: hulaan ang tamang option",
-    feedYourChoice: "Pinili mo",
-    feedVotes: "Mga boto mula sa link: ① {a} · ② {b}",
-    feedLike: "Gusto ko",
-    feedDislike: "Ayoko",
-    feedWhatsWrong: "Ano ang mali",
-    feedPrev: "Nakaraang episode",
-    feedNext: "Susunod na episode",
-    feedPosition: "{n} sa {total}",
-    feedEmpty: "Wala pang episode: pindutin ang “Kunan ang unang episode” at lalabas ito rito sa loob ng ilang minuto.",
-    feedSeasonEnd: "Tapos na ang season",
-    feedGuessed: "{right} sa {total} ang nahulaan",
-    feedSeason2: "Ikalawang season",
-    feedSeason2Sub: "Parehong mundo at itsura, bagong misteryo.",
-    feedOtherStory: "Ibang kuwento",
-    feedOtherStorySub: "Tatlong bagong pagpipilian, ayon sa panlasa mo.",
-    feedAsk: "I-type o sabihin sa speaker: “Feed, {hint}”",
-    feedAskAria: "Utos o hiling para sa “Feed”",
-    feedSend: "Ipadala",
-    feedShare: "Ibahagi",
-    feedGo: "Susunod",
-    feedShooting: "kinukunan",
-    feedChooseFirst: "pumili muna",
-    feedOpenFull: "Buksan nang full screen",
-    feedCapShooting: "Sasabihin ng speaker kapag handa na ang episode.",
-    feedCapWaiting: "Hulaan ang option at i-rate ang episode, tapos pindutin ang “Susunod”. Hindi kusang tumutuloy ang feed.",
-    feedCapChosen: "Ipapakita ng episode {n} ang parehong landas, at makikita mo kung tama ang hula mo.",
-    feedCapWish: "Isulat sa field sa itaas ang mga hiling para sa susunod na episode.",
-    feedNoAnswer: "Hindi sumasagot ang “Feed”: {problem}",
-  },
-  ur: {
-    appTitle: "فیڈ",
-    taskShooting: "قسط بن رہی ہے",
-    taskShareFile: "بھیجنے کے لیے فائل تیار ہو رہی ہے",
-    taskCard: "کارڈ بن رہا ہے",
-    taskRevoice: "دوبارہ آواز دی جا رہی ہے",
-    taskOwnVoice: "آپ کی ریکارڈنگ شامل ہو رہی ہے",
-    taskTelegram: "ٹیلی گرام پر شائع ہو رہی ہے",
-    taskWatch: "لنک تیار ہو رہا ہے",
-    hint1: "آگے",
-    hint2: "زیادہ تاریک اور چھوٹی",
-    hint3: "پہلا",
-    hint4: "پسند نہیں آئی، بورنگ",
-    hint5: "ایک جاسوس بلی کی کہانی",
-    sizeMb: "{n} MB",
-    sizeGb: "{n} GB",
-    percent: "{n}%",
-    seconds: "{n} سیکنڈ",
-    priceCredits: "≈ 700 کریڈٹ",
-    priceFree: "مفت",
-    timeDirector: "10–25 منٹ",
-    timeUsual: "≈ 2 منٹ",
-    busyWait: "ابھی چل رہا ہے: {what}۔ اس کا انتظار کریں یا “منسوخ” دبائیں۔",
-    afterAllow: "“اجازت دیں” کے بعد نظر آئے گا",
-    allow: "اجازت دیں",
-    connect: "جوڑیں",
-    cloud: "کلاؤڈ",
-    inCloud: "کلاؤڈ میں",
-    back: "واپس",
-    cancel: "منسوخ",
-    cancelling: "منسوخ ہو رہا ہے…",
-    close: "بند کریں",
-    done: "ہو گیا",
-    episodeOf: "“{title}”، قسط {n}",
-    episodeN: "قسط {n}",
-    modeDirector: "ڈائریکٹر",
-    modeUsual: "عام موڈ",
-    howToShoot: "کیسے بنائیں",
-    whoWrites: "اسکرپٹ کون لکھے",
-    memoryToggle: "گھر کی میموری سے دلچسپیاں استعمال کریں",
-    newSeries: "نئی سیریز",
-    shootFirst: "پہلی قسط بنائیں",
-    settingsTitle: "“فیڈ” کی ترتیبات",
-    rightsTitle: "“فیڈ” کو آپ کی “ہاں” چاہیے",
-    modelNone: "ابھی کوئی ماڈل نہیں — قسط لکھنے والا کوئی نہیں",
-    modelAria: "قسطیں لکھنے والا ماڈل",
-    modelSmart: "“دماغ” والا ہی: “ذہین”",
-    modelFast: "“دماغ” کا “تیز”",
-    modelGone: "{model} جڑا ہوا نہیں",
-    voiceNone: "اس کمپیوٹر پر ابھی کوئی آواز نہیں",
-    voiceAdd: "آواز شامل کریں",
-    voiceKeyHint: "ElevenLabs کی کلید بھی وہیں ہے (“کلاؤڈ آوازیں”): آواز سرور کے بغیر کلاؤڈ سے آوازیں، فی قسط پلان کے تقریباً 650 حروف۔",
-    voiceGone: "“{name}” اس کمپیوٹر پر نہیں ہے، کوئی آواز چنیں",
-    voiceOnComputer: "اس کمپیوٹر پر",
-    voicePublish: "شائع کی جا سکتی ہے",
-    voiceSelfOnly: "صرف اپنے لیے",
-    voiceMore: {"one":"{count} اور آواز","other":"{count} اور آوازیں"},
-    modeDataTitle: "عام",
-    modeDataText: "تیار انداز اور سیٹ، قسط چند منٹ میں۔",
-    modeDataMeta: "آپ کا “دماغ” لکھتا ہے · چھ انداز",
-    modeDirectorTitle: "ڈائریکٹر",
-    modeDirectorText: "ماڈل ہر قسط کوڈ میں بناتا ہے: اپنے سیٹ، روشنی، کیمرا۔",
-    modeDirectorMeta: "10–25 منٹ · طاقتور ماڈل چاہیے",
-    modeDirectorBadge: "زیادہ بھرپور تصویر",
-    storyLabel: "کہانی کس بارے میں ہے",
-    storyLanguage: "کہانی کی زبان",
-    storyMore: "تین اور",
-    storyOwnPlaceholder: "یا اپنا خیال: “ایک بلی جو گھر ڈھونڈ رہی ہے”",
-    storyOwnAria: "اپنا خیال",
-    setupNeedYes: "آپ کی “ہاں” کے بغیر “فیڈ” قسطیں نہ لکھ سکتی ہے نہ آواز دے سکتی ہے",
-    setupLabel: "فیڈ · آغاز",
-    setupTitle: "آپ کی پہلی سیریز",
-    setupLead: "چھوٹی سیریز جو آپ کا کمپیوٹر بناتا ہے: دوراہے پر آپ چنتے ہیں اور کہانی آگے بڑھتی ہے۔",
-    setupVoice: "کہانی کس کی آواز میں",
-    setupNoModel: "ماڈل کے بغیر قسط نہیں لکھی جا سکتی: اوپر “جوڑیں” سے ایک ماڈل جوڑیں۔",
-    setupBusy: "ابھی چل رہا ہے: {what}۔ نئی سیریز اس کے بعد شروع ہو گی۔",
-    setupStarting: "شروع ہو رہی ہے…",
-    setupStart: "شروع کریں",
-    setupVoiceHint: "آواز سے: “فیڈ، شروع کرو” · “فیڈ، ایک کہانی … کے بارے میں” · “فیڈ، ڈائریکٹر”",
-    stepScriptDirector: "ڈائریکٹر قسط لکھ رہا ہے",
-    stepScript: "اسکرپٹ",
-    stepScriptDoneNext: "آپ کے انتخاب اور ریٹنگ کے ساتھ",
-    stepScriptDoneFirst: "مکالمے اور دوراہا",
-    stepVoice: "آواز",
-    stepVoiceBy: "{name} پڑھ رہا ہے",
-    stepVoiceDone: "مکالموں کو آواز مل گئی",
-    stepRender: "رینڈر",
-    stepPicture: "تصویر",
-    stepPictureDone: "فریم تیار",
-    stepCheck: "جانچ",
-    stepCheckWhat: "دورانیہ، آواز، فریم",
-    buildingLabel: "فیڈ · پہلی قسط",
-    buildingTitle: "“{title}” بن رہی ہے، قسط 1",
-    buildingSeries: "سیریز",
-    buildingWorld: "سیریز کی دنیا",
-    buildingWorldPending: "ماڈل دنیا بنا رہا ہے…",
-    buildingAway: "آپ دوسرے کام کر سکتے ہیں: قسط یہیں آئے گی اور تیار ہونے پر اسپیکر بتا دے گا۔",
-    buildingHere: "اسی کمپیوٹر پر بنی",
-    buildingVoice: "آواز: {name}",
-    nextFork: "قسط {n} کی دونوں راہیں",
-    nextPicked: "آپ نے چنا {mark} {title}",
-    nextLiked: "پسند آئی",
-    nextDisliked: "پسند نہیں آئی",
-    nextPrevious: "پچھلی قسط",
-    nextTitleDirector: "ڈائریکٹر اگلی قسط بنا رہا ہے",
-    nextTitle: "اگلی قسط بن رہی ہے",
-    nextElapsed: "{time} سے جاری",
-    nextUsualDirector: "عموماً 10–25 منٹ",
-    nextUsual: "عموماً 1.5–2 منٹ",
-    playerArchived: "ویڈیو حذف ہو گئی: صرف متن محفوظ ہے",
-    playerNone: "ویڈیو نہیں",
-    playerMine: "آپ کا انتخاب",
-    playerFull: "پوری اسکرین",
-    shareLine: "مکالمہ {n} از {total}",
-    shareTitle: "قسط {n} شیئر کریں",
-    shareWhat: "کیا بھیجنا ہے",
-    shareVideo: "ویڈیو",
-    shareCard: "کارڈ",
-    shareVideoTitle: "بھیجنے کے لیے ویڈیو کی کاپی",
-    shareCardTitle: "قسط کا کارڈ",
-    shareVideoSub: "“{title}”، قسط {n} · 720p، ٹیلی گرام میں بھی چلتی ہے",
-    shareCardSub: "ایک 1080×1920 تصویر: دوراہے کا فریم، عنوان، Deevi",
-    shareSelfOnly: "آواز “{name}” صرف اپنے لیے ہے ({license}): کمائی والی ویڈیوز کے لیے موزوں نہیں۔ پھر بھی بھیج سکتے ہیں، فیصلہ آپ کا ہے۔",
-    shareThisVoice: "یہی",
-    shareNoLicense: "لائسنس معلوم نہیں",
-    shareRevoice: "دوبارہ آواز: {name}",
-    shareOwnVoice: "اپنی آواز میں",
-    shareAsIs: "جیسی ہے ویسی بھیجیں",
-    sharePrepareVideo: "ویڈیو تیار کریں",
-    sharePrepareCard: "کارڈ تیار کریں",
-    sharePrepareThen: "پھر چنیں کہاں بھیجنا ہے",
-    shareTelegram: "ٹیلی گرام چینل پر",
-    shareWatch: "“دیکھو اور چنو” لنک",
-    shareBusy: "ابھی چل رہا ہے: {what}۔ اس کے بعد بھیج سکتے ہیں۔",
-    shareWatchExists: "لنک پہلے سے موجود ہے: گیٹ وے کا پتا + {path}",
-    elevenNoKey: "گیٹ وے میں ابھی ElevenLabs کی کلید نہیں",
-    elevenNoAnswer: "ElevenLabs نے جواب نہیں دیا: {problem}",
-    elevenOn: "ElevenLabs جڑ گیا",
-    elevenVoices: {"one":"{count} آواز، اوپر فہرست میں","other":"{count} آوازیں، اوپر فہرست میں"},
-    elevenLoading: "آوازیں لوڈ ہو رہی ہیں…",
-    elevenLeft: "{limit} میں سے {left} حروف باقی · فی قسط تقریباً 650",
-    elevenAbout: " — آپ کی اپنی کلید پر آوازیں، اس کمپیوٹر پر آواز سرور کے بغیر۔ فی قسط پلان کے تقریباً 650 حروف۔",
-    elevenWhere: "کلید گیٹ وے رکھتا ہے اور “فیڈ” اسے نہیں دیکھتی: اسے پینل میں ڈالیں، “کردار” → “آواز” → “کلاؤڈ آوازیں”۔",
-    elevenOpenVoice: "“آواز” کھولیں",
-    elevenChecking: "جانچ ہو رہی ہے…",
-    elevenCheck: "جانچیں",
-    castGone: "{name} ابھی دستیاب نہیں",
-    castSelf: "اپنے لیے",
-    castTitle: "“{title}” کی آوازیں",
-    castNarrator: "راوی",
-    castSecond: "دوسری آواز",
-    castSecondAuto: "راوی کی جوڑی",
-    castCharacter: "“{name}”",
-    castByNarrator: "راوی",
-    castFromNext: "اگلی قسط سے؛ تیار قسطوں کے لیے “دوبارہ آواز” استعمال کریں۔",
-    castNone: "ماڈل پہلی قسط میں بولنے والے کردار چنتا ہے؛ آپ خود بھی کہہ سکتے ہیں: “فیڈ، ریڈیو کی آواز آدم”۔",
-    settingsForgetAllQ: "آپ کی پسند کے بارے میں سب کچھ بھلا دیں؟",
-    settingsForgetWishesQ: "آپ کی خواہشیں بھلا دیں؟",
-    settingsForgetRatingsQ: "آپ کی ریٹنگز بھلا دیں؟",
-    settingsForgetText: "یہ واپس نہیں ہو سکتا: فیڈ شروع سے پسند سیکھے گی۔",
-    settingsForget: "بھلا دیں",
-    settingsVoice: "آواز",
-    settingsMemory: "میموری",
-    settingsMemoryCloud: "ماڈل کلاؤڈ میں ہے: آپ کی دلچسپیاں درخواست کے ساتھ وہاں جائیں گی",
-    settingsAhead: "پہلے سے",
-    settingsAheadText: "انتخاب کے فوراً بعد اگلی قسط بنائیں",
-    settingsNight: "صبح تک",
-    settingsNightText: "اگر دوراہے پر انتخاب ہو چکا ہو تو رات کو قسط بنائیں",
-    settingsKeep: "رکھیں",
-    settingsKeepAria: "کتنی قسطیں ویڈیو کی شکل میں رکھنی ہیں",
-    settingsKeepText: {"one":"قسط ویڈیو کی شکل میں · ابھی {size}","other":"قسطیں ویڈیو کی شکل میں · ابھی {size}"},
-    settingsTaste: "فیڈ آپ کے بارے میں کیا جانتی ہے",
-    settingsTasteNone: "ابھی کچھ نہیں: دو ایک قسطوں کو ریٹ کریں۔",
-    settingsForgetRatings: "ریٹنگز بھلا دیں",
-    settingsForgetWishes: "خواہشیں بھلا دیں",
-    settingsForgetAll: "سب بھلا دیں",
-    settingsTasteWhere: "“فیڈ” کے فولڈر میں محفوظ ہے؛ DuoWave کی میموری میں تب ہی جاتا ہے جب آپ خود یہ آن کریں۔",
-    settingsSpent: {"one":"خرچ: ~{credits} ElevenLabs کریڈٹ · ماڈل ٹوکن {tokensIn} → {tokensOut}","other":"خرچ: ~{credits} ElevenLabs کریڈٹس · ماڈل ٹوکن {tokensIn} → {tokensOut}"},
-    settingsNewStory: "نئی کہانی",
-    feedDoneTelegram: "ٹیلی گرام پر شائع ہو گئی: {to}",
-    feedDoneWatch: "“دیکھو اور چنو” لنک: گیٹ وے کا پتا + {path}، 30 دن کے لیے؛ ووٹ یہیں آئیں گے۔",
-    feedSeries: "سیریز",
-    feedFailed: "{title}: ناکام ({error})",
-    feedInterrupted: "{title}: رک گئی ({error})",
-    feedRestarted: "گیٹ وے دوبارہ شروع ہوا",
-    feedSilent: "خاموش مسودہ",
-    feedVoiceIt: "آواز دیں",
-    feedFork: "دوراہا: صحیح آپشن کا اندازہ لگائیں",
-    feedYourChoice: "آپ کا انتخاب",
-    feedVotes: "لنک سے ووٹ: ① {a} · ② {b}",
-    feedLike: "پسند",
-    feedDislike: "ناپسند",
-    feedWhatsWrong: "کیا کمی ہے",
-    feedPrev: "پچھلی قسط",
-    feedNext: "اگلی قسط",
-    feedPosition: "{n} از {total}",
-    feedEmpty: "ابھی کوئی قسط نہیں: “پہلی قسط بنائیں” دبائیں، چند منٹ میں یہاں آ جائے گی۔",
-    feedSeasonEnd: "سیزن ختم",
-    feedGuessed: "{total} میں سے {right} صحیح اندازے",
-    feedSeason2: "دوسرا سیزن",
-    feedSeason2Sub: "وہی دنیا اور انداز، نیا راز۔",
-    feedOtherStory: "دوسری کہانی",
-    feedOtherStorySub: "تین نئے آپشن، آپ کی پسند کے۔",
-    feedAsk: "لکھیں یا اسپیکر سے کہیں: “فیڈ، {hint}”",
-    feedAskAria: "“فیڈ” کے لیے کمانڈ یا خواہش",
-    feedSend: "بھیجیں",
-    feedShare: "شیئر کریں",
-    feedGo: "آگے",
-    feedShooting: "بن رہی ہے",
-    feedChooseFirst: "پہلے انتخاب کریں",
-    feedOpenFull: "پوری اسکرین پر کھولیں",
-    feedCapShooting: "قسط تیار ہونے پر اسپیکر بتا دے گا۔",
-    feedCapWaiting: "آپشن کا اندازہ لگائیں، قسط کو ریٹ کریں، پھر “آگے” دبائیں۔ فیڈ خود آگے نہیں بڑھتی۔",
-    feedCapChosen: "قسط {n} دونوں راہیں دکھائے گی، آپ دیکھ لیں گے کہ اندازہ صحیح تھا یا نہیں۔",
-    feedCapWish: "اگلی قسط کے لیے خواہشیں اوپر والے خانے میں لکھیں۔",
-    feedNoAnswer: "“فیڈ” جواب نہیں دے رہی: {problem}",
-  },
-  vi: {
-    appTitle: "Bảng tin",
-    taskShooting: "Đang quay một tập",
-    taskShareFile: "Đang chuẩn bị tệp để gửi",
-    taskCard: "Đang vẽ thẻ",
-    taskRevoice: "Đang lồng tiếng lại",
-    taskOwnVoice: "Đang thêm bản ghi âm của bạn",
-    taskTelegram: "Đang đăng lên Telegram",
-    taskWatch: "Đang chuẩn bị liên kết",
-    hint1: "tiếp",
-    hint2: "u tối hơn và ngắn hơn",
-    hint3: "thứ nhất",
-    hint4: "không thích, chán",
-    hint5: "câu chuyện về chú mèo thám tử",
-    sizeMb: "{n} MB",
-    sizeGb: "{n} GB",
-    percent: "{n}%",
-    seconds: "{n} giây",
-    priceCredits: "≈ 700 tín dụng",
-    priceFree: "miễn phí",
-    timeDirector: "10–25 phút",
-    timeUsual: "≈ 2 phút",
-    busyWait: "Đang chạy: {what}. Hãy chờ xong hoặc bấm “Hủy”.",
-    afterAllow: "hiện sau khi bấm “Cho phép”",
-    allow: "Cho phép",
-    connect: "Kết nối",
-    cloud: "đám mây",
-    inCloud: "trên đám mây",
-    back: "Quay lại",
-    cancel: "Hủy",
-    cancelling: "Đang hủy…",
-    close: "Đóng",
-    done: "Xong",
-    episodeOf: "“{title}”, tập {n}",
-    episodeN: "Tập {n}",
-    modeDirector: "đạo diễn",
-    modeUsual: "chế độ thường",
-    howToShoot: "Cách quay",
-    whoWrites: "Ai viết kịch bản",
-    memoryToggle: "dùng sở thích từ bộ nhớ của gia đình",
-    newSeries: "Loạt phim mới",
-    shootFirst: "Quay tập đầu tiên",
-    settingsTitle: "Cài đặt “Bảng tin”",
-    rightsTitle: "“Bảng tin” cần bạn đồng ý",
-    modelNone: "chưa có mô hình nào, không ai viết được tập phim",
-    modelAria: "Mô hình viết các tập phim",
-    modelSmart: "Giống “Bộ não”: “Thông minh”",
-    modelFast: "“Nhanh” trong “Bộ não”",
-    modelGone: "{model}: chưa kết nối",
-    voiceNone: "Máy tính này chưa có giọng nào",
-    voiceAdd: "Thêm giọng",
-    voiceKeyHint: "Khóa ElevenLabs cũng nằm ở đó (“Giọng đám mây”): giọng từ đám mây, không cần máy chủ giọng nói, mỗi tập tốn khoảng 650 ký tự của gói.",
-    voiceGone: "Máy tính này không có “{name}”, hãy chọn giọng khác",
-    voiceOnComputer: "trên máy tính này",
-    voicePublish: "được phép đăng",
-    voiceSelfOnly: "chỉ dùng riêng",
-    voiceMore: {"other":"Thêm {count} giọng"},
-    modeDataTitle: "Thường",
-    modeDataText: "Phong cách và bối cảnh có sẵn, mỗi tập chỉ vài phút.",
-    modeDataMeta: "“Bộ não” của bạn viết · sáu phong cách",
-    modeDirectorTitle: "Đạo diễn",
-    modeDirectorText: "Mô hình vẽ từng tập bằng mã: bối cảnh, ánh sáng, máy quay riêng.",
-    modeDirectorMeta: "10–25 phút · cần mô hình mạnh",
-    modeDirectorBadge: "hình ảnh phong phú hơn",
-    storyLabel: "Câu chuyện nói về gì",
-    storyLanguage: "Ngôn ngữ câu chuyện",
-    storyMore: "Thêm ba gợi ý",
-    storyOwnPlaceholder: "Hoặc ý tưởng của riêng bạn: “về một chú mèo đi tìm nhà”",
-    storyOwnAria: "Ý tưởng của riêng bạn",
-    setupNeedYes: "nếu bạn chưa đồng ý, “Bảng tin” không thể viết hay lồng tiếng các tập",
-    setupLabel: "Bảng tin · bắt đầu",
-    setupTitle: "Loạt phim đầu tiên của bạn",
-    setupLead: "Phim ngắn nhiều tập do máy tính của bạn quay: bạn chọn ở ngã rẽ và câu chuyện tiếp tục.",
-    setupVoice: "Giọng ai kể chuyện",
-    setupNoModel: "Không có mô hình thì không viết được tập phim: hãy kết nối một mô hình bằng nút “Kết nối” ở trên.",
-    setupBusy: "Đang chạy: {what}. Loạt phim mới sẽ bắt đầu sau đó.",
-    setupStarting: "Đang bắt đầu…",
-    setupStart: "Bắt đầu",
-    setupVoiceHint: "Bằng giọng nói: “Bảng tin, bắt đầu” · “Bảng tin, câu chuyện về…” · “Bảng tin, đạo diễn”",
-    stepScriptDirector: "Đạo diễn viết tập phim",
-    stepScript: "Kịch bản",
-    stepScriptDoneNext: "theo lựa chọn và đánh giá của bạn",
-    stepScriptDoneFirst: "lời thoại và ngã rẽ",
-    stepVoice: "Lồng tiếng",
-    stepVoiceBy: "{name} đọc",
-    stepVoiceDone: "đã lồng tiếng lời thoại",
-    stepRender: "Dựng hình",
-    stepPicture: "Hình ảnh",
-    stepPictureDone: "khung hình đã xong",
-    stepCheck: "Kiểm tra",
-    stepCheckWhat: "độ dài, âm thanh, khung hình",
-    buildingLabel: "Bảng tin · tập đầu tiên",
-    buildingTitle: "Đang quay “{title}”, tập 1",
-    buildingSeries: "loạt phim",
-    buildingWorld: "Thế giới của loạt phim",
-    buildingWorldPending: "Mô hình đang nghĩ ra thế giới…",
-    buildingAway: "Bạn cứ làm việc khác: tập phim sẽ hiện ở đây, và loa sẽ báo khi xong.",
-    buildingHere: "làm trên máy tính này",
-    buildingVoice: "giọng: {name}",
-    nextFork: "cả hai nhánh của tập {n}",
-    nextPicked: "bạn đã chọn {mark} {title}",
-    nextLiked: "đã thích",
-    nextDisliked: "không thích",
-    nextPrevious: "tập trước",
-    nextTitleDirector: "Đạo diễn đang quay tập tiếp theo",
-    nextTitle: "Đang quay tập tiếp theo",
-    nextElapsed: "đã chạy {time}",
-    nextUsualDirector: "thường mất 10–25 phút",
-    nextUsual: "thường mất 1,5–2 phút",
-    playerArchived: "Video đã xóa: chỉ còn giữ phần chữ",
-    playerNone: "Không có video",
-    playerMine: "LỰA CHỌN CỦA BẠN",
-    playerFull: "Toàn màn hình",
-    shareLine: "Câu {n} trên {total}",
-    shareTitle: "Chia sẻ tập {n}",
-    shareWhat: "Gửi gì",
-    shareVideo: "Video",
-    shareCard: "Thẻ",
-    shareVideoTitle: "Bản sao video để gửi",
-    shareCardTitle: "Thẻ tập phim",
-    shareVideoSub: "“{title}”, tập {n} · 720p, xem được cả trên Telegram",
-    shareCardSub: "Một ảnh 1080×1920: khung hình ngã rẽ, tên phim, Deevi",
-    shareSelfOnly: "Giọng “{name}” chỉ được dùng riêng ({license}): không hợp với video kiếm tiền. Bạn vẫn có thể gửi, tùy bạn.",
-    shareThisVoice: "giọng này",
-    shareNoLicense: "chưa rõ giấy phép",
-    shareRevoice: "Lồng tiếng lại: {name}",
-    shareOwnVoice: "Bằng giọng của bạn",
-    shareAsIs: "Gửi nguyên bản",
-    sharePrepareVideo: "Chuẩn bị video",
-    sharePrepareCard: "Chuẩn bị thẻ",
-    sharePrepareThen: "sau đó chọn nơi gửi",
-    shareTelegram: "Lên kênh Telegram",
-    shareWatch: "Liên kết “Xem và chọn”",
-    shareBusy: "Đang chạy: {what}. Bạn có thể gửi sau khi xong.",
-    shareWatchExists: "Liên kết đã có: địa chỉ cổng + {path}",
-    elevenNoKey: "cổng chưa có khóa ElevenLabs",
-    elevenNoAnswer: "ElevenLabs không trả lời: {problem}",
-    elevenOn: "Đã kết nối ElevenLabs",
-    elevenVoices: {"other":"{count} giọng, có trong danh sách ở trên"},
-    elevenLoading: "đang tải giọng…",
-    elevenLeft: "còn {left} trên {limit} ký tự · khoảng 650 mỗi tập",
-    elevenAbout: ": giọng dùng khóa của riêng bạn, không cần máy chủ giọng nói trên máy tính này. Mỗi tập tốn khoảng 650 ký tự của gói.",
-    elevenWhere: "Cổng giữ khóa, “Bảng tin” không nhìn thấy nó: hãy dán khóa trong bảng điều khiển, mục “Tính cách” → “Giọng nói” → “Giọng đám mây”.",
-    elevenOpenVoice: "Mở “Giọng nói”",
-    elevenChecking: "Đang kiểm tra…",
-    elevenCheck: "Kiểm tra",
-    castGone: "{name}: hiện không dùng được",
-    castSelf: "dùng riêng",
-    castTitle: "Giọng trong “{title}”",
-    castNarrator: "Người kể chuyện",
-    castSecond: "Giọng thứ hai",
-    castSecondAuto: "giọng đi cặp với người kể",
-    castCharacter: "“{name}”",
-    castByNarrator: "người kể chuyện",
-    castFromNext: "Áp dụng từ tập sau; với các tập đã xong, hãy dùng “Lồng tiếng lại”.",
-    castNone: "Mô hình chọn các nhân vật có giọng trong tập đầu tiên; bạn cũng có thể nói: “Bảng tin, giọng bộ đàm Adam”.",
-    settingsForgetAllQ: "Quên mọi thứ về gu của bạn?",
-    settingsForgetWishesQ: "Quên các mong muốn của bạn?",
-    settingsForgetRatingsQ: "Quên các đánh giá của bạn?",
-    settingsForgetText: "Không thể hoàn tác: Bảng tin sẽ chọn lại từ đầu.",
-    settingsForget: "Quên",
-    settingsVoice: "Giọng nói",
-    settingsMemory: "Bộ nhớ",
-    settingsMemoryCloud: "mô hình ở trên đám mây: sở thích của bạn sẽ được gửi kèm yêu cầu",
-    settingsAhead: "Quay sẵn",
-    settingsAheadText: "quay tập tiếp theo ngay sau khi bạn chọn",
-    settingsNight: "Trước sáng mai",
-    settingsNightText: "quay một tập vào ban đêm nếu bạn đã chọn ở ngã rẽ",
-    settingsKeep: "Giữ",
-    settingsKeepAria: "Giữ bao nhiêu tập dưới dạng video",
-    settingsKeepText: {"other":"tập dưới dạng video · hiện tại {size}"},
-    settingsTaste: "Bảng tin biết gì về bạn",
-    settingsTasteNone: "Chưa có gì: hãy đánh giá vài tập.",
-    settingsForgetRatings: "Quên đánh giá",
-    settingsForgetWishes: "Quên mong muốn",
-    settingsForgetAll: "Quên tất cả",
-    settingsTasteWhere: "Lưu trong thư mục “Bảng tin”; không đưa vào bộ nhớ DuoWave trừ khi bạn tự bật.",
-    settingsSpent: {"other":"Đã dùng: ~{credits} tín dụng ElevenLabs · token mô hình {tokensIn} → {tokensOut}"},
-    settingsNewStory: "Câu chuyện mới",
-    feedDoneTelegram: "Đã đăng lên Telegram: {to}",
-    feedDoneWatch: "Liên kết “Xem và chọn”: địa chỉ cổng + {path}, dùng được 30 ngày; phiếu bầu sẽ về đây.",
-    feedSeries: "Loạt phim",
-    feedFailed: "{title}: thất bại, {error}",
-    feedInterrupted: "{title}: bị gián đoạn, {error}",
-    feedRestarted: "cổng đã khởi động lại",
-    feedSilent: "bản nháp không tiếng",
-    feedVoiceIt: "Lồng tiếng",
-    feedFork: "Ngã rẽ: đoán phương án đúng",
-    feedYourChoice: "Lựa chọn của bạn",
-    feedVotes: "Phiếu từ liên kết: ① {a} · ② {b}",
-    feedLike: "Thích",
-    feedDislike: "Không thích",
-    feedWhatsWrong: "Chưa ổn ở đâu",
-    feedPrev: "Tập trước",
-    feedNext: "Tập sau",
-    feedPosition: "{n} trên {total}",
-    feedEmpty: "Chưa có tập nào: bấm “Quay tập đầu tiên”, vài phút nữa tập phim sẽ có ở đây.",
-    feedSeasonEnd: "Hết mùa",
-    feedGuessed: "Đoán đúng {right} trên {total}",
-    feedSeason2: "Mùa thứ hai",
-    feedSeason2Sub: "Vẫn thế giới và phong cách ấy, một bí ẩn mới.",
-    feedOtherStory: "Câu chuyện khác",
-    feedOtherStorySub: "Ba gợi ý mới, hợp gu của bạn.",
-    feedAsk: "Gõ vào đây hoặc nói với loa: “Bảng tin, {hint}”",
-    feedAskAria: "Lệnh hoặc mong muốn cho “Bảng tin”",
-    feedSend: "Gửi",
-    feedShare: "Chia sẻ",
-    feedGo: "Tiếp",
-    feedShooting: "đang quay",
-    feedChooseFirst: "hãy chọn trước",
-    feedOpenFull: "Mở toàn màn hình",
-    feedCapShooting: "Loa sẽ báo khi tập phim xong.",
-    feedCapWaiting: "Đoán phương án, đánh giá tập phim, rồi bấm “Tiếp”. Bảng tin không tự chuyển tiếp.",
-    feedCapChosen: "Tập {n} sẽ chiếu cả hai nhánh, bạn sẽ biết mình đoán đúng không.",
-    feedCapWish: "Mong muốn cho tập sau hãy ghi vào ô ở trên.",
-    feedNoAnswer: "“Bảng tin” không trả lời: {problem}",
-  },};
-const tx = (key, params) => t(T, key, params);
-
-/**
- * Долгие задачи движка по видам: заголовок на обоих языках (движок называет задачу на языке дома), дорожка и слова,
- * пока задача идёт. Дорожки — съёмка и отправка: идут сразу, на каждой — одна работа.
- */
-const TASKS = {
-  shoot: { ru: "Снять серию", en: "Shoot an episode", de: "Folge drehen", es: "Rodar un episodio", fr: "Tourner un épisode", pt: "Gravar um episódio", uk: "Зняти серію", tr: "Bölüm çek", bn: "এপিসোড শুট করুন", hi: "एपिसोड शूट करें", id: "Buat episode", tl: "Kunan ang episode", ur: "قسط بنائیں", vi: "Quay một tập", lane: "shoot", running: "taskShooting" },
-  shareFile: { ru: "Файл для отправки", en: "File to send", de: "Datei zum Senden", es: "Archivo para enviar", fr: "Fichier à envoyer", pt: "Arquivo para enviar", uk: "Файл для надсилання", tr: "Gönderilecek dosya", bn: "পাঠানোর ফাইল", hi: "भेजने के लिए फ़ाइल", id: "File untuk dikirim", tl: "File na ipapadala", ur: "بھیجنے کے لیے فائل", vi: "Tệp để gửi", lane: "share", running: "taskShareFile" },
-  card: { ru: "Карточка серии", en: "Episode card", de: "Karte zur Folge", es: "Tarjeta del episodio", fr: "Carte de l’épisode", pt: "Cartão do episódio", uk: "Картка серії", tr: "Bölüm kartı", bn: "এপিসোড কার্ড", hi: "एपिसोड कार्ड", id: "Kartu episode", tl: "Card ng episode", ur: "قسط کا کارڈ", vi: "Thẻ tập phim", lane: "share", running: "taskCard" },
-  revoice: { ru: "Переозвучить серию", en: "Re-voice the episode", de: "Folge neu vertonen", es: "Cambiar la voz del episodio", fr: "Redoubler l’épisode", pt: "Dublar o episódio de novo", uk: "Переозвучити серію", tr: "Bölümü yeniden seslendir", bn: "এপিসোডে নতুন করে কণ্ঠ দিন", hi: "एपिसोड दोबारा डब करें", id: "Isi ulang suara episode", tl: "Bosesan ulit ang episode", ur: "قسط کو دوبارہ آواز دیں", vi: "Lồng tiếng lại tập phim", lane: "shoot", running: "taskRevoice" },
-  ownVoice: { ru: "Свой голос в серии", en: "Your voice in the episode", de: "Ihre Stimme in der Folge", es: "Tu voz en el episodio", fr: "Votre voix dans l’épisode", pt: "A sua voz no episódio", uk: "Свій голос у серії", tr: "Bölümde senin sesin", bn: "এপিসোডে আপনার কণ্ঠ", hi: "एपिसोड में आपकी आवाज़", id: "Suaramu di episode", tl: "Boses mo sa episode", ur: "قسط میں اپنی آواز", vi: "Giọng bạn trong tập phim", lane: "shoot", running: "taskOwnVoice" },
-  telegram: { ru: "Публикация в Telegram", en: "Publishing to Telegram", de: "Veröffentlichung in Telegram", es: "Publicación en Telegram", fr: "Publication sur Telegram", pt: "Publicando no Telegram", uk: "Публікація в Telegram", tr: "Telegram’da yayımlanıyor", bn: "Telegram-এ প্রকাশ হচ্ছে", hi: "Telegram पर पब्लिश", id: "Memublikasikan ke Telegram", tl: "Pag-publish sa Telegram", ur: "ٹیلی گرام پر شائع کرنا", vi: "Đang đăng lên Telegram", lane: "share", running: "taskTelegram" },
-  watch: { ru: "Ссылка «смотри и выбирай»", en: "“Watch and choose” link", de: "Link „Schauen und wählen“", es: "Enlace «Mira y elige»", fr: "Lien « Regarde et choisis »", pt: "Link “Assista e escolha”", uk: "Посилання «дивись і обирай»", tr: "“İzle ve seç” bağlantısı", bn: "“দেখুন আর বেছে নিন” লিংক", hi: "“देखो और चुनो” लिंक", id: "Tautan “Tonton dan pilih”", tl: "Link na “Manood at pumili”", ur: "“دیکھو اور چنو” لنک", vi: "Liên kết “Xem và chọn”", lane: "share", running: "taskWatch" },
+const WORDS = {
+  "bn": {"appTitle":"ফিড","forYou":"আপনার জন্য","forYouSub":"নতুন পাইলট আর আপনার সিরিজগুলো একের পর এক","whatToWatch":"কী দেখবেন","more":"আরও","back":"পেছনে","close":"বন্ধ করুন","noAnswer":"“ফিড” সাড়া দিচ্ছে না: {problem}","allowTitle":"“ফিড”-এর আপনার অনুমতি দরকার","allowText":"অনুমতি পেলে “ফিড” গল্প লেখে, তাতে কণ্ঠ দেয় আর এপিসোড তৈরি হলে জানায়।","allow":"অনুমতি দিন","afterAllow":"অনুমতি দিলে দেখা যাবে","connect":"যুক্ত করুন","percent":"{n}%","sizeMb":"{n} MB","sizeGb":"{n} GB","playerPlay":"চালান","playerPause":"থামান","playerSeek":"ভিডিওর অবস্থান","playerMute":"মিউট করুন","playerUnmute":"আনমিউট করুন","playerMine":"আপনার পছন্দ","playerArchived":"জায়গা বাঁচাতে ভিডিওটি মুছে ফেলা হয়েছে। গল্প এই এপিসোড মনে রেখেছে।","playerBroken":"ভিডিওটি খোলেনি","reelUp":"আগের ভিডিও","reelDown":"পরের ভিডিও","like":"ভালো লেগেছে","dislike":"আমার জন্য নয়","share":"শেয়ার করুন","whyNot":"কী ভালো লাগেনি?","recall":"আপনি বেছেছেন {mark} {title}","youChose":"আপনি “{title}” বেছেছেন","votes":"লিংক থেকে বাছাই: ① {a}, ② {b}","episodeN":"এপিসোড {n}","episodeOf":"এপিসোড {n}, মোট {of}","lookFlat":"লুক “{name}”","lookDeep":"গভীরতার লুক “{name}”","readBy":"পড়ছেন {name}","readNobody":"কণ্ঠ ছাড়া","pickUnlike":"এমনিই বাছা, পাশেরগুলোর থেকে আলাদা","pickNear":"আপনার ভালো লাগার কাছাকাছি","pickBeside":"আপনার রুচির কাছে, কিন্তু নতুন ধারায়","pickFar":"একদম অন্য কিছু, একটু বদলের জন্য","toSeries":"সিরিজ খুলুন","wishLabel":"পরের এপিসোডের জন্য ইচ্ছা","wishFor":"এপিসোড {n}-এর জন্য ইচ্ছা","wishHint":"কোনো ইচ্ছা থাকলে লিখুন","wishSend":"ইচ্ছা পাঠান","wishTaken":"মনে রাখলাম: “{text}”","setTitle":"আপনার জন্য বাছছি","setOther":"অন্য গল্প","fiveMore":"আরও পাঁচটি পাইলট","rowShooting":"শুট হচ্ছে","rowFirst":"এর পরে","rowLiked":"ভালো লেগেছে","rowDisliked":"আমার জন্য নয়","rowDropped":"সরানো হয়েছে","rowOpen":"পাইলট {n}","rowPicking":"বাছাই চলছে","tapFirst":"এটি আগে শুট করুন","pathTitle":"আপনার পথ","rowChoice":"আপনার বাছাই সামনে","rowAfterChoice":"আপনার বাছাইয়ের পরে","rowQueued":"সারিতে","rowNight":"সকালের মধ্যে","rowFailed":"হয়নি","rowModel":"মডেল দরকার","rowAsk":"শুট করা যায়","rowFinale":"শেষ পর্ব","guessed":"{total}টির মধ্যে {right}টি ঠিক আন্দাজ","nextShooting":"এপিসোড {n} শুট হচ্ছে","nextQueued":"এপিসোড {n} সারিতে আছে","nextNight":"এপিসোড {n} সকালের মধ্যে আসবে","nextNightText":"আপনার কম্পিউটার রাতে এটি শুট করবে।","nextFailed":"এপিসোড {n} হয়নি","nextBusy":"আগে “{what}” শেষ হবে।","nextAfterChoice":"এপিসোড {n}-এ আপনার বাছাই থেকে এটি শুরু হবে।","nextNeedsModel":"পরের গল্প একটি মডেল লেখে। সেটি এখনও যুক্ত নয়।","nextPicked":"আপনি “{title}” বেছেছেন। তাতে কী হয়, এপিসোডে দেখা যাবে।","toFork":"মোড়ে যান","shootNext":"এপিসোড {n} শুট করুন","shootNow":"এখনই শুট করুন","again":"আবার চেষ্টা করুন","paceTick":"পরেরটি সঙ্গে সঙ্গে শুট করুন","choicePast":"গল্প এগিয়ে গেছে, বাছাই আগের মতোই থাকছে।","seasonOver":"সিজন শেষ","seasonText":"এরপর একই জগৎ আর নতুন রহস্য।","seasonNext":"পরের সিজন","stepScript":"স্ক্রিপ্ট লেখা হচ্ছে","stepVoice":"কণ্ঠ দেওয়া হচ্ছে","stepPicture":"ফ্রেম আঁকা হচ্ছে","stepCheck":"যাচাই চলছে","makingNext":"“{title}”, এপিসোড {n}","makingVoice":"এপিসোডে নতুন করে কণ্ঠ দেওয়া হচ্ছে","makingLeave":"আপনি চলে যেতে পারেন, এপিসোড নিজেই এখানে আসবে।","stop":"থামান","stopping":"থামানো হচ্ছে…","following":"তারপর","choosing":"পরের গল্প বাছা হচ্ছে","haltedFailed":"শুট করা যায়নি","haltedStopped":"শুটিং থামানো হয়েছে","goOn":"শুটিং চালিয়ে যান","dry":"তৈরি গল্প শেষ","dryNoModel":"নতুন গল্প একটি মডেল ভাবে। সেটি এখনও যুক্ত নয়।","dryLater":"এখনও নতুন কিছু মাথায় আসেনি। একটু পরে আবার চেষ্টা করুন।","pickTitle":"আপনার জন্য গল্প বেছে দেব?","pickText":"আলাদা আলাদা ধারার পাঁচটি ছোট পাইলট শুট হবে। তাতে বোঝা যাবে আপনার কী ভালো লাগে।","pickStart":"শুরু করুন","unseenTitle":"ওপরে না-দেখা কিছু আছে","unseenText":"এগুলো দেখা হলে পরের পাইলট শুরু হবে।","unseenWatch":"দেখুন","overTitle":"কোনটা এগিয়ে নেব?","overText":"এই গল্পগুলো আপনার মনে ধরেছে। যেকোনোটা খুলুন, সেটা এগিয়ে চলবে।","overNone":"এখনও কিছু মনে ধরেনি","overNoneText":"এবার অন্য ধারা আর লুক আসবে। কিংবা আপনার ভাবনা নিয়ে শুট করি।","ownIdea":"নিজের ভাবনা","ownIdeaHint":"আপনার ভাবনা: একটা বাতিঘর, যেখানে ঘড়ি উল্টো চলে","ownShoot":"নিজের ভাবনা নিয়ে শুট করুন","mine":"আমার সিরিজ","mineEmpty":"যেসব সিরিজে আপনি বেছেছেন বা নিজের ভাবনা দিয়েছেন, সেগুলো এখানে দেখা যাবে।","mineTrials":"পাইলট","stateFresh":"নতুন এপিসোড","stateAt":"এপিসোড {n}, মোট {of}","stateNone":"এখনও এপিসোড নেই","stateShooting":"এপিসোড {n} শুট হচ্ছে","stateQueued":"এপিসোড {n} সারিতে","stateNight":"এপিসোড {n} সকালের মধ্যে","stateFailed":"এপিসোড {n} হয়নি","stateSeason":"সিজন শেষ","stateChoice":"আপনার বাছাইয়ের অপেক্ষায়","drop":"সরান","dropSeries":"সিরিজ সরান","dropOne":"“{title}” সরান","dropAsk":"“{title}” সরাবেন?","dropText":"এপিসোডগুলো ডিস্ক থেকে চিরতরে মুছে যাবে। আপনার কী ভালো লাগে, “ফিড” তা মনে রাখবে।","whoTitle":"কে পড়ে","whoLoading":"কণ্ঠগুলো শুনছি…","whoHear":"শুনুন: {name}","whoOther":"অন্য কণ্ঠ","whoPick":"বেছে নিন","whoNarrator":"কথকের কণ্ঠে","whoAuto":"নিজে থেকে বেছে নিক","whoAgain":"এপিসোডে নতুন করে কণ্ঠ দিন","whoVoiceIt":"এপিসোডে কণ্ঠ দিন","whoAgainText":"নতুন কণ্ঠ পরের এপিসোড থেকে শুরু হবে। এটিতেও নতুন করে কণ্ঠ দেওয়া যায়।","whoPaid":"ElevenLabs-এর অক্ষর: {n}।","whoUndo":"আগের মতো করুন","whoFew":"এই কম্পিউটারে একটাই কণ্ঠ, তাই চরিত্রগুলো সে চিকন আর ভারী গলায় পড়ে। আরও একটা কণ্ঠ থাকলে তাদের আলাদা করা সহজ হবে।","whoOwn":"এই এপিসোডে আপনার রেকর্ডিং আছে। নিচের কণ্ঠগুলো পরের এপিসোড থেকে শোনা যাবে।","whoSingle":"এখন সব চরিত্র কথক পড়ছে।","whoRoles":"চরিত্রদের কণ্ঠ দিন","voicingAgain":"নতুন করে কণ্ঠ দেওয়া হচ্ছে। ততক্ষণ আগের ভিডিওটি এখানেই আছে।","voiceHere":"এই কম্পিউটারে","cloud":"ক্লাউড থেকে","voiceSelfOnly":"শুধু নিজের জন্য","voiceNone":"এই কম্পিউটারে এখনও কোনো কণ্ঠ নেই","voiceNoneLang":"গল্পের ভাষার জন্য এখনও কোনো কণ্ঠ নেই। এপিসোডে সাবটাইটেল থাকবে, কণ্ঠ থাকবে না।","voiceAdd":"কণ্ঠ যোগ করুন","voiceGone":"“{name}” এই কম্পিউটারে আর নেই। অন্য কণ্ঠ বেছে নিন।","voiceMore":{"one":"আরও {count}টি কণ্ঠ","other":"আরও {count}টি কণ্ঠ"},"narrator":"কথক","narratorSub":"কোনো কণ্ঠ বাছতে ও শুনতে সেটিতে ট্যাপ করুন।","elevenTitle":"ElevenLabs-এর ক্লাউড কণ্ঠ","elevenAbout":"আপনার নিজের কী দিয়ে। একটি এপিসোডে প্ল্যানের প্রায় 650 অক্ষর খরচ হয়।","elevenKey":"কী যোগ করুন","elevenCheck":"যাচাই করুন","elevenChecking":"যাচাই হচ্ছে…","elevenNoKey":"এখনও কী নেই। কণ্ঠের সেটিংসে এটি যোগ করা যায়।","elevenOn":"যুক্ত আছে","elevenLeft":"বাকি অক্ষর: {limit}-এর মধ্যে {left}","settings":"“ফিড” সেটিংস","where":"কোথায় দেখাবে","whereMenu":"মেনুতে জায়গা","whereMenuSub":"বাঁ দিকে, নিচে বা শুধু ডেস্কে","newEpisodes":"নতুন এপিসোড","pace":"পরেরটি শুট করুন","paceNow":"সঙ্গে সঙ্গে","paceNight":"সকালের মধ্যে","paceAsk":"বোতাম চাপলে","paceNowSub":"আপনার বাছাইয়ের পরপরই শুটিং শুরু হয়","paceNightSub":"আপনার কম্পিউটার রাতে শুট করে","paceAskSub":"আপনি “শুট করুন” চাপলে শুটিং শুরু হয়","how":"কীভাবে শুট হবে","howUsual":"সাধারণ","howDirector":"ডিরেক্টর","howUsualSub":"তৈরি লুক আর দৃশ্য, এক এপিসোডে কয়েক মিনিট","howDirectorSub":"প্রতিটি এপিসোডের নিজস্ব ছবি থাকে। 10 থেকে 25 মিনিট লাগে, শক্তিশালী মডেল দরকার।","directorPerDay":"দিনে ডিরেক্টরের এপিসোড, সর্বোচ্চ","writer":"স্ক্রিপ্ট কে লিখবে","writerSub":"আপনার বাড়ির সেটিংসের একটি মডেল","writerSmart":"“স্মার্ট”","writerFast":"“দ্রুত”","writerNone":"এখনও কোনো মডেল যুক্ত নয়","writerGone":"“{model}” আর যুক্ত নেই","writerCloud":"মডেলটি ক্লাউডে: আপনার বাছাই আর ইচ্ছা সেখানে যায়","stories":"গল্প","language":"গল্পের ভাষা","languageSub":"লেখা, পড়া আর ছবির ওপরের লেখা এই ভাষায় হয়","picture":"ছবি","pictureAny":"যেকোনো","pictureFlat":"সমতল","pictureDeep":"গভীরতা সহ","pictureAnySub":"সমতল আর গভীরতার লুক পালা করে","pictureFlatSub":"তাড়াতাড়ি শুট হয়","pictureDeepSub":"ক্যামেরা দৃশ্যের ভেতরে ঘোরে, শুটিংয়ে বেশি সময় লাগে","pictureNoDeep":"এই কম্পিউটার গভীরতার লুক আঁকতে পারে না","looks":"লুক","looksSub":"যে লুক দেখতে চান না, সেটিতে ট্যাপ করুন","renew":"নতুন গল্প নিজে থেকেই আসে","renewSub":"এখন {n}টি আছে, সংস্করণ {version}। এপিসোড লেখার নিয়মও এদের সঙ্গে আপডেট হয়।","renewOff":"এখনকার {n}টিই থাকবে, সংস্করণ {version}। নতুনগুলো অ্যাপের আপডেটের সঙ্গে আসবে।","renewNone":"তৈরি গল্প","roles":"চরিত্রদের কণ্ঠ","rolesEach":"প্রত্যেকের নিজের কণ্ঠ","rolesEachSub":"চরিত্রের বয়স আর স্বভাব দেখে “ফিড” কণ্ঠ বাছে","rolesOneSub":"সব চরিত্র কথক পড়ে","rolesWho":"চরিত্রগুলো কে পড়তে পারে","rolesWhere":"তৈরি এপিসোডে ভিডিওর পাশেই “কে পড়ে” থেকে কণ্ঠ বদলানো যায়।","knowsTitle":"“ফিড” আপনার সম্পর্কে কী জানে","knowsWhere":"আপনার বাড়িতেই থাকে, “ফিড”-এর ফোল্ডারে।","knowsNothing":"এখনও কিছু না। দেখতে দেখতে আপনার রুচি বোঝা যায়।","knowsWishes":"আপনি চেয়েছিলেন","knowsSaid":"আপনি বলেছিলেন","knowsOf":"“{title}”: {text}","memory":"বাড়ির স্মৃতি ব্যবহার করুন","memorySub":"যেমন, আপনি সমুদ্র ভালোবাসেন","memoryCloud":"মডেলটি ক্লাউডে: অনুরোধের সঙ্গে আপনার আগ্রহগুলোও সেখানে যাবে","forget":"ভুলে যান","forgetOne":"ভুলে যান: {what}","forgetAll":"সব ভুলে যান","forgetAllAsk":"আপনার রুচি সম্পর্কে সব ভুলে যাবে?","forgetAllText":"এটি ফেরানো যায় না। “ফিড” আপনাকে আবার গোড়া থেকে চিনবে।","ready":"এপিসোড তৈরি হলে","announce":"মুখে বলুন আর নোটিফিকেশন পাঠান","announceSub":"“ফিড”-এর পাতা খোলা থাকলে এপিসোড সেখানেই দেখা দেয়","keep":"কতগুলো এপিসোড রাখবে","keepSub":"এখন {size} জায়গা নিচ্ছে। পুরোনো ভিডিও মুছে যায়, গল্প থাকে।","spent":"খরচ হয়েছে: ElevenLabs-এর {credits} ক্রেডিট, মডেলের {tokens} টোকেন","shareWhat":"কী পাঠাবেন","shareVideo":"ভিডিও","shareCard":"কার্ড","shareVideoSub":"পাঠানোর জন্য একটি কপি, মেসেজিং অ্যাপেও চলে","shareCardSub":"একটি ছবি: মোড়ের ফ্রেম আর শিরোনাম","shareSelfOnly":"“{name}” কণ্ঠটি শুধু আপনার নিজের জন্য। ভিডিও পাঠানোর আগে বদলে নেওয়া ভালো।","shareRevoice":"{name} পড়ুক","shareOwnVoice":"নিজের কণ্ঠে","shareAsIs":"যেমন আছে পাঠান","shareLine":"{total}টির মধ্যে {n} নম্বর লাইন","shareSend":"পাঠান","shareTelegram":"Telegram চ্যানেলে","shareWatch":"“দেখুন আর বেছে নিন” পাতা","shareWatchSub":"30 দিনের একটি লিংক। দর্শকদের বাছাই এখানে আসবে।","sentTelegram":"Telegram-এ প্রকাশ হয়েছে: {to}","busyNow":"এখন অন্য কাজ চলছে: {what}। একটু পরে আবার চেষ্টা করুন।","failedWork":"হয়নি","tileStart":"ছোট সিরিজ, যার গল্প আপনি এগিয়ে নেন","tileTrial":"নতুন পাইলট","tileEpisode":"নতুন এপিসোড {n}","tileShooting":"শুট হচ্ছে","tileFork":"আপনার বাছাইয়ের অপেক্ষায়","tileLast":"এপিসোড {n}"},
+  "de": {"appTitle":"Feed","forYou":"Für Sie","forYouSub":"Neue Pilotfolgen und Ihre Serien nacheinander","whatToWatch":"Zum Ansehen","more":"Mehr","back":"Zurück","close":"Schließen","noAnswer":"„Feed“ antwortet nicht: {problem}","allowTitle":"„Feed“ braucht Ihre Erlaubnis","allowText":"Damit schreibt „Feed“ Geschichten, vertont sie und sagt Bescheid, wenn eine Folge fertig ist.","allow":"Erlauben","afterAllow":"Erscheint, sobald Sie es erlauben","connect":"Verbinden","percent":"{n} %","sizeMb":"{n} MB","sizeGb":"{n} GB","playerPlay":"Abspielen","playerPause":"Pause","playerSeek":"Position im Video","playerMute":"Ton aus","playerUnmute":"Ton an","playerMine":"IHRE WAHL","playerArchived":"Das Video wurde gelöscht, um Platz zu sparen. Die Geschichte erinnert sich an diese Folge.","playerBroken":"Das Video ließ sich nicht öffnen","reelUp":"Vorheriges Video","reelDown":"Nächstes Video","like":"Gefällt mir","dislike":"Nicht meins","share":"Teilen","whyNot":"Was passt nicht?","recall":"Sie haben {mark} {title} gewählt","youChose":"Sie haben „{title}“ gewählt","votes":"Über den Link gewählt: ① {a}, ② {b}","episodeN":"Folge {n}","episodeOf":"Folge {n} von {of}","lookFlat":"Look „{name}“","lookDeep":"Look mit Tiefe „{name}“","readBy":"Gelesen von {name}","readNobody":"Ohne Stimme","pickUnlike":"Zufällig gewählt, anders als die daneben","pickNear":"Ähnlich wie das, was Ihnen gefiel","pickBeside":"Nah an Ihrem Geschmack, aber ein neues Genre","pickFar":"Etwas ganz anderes, zur Abwechslung","toSeries":"Serie öffnen","wishLabel":"Wunsch für die nächste Folge","wishFor":"Wunsch für Folge {n}","wishHint":"Ein Wunsch, falls Sie einen haben","wishSend":"Wunsch senden","wishTaken":"Notiert: „{text}“","setTitle":"Auswahl für Sie","setOther":"Andere Geschichten","fiveMore":"Fünf weitere Pilotfolgen","rowShooting":"wird gedreht","rowFirst":"als Nächstes","rowLiked":"gefällt","rowDisliked":"nicht meins","rowDropped":"entfernt","rowOpen":"Pilotfolge {n}","rowPicking":"wird ausgesucht","tapFirst":"Als Nächste drehen","pathTitle":"Ihr Weg","rowChoice":"Ihre Wahl steht bevor","rowAfterChoice":"nach Ihrer Wahl","rowQueued":"in der Warteschlange","rowNight":"bis zum Morgen","rowFailed":"hat nicht geklappt","rowModel":"braucht ein Modell","rowAsk":"kann gedreht werden","rowFinale":"Finale","guessed":"{right} von {total} erraten","nextShooting":"Folge {n} wird gedreht","nextQueued":"Folge {n} ist in der Warteschlange","nextNight":"Folge {n} ist bis zum Morgen da","nextNightText":"Ihr Computer dreht sie in der Nacht.","nextFailed":"Folge {n} hat nicht geklappt","nextBusy":"Zuerst wird „{what}“ fertig.","nextAfterChoice":"Sie beginnt mit Ihrer Wahl in Folge {n}.","nextNeedsModel":"Die Fortsetzung schreibt ein Modell. Es ist noch nicht verbunden.","nextPicked":"Sie haben „{title}“ gewählt. Was daraus wird, zeigt die Folge.","toFork":"Zur Gabelung","shootNext":"Folge {n} drehen","shootNow":"Jetzt drehen","again":"Noch einmal versuchen","paceTick":"Die nächste sofort drehen","choicePast":"Die Geschichte ist schon weitergegangen, die Wahl bleibt, wie sie war.","seasonOver":"Staffel zu Ende","seasonText":"Weiter geht es in derselben Welt mit einem neuen Rätsel.","seasonNext":"Nächste Staffel","stepScript":"Drehbuch wird geschrieben","stepVoice":"Wird vertont","stepPicture":"Bilder werden gezeichnet","stepCheck":"Wird geprüft","makingNext":"„{title}“, Folge {n}","makingVoice":"Folge wird neu vertont","makingLeave":"Sie können gehen, die Folge erscheint von selbst hier.","stop":"Stoppen","stopping":"Wird gestoppt…","following":"Danach","choosing":"Die nächste Geschichte wird ausgesucht","haltedFailed":"Der Dreh hat nicht geklappt","haltedStopped":"Der Dreh ist gestoppt","goOn":"Weiterdrehen","dry":"Die fertigen Geschichten sind aufgebraucht","dryNoModel":"Neue denkt sich ein Modell aus. Es ist noch nicht verbunden.","dryLater":"Bisher ist keine neue eingefallen. Versuchen Sie es etwas später.","pickTitle":"Geschichten für Sie aussuchen?","pickText":"Zuerst kommen fünf kurze Pilotfolgen aus verschiedenen Genres. Sie zeigen, was Ihnen gefällt.","pickStart":"Auswahl starten","unseenTitle":"Weiter oben gibt es Neues","unseenText":"Die nächste Pilotfolge beginnt, wenn Sie diese angesehen haben.","unseenWatch":"Ansehen","overTitle":"Was setzen wir fort?","overText":"Diese Geschichten haben Sie gepackt. Öffnen Sie eine davon, und sie geht weiter.","overNone":"Noch nichts dabei","overNoneText":"Als Nächstes kommen andere Genres und Looks. Oder wir drehen nach Ihrer Idee.","ownIdea":"Eigene Idee","ownIdeaHint":"Ihre Idee: ein Leuchtturm, in dem die Uhren rückwärts gehen","ownShoot":"Nach Ihrer Idee drehen","mine":"Meine Serien","mineEmpty":"Hier erscheinen Serien, in denen Sie gewählt oder eine eigene Idee vorgegeben haben.","mineTrials":"Pilotfolgen","stateFresh":"neue Folge","stateAt":"Folge {n} von {of}","stateNone":"noch keine Folgen","stateShooting":"Folge {n} wird gedreht","stateQueued":"Folge {n} in der Warteschlange","stateNight":"Folge {n} bis zum Morgen","stateFailed":"Folge {n} hat nicht geklappt","stateSeason":"Staffel zu Ende","stateChoice":"wartet auf Ihre Wahl","drop":"Entfernen","dropSeries":"Serie entfernen","dropOne":"„{title}“ entfernen","dropAsk":"„{title}“ entfernen?","dropText":"Die Folgen werden endgültig von der Festplatte gelöscht. Was Ihnen gefällt, merkt sich „Feed“.","whoTitle":"Wer liest","whoLoading":"Ich höre mir die Stimmen an…","whoHear":"Anhören: {name}","whoOther":"Andere Stimme","whoPick":"Auswählen","whoNarrator":"Mit der Stimme des Erzählers","whoAuto":"Automatisch auswählen","whoAgain":"Folge neu vertonen","whoVoiceIt":"Folge vertonen","whoAgainText":"Die neuen Stimmen gelten ab der nächsten Folge. Auch diese lässt sich neu vertonen.","whoPaid":"Zeichen bei ElevenLabs: {n}.","whoUndo":"Rückgängig machen","whoFew":"Auf diesem Computer gibt es nur eine Stimme, deshalb liest sie die Figuren höher und tiefer. Mit einer weiteren Stimme klingen sie unterschiedlicher.","whoOwn":"In dieser Folge ist Ihre eigene Aufnahme zu hören. Die Stimmen unten gelten ab der nächsten.","whoSingle":"Zurzeit liest der Erzähler alle Rollen.","whoRoles":"Den Figuren Stimmen geben","voicingAgain":"Wird neu vertont. Das bisherige Video bleibt solange da.","voiceHere":"auf diesem Computer","cloud":"aus der Cloud","voiceSelfOnly":"nur für Sie selbst","voiceNone":"Noch keine Stimmen auf diesem Computer","voiceNoneLang":"Für die Sprache der Geschichten gibt es noch keine Stimme. Die Folgen haben dann Untertitel, aber keine Stimme.","voiceAdd":"Stimme hinzufügen","voiceGone":"„{name}“ gibt es auf diesem Computer nicht mehr. Wählen Sie eine andere Stimme.","voiceMore":{"one":"{count} weitere Stimme","other":"{count} weitere Stimmen"},"narrator":"Erzähler","narratorSub":"Tippen Sie auf eine Stimme, um sie zu wählen und zu hören.","elevenTitle":"Cloud-Stimmen von ElevenLabs","elevenAbout":"Mit Ihrem eigenen Schlüssel. Eine Folge verbraucht etwa 650 Zeichen Ihres Tarifs.","elevenKey":"Schlüssel hinzufügen","elevenCheck":"Prüfen","elevenChecking":"Wird geprüft…","elevenNoKey":"Es gibt noch keinen Schlüssel. Er wird in den Stimmeinstellungen hinzugefügt.","elevenOn":"Verbunden","elevenLeft":"Zeichen übrig: {left} von {limit}","settings":"Einstellungen von „Feed“","where":"Wo anzeigen","whereMenu":"Platz im Menü","whereMenuSub":"Links, unten oder nur auf dem Startbildschirm","newEpisodes":"Neue Folgen","pace":"Die nächste drehen","paceNow":"Sofort","paceNight":"Bis zum Morgen","paceAsk":"Auf Knopfdruck","paceNowSub":"Der Dreh beginnt gleich nach Ihrer Wahl","paceNightSub":"Ihr Computer dreht in der Nacht","paceAskSub":"Der Dreh beginnt, wenn Sie „Drehen“ drücken","how":"Wie gedreht wird","howUsual":"Normal","howDirector":"Regie","howUsualSub":"Fertige Looks und Szenen, ein paar Minuten pro Folge","howDirectorSub":"Jede Folge bekommt eigene Bilder. Das dauert 10 bis 25 Minuten und braucht ein starkes Modell.","directorPerDay":"Regie-Folgen pro Tag, höchstens","writer":"Wer das Drehbuch schreibt","writerSub":"Ein Modell aus den Einstellungen Ihres Zuhauses","writerSmart":"„Schlau“","writerFast":"„Schnell“","writerNone":"Noch kein Modell verbunden","writerGone":"„{model}“ ist nicht mehr verbunden","writerCloud":"Das Modell ist in der Cloud: Ihre Wahl und Ihre Wünsche gehen dorthin","stories":"Geschichten","language":"Sprache der Geschichten","languageSub":"In ihr wird geschrieben, gelesen und beschriftet","picture":"Bild","pictureAny":"Beliebig","pictureFlat":"Flach","pictureDeep":"Mit Tiefe","pictureAnySub":"Flache Looks und Looks mit Tiefe im Wechsel","pictureFlatSub":"Schneller gedreht","pictureDeepSub":"Die Kamera geht durch die Szene, der Dreh dauert länger","pictureNoDeep":"Looks mit Tiefe kann dieser Computer nicht zeichnen","looks":"Looks","looksSub":"Tippen Sie auf einen Look, den Sie nicht sehen möchten","renew":"Neue Geschichten kommen von selbst","renewSub":"Jetzt sind es {n}, Version {version}. Mit ihnen werden auch die Regeln erneuert, nach denen die Folgen geschrieben werden.","renewOff":"Es bleibt bei den {n} von jetzt, Version {version}. Neue kommen mit einem Update der App.","renewNone":"Fertige Geschichten","roles":"Stimmen der Figuren","rolesEach":"Jede Figur hat ihre eigene Stimme","rolesEachSub":"„Feed“ wählt sie nach Alter und Charakter der Figur","rolesOneSub":"Der Erzähler liest alle Rollen","rolesWho":"Wer die Figuren lesen darf","rolesWhere":"In einer fertigen Folge ändern Sie die Stimmen direkt am Video, unter „Wer liest“.","knowsTitle":"Was „Feed“ über Sie weiß","knowsWhere":"Bleibt bei Ihnen zu Hause, im Ordner von „Feed“.","knowsNothing":"Noch nichts. Ihr Geschmack zeigt sich beim Ansehen.","knowsWishes":"Sie wünschten sich","knowsSaid":"Sie sagten","knowsOf":"„{title}“: {text}","memory":"Gedächtnis des Zuhauses nutzen","memorySub":"Zum Beispiel, dass Sie das Meer lieben","memoryCloud":"Das Modell ist in der Cloud: Ihre Interessen gehen mit der Anfrage dorthin","forget":"Vergessen","forgetOne":"Vergessen: {what}","forgetAll":"Alles vergessen","forgetAllAsk":"Alles über Ihren Geschmack vergessen?","forgetAllText":"Das lässt sich nicht rückgängig machen. „Feed“ lernt Sie dann von vorn kennen.","ready":"Wenn eine Folge fertig ist","announce":"Laut sagen und benachrichtigen","announceSub":"Ist die Seite von „Feed“ offen, erscheint die Folge einfach dort","keep":"Wie viele Folgen aufheben","keepSub":"Belegt gerade {size}. Alte Videos werden gelöscht, die Geschichte bleibt.","spent":"Verbraucht: {credits} ElevenLabs-Credits, {tokens} Modell-Token","shareWhat":"Was gesendet wird","shareVideo":"Video","shareCard":"Karte","shareVideoSub":"Eine Kopie zum Senden, passt auch für Messenger","shareCardSub":"Ein Bild mit der Gabelung und dem Titel","shareSelfOnly":"Die Stimme „{name}“ ist nur für Sie selbst erlaubt. Ersetzen Sie sie am besten, bevor Sie das Video senden.","shareRevoice":"{name} lesen lassen","shareOwnVoice":"Mit eigener Stimme","shareAsIs":"So senden","shareLine":"Satz {n} von {total}","shareSend":"Senden","shareTelegram":"In den Telegram-Kanal","shareWatch":"Seite „Schauen und wählen“","shareWatchSub":"Ein Link für 30 Tage. Was die Zuschauer wählen, kommt hier an.","sentTelegram":"In Telegram veröffentlicht: {to}","busyNow":"Gerade läuft etwas anderes: {what}. Versuchen Sie es etwas später.","failedWork":"Das hat nicht geklappt","tileStart":"Kurze Serien, in denen Sie die Handlung lenken","tileTrial":"Neue Pilotfolge","tileEpisode":"Neue Folge {n}","tileShooting":"Wird gedreht","tileFork":"Wartet auf Ihre Wahl","tileLast":"Folge {n}"},
+  "en": {"appTitle":"Feed","forYou":"For you","forYouSub":"New pilots and your series in a row","whatToWatch":"What to watch","more":"More","back":"Back","close":"Close","noAnswer":"Feed is not answering: {problem}","allowTitle":"Feed needs your permission","allowText":"With it Feed writes stories, voices them and tells you when an episode is ready.","allow":"Allow","afterAllow":"Appears once you allow it","connect":"Connect","percent":"{n}%","sizeMb":"{n} MB","sizeGb":"{n} GB","playerPlay":"Play","playerPause":"Pause","playerSeek":"Position in the video","playerMute":"Turn the sound off","playerUnmute":"Turn the sound on","playerMine":"YOUR CHOICE","playerArchived":"The video was removed to save space. The story remembers this episode.","playerBroken":"The video did not open","reelUp":"Previous video","reelDown":"Next video","like":"Like","dislike":"Not for me","share":"Share","whyNot":"What is wrong with it?","recall":"You chose {mark} {title}","youChose":"You chose “{title}”","votes":"Chosen by the link: ① {a}, ② {b}","episodeN":"Episode {n}","episodeOf":"Episode {n} of {of}","lookFlat":"Look “{name}”","lookDeep":"Look with depth “{name}”","readBy":"Read by {name}","readNobody":"No voice","pickUnlike":"Picked at random, unlike the ones beside it","pickNear":"Close to what you liked","pickBeside":"Near your taste, but in a new genre","pickFar":"About something quite different, for a change","toSeries":"Open the series","wishLabel":"A wish for the next episode","wishFor":"A wish for episode {n}","wishHint":"A wish, if you have one","wishSend":"Send the wish","wishTaken":"Noted: “{text}”","setTitle":"Picking for you","setOther":"Other stories","fiveMore":"Five more pilots","rowShooting":"shooting","rowFirst":"next","rowLiked":"liked","rowDisliked":"not for me","rowDropped":"removed","rowOpen":"Pilot {n}","rowPicking":"picking","tapFirst":"Shoot it next","pathTitle":"Your path","rowChoice":"your choice is ahead","rowAfterChoice":"after your choice","rowQueued":"in the queue","rowNight":"by morning","rowFailed":"did not work out","rowModel":"needs a model","rowAsk":"ready to shoot","rowFinale":"Finale","guessed":"{right} of {total} guessed","nextShooting":"Shooting episode {n}","nextQueued":"Episode {n} is in the queue","nextNight":"Episode {n} will be here by morning","nextNightText":"Your computer will shoot it at night.","nextFailed":"Episode {n} did not work out","nextBusy":"First I will finish “{what}”.","nextAfterChoice":"It begins with your choice in episode {n}.","nextNeedsModel":"A model writes what comes next. It is not connected yet.","nextPicked":"You chose “{title}”. The episode will show what comes of it.","toFork":"To the fork","shootNext":"Shoot episode {n}","shootNow":"Shoot it now","again":"Try again","paceTick":"Shoot the next one right away","choicePast":"The story has already gone on, the choice stays as it was.","seasonOver":"The season is over","seasonText":"Next comes the same world with a new mystery.","seasonNext":"Next season","stepScript":"Writing the script","stepVoice":"Voicing it","stepPicture":"Drawing the frames","stepCheck":"Checking it","makingNext":"“{title}”, episode {n}","makingVoice":"Voicing the episode again","makingLeave":"You can leave, the episode will come here by itself.","stop":"Stop","stopping":"Stopping…","following":"Up next","choosing":"Picking the next story","haltedFailed":"The shooting did not work out","haltedStopped":"The shooting is stopped","goOn":"Go on shooting","dry":"The ready stories have run out","dryNoModel":"A model makes up new ones. It is not connected yet.","dryLater":"No new ones have come up yet. Try a little later.","pickTitle":"Shall I pick stories for you?","pickText":"I will shoot five short pilots of different genres. They will show what you like.","pickStart":"Start picking","unseenTitle":"There is something new above","unseenText":"The next pilot begins once you have watched these.","unseenWatch":"Watch","overTitle":"What shall we go on with?","overText":"These stories have caught you. Open any of them and it goes on.","overNone":"Nothing has caught you yet","overNoneText":"I will take other genres and looks. Or we can shoot your own idea.","ownIdea":"Your own idea","ownIdeaHint":"Your idea: a lighthouse where clocks run backwards","ownShoot":"Shoot your idea","mine":"My series","mineEmpty":"Series where you made a choice or gave your own idea will appear here.","mineTrials":"Pilots","stateFresh":"new episode","stateAt":"episode {n} of {of}","stateNone":"no episodes yet","stateShooting":"shooting episode {n}","stateQueued":"episode {n} in the queue","stateNight":"episode {n} by morning","stateFailed":"episode {n} did not work out","stateSeason":"season over","stateChoice":"waits for your choice","drop":"Remove","dropSeries":"Remove the series","dropOne":"Remove “{title}”","dropAsk":"Remove “{title}”?","dropText":"The episodes are deleted from the disk for good. Feed keeps what it has learned about your taste.","whoTitle":"Who reads","whoLoading":"Listening to the voices…","whoHear":"Listen: {name}","whoOther":"Another voice","whoPick":"Choose","whoNarrator":"In the narrator’s voice","whoAuto":"Choose automatically","whoAgain":"Voice the episode again","whoVoiceIt":"Voice the episode","whoAgainText":"The new voices start with the next episode. This one can be voiced again too.","whoPaid":"ElevenLabs characters: {n}.","whoUndo":"Put it back","whoFew":"There is one voice on this computer, so it reads the characters higher and lower. With one more voice they will differ more.","whoOwn":"This episode has your own recording. The voices below start with the next one.","whoSingle":"The narrator reads all the parts now.","whoRoles":"Give the characters voices","voicingAgain":"Voicing it again. The former video stays meanwhile.","voiceHere":"on this computer","cloud":"from the cloud","voiceSelfOnly":"for yourself only","voiceNone":"There are no voices on this computer yet","voiceNoneLang":"There is no voice for the language of the stories yet. Episodes will have subtitles and no voice.","voiceAdd":"Add a voice","voiceGone":"“{name}” is not on this computer any more. Choose another voice.","voiceMore":{"one":"{count} more voice","other":"{count} more voices"},"narrator":"Narrator","narratorSub":"Press a voice to choose it and hear it.","elevenTitle":"ElevenLabs cloud voices","elevenAbout":"On your own key. One episode spends about 650 characters of your plan.","elevenKey":"Add a key","elevenCheck":"Check","elevenChecking":"Checking…","elevenNoKey":"There is no key yet. It is added in the voice settings.","elevenOn":"Connected","elevenLeft":"Characters left: {left} of {limit}","settings":"Feed settings","where":"Where to show","whereMenu":"Place in the menu","whereMenuSub":"At the side, at the bottom or only on the desk","newEpisodes":"New episodes","pace":"Shoot the next one","paceNow":"Right away","paceNight":"By morning","paceAsk":"When asked","paceNowSub":"The shooting begins right after your choice","paceNightSub":"Your computer shoots at night","paceAskSub":"The shooting begins when you press “Shoot”","how":"How to shoot","howUsual":"Usual","howDirector":"Director","howUsualSub":"Ready looks and scenes, a couple of minutes for an episode","howDirectorSub":"Every episode has a picture of its own. From 10 to 25 minutes, needs a strong model.","directorPerDay":"Director’s episodes a day, at most","writer":"Who writes the script","writerSub":"A model from your home’s settings","writerSmart":"“Smart”","writerFast":"“Fast”","writerNone":"No model is connected yet","writerGone":"“{model}” is not connected any more","writerCloud":"The model is in the cloud: your choices and wishes go there","stories":"Stories","language":"Language of the stories","languageSub":"Stories are written, read and captioned in it","picture":"Picture","pictureAny":"Any","pictureFlat":"Flat","pictureDeep":"With depth","pictureAnySub":"Flat looks and looks with depth in turn","pictureFlatSub":"Shot faster","pictureDeepSub":"The camera walks through the scene, the shooting takes longer","pictureNoDeep":"This computer does not draw looks with depth","looks":"Looks","looksSub":"Press a look you do not want to see","renew":"New stories come by themselves","renewSub":"There are {n} now, version {version}. The rules the episodes are written by are renewed along with them.","renewOff":"The {n} there are now stay, version {version}. New ones will come with an update of the app.","renewNone":"Stories ready to tell","roles":"Characters’ voices","rolesEach":"Everyone has a voice of their own","rolesEachSub":"Feed picks them by a character’s age and temper","rolesOneSub":"The narrator reads all the parts","rolesWho":"Who may read the characters","rolesWhere":"In a finished episode voices are changed right at the video, in “Who reads”.","knowsTitle":"What Feed knows about you","knowsWhere":"Kept at your home, in Feed’s own folder.","knowsNothing":"Nothing yet. It gets to know your taste while you watch.","knowsWishes":"You asked for","knowsSaid":"You said","knowsOf":"“{title}”: {text}","memory":"Use the home’s memory","memorySub":"For example, that you love the sea","memoryCloud":"The model is in the cloud: your interests go there with the request","forget":"Forget","forgetOne":"Forget: {what}","forgetAll":"Forget everything","forgetAllAsk":"Forget everything about your taste?","forgetAllText":"This cannot be undone. Feed will get to know you from scratch.","ready":"When an episode is ready","announce":"Say it aloud and send a notification","announceSub":"While the Feed page is open, the episode simply appears there","keep":"How many episodes to keep","keepSub":"{size} used now. Old videos are removed, the story stays.","spent":"Spent: {credits} ElevenLabs credits, {tokens} model tokens","shareWhat":"What to send","shareVideo":"Video","shareCard":"Card","shareVideoSub":"A copy to send, fits messengers too","shareCardSub":"One picture: the frame with the fork and the title","shareSelfOnly":"The voice “{name}” is allowed for yourself only. Better replace it before you send the video.","shareRevoice":"Let {name} read it","shareOwnVoice":"In my own voice","shareAsIs":"Send it as it is","shareLine":"Line {n} of {total}","shareSend":"Send","shareTelegram":"To a Telegram channel","shareWatch":"“Watch and choose” page","shareWatchSub":"A link for 30 days. What viewers choose comes here.","sentTelegram":"Published to Telegram: {to}","busyNow":"Another work is going on: {what}. Try a little later.","failedWork":"It did not work out","tileStart":"Short series where you lead the story","tileTrial":"New pilot","tileEpisode":"New episode {n}","tileShooting":"Shooting","tileFork":"Waits for your choice","tileLast":"Episode {n}"},
+  "es": {"appTitle":"Feed","forYou":"Para ti","forYouSub":"Pilotos nuevos y tus series, uno tras otro","whatToWatch":"Qué ver","more":"Más","back":"Atrás","close":"Cerrar","noAnswer":"El «Feed» no responde: {problem}","allowTitle":"El «Feed» necesita tu permiso","allowText":"Con él, el «Feed» escribe historias, les pone voz y te avisa cuando un episodio está listo.","allow":"Permitir","afterAllow":"Aparecerá cuando lo permitas","connect":"Conectar","percent":"{n} %","sizeMb":"{n} MB","sizeGb":"{n} GB","playerPlay":"Reproducir","playerPause":"Pausar","playerSeek":"Posición en el video","playerMute":"Quitar el sonido","playerUnmute":"Activar el sonido","playerMine":"TU ELECCIÓN","playerArchived":"El video se borró para no ocupar espacio. La historia recuerda este episodio.","playerBroken":"El video no se abrió","reelUp":"Video anterior","reelDown":"Video siguiente","like":"Me gusta","dislike":"No es lo mío","share":"Compartir","whyNot":"¿Qué no te gustó?","recall":"Elegiste {mark} {title}","youChose":"Elegiste «{title}»","votes":"Por el enlace eligieron: ① {a}, ② {b}","episodeN":"Episodio {n}","episodeOf":"Episodio {n} de {of}","lookFlat":"Estilo «{name}»","lookDeep":"Estilo con profundidad «{name}»","readBy":"Lo lee {name}","readNobody":"Sin voz","pickUnlike":"Al azar, distinto de los de al lado","pickNear":"Parecido a lo que te gustó","pickBeside":"Cerca de tus gustos, pero de otro género","pickFar":"Algo muy distinto, para variar","toSeries":"Abrir la serie","wishLabel":"Un deseo para el siguiente episodio","wishFor":"Un deseo para el episodio {n}","wishHint":"Un deseo, si tienes alguno","wishSend":"Enviar el deseo","wishTaken":"Anotado: «{text}»","setTitle":"Elijo para ti","setOther":"Otras historias","fiveMore":"Cinco pilotos más","rowShooting":"rodando","rowFirst":"siguiente","rowLiked":"te gustó","rowDisliked":"no es lo mío","rowDropped":"quitado","rowOpen":"Piloto {n}","rowPicking":"eligiendo","tapFirst":"Rodar este primero","pathTitle":"Tu camino","rowChoice":"tu elección está por venir","rowAfterChoice":"después de tu elección","rowQueued":"en la cola","rowNight":"para la mañana","rowFailed":"no salió","rowModel":"necesita un modelo","rowAsk":"listo para rodar","rowFinale":"Final","guessed":"Acertaste {right} de {total}","nextShooting":"Rodando el episodio {n}","nextQueued":"El episodio {n} está en la cola","nextNight":"El episodio {n} estará por la mañana","nextNightText":"Tu computadora lo rodará de noche.","nextFailed":"El episodio {n} no salió","nextBusy":"Primero termino «{what}».","nextAfterChoice":"Empieza con tu elección en el episodio {n}.","nextNeedsModel":"La continuación la escribe un modelo. Aún no está conectado.","nextPicked":"Elegiste «{title}». El episodio mostrará qué sale de ahí.","toFork":"Ir a la encrucijada","shootNext":"Rodar el episodio {n}","shootNow":"Rodar ahora","again":"Probar otra vez","paceTick":"Rodar el siguiente enseguida","choicePast":"La historia ya siguió adelante, la elección queda como estaba.","seasonOver":"Fin de la temporada","seasonText":"Sigue el mismo mundo con un misterio nuevo.","seasonNext":"Siguiente temporada","stepScript":"Escribiendo el guion","stepVoice":"Poniendo la voz","stepPicture":"Dibujando los fotogramas","stepCheck":"Comprobando","makingNext":"«{title}», episodio {n}","makingVoice":"Poniendo la voz de nuevo","makingLeave":"Puedes salir, el episodio llegará aquí solo.","stop":"Detener","stopping":"Deteniendo…","following":"Después","choosing":"Eligiendo la siguiente historia","haltedFailed":"El rodaje no salió","haltedStopped":"El rodaje está detenido","goOn":"Seguir rodando","dry":"Se acabaron las historias listas","dryNoModel":"Las nuevas las inventa un modelo. Aún no está conectado.","dryLater":"Todavía no se me ocurrió ninguna nueva. Prueba un poco más tarde.","pickTitle":"¿Elijo historias para ti?","pickText":"Rodaré cinco pilotos cortos de distintos géneros. Con ellos se verá qué te gusta.","pickStart":"Empezar","unseenTitle":"Más arriba hay algo nuevo","unseenText":"El siguiente piloto empezará cuando veas estos.","unseenWatch":"Ver","overTitle":"¿Con cuál seguimos?","overText":"Estas historias te engancharon. Abre cualquiera y seguirá adelante.","overNone":"Nada te enganchó todavía","overNoneText":"Probaré otros géneros y estilos. O rodamos tu propia idea.","ownIdea":"Tu propia idea","ownIdeaHint":"Tu idea: un faro donde los relojes van hacia atrás","ownShoot":"Rodar tu idea","mine":"Mis series","mineEmpty":"Aquí aparecerán las series en las que elegiste algo o diste tu propia idea.","mineTrials":"Pilotos","stateFresh":"episodio nuevo","stateAt":"episodio {n} de {of}","stateNone":"aún sin episodios","stateShooting":"rodando el episodio {n}","stateQueued":"episodio {n} en la cola","stateNight":"episodio {n} para la mañana","stateFailed":"el episodio {n} no salió","stateSeason":"fin de la temporada","stateChoice":"espera tu elección","drop":"Quitar","dropSeries":"Quitar la serie","dropOne":"Quitar «{title}»","dropAsk":"¿Quitar «{title}»?","dropText":"Los episodios se borran del disco para siempre. Lo que te gusta, el «Feed» lo recordará.","whoTitle":"Quién lee","whoLoading":"Escuchando las voces…","whoHear":"Escuchar: {name}","whoOther":"Otra voz","whoPick":"Elegir","whoNarrator":"Con la voz del narrador","whoAuto":"Elegir automáticamente","whoAgain":"Volver a poner voz","whoVoiceIt":"Poner voz al episodio","whoAgainText":"Las voces nuevas sonarán desde el siguiente episodio. A este también se le puede volver a poner voz.","whoPaid":"Caracteres de ElevenLabs: {n}.","whoUndo":"Dejarlo como estaba","whoFew":"En esta computadora hay una sola voz, así que lee a los personajes más aguda o más grave. Con otra voz más se distinguirán mejor.","whoOwn":"En este episodio suena tu grabación. Las voces de abajo sonarán desde el siguiente.","whoSingle":"Ahora el narrador lee todos los papeles.","whoRoles":"Dar voz a los personajes","voicingAgain":"Poniendo la voz de nuevo. El video anterior sigue aquí mientras tanto.","voiceHere":"en esta computadora","cloud":"de la nube","voiceSelfOnly":"solo para ti","voiceNone":"Aún no hay voces en esta computadora","voiceNoneLang":"Aún no hay una voz para el idioma de las historias. Los episodios tendrán subtítulos, sin voz.","voiceAdd":"Añadir una voz","voiceGone":"«{name}» ya no está en esta computadora. Elige otra voz.","voiceMore":{"one":"{count} voz más","other":"{count} voces más"},"narrator":"Narrador","narratorSub":"Toca una voz para elegirla y escucharla.","elevenTitle":"Voces en la nube de ElevenLabs","elevenAbout":"Con tu propia clave. Un episodio gasta unos 650 caracteres de tu plan.","elevenKey":"Añadir una clave","elevenCheck":"Comprobar","elevenChecking":"Comprobando…","elevenNoKey":"Aún no hay clave. Se añade en los ajustes de voz.","elevenOn":"Conectadas","elevenLeft":"Caracteres restantes: {left} de {limit}","settings":"Ajustes del «Feed»","where":"Dónde mostrarlo","whereMenu":"Lugar en el menú","whereMenuSub":"A la izquierda, abajo o solo en Inicio","newEpisodes":"Episodios nuevos","pace":"Rodar el siguiente","paceNow":"Enseguida","paceNight":"Para la mañana","paceAsk":"Con un botón","paceNowSub":"El rodaje empieza justo después de tu elección","paceNightSub":"Tu computadora rueda de noche","paceAskSub":"El rodaje empieza cuando pulsas «Rodar»","how":"Cómo rodar","howUsual":"Normal","howDirector":"Director","howUsualSub":"Estilos y escenas ya hechos, un par de minutos por episodio","howDirectorSub":"Cada episodio tiene su propia imagen. De 10 a 25 minutos, necesita un modelo potente.","directorPerDay":"Episodios del director al día, como máximo","writer":"Quién escribe el guion","writerSub":"Un modelo de los ajustes de tu casa","writerSmart":"«Inteligente»","writerFast":"«Rápido»","writerNone":"Aún no hay un modelo conectado","writerGone":"«{model}» ya no está conectado","writerCloud":"El modelo está en la nube: tu elección y tus deseos van allí","stories":"Historias","language":"Idioma de las historias","languageSub":"En él se escriben, se leen y se rotulan","picture":"Imagen","pictureAny":"Cualquiera","pictureFlat":"Plana","pictureDeep":"Con profundidad","pictureAnySub":"Estilos planos y con profundidad, alternados","pictureFlatSub":"Se rueda más rápido","pictureDeepSub":"La cámara recorre la escena, el rodaje tarda más","pictureNoDeep":"Esta computadora no dibuja estilos con profundidad","looks":"Estilos","looksSub":"Toca un estilo que no quieras ver","renew":"Las historias nuevas llegan solas","renewSub":"Ahora hay {n}, versión {version}. Con ellas se renuevan también las reglas con las que se escriben los episodios.","renewOff":"Se quedan las {n} que hay, versión {version}. Las nuevas llegarán con una actualización de la app.","renewNone":"Historias listas","roles":"Voces de los personajes","rolesEach":"Cada uno tiene su propia voz","rolesEachSub":"El «Feed» las elige por la edad y el carácter del personaje","rolesOneSub":"El narrador lee todos los papeles","rolesWho":"Quién puede leer a los personajes","rolesWhere":"En un episodio terminado, las voces se cambian junto al video, en «Quién lee».","knowsTitle":"Qué sabe el «Feed» de ti","knowsWhere":"Se guarda en tu casa, en la carpeta del «Feed».","knowsNothing":"Nada todavía. Tus gustos se van viendo mientras miras.","knowsWishes":"Pediste","knowsSaid":"Dijiste","knowsOf":"«{title}»: {text}","memory":"Usar la memoria de la casa","memorySub":"Por ejemplo, que te encanta el mar","memoryCloud":"El modelo está en la nube: tus intereses irán allí con la petición","forget":"Olvidar","forgetOne":"Olvidar: {what}","forgetAll":"Olvidar todo","forgetAllAsk":"¿Olvidar todo sobre tus gustos?","forgetAllText":"No se puede deshacer. El «Feed» empezará a conocerte desde cero.","ready":"Cuando un episodio esté listo","announce":"Decirlo en voz alta y enviar un aviso","announceSub":"Con la página del «Feed» abierta, el episodio simplemente aparece en ella","keep":"Cuántos episodios guardar","keepSub":"Ahora ocupan {size}. Los videos viejos se borran, la historia queda.","spent":"Gastado: {credits} créditos de ElevenLabs, {tokens} tokens del modelo","shareWhat":"Qué enviar","shareVideo":"Video","shareCard":"Tarjeta","shareVideoSub":"Una copia para enviar, sirve también para mensajería","shareCardSub":"Una imagen con la encrucijada y el título","shareSelfOnly":"La voz «{name}» solo está permitida para ti. Es mejor cambiarla antes de enviar el video.","shareRevoice":"Que lo lea {name}","shareOwnVoice":"Con tu propia voz","shareAsIs":"Enviar tal cual","shareLine":"Línea {n} de {total}","shareSend":"Enviar","shareTelegram":"Al canal de Telegram","shareWatch":"Página «Mira y elige»","shareWatchSub":"Un enlace por 30 días. Lo que elijan los espectadores llegará aquí.","sentTelegram":"Publicado en Telegram: {to}","busyNow":"Ahora hay otro trabajo en marcha: {what}. Prueba un poco más tarde.","failedWork":"No salió","tileStart":"Series cortas en las que tú llevas la historia","tileTrial":"Piloto nuevo","tileEpisode":"Episodio {n}, nuevo","tileShooting":"Rodando","tileFork":"Espera tu elección","tileLast":"Episodio {n}"},
+  "fr": {"appTitle":"Fil","forYou":"Pour vous","forYouSub":"Les nouveaux pilotes et vos séries à la suite","whatToWatch":"À regarder","more":"Plus","back":"Retour","close":"Fermer","noAnswer":"Le « Fil » ne répond pas : {problem}","allowTitle":"Le « Fil » a besoin de votre autorisation","allowText":"Avec elle, le « Fil » écrit des histoires, leur donne une voix et vous prévient quand un épisode est prêt.","allow":"Autoriser","afterAllow":"Apparaîtra après votre autorisation","connect":"Connecter","percent":"{n} %","sizeMb":"{n} Mo","sizeGb":"{n} Go","playerPlay":"Lire","playerPause":"Mettre en pause","playerSeek":"Position dans la vidéo","playerMute":"Couper le son","playerUnmute":"Remettre le son","playerMine":"VOTRE CHOIX","playerArchived":"La vidéo a été supprimée pour libérer de la place. L’histoire se souvient de cet épisode.","playerBroken":"La vidéo ne s’est pas ouverte","reelUp":"Vidéo précédente","reelDown":"Vidéo suivante","like":"J’aime","dislike":"Pas pour moi","share":"Partager","whyNot":"Qu’est-ce qui ne va pas ?","recall":"Vous avez choisi {mark} {title}","youChose":"Vous avez choisi « {title} »","votes":"Choix faits par le lien : ① {a}, ② {b}","episodeN":"Épisode {n}","episodeOf":"Épisode {n} sur {of}","lookFlat":"Style « {name} »","lookDeep":"Style en relief « {name} »","readBy":"Lu par {name}","readNobody":"Sans voix","pickUnlike":"Pris au hasard, différent de ses voisins","pickNear":"Proche de ce qui vous a plu","pickBeside":"Près de vos goûts, mais dans un autre genre","pickFar":"Tout autre chose, pour changer","toSeries":"Ouvrir la série","wishLabel":"Un souhait pour l’épisode suivant","wishFor":"Un souhait pour l’épisode {n}","wishHint":"Un souhait, si vous en avez un","wishSend":"Envoyer le souhait","wishTaken":"C’est noté : « {text} »","setTitle":"Je choisis pour vous","setOther":"Autres histoires","fiveMore":"Cinq pilotes de plus","rowShooting":"tournage en cours","rowFirst":"le prochain","rowLiked":"aimé","rowDisliked":"pas pour moi","rowDropped":"retiré","rowOpen":"Pilote {n}","rowPicking":"je choisis","tapFirst":"Tourner celui-ci en premier","pathTitle":"Votre chemin","rowChoice":"votre choix est à venir","rowAfterChoice":"après votre choix","rowQueued":"dans la file","rowNight":"pour le matin","rowFailed":"n’a pas abouti","rowModel":"il faut un modèle","rowAsk":"prêt à tourner","rowFinale":"Final","guessed":"{right} sur {total} devinés","nextShooting":"Tournage de l’épisode {n}","nextQueued":"L’épisode {n} est dans la file","nextNight":"L’épisode {n} sera là demain matin","nextNightText":"Votre ordinateur le tournera cette nuit.","nextFailed":"L’épisode {n} n’a pas abouti","nextBusy":"Je termine d’abord « {what} ».","nextAfterChoice":"Il commence par votre choix dans l’épisode {n}.","nextNeedsModel":"La suite est écrite par un modèle. Il n’est pas encore connecté.","nextPicked":"Vous avez choisi « {title} ». L’épisode montrera ce qui en sort.","toFork":"À l’embranchement","shootNext":"Tourner l’épisode {n}","shootNow":"Tourner maintenant","again":"Réessayer","paceTick":"Tourner le suivant aussitôt","choicePast":"L’histoire a déjà continué, le choix reste le même.","seasonOver":"Fin de la saison","seasonText":"Ensuite, le même monde et un nouveau mystère.","seasonNext":"Saison suivante","stepScript":"Écriture du scénario","stepVoice":"Enregistrement des voix","stepPicture":"Dessin des images","stepCheck":"Vérification","makingNext":"« {title} », épisode {n}","makingVoice":"Nouvelles voix pour l’épisode","makingLeave":"Vous pouvez partir, l’épisode arrivera ici tout seul.","stop":"Arrêter","stopping":"Arrêt en cours…","following":"Ensuite","choosing":"Je choisis l’histoire suivante","haltedFailed":"Le tournage n’a pas abouti","haltedStopped":"Le tournage est arrêté","goOn":"Reprendre le tournage","dry":"Il n’y a plus d’histoires prêtes","dryNoModel":"Les nouvelles sont imaginées par un modèle. Il n’est pas encore connecté.","dryLater":"Rien de nouveau n’est venu pour l’instant. Réessayez un peu plus tard.","pickTitle":"Je vous choisis des histoires ?","pickText":"Je tournerai cinq pilotes courts de genres différents. Ils montreront ce qui vous plaît.","pickStart":"Commencer","unseenTitle":"Il y a du nouveau plus haut","unseenText":"Le prochain pilote commencera quand vous aurez regardé ceux-ci.","unseenWatch":"Regarder","overTitle":"On continue laquelle ?","overText":"Ces histoires vous ont accroché. Ouvrez-en une, et elle continue.","overNone":"Rien ne vous a encore accroché","overNoneText":"Je prendrai d’autres genres et d’autres styles. Ou tournons votre propre idée.","ownIdea":"Votre idée","ownIdeaHint":"Votre idée : un phare où les horloges vont à l’envers","ownShoot":"Tourner votre idée","mine":"Mes séries","mineEmpty":"Ici apparaîtront les séries où vous avez fait un choix ou donné votre idée.","mineTrials":"Pilotes","stateFresh":"nouvel épisode","stateAt":"épisode {n} sur {of}","stateNone":"pas encore d’épisodes","stateShooting":"tournage de l’épisode {n}","stateQueued":"épisode {n} dans la file","stateNight":"épisode {n} pour le matin","stateFailed":"l’épisode {n} n’a pas abouti","stateSeason":"fin de la saison","stateChoice":"attend votre choix","drop":"Retirer","dropSeries":"Retirer la série","dropOne":"Retirer « {title} »","dropAsk":"Retirer « {title} » ?","dropText":"Les épisodes seront supprimés du disque pour de bon. Le « Fil » gardera en mémoire ce qui vous plaît.","whoTitle":"Qui lit","whoLoading":"J’écoute les voix…","whoHear":"Écouter : {name}","whoOther":"Autre voix","whoPick":"Choisir","whoNarrator":"Avec la voix du narrateur","whoAuto":"Choisir automatiquement","whoAgain":"Redoubler l’épisode","whoVoiceIt":"Donner une voix à l’épisode","whoAgainText":"Les nouvelles voix commencent à l’épisode suivant. Celui-ci peut aussi être redoublé.","whoPaid":"Caractères ElevenLabs : {n}.","whoUndo":"Remettre comme avant","whoFew":"Cet ordinateur n’a qu’une voix, elle lit donc les personnages plus haut ou plus bas. Avec une voix de plus, ils seront plus différents.","whoOwn":"Cet épisode contient votre enregistrement. Les voix ci-dessous commencent à l’épisode suivant.","whoSingle":"Pour l’instant, le narrateur lit tous les rôles.","whoRoles":"Donner une voix aux personnages","voicingAgain":"Nouvelles voix en cours. L’ancienne vidéo reste là en attendant.","voiceHere":"sur cet ordinateur","cloud":"du cloud","voiceSelfOnly":"pour vous seulement","voiceNone":"Aucune voix sur cet ordinateur pour l’instant","voiceNoneLang":"Il n’y a pas encore de voix pour la langue des histoires. Les épisodes auront des sous-titres, sans voix.","voiceAdd":"Ajouter une voix","voiceGone":"« {name} » n’est plus sur cet ordinateur. Choisissez une autre voix.","voiceMore":{"one":"{count} autre voix","other":"{count} autres voix"},"narrator":"Narrateur","narratorSub":"Touchez une voix pour la choisir et l’entendre.","elevenTitle":"Voix cloud d’ElevenLabs","elevenAbout":"Avec votre propre clé. Un épisode consomme environ 650 caractères de votre forfait.","elevenKey":"Ajouter une clé","elevenCheck":"Vérifier","elevenChecking":"Vérification…","elevenNoKey":"Il n’y a pas encore de clé. Elle s’ajoute dans les paramètres de la voix.","elevenOn":"Connectées","elevenLeft":"Caractères restants : {left} sur {limit}","settings":"Réglages du « Fil »","where":"Où l’afficher","whereMenu":"Place dans le menu","whereMenuSub":"À gauche, en bas ou seulement sur le Desk","newEpisodes":"Nouveaux épisodes","pace":"Tourner le suivant","paceNow":"Aussitôt","paceNight":"Pour le matin","paceAsk":"Sur demande","paceNowSub":"Le tournage commence juste après votre choix","paceNightSub":"Votre ordinateur tourne la nuit","paceAskSub":"Le tournage commence quand vous appuyez sur « Tourner »","how":"Comment tourner","howUsual":"Normal","howDirector":"Réalisateur","howUsualSub":"Styles et scènes tout prêts, quelques minutes par épisode","howDirectorSub":"Chaque épisode a ses propres images. De 10 à 25 minutes, il faut un modèle puissant.","directorPerDay":"Épisodes du réalisateur par jour, au maximum","writer":"Qui écrit le scénario","writerSub":"Un modèle des paramètres de votre maison","writerSmart":"« Intelligent »","writerFast":"« Rapide »","writerNone":"Aucun modèle n’est encore connecté","writerGone":"« {model} » n’est plus connecté","writerCloud":"Le modèle est dans le cloud : votre choix et vos souhaits y sont envoyés","stories":"Histoires","language":"Langue des histoires","languageSub":"Le texte, la voix et les inscriptions sont dans cette langue","picture":"Image","pictureAny":"Peu importe","pictureFlat":"Plate","pictureDeep":"En relief","pictureAnySub":"Styles plats et styles en relief en alternance","pictureFlatSub":"Tournage plus rapide","pictureDeepSub":"La caméra avance dans la scène, le tournage est plus long","pictureNoDeep":"Cet ordinateur ne dessine pas les styles en relief","looks":"Styles","looksSub":"Touchez un style que vous ne voulez pas voir","renew":"Les nouvelles histoires arrivent toutes seules","renewSub":"Il y en a {n} pour l’instant, version {version}. Les règles d’écriture des épisodes se mettent à jour avec elles.","renewOff":"Les {n} actuelles restent, version {version}. De nouvelles viendront avec une mise à jour de l’application.","renewNone":"Histoires prêtes","roles":"Voix des personnages","rolesEach":"À chacun sa voix","rolesEachSub":"Le « Fil » les choisit selon l’âge et le caractère du personnage","rolesOneSub":"Le narrateur lit tous les rôles","rolesWho":"Qui peut lire les personnages","rolesWhere":"Dans un épisode terminé, les voix se changent à côté de la vidéo, dans « Qui lit ».","knowsTitle":"Ce que le « Fil » sait de vous","knowsWhere":"Gardé chez vous, dans le dossier du « Fil ».","knowsNothing":"Rien pour l’instant. Vos goûts se dessinent au fil des vidéos.","knowsWishes":"Vous avez demandé","knowsSaid":"Vous avez dit","knowsOf":"« {title} » : {text}","memory":"Tenir compte de la mémoire de la maison","memorySub":"Par exemple, que vous aimez la mer","memoryCloud":"Le modèle est dans le cloud : vos centres d’intérêt y partiront avec la demande","forget":"Oublier","forgetOne":"Oublier : {what}","forgetAll":"Tout oublier","forgetAllAsk":"Oublier tout ce qui concerne vos goûts ?","forgetAllText":"C’est sans retour. Le « Fil » apprendra à vous connaître depuis le début.","ready":"Quand un épisode est prêt","announce":"Le dire à voix haute et envoyer une notification","announceSub":"Tant que la page du « Fil » est ouverte, l’épisode y apparaît simplement","keep":"Combien d’épisodes garder","keepSub":"Ils occupent {size}. Les anciennes vidéos sont supprimées, l’histoire reste.","spent":"Dépensé : {credits} crédits ElevenLabs, {tokens} jetons du modèle","shareWhat":"Quoi envoyer","shareVideo":"Vidéo","shareCard":"Carte","shareVideoSub":"Une copie à envoyer, convient aussi aux messageries","shareCardSub":"Une image avec l’embranchement et le titre","shareSelfOnly":"La voix « {name} » n’est permise que pour vous. Mieux vaut la remplacer avant d’envoyer la vidéo.","shareRevoice":"Faire lire {name}","shareOwnVoice":"Avec votre propre voix","shareAsIs":"Envoyer tel quel","shareLine":"Réplique {n} sur {total}","shareSend":"Envoyer","shareTelegram":"Vers la chaîne Telegram","shareWatch":"Page « Regarde et choisis »","shareWatchSub":"Un lien pour 30 jours. Les choix des spectateurs arriveront ici.","sentTelegram":"Publié sur Telegram : {to}","busyNow":"Un autre travail est en cours : {what}. Réessayez un peu plus tard.","failedWork":"Cela n’a pas abouti","tileStart":"De courtes séries dont vous menez l’histoire","tileTrial":"Nouveau pilote","tileEpisode":"Nouvel épisode {n}","tileShooting":"En tournage","tileFork":"Attend votre choix","tileLast":"Épisode {n}"},
+  "hi": {"appTitle":"फ़ीड","forYou":"आपके लिए","forYouSub":"नए पायलट और आपकी सीरीज़ एक के बाद एक","whatToWatch":"क्या देखें","more":"और","back":"वापस","close":"बंद करें","noAnswer":"“फ़ीड” जवाब नहीं दे रहा: {problem}","allowTitle":"“फ़ीड” को आपकी इजाज़त चाहिए","allowText":"इजाज़त मिलने पर “फ़ीड” कहानियाँ लिखता है, उन्हें आवाज़ देता है और एपिसोड तैयार होने पर बताता है।","allow":"इजाज़त दें","afterAllow":"इजाज़त देने के बाद दिखेगा","connect":"जोड़ें","percent":"{n}%","sizeMb":"{n} MB","sizeGb":"{n} GB","playerPlay":"चलाएँ","playerPause":"रोकें","playerSeek":"वीडियो में जगह","playerMute":"म्यूट करें","playerUnmute":"अनम्यूट करें","playerMine":"आपका चुनाव","playerArchived":"जगह बचाने के लिए वीडियो हटा दिया गया। कहानी को यह एपिसोड याद है।","playerBroken":"वीडियो नहीं खुला","reelUp":"पिछला वीडियो","reelDown":"अगला वीडियो","like":"पसंद आया","dislike":"मेरे लिए नहीं","share":"शेयर करें","whyNot":"क्या ठीक नहीं लगा?","recall":"आपने चुना {mark} {title}","youChose":"आपने “{title}” चुना","votes":"लिंक से चुना गया: ① {a}, ② {b}","episodeN":"एपिसोड {n}","episodeOf":"एपिसोड {n}, कुल {of}","lookFlat":"लुक “{name}”","lookDeep":"गहराई वाला लुक “{name}”","readBy":"{name} की आवाज़ में","readNobody":"बिना आवाज़","pickUnlike":"यूँ ही चुना गया, आसपास वालों से अलग","pickNear":"आपकी पसंद से मिलता-जुलता","pickBeside":"आपकी पसंद के क़रीब, पर नई शैली में","pickFar":"बिल्कुल अलग चीज़, बदलाव के लिए","toSeries":"सीरीज़ खोलें","wishLabel":"अगले एपिसोड के लिए इच्छा","wishFor":"एपिसोड {n} के लिए इच्छा","wishHint":"कोई इच्छा हो तो लिखें","wishSend":"इच्छा भेजें","wishTaken":"ध्यान रखा जाएगा: “{text}”","setTitle":"आपके लिए चुन रहे हैं","setOther":"दूसरी कहानियाँ","fiveMore":"पाँच और पायलट","rowShooting":"शूट हो रहा है","rowFirst":"अगला","rowLiked":"पसंद आया","rowDisliked":"मेरे लिए नहीं","rowDropped":"हटाया गया","rowOpen":"पायलट {n}","rowPicking":"चुना जा रहा है","tapFirst":"इसे पहले शूट करें","pathTitle":"आपकी राह","rowChoice":"आपका चुनाव आगे है","rowAfterChoice":"आपके चुनाव के बाद","rowQueued":"कतार में","rowNight":"सुबह तक","rowFailed":"नहीं बन पाया","rowModel":"मॉडल चाहिए","rowAsk":"शूट के लिए तैयार","rowFinale":"फ़िनाले","guessed":"{total} में से {right} सही","nextShooting":"एपिसोड {n} शूट हो रहा है","nextQueued":"एपिसोड {n} कतार में है","nextNight":"एपिसोड {n} सुबह तक आ जाएगा","nextNightText":"आपका कंप्यूटर इसे रात में शूट करेगा।","nextFailed":"एपिसोड {n} नहीं बन पाया","nextBusy":"पहले “{what}” पूरा होगा।","nextAfterChoice":"यह एपिसोड {n} में आपके चुनाव से शुरू होगा।","nextNeedsModel":"आगे की कहानी मॉडल लिखता है। वह अभी जुड़ा नहीं है।","nextPicked":"आपने “{title}” चुना। इसका नतीजा एपिसोड दिखाएगा।","toFork":"दोराहे पर जाएँ","shootNext":"एपिसोड {n} शूट करें","shootNow":"अभी शूट करें","again":"फिर से कोशिश करें","paceTick":"अगला तुरंत शूट करें","choicePast":"कहानी आगे बढ़ चुकी है, चुनाव वही रहेगा।","seasonOver":"सीज़न ख़त्म","seasonText":"आगे वही दुनिया और एक नया रहस्य है।","seasonNext":"अगला सीज़न","stepScript":"स्क्रिप्ट लिखी जा रही है","stepVoice":"आवाज़ दी जा रही है","stepPicture":"फ़्रेम बन रहे हैं","stepCheck":"जाँच हो रही है","makingNext":"“{title}”, एपिसोड {n}","makingVoice":"एपिसोड को दोबारा आवाज़ दी जा रही है","makingLeave":"आप जा सकते हैं, एपिसोड यहाँ अपने आप आ जाएगा।","stop":"रोकें","stopping":"रोका जा रहा है…","following":"इसके बाद","choosing":"अगली कहानी चुनी जा रही है","haltedFailed":"शूट नहीं हो पाया","haltedStopped":"शूटिंग रोक दी गई है","goOn":"शूटिंग जारी रखें","dry":"तैयार कहानियाँ ख़त्म हो गईं","dryNoModel":"नई कहानियाँ मॉडल सोचता है। वह अभी जुड़ा नहीं है।","dryLater":"अभी कोई नई कहानी नहीं सूझी। थोड़ी देर बाद कोशिश करें।","pickTitle":"आपके लिए कहानियाँ चुनें?","pickText":"अलग-अलग शैलियों के पाँच छोटे पायलट शूट होंगे। उनसे पता चलेगा कि आपको क्या पसंद है।","pickStart":"शुरू करें","unseenTitle":"ऊपर कुछ बिना देखा है","unseenText":"इन्हें देखने के बाद अगला पायलट शुरू होगा।","unseenWatch":"देखें","overTitle":"किसे आगे बढ़ाएँ?","overText":"ये कहानियाँ आपको भा गईं। कोई भी खोलें, और वह आगे बढ़ेगी।","overNone":"अभी कुछ जमा नहीं","overNoneText":"अब दूसरी शैलियाँ और लुक आएँगे। या आपके आइडिया पर शूट करें।","ownIdea":"अपना आइडिया","ownIdeaHint":"आपका आइडिया: एक लाइटहाउस जहाँ घड़ियाँ उलटी चलती हैं","ownShoot":"अपने आइडिया पर शूट करें","mine":"मेरी सीरीज़","mineEmpty":"यहाँ वे सीरीज़ दिखेंगी जिनमें आपने कोई चुनाव किया या अपना आइडिया दिया।","mineTrials":"पायलट","stateFresh":"नया एपिसोड","stateAt":"एपिसोड {n}, कुल {of}","stateNone":"अभी कोई एपिसोड नहीं","stateShooting":"एपिसोड {n} शूट हो रहा है","stateQueued":"एपिसोड {n} कतार में","stateNight":"एपिसोड {n} सुबह तक","stateFailed":"एपिसोड {n} नहीं बन पाया","stateSeason":"सीज़न ख़त्म","stateChoice":"आपके चुनाव का इंतज़ार","drop":"हटाएँ","dropSeries":"सीरीज़ हटाएँ","dropOne":"“{title}” हटाएँ","dropAsk":"“{title}” हटाएँ?","dropText":"एपिसोड डिस्क से हमेशा के लिए हट जाएँगे। आपको क्या पसंद है, यह “फ़ीड” याद रखेगा।","whoTitle":"कौन पढ़ता है","whoLoading":"आवाज़ें सुनी जा रही हैं…","whoHear":"सुनें: {name}","whoOther":"दूसरी आवाज़","whoPick":"चुनें","whoNarrator":"सूत्रधार की आवाज़ में","whoAuto":"अपने आप चुनें","whoAgain":"एपिसोड दोबारा डब करें","whoVoiceIt":"एपिसोड को आवाज़ दें","whoAgainText":"नई आवाज़ें अगले एपिसोड से शुरू होंगी। इसे भी दोबारा आवाज़ दी जा सकती है।","whoPaid":"ElevenLabs के अक्षर: {n}।","whoUndo":"पहले जैसा करें","whoFew":"इस कंप्यूटर पर एक ही आवाज़ है, इसलिए वह किरदारों को पतली और भारी आवाज़ में पढ़ती है। एक और आवाज़ होने पर वे ज़्यादा अलग लगेंगे।","whoOwn":"इस एपिसोड में आपकी रिकॉर्डिंग है। नीचे की आवाज़ें अगले एपिसोड से सुनाई देंगी।","whoSingle":"अभी सारे किरदार सूत्रधार पढ़ता है।","whoRoles":"किरदारों को आवाज़ दें","voicingAgain":"दोबारा आवाज़ दी जा रही है। तब तक पुराना वीडियो यहीं है।","voiceHere":"इस कंप्यूटर पर","cloud":"क्लाउड से","voiceSelfOnly":"सिर्फ़ अपने लिए","voiceNone":"इस कंप्यूटर पर अभी कोई आवाज़ नहीं","voiceNoneLang":"कहानियों की भाषा के लिए अभी कोई आवाज़ नहीं है। एपिसोड में सबटाइटल होंगे, आवाज़ नहीं।","voiceAdd":"आवाज़ जोड़ें","voiceGone":"“{name}” अब इस कंप्यूटर पर नहीं है। कोई दूसरी आवाज़ चुनें।","voiceMore":{"one":"{count} और आवाज़","other":"{count} और आवाज़ें"},"narrator":"सूत्रधार","narratorSub":"किसी आवाज़ को चुनने और सुनने के लिए उस पर टैप करें।","elevenTitle":"ElevenLabs की क्लाउड आवाज़ें","elevenAbout":"आपकी अपनी key से। एक एपिसोड में आपके प्लान के लगभग 650 अक्षर लगते हैं।","elevenKey":"key जोड़ें","elevenCheck":"जाँचें","elevenChecking":"जाँच हो रही है…","elevenNoKey":"अभी key नहीं है। इसे आवाज़ की सेटिंग्स में जोड़ा जाता है।","elevenOn":"जुड़ा है","elevenLeft":"बचे अक्षर: {limit} में से {left}","settings":"“फ़ीड” की सेटिंग्स","where":"कहाँ दिखाएँ","whereMenu":"मेनू में जगह","whereMenuSub":"बाईं ओर, नीचे या सिर्फ़ होम स्क्रीन पर","newEpisodes":"नए एपिसोड","pace":"अगला शूट करें","paceNow":"तुरंत","paceNight":"सुबह तक","paceAsk":"बटन दबाने पर","paceNowSub":"आपके चुनाव के तुरंत बाद शूटिंग शुरू होती है","paceNightSub":"आपका कंप्यूटर रात में शूट करता है","paceAskSub":"जब आप “शूट करें” दबाते हैं, तब शूटिंग शुरू होती है","how":"कैसे शूट करें","howUsual":"सामान्य","howDirector":"डायरेक्टर","howUsualSub":"तैयार लुक और सीन, एक एपिसोड कुछ ही मिनट में","howDirectorSub":"हर एपिसोड की अपनी तस्वीर होती है। 10 से 25 मिनट लगते हैं, दमदार मॉडल चाहिए।","directorPerDay":"रोज़ डायरेक्टर के एपिसोड, ज़्यादा से ज़्यादा","writer":"स्क्रिप्ट कौन लिखेगा","writerSub":"आपके घर की सेटिंग्स का एक मॉडल","writerSmart":"“स्मार्ट”","writerFast":"“फ़ास्ट”","writerNone":"अभी कोई मॉडल जुड़ा नहीं है","writerGone":"“{model}” अब जुड़ा नहीं है","writerCloud":"मॉडल क्लाउड में है: आपका चुनाव और इच्छाएँ वहाँ जाती हैं","stories":"कहानियाँ","language":"कहानियों की भाषा","languageSub":"लिखना, पढ़ना और तस्वीर पर लिखावट इसी भाषा में होती है","picture":"तस्वीर","pictureAny":"कोई भी","pictureFlat":"सपाट","pictureDeep":"गहराई वाली","pictureAnySub":"सपाट और गहराई वाले लुक बारी-बारी से","pictureFlatSub":"जल्दी शूट होता है","pictureDeepSub":"कैमरा सीन में घूमता है, शूटिंग में ज़्यादा समय लगता है","pictureNoDeep":"यह कंप्यूटर गहराई वाले लुक नहीं बना सकता","looks":"लुक","looksSub":"जो लुक नहीं देखना चाहते, उस पर टैप करें","renew":"नई कहानियाँ अपने आप आती हैं","renewSub":"अभी {n} हैं, संस्करण {version}। इनके साथ एपिसोड लिखने के नियम भी अपडेट होते हैं।","renewOff":"अभी की {n} ही रहेंगी, संस्करण {version}। नई कहानियाँ ऐप के अपडेट के साथ आएँगी।","renewNone":"तैयार कहानियाँ","roles":"किरदारों की आवाज़ें","rolesEach":"हर किसी की अपनी आवाज़","rolesEachSub":"“फ़ीड” किरदार की उम्र और स्वभाव देखकर आवाज़ चुनता है","rolesOneSub":"सारे किरदार सूत्रधार पढ़ता है","rolesWho":"किरदारों को कौन पढ़ सकता है","rolesWhere":"तैयार एपिसोड में आवाज़ें वीडियो के पास ही बदलती हैं, “कौन पढ़ता है” में।","knowsTitle":"“फ़ीड” आपके बारे में क्या जानता है","knowsWhere":"यह आपके घर पर, “फ़ीड” के फ़ोल्डर में रहता है।","knowsNothing":"अभी कुछ नहीं। देखते-देखते आपकी पसंद पता चलती है।","knowsWishes":"आपने कहा था कि हो","knowsSaid":"आपने कहा","knowsOf":"“{title}”: {text}","memory":"घर की याददाश्त का इस्तेमाल करें","memorySub":"जैसे, कि आपको समुद्र पसंद है","memoryCloud":"मॉडल क्लाउड में है: आपकी रुचियाँ अनुरोध के साथ वहाँ जाएँगी","forget":"भूल जाएँ","forgetOne":"भूल जाएँ: {what}","forgetAll":"सब भूल जाएँ","forgetAllAsk":"आपकी पसंद के बारे में सब भूल जाएँ?","forgetAllText":"इसे वापस नहीं लाया जा सकता। “फ़ीड” आपको शुरू से जानेगा।","ready":"जब एपिसोड तैयार हो","announce":"बोलकर बताएँ और सूचना भेजें","announceSub":"“फ़ीड” का पेज खुला हो तो एपिसोड बस वहीं आ जाता है","keep":"कितने एपिसोड रखें","keepSub":"अभी {size} जगह लगी है। पुराने वीडियो हटते हैं, कहानी रहती है।","spent":"ख़र्च हुआ: ElevenLabs के {credits} क्रेडिट, मॉडल के {tokens} टोकन","shareWhat":"क्या भेजना है","shareVideo":"वीडियो","shareCard":"कार्ड","shareVideoSub":"भेजने के लिए एक कॉपी, मैसेजिंग ऐप के लिए भी ठीक","shareCardSub":"एक तस्वीर: दोराहे का फ़्रेम और नाम","shareSelfOnly":"आवाज़ “{name}” सिर्फ़ आपके अपने लिए है। वीडियो भेजने से पहले इसे बदलना बेहतर है।","shareRevoice":"{name} से पढ़वाएँ","shareOwnVoice":"अपनी आवाज़ में","shareAsIs":"जैसा है वैसा भेजें","shareLine":"डायलॉग {n}, कुल {total}","shareSend":"भेजें","shareTelegram":"Telegram चैनल पर","shareWatch":"“देखो और चुनो” पेज","shareWatchSub":"30 दिन के लिए एक लिंक। देखने वालों का चुनाव यहीं आएगा।","sentTelegram":"Telegram पर पब्लिश हुआ: {to}","busyNow":"अभी दूसरा काम चल रहा है: {what}। थोड़ी देर बाद कोशिश करें।","failedWork":"नहीं हो पाया","tileStart":"छोटी सीरीज़ जिनकी कहानी आप चलाते हैं","tileTrial":"नया पायलट","tileEpisode":"नया एपिसोड {n}","tileShooting":"शूट हो रहा है","tileFork":"आपके चुनाव का इंतज़ार","tileLast":"एपिसोड {n}"},
+  "id": {"appTitle":"Feed","forYou":"Untukmu","forYouSub":"Episode pilot baru dan serialmu berurutan","whatToWatch":"Mau nonton apa","more":"Lainnya","back":"Kembali","close":"Tutup","noAnswer":"“Feed” tidak menjawab: {problem}","allowTitle":"“Feed” butuh izinmu","allowText":"Dengan izin itu “Feed” menulis cerita, mengisi suaranya, dan memberi tahu saat episode siap.","allow":"Izinkan","afterAllow":"Muncul setelah kamu mengizinkan","connect":"Hubungkan","percent":"{n}%","sizeMb":"{n} MB","sizeGb":"{n} GB","playerPlay":"Putar","playerPause":"Jeda","playerSeek":"Posisi di video","playerMute":"Matikan suara","playerUnmute":"Nyalakan suara","playerMine":"PILIHANMU","playerArchived":"Videonya dihapus supaya tidak memakan tempat. Ceritanya tetap ingat episode ini.","playerBroken":"Videonya tidak terbuka","reelUp":"Video sebelumnya","reelDown":"Video berikutnya","like":"Suka","dislike":"Bukan seleraku","share":"Bagikan","whyNot":"Apa yang kurang pas?","recall":"Kamu memilih {mark} {title}","youChose":"Kamu memilih “{title}”","votes":"Pilihan lewat tautan: ① {a}, ② {b}","episodeN":"Episode {n}","episodeOf":"Episode {n} dari {of}","lookFlat":"Gaya “{name}”","lookDeep":"Gaya berdimensi “{name}”","readBy":"Dibacakan oleh {name}","readNobody":"Tanpa suara","pickUnlike":"Diambil acak, berbeda dari yang di sebelahnya","pickNear":"Mirip dengan yang kamu suka","pickBeside":"Dekat dengan seleramu, tapi genrenya baru","pickFar":"Tentang hal lain sama sekali, biar tidak itu-itu saja","toSeries":"Buka serial","wishLabel":"Keinginan untuk episode berikutnya","wishFor":"Keinginan untuk episode {n}","wishHint":"Keinginanmu, kalau ada","wishSend":"Kirim keinginan","wishTaken":"Dicatat: “{text}”","setTitle":"Memilihkan untukmu","setOther":"Cerita lain","fiveMore":"Lima episode pilot lagi","rowShooting":"sedang dibuat","rowFirst":"berikutnya","rowLiked":"disukai","rowDisliked":"bukan seleraku","rowDropped":"dihapus","rowOpen":"Pilot {n}","rowPicking":"sedang dipilih","tapFirst":"Buat ini dulu","pathTitle":"Jalanmu","rowChoice":"pilihanmu masih di depan","rowAfterChoice":"setelah pilihanmu","rowQueued":"dalam antrean","rowNight":"sebelum pagi","rowFailed":"tidak berhasil","rowModel":"butuh model","rowAsk":"siap dibuat","rowFinale":"Final","guessed":"{right} dari {total} tertebak","nextShooting":"Sedang membuat episode {n}","nextQueued":"Episode {n} dalam antrean","nextNight":"Episode {n} siap sebelum pagi","nextNightText":"Komputermu membuatnya malam ini.","nextFailed":"Episode {n} tidak berhasil","nextBusy":"“{what}” diselesaikan dulu.","nextAfterChoice":"Dimulai dari pilihanmu di episode {n}.","nextNeedsModel":"Lanjutannya ditulis oleh model. Modelnya belum terhubung.","nextPicked":"Kamu memilih “{title}”. Apa jadinya nanti terlihat di episode ini.","toFork":"Ke percabangan","shootNext":"Buat episode {n}","shootNow":"Buat sekarang","again":"Coba lagi","paceTick":"Langsung buat yang berikutnya","choicePast":"Ceritanya sudah berjalan, pilihannya tetap seperti semula.","seasonOver":"Musim selesai","seasonText":"Berikutnya dunia yang sama dengan misteri baru.","seasonNext":"Musim berikutnya","stepScript":"Menulis naskah","stepVoice":"Mengisi suara","stepPicture":"Menggambar bingkai","stepCheck":"Memeriksa","makingNext":"“{title}”, episode {n}","makingVoice":"Mengisi ulang suara episode","makingLeave":"Kamu boleh pergi, episodenya datang sendiri ke sini.","stop":"Hentikan","stopping":"Menghentikan…","following":"Setelah itu","choosing":"Memilih cerita berikutnya","haltedFailed":"Pembuatannya tidak berhasil","haltedStopped":"Pembuatannya dihentikan","goOn":"Lanjutkan pembuatan","dry":"Cerita yang sudah jadi habis","dryNoModel":"Cerita baru dikarang oleh model. Modelnya belum terhubung.","dryLater":"Belum ada yang baru. Coba lagi sebentar lagi.","pickTitle":"Mau dipilihkan cerita?","pickText":"Akan dibuat lima episode pilot pendek dengan genre berbeda. Dari situ terlihat apa yang kamu suka.","pickStart":"Mulai","unseenTitle":"Di atas ada yang belum ditonton","unseenText":"Episode pilot berikutnya dimulai setelah kamu menonton yang ini.","unseenWatch":"Tonton","overTitle":"Mau lanjut yang mana?","overText":"Cerita-cerita ini menarik buatmu. Buka salah satu, dan ceritanya berlanjut.","overNone":"Belum ada yang kena","overNoneText":"Nanti diambil genre dan gaya lain. Atau buat dari idemu sendiri.","ownIdea":"Idemu sendiri","ownIdeaHint":"Idemu: mercusuar yang jamnya berjalan mundur","ownShoot":"Buat dari idemu","mine":"Serialku","mineEmpty":"Di sini akan muncul serial tempat kamu memilih atau memberi ide sendiri.","mineTrials":"Episode pilot","stateFresh":"episode baru","stateAt":"episode {n} dari {of}","stateNone":"belum ada episode","stateShooting":"sedang membuat episode {n}","stateQueued":"episode {n} dalam antrean","stateNight":"episode {n} sebelum pagi","stateFailed":"episode {n} tidak berhasil","stateSeason":"musim selesai","stateChoice":"menunggu pilihanmu","drop":"Hapus","dropSeries":"Hapus serial","dropOne":"Hapus “{title}”","dropAsk":"Hapus “{title}”?","dropText":"Episodenya dihapus dari disk dan tidak bisa dikembalikan. “Feed” tetap ingat apa yang kamu suka.","whoTitle":"Siapa yang membaca","whoLoading":"Mendengarkan suara…","whoHear":"Dengarkan: {name}","whoOther":"Suara lain","whoPick":"Pilih","whoNarrator":"Dengan suara narator","whoAuto":"Pilih otomatis","whoAgain":"Isi ulang suara episode","whoVoiceIt":"Isi suara episode","whoAgainText":"Suara baru mulai dari episode berikutnya. Episode ini juga bisa diisi ulang suaranya.","whoPaid":"Karakter ElevenLabs: {n}.","whoUndo":"Kembalikan seperti semula","whoFew":"Di komputer ini hanya ada satu suara, jadi ia membaca para tokoh lebih tinggi dan lebih rendah. Dengan satu suara lagi, bedanya lebih terasa.","whoOwn":"Episode ini memakai rekamanmu. Suara di bawah terdengar mulai episode berikutnya.","whoSingle":"Sekarang semua peran dibaca narator.","whoRoles":"Beri suara untuk para tokoh","voicingAgain":"Suaranya sedang diisi ulang. Video lama tetap ada sementara ini.","voiceHere":"di komputer ini","cloud":"dari cloud","voiceSelfOnly":"hanya untuk diri sendiri","voiceNone":"Belum ada suara di komputer ini","voiceNoneLang":"Belum ada suara untuk bahasa ceritanya. Episodenya akan memakai subtitle, tanpa suara.","voiceAdd":"Tambah suara","voiceGone":"“{name}” sudah tidak ada di komputer ini. Pilih suara lain.","voiceMore":{"other":"{count} suara lagi"},"narrator":"Narator","narratorSub":"Ketuk sebuah suara untuk memilih dan mendengarnya.","elevenTitle":"Suara cloud ElevenLabs","elevenAbout":"Dengan kuncimu sendiri. Satu episode memakai sekitar 650 karakter paketmu.","elevenKey":"Tambahkan kunci","elevenCheck":"Periksa","elevenChecking":"Memeriksa…","elevenNoKey":"Belum ada kunci. Kuncinya ditambahkan di pengaturan suara.","elevenOn":"Terhubung","elevenLeft":"Sisa karakter: {left} dari {limit}","settings":"Pengaturan “Feed”","where":"Tampilkan di mana","whereMenu":"Tempat di menu","whereMenuSub":"Di kiri, di bawah, atau hanya di layar utama","newEpisodes":"Episode baru","pace":"Buat yang berikutnya","paceNow":"Langsung","paceNight":"Sebelum pagi","paceAsk":"Lewat tombol","paceNowSub":"Pembuatan dimulai begitu kamu memilih","paceNightSub":"Komputermu membuatnya di malam hari","paceAskSub":"Pembuatan dimulai saat kamu menekan “Buat”","how":"Cara membuat","howUsual":"Biasa","howDirector":"Sutradara","howUsualSub":"Gaya dan adegan siap pakai, beberapa menit per episode","howDirectorSub":"Setiap episode punya gambarnya sendiri. Butuh 10 sampai 25 menit dan model yang kuat.","directorPerDay":"Episode sutradara per hari, paling banyak","writer":"Siapa yang menulis naskah","writerSub":"Model dari pengaturan rumahmu","writerSmart":"“Pintar”","writerFast":"“Cepat”","writerNone":"Belum ada model yang terhubung","writerGone":"“{model}” sudah tidak terhubung","writerCloud":"Modelnya ada di cloud: pilihan dan keinginanmu dikirim ke sana","stories":"Cerita","language":"Bahasa cerita","languageSub":"Dipakai untuk naskah, suara, dan tulisan di gambar","picture":"Gambar","pictureAny":"Apa saja","pictureFlat":"Datar","pictureDeep":"Berdimensi","pictureAnySub":"Gaya datar dan gaya berdimensi bergantian","pictureFlatSub":"Lebih cepat dibuat","pictureDeepSub":"Kamera bergerak di dalam adegan, pembuatannya lebih lama","pictureNoDeep":"Komputer ini tidak bisa menggambar gaya berdimensi","looks":"Gaya","looksSub":"Ketuk gaya yang tidak ingin kamu lihat","renew":"Cerita baru datang sendiri","renewSub":"Sekarang ada {n}, versi {version}. Aturan penulisan episode ikut diperbarui.","renewOff":"Tetap {n} yang ada sekarang, versi {version}. Yang baru datang bersama pembaruan aplikasi.","renewNone":"Cerita siap pakai","roles":"Suara para tokoh","rolesEach":"Setiap tokoh punya suaranya sendiri","rolesEachSub":"“Feed” memilihnya menurut umur dan sifat tokoh","rolesOneSub":"Semua peran dibaca narator","rolesWho":"Siapa yang boleh membaca para tokoh","rolesWhere":"Di episode yang sudah jadi, suara diganti langsung di samping video, di “Siapa yang membaca”.","knowsTitle":"Yang “Feed” tahu tentangmu","knowsWhere":"Disimpan di rumahmu, di folder “Feed”.","knowsNothing":"Belum ada. Seleramu terbaca sambil kamu menonton.","knowsWishes":"Permintaanmu","knowsSaid":"Kata-katamu","knowsOf":"“{title}”: {text}","memory":"Pakai memori rumah","memorySub":"Misalnya, bahwa kamu suka laut","memoryCloud":"Modelnya ada di cloud: minatmu ikut terkirim bersama permintaan","forget":"Lupakan","forgetOne":"Lupakan: {what}","forgetAll":"Lupakan semuanya","forgetAllAsk":"Lupakan semua tentang seleramu?","forgetAllText":"Tidak bisa dibatalkan. “Feed” akan mengenalmu dari awal lagi.","ready":"Saat episode siap","announce":"Ucapkan dan kirim notifikasi","announceSub":"Selama halaman “Feed” terbuka, episodenya langsung muncul di sana","keep":"Berapa episode yang disimpan","keepSub":"Sekarang memakai {size}. Video lama dihapus, ceritanya tetap ada.","spent":"Terpakai: {credits} kredit ElevenLabs, {tokens} token model","shareWhat":"Apa yang dikirim","shareVideo":"Video","shareCard":"Kartu","shareVideoSub":"Salinan untuk dikirim, cocok juga untuk aplikasi pesan","shareCardSub":"Satu gambar: bingkai percabangan dan judul","shareSelfOnly":"Suara “{name}” hanya boleh untuk dirimu sendiri. Sebaiknya ganti sebelum mengirim video.","shareRevoice":"Biar {name} yang membaca","shareOwnVoice":"Dengan suaramu sendiri","shareAsIs":"Kirim apa adanya","shareLine":"Baris {n} dari {total}","shareSend":"Kirim","shareTelegram":"Ke kanal Telegram","shareWatch":"Halaman “Tonton dan pilih”","shareWatchSub":"Tautan untuk 30 hari. Pilihan penonton masuk ke sini.","sentTelegram":"Dipublikasikan ke Telegram: {to}","busyNow":"Sedang ada pekerjaan lain: {what}. Coba lagi sebentar lagi.","failedWork":"Tidak berhasil","tileStart":"Serial pendek yang jalan ceritanya kamu tentukan","tileTrial":"Episode pilot baru","tileEpisode":"Episode {n}, baru","tileShooting":"Sedang dibuat","tileFork":"Menunggu pilihanmu","tileLast":"Episode {n}"},
+  "pt": {"appTitle":"Feed","forYou":"Para você","forYouSub":"Pilotos novos e as suas séries em sequência","whatToWatch":"O que assistir","more":"Mais","back":"Voltar","close":"Fechar","noAnswer":"O “Feed” não está respondendo: {problem}","allowTitle":"O “Feed” precisa da sua permissão","allowText":"Com ela, o “Feed” escreve histórias, dá voz a elas e avisa quando um episódio está pronto.","allow":"Permitir","afterAllow":"Aparece depois que você permitir","connect":"Conectar","percent":"{n}%","sizeMb":"{n} MB","sizeGb":"{n} GB","playerPlay":"Reproduzir","playerPause":"Pausar","playerSeek":"Posição no vídeo","playerMute":"Desativar o som","playerUnmute":"Ativar o som","playerMine":"SUA ESCOLHA","playerArchived":"O vídeo foi apagado para não ocupar espaço. A história se lembra deste episódio.","playerBroken":"O vídeo não abriu","reelUp":"Vídeo anterior","reelDown":"Próximo vídeo","like":"Gostei","dislike":"Não é para mim","share":"Compartilhar","whyNot":"O que não agradou?","recall":"Você escolheu {mark} {title}","youChose":"Você escolheu “{title}”","votes":"Pelo link escolheram: ① {a}, ② {b}","episodeN":"Episódio {n}","episodeOf":"Episódio {n} de {of}","lookFlat":"Estilo “{name}”","lookDeep":"Estilo com profundidade “{name}”","readBy":"Narrado por {name}","readNobody":"Sem voz","pickUnlike":"Ao acaso, diferente dos vizinhos","pickNear":"Parecido com o que você gostou","pickBeside":"Perto do seu gosto, mas em outro gênero","pickFar":"Algo bem diferente, para variar","toSeries":"Abrir a série","wishLabel":"Um pedido para o próximo episódio","wishFor":"Um pedido para o episódio {n}","wishHint":"Um pedido, se tiver","wishSend":"Enviar o pedido","wishTaken":"Anotado: “{text}”","setTitle":"Escolhendo para você","setOther":"Outras histórias","fiveMore":"Mais cinco pilotos","rowShooting":"gravando","rowFirst":"o próximo","rowLiked":"gostou","rowDisliked":"não é para mim","rowDropped":"removido","rowOpen":"Piloto {n}","rowPicking":"escolhendo","tapFirst":"Gravar este primeiro","pathTitle":"O seu caminho","rowChoice":"a sua escolha vem aí","rowAfterChoice":"depois da sua escolha","rowQueued":"na fila","rowNight":"até de manhã","rowFailed":"não deu certo","rowModel":"precisa de um modelo","rowAsk":"pronto para gravar","rowFinale":"Final","guessed":"{right} de {total} acertos","nextShooting":"Gravando o episódio {n}","nextQueued":"O episódio {n} está na fila","nextNight":"O episódio {n} fica pronto até de manhã","nextNightText":"O seu computador vai gravar à noite.","nextFailed":"O episódio {n} não deu certo","nextBusy":"Primeiro termino “{what}”.","nextAfterChoice":"Ele começa com a sua escolha no episódio {n}.","nextNeedsModel":"Quem escreve a continuação é um modelo. Ele ainda não está conectado.","nextPicked":"Você escolheu “{title}”. O episódio vai mostrar no que deu.","toFork":"Ir para a encruzilhada","shootNext":"Gravar o episódio {n}","shootNow":"Gravar agora","again":"Tentar de novo","paceTick":"Gravar o próximo em seguida","choicePast":"A história já seguiu em frente, a escolha continua a mesma.","seasonOver":"Fim da temporada","seasonText":"Depois vem o mesmo mundo com um novo mistério.","seasonNext":"Próxima temporada","stepScript":"Escrevendo o roteiro","stepVoice":"Gravando as vozes","stepPicture":"Desenhando os quadros","stepCheck":"Conferindo","makingNext":"“{title}”, episódio {n}","makingVoice":"Dublando o episódio de novo","makingLeave":"Pode sair, o episódio chega aqui sozinho.","stop":"Parar","stopping":"Parando…","following":"Em seguida","choosing":"Escolhendo a próxima história","haltedFailed":"A gravação não deu certo","haltedStopped":"A gravação está parada","goOn":"Continuar gravando","dry":"As histórias prontas acabaram","dryNoModel":"Quem inventa as novas é um modelo. Ele ainda não está conectado.","dryLater":"Ainda não surgiu nenhuma nova. Tente um pouco mais tarde.","pickTitle":"Quer que eu escolha histórias para você?","pickText":"Vou gravar cinco pilotos curtos de gêneros diferentes. Eles vão mostrar do que você gosta.","pickStart":"Começar","unseenTitle":"Tem novidade mais acima","unseenText":"O próximo piloto começa quando você assistir a estes.","unseenWatch":"Assistir","overTitle":"Qual a gente continua?","overText":"Estas histórias prenderam você. Abra qualquer uma e ela continua.","overNone":"Nada prendeu você ainda","overNoneText":"Vou tentar outros gêneros e estilos. Ou gravamos uma ideia sua.","ownIdea":"Uma ideia sua","ownIdeaHint":"Sua ideia: um farol onde os relógios andam para trás","ownShoot":"Gravar a sua ideia","mine":"Minhas séries","mineEmpty":"Aqui aparecem as séries em que você fez uma escolha ou deu a sua ideia.","mineTrials":"Pilotos","stateFresh":"episódio novo","stateAt":"episódio {n} de {of}","stateNone":"ainda sem episódios","stateShooting":"gravando o episódio {n}","stateQueued":"episódio {n} na fila","stateNight":"episódio {n} até de manhã","stateFailed":"o episódio {n} não deu certo","stateSeason":"fim da temporada","stateChoice":"espera a sua escolha","drop":"Remover","dropSeries":"Remover a série","dropOne":"Remover “{title}”","dropAsk":"Remover “{title}”?","dropText":"Os episódios são apagados do disco para sempre. O “Feed” guarda o que aprendeu sobre o seu gosto.","whoTitle":"Quem lê","whoLoading":"Ouvindo as vozes…","whoHear":"Ouvir: {name}","whoOther":"Outra voz","whoPick":"Escolher","whoNarrator":"Com a voz do narrador","whoAuto":"Escolher automaticamente","whoAgain":"Dublar o episódio de novo","whoVoiceIt":"Dar voz ao episódio","whoAgainText":"As vozes novas começam no próximo episódio. Este também pode ser dublado de novo.","whoPaid":"Caracteres da ElevenLabs: {n}.","whoUndo":"Voltar como era","whoFew":"Este computador tem uma só voz, então ela lê os personagens mais aguda ou mais grave. Com mais uma voz, eles vão ficar mais diferentes.","whoOwn":"Este episódio usa a sua gravação. As vozes abaixo começam no próximo.","whoSingle":"Agora o narrador lê todos os papéis.","whoRoles":"Dar voz aos personagens","voicingAgain":"Dublando de novo. O vídeo anterior continua aqui enquanto isso.","voiceHere":"neste computador","cloud":"da nuvem","voiceSelfOnly":"só para você","voiceNone":"Ainda não há vozes neste computador","voiceNoneLang":"Ainda não há voz para o idioma das histórias. Os episódios terão legendas, sem voz.","voiceAdd":"Adicionar uma voz","voiceGone":"“{name}” não está mais neste computador. Escolha outra voz.","voiceMore":{"one":"mais {count} voz","other":"mais {count} vozes"},"narrator":"Narrador","narratorSub":"Toque em uma voz para escolher e ouvir.","elevenTitle":"Vozes na nuvem da ElevenLabs","elevenAbout":"Com a sua própria chave. Um episódio gasta cerca de 650 caracteres do seu plano.","elevenKey":"Adicionar uma chave","elevenCheck":"Verificar","elevenChecking":"Verificando…","elevenNoKey":"Ainda não há chave. Ela é adicionada nas configurações de voz.","elevenOn":"Conectadas","elevenLeft":"Caracteres restantes: {left} de {limit}","settings":"Configurações do “Feed”","where":"Onde mostrar","whereMenu":"Lugar no menu","whereMenuSub":"À esquerda, embaixo ou só no Início","newEpisodes":"Episódios novos","pace":"Gravar o próximo","paceNow":"Em seguida","paceNight":"Até de manhã","paceAsk":"Pelo botão","paceNowSub":"A gravação começa logo depois da sua escolha","paceNightSub":"O seu computador grava à noite","paceAskSub":"A gravação começa quando você toca em “Gravar”","how":"Como gravar","howUsual":"Normal","howDirector":"Diretor","howUsualSub":"Estilos e cenas prontos, poucos minutos por episódio","howDirectorSub":"Cada episódio tem imagens próprias. De 10 a 25 minutos, precisa de um modelo forte.","directorPerDay":"Episódios do diretor por dia, no máximo","writer":"Quem escreve o roteiro","writerSub":"Um modelo das configurações da sua casa","writerSmart":"“Inteligente”","writerFast":"“Rápido”","writerNone":"Nenhum modelo conectado ainda","writerGone":"“{model}” não está mais conectado","writerCloud":"O modelo está na nuvem: a sua escolha e os seus pedidos vão para lá","stories":"Histórias","language":"Idioma das histórias","languageSub":"Nele são escritos o texto, a narração e os letreiros","picture":"Imagem","pictureAny":"Qualquer","pictureFlat":"Plana","pictureDeep":"Com profundidade","pictureAnySub":"Estilos planos e com profundidade, alternados","pictureFlatSub":"A gravação é mais rápida","pictureDeepSub":"A câmera anda pela cena, a gravação demora mais","pictureNoDeep":"Este computador não desenha estilos com profundidade","looks":"Estilos","looksSub":"Toque em um estilo que você não quer ver","renew":"As histórias novas chegam sozinhas","renewSub":"Agora são {n}, versão {version}. Com elas se atualizam também as regras com que os episódios são escritos.","renewOff":"Ficam as {n} de agora, versão {version}. As novas virão com uma atualização do app.","renewNone":"Histórias prontas","roles":"Vozes dos personagens","rolesEach":"Cada um tem a sua voz","rolesEachSub":"O “Feed” escolhe pela idade e pelo jeito do personagem","rolesOneSub":"O narrador lê todos os papéis","rolesWho":"Quem pode ler os personagens","rolesWhere":"Em um episódio pronto, as vozes são trocadas ao lado do vídeo, em “Quem lê”.","knowsTitle":"O que o “Feed” sabe sobre você","knowsWhere":"Fica na sua casa, na pasta do “Feed”.","knowsNothing":"Nada ainda. O seu gosto aparece enquanto você assiste.","knowsWishes":"Você pediu","knowsSaid":"Você disse","knowsOf":"“{title}”: {text}","memory":"Usar a memória da casa","memorySub":"Por exemplo, que você ama o mar","memoryCloud":"O modelo está na nuvem: os seus interesses vão junto com o pedido","forget":"Esquecer","forgetOne":"Esquecer: {what}","forgetAll":"Esquecer tudo","forgetAllAsk":"Esquecer tudo sobre o seu gosto?","forgetAllText":"Não dá para desfazer. O “Feed” vai conhecer você do zero.","ready":"Quando um episódio fica pronto","announce":"Dizer em voz alta e enviar uma notificação","announceSub":"Com a página do “Feed” aberta, o episódio simplesmente aparece nela","keep":"Quantos episódios guardar","keepSub":"Ocupam agora {size}. Os vídeos antigos são apagados, a história fica.","spent":"Gasto: {credits} créditos da ElevenLabs, {tokens} tokens do modelo","shareWhat":"O que enviar","shareVideo":"Vídeo","shareCard":"Cartão","shareVideoSub":"Uma cópia para enviar, serve também para mensageiros","shareCardSub":"Uma imagem com a encruzilhada e o título","shareSelfOnly":"A voz “{name}” só é permitida para uso próprio. É melhor trocá-la antes de enviar o vídeo.","shareRevoice":"Deixar {name} ler","shareOwnVoice":"Com a sua própria voz","shareAsIs":"Enviar como está","shareLine":"Fala {n} de {total}","shareSend":"Enviar","shareTelegram":"Para o canal do Telegram","shareWatch":"Página “Assista e escolha”","shareWatchSub":"Um link por 30 dias. O que os espectadores escolherem chega aqui.","sentTelegram":"Publicado no Telegram: {to}","busyNow":"Outro trabalho está em andamento: {what}. Tente um pouco mais tarde.","failedWork":"Não deu certo","tileStart":"Séries curtas em que você conduz a história","tileTrial":"Piloto novo","tileEpisode":"Episódio {n}, novo","tileShooting":"Gravando","tileFork":"Espera a sua escolha","tileLast":"Episódio {n}"},
+  "ru": {"appTitle":"Лента","forYou":"Для вас","forYouSub":"Новые пробы и ваши сериалы подряд","whatToWatch":"Что смотреть","more":"Ещё","back":"Назад","close":"Закрыть","noAnswer":"«Лента» не отвечает: {problem}","allowTitle":"«Ленте» нужно ваше разрешение","allowText":"С ним она пишет истории, озвучивает их и сообщает, что серия готова.","allow":"Разрешить","afterAllow":"Появится после разрешения","connect":"Подключить","percent":"{n} %","sizeMb":"{n} МБ","sizeGb":"{n} ГБ","playerPlay":"Смотреть","playerPause":"Пауза","playerSeek":"Перемотка","playerMute":"Выключить звук","playerUnmute":"Включить звук","playerMine":"ВАШ ВЫБОР","playerArchived":"Ролик удалён, чтобы не занимать место. История эту серию помнит.","playerBroken":"Ролик не открылся","reelUp":"Предыдущий ролик","reelDown":"Следующий ролик","like":"Нравится","dislike":"Не то","share":"Поделиться","whyNot":"Что не то?","recall":"Вы выбрали {mark} {title}","youChose":"Вы выбрали «{title}»","votes":"По ссылке выбрали: ① {a}, ② {b}","episodeN":"Серия {n}","episodeOf":"Серия {n} из {of}","lookFlat":"Облик «{name}»","lookDeep":"Объёмный облик «{name}»","readBy":"Читает {name}","readNobody":"Без озвучки","pickUnlike":"Взята наугад, непохожая на соседние","pickNear":"Похожа на то, что вам понравилось","pickBeside":"Рядом с вашим вкусом, но в новом жанре","pickFar":"Совсем о другом, чтобы не застрять на одном","toSeries":"Открыть сериал","wishLabel":"Пожелание к следующей серии","wishFor":"Пожелание к серии {n}","wishHint":"Пожелание, если есть","wishSend":"Отправить пожелание","wishTaken":"Учту: «{text}»","setTitle":"Подбираю под вас","setOther":"Другие истории","fiveMore":"Ещё пять проб","rowShooting":"снимается","rowFirst":"следующая","rowLiked":"нравится","rowDisliked":"не то","rowDropped":"убрана","rowOpen":"Проба {n}","rowPicking":"подбираю","tapFirst":"Снять следующей","pathTitle":"Ваш путь","rowChoice":"выбор впереди","rowAfterChoice":"после выбора","rowQueued":"в очереди","rowNight":"к утру","rowFailed":"не получилась","rowModel":"нужна модель","rowAsk":"можно снимать","rowFinale":"Финал","guessed":"Угадано {right} из {total}","nextShooting":"Снимаю серию {n}","nextQueued":"Серия {n} в очереди","nextNight":"Серия {n} будет к утру","nextNightText":"Компьютер снимет её ночью.","nextFailed":"Серия {n} не получилась","nextBusy":"Сначала закончу «{what}».","nextAfterChoice":"Она начнётся с вашего выбора в серии {n}.","nextNeedsModel":"Продолжение пишет модель. Она ещё не подключена.","nextPicked":"Вы выбрали «{title}». Что из этого выйдет, покажет серия.","toFork":"К развилке","shootNext":"Снять серию {n}","shootNow":"Снять сейчас","again":"Попробовать ещё раз","paceTick":"Снимать следующую сразу","choicePast":"История уже пошла дальше, выбор остаётся прежним.","seasonOver":"Сезон окончен","seasonText":"Дальше тот же мир и новая загадка.","seasonNext":"Следующий сезон","stepScript":"Пишу сценарий","stepVoice":"Озвучиваю","stepPicture":"Рисую кадры","stepCheck":"Проверяю","makingNext":"«{title}», серия {n}","makingVoice":"Озвучиваю серию заново","makingLeave":"Можно уйти, серия придёт сюда сама.","stop":"Остановить","stopping":"Останавливаю…","following":"Следом","choosing":"Подбираю следующую историю","haltedFailed":"Снять не получилось","haltedStopped":"Съёмка остановлена","goOn":"Снимать дальше","dry":"Готовые истории закончились","dryNoModel":"Новые придумывает модель. Она ещё не подключена.","dryLater":"Новых пока не придумалось. Попробуйте чуть позже.","pickTitle":"Подобрать истории под вас?","pickText":"Сниму пять коротких проб в разных жанрах. По ним станет видно, что вам нравится.","pickStart":"Начать подбор","unseenTitle":"Выше есть непросмотренное","unseenText":"Следующая проба начнётся, когда вы посмотрите эти.","unseenWatch":"Смотреть","overTitle":"Что продолжим?","overText":"Эти истории вас зацепили. Откройте любую, и она пойдёт дальше.","overNone":"Пока мимо","overNoneText":"Возьму другие жанры и облики. Или снимем по вашей идее.","ownIdea":"Своя идея","ownIdeaHint":"Своя идея: маяк, где часы идут назад","ownShoot":"Снять по своей идее","mine":"Мои серии","mineEmpty":"Здесь появятся сериалы, где вы сделали выбор или дали свою идею.","mineTrials":"Пробы","stateFresh":"новая серия","stateAt":"серия {n} из {of}","stateNone":"серий ещё нет","stateShooting":"снимается серия {n}","stateQueued":"серия {n} в очереди","stateNight":"серия {n} к утру","stateFailed":"серия {n} не получилась","stateSeason":"сезон окончен","stateChoice":"ждёт вашего выбора","drop":"Убрать","dropSeries":"Убрать сериал","dropOne":"Убрать «{title}»","dropAsk":"Убрать «{title}»?","dropText":"Серии удалятся с диска, вернуть их нельзя. Что вам нравится, «Лента» запомнит.","whoTitle":"Кто читает","whoLoading":"Слушаю голоса…","whoHear":"Послушать: {name}","whoOther":"Другой голос","whoPick":"Выбрать","whoNarrator":"Голосом рассказчика","whoAuto":"Подобрать автоматически","whoAgain":"Озвучить серию заново","whoVoiceIt":"Озвучить серию","whoAgainText":"Новые голоса зазвучат со следующей серии. Эту тоже можно озвучить заново.","whoPaid":"Знаков ElevenLabs: {n}.","whoUndo":"Вернуть как было","whoFew":"На компьютере один голос, поэтому героев он читает выше и ниже. С ещё одним голосом они будут различаться сильнее.","whoOwn":"В этой серии звучит ваша запись. Голоса ниже зазвучат со следующей.","whoSingle":"Сейчас все роли читает рассказчик.","whoRoles":"Дать героям голоса","voicingAgain":"Озвучиваю заново. Прежний ролик пока на месте.","voiceHere":"на этом компьютере","cloud":"из облака","voiceSelfOnly":"только для себя","voiceNone":"Голосов на компьютере пока нет","voiceNoneLang":"Голоса на языке историй пока нет. Серии будут с субтитрами, без озвучки.","voiceAdd":"Установить голос","voiceGone":"«{name}» на этом компьютере больше нет. Выберите другой голос.","voiceMore":{"one":"Ещё {count} голос","few":"Ещё {count} голоса","many":"Ещё {count} голосов"},"narrator":"Рассказчик","narratorSub":"Нажмите на голос, чтобы выбрать его и услышать.","elevenTitle":"Облачные голоса ElevenLabs","elevenAbout":"По вашему ключу. Одна серия тратит около 650 знаков тарифа.","elevenKey":"Добавить ключ","elevenCheck":"Проверить","elevenChecking":"Проверяю…","elevenNoKey":"Ключа пока нет. Он добавляется в настройках голоса.","elevenOn":"Подключены","elevenLeft":"Осталось знаков: {left} из {limit}","settings":"Настройки «Ленты»","where":"Где показывать","whereMenu":"Место в меню","whereMenuSub":"Слева, внизу или только на столе","newEpisodes":"Новые серии","pace":"Снимать следующую","paceNow":"Сразу","paceNight":"К утру","paceAsk":"По кнопке","paceNowSub":"Съёмка начинается сразу после вашего выбора","paceNightSub":"Компьютер снимает ночью","paceAskSub":"Съёмка начинается, когда вы нажмёте «Снять»","how":"Как снимать","howUsual":"Обычно","howDirector":"Режиссёр","howUsualSub":"Готовые облики и сцены, пара минут на серию","howDirectorSub":"Своя картинка в каждой серии. От 10 до 25 минут, нужна сильная модель.","directorPerDay":"Серий режиссёра в день, не больше","writer":"Сценарий пишет","writerSub":"Модель из настроек дома","writerSmart":"«Умная»","writerFast":"«Быстрая»","writerNone":"Модель ещё не подключена","writerGone":"«{model}» больше не подключена","writerCloud":"Модель в облаке: туда уходят ваш выбор и пожелания","stories":"Истории","language":"Язык историй","languageSub":"На нём пишут, читают и рисуют надписи","picture":"Картинка","pictureAny":"Любая","pictureFlat":"Плоская","pictureDeep":"Объёмная","pictureAnySub":"Плоские и объёмные облики вперемешку","pictureFlatSub":"Снимается быстрее","pictureDeepSub":"Камера ходит по сцене, съёмка дольше","pictureNoDeep":"Объёмные облики этот компьютер не рисует","looks":"Облики","looksSub":"Нажмите на облик, который не хотите видеть","renew":"Новые истории приходят сами","renewSub":"Сейчас их {n}, версия {version}. Вместе с ними обновляются правила, по которым пишутся серии.","renewOff":"Остаются те {n}, что есть, версия {version}. Новые придут с обновлением приложения.","renewNone":"Готовые истории","roles":"Голоса героев","rolesEach":"У каждого свой голос","rolesEachSub":"«Лента» подбирает их по возрасту и характеру героя","rolesOneSub":"Все роли читает рассказчик","rolesWho":"Кто может читать героев","rolesWhere":"В готовой серии голоса меняются прямо у ролика, в «Кто читает».","knowsTitle":"Что «Лента» о вас знает","knowsWhere":"Хранится у вас дома, в папке «Ленты».","knowsNothing":"Пока ничего. Вкус складывается, пока вы смотрите.","knowsWishes":"Вы просили","knowsSaid":"Вы говорили","knowsOf":"«{title}»: {text}","memory":"Учитывать память дома","memorySub":"Например, что вы любите море","memoryCloud":"Модель в облаке: ваши интересы уйдут туда вместе с просьбой","forget":"Забыть","forgetOne":"Забыть: {what}","forgetAll":"Забыть всё","forgetAllAsk":"Забыть всё о вашем вкусе?","forgetAllText":"Вернуть нельзя. «Лента» начнёт узнавать вас заново.","ready":"Когда серия готова","announce":"Сказать голосом и прислать уведомление","announceSub":"Пока открыта страница «Ленты», серия просто появляется на ней","keep":"Сколько серий хранить","keepSub":"Сейчас занято {size}. Старые ролики удаляются, история остаётся.","spent":"Потрачено: кредитов ElevenLabs {credits}, токенов модели {tokens}","shareWhat":"Что отправить","shareVideo":"Ролик","shareCard":"Карточка","shareVideoSub":"Копия для отправки, подходит и мессенджерам","shareCardSub":"Одна картинка: кадр с развилкой и название","shareSelfOnly":"Голос «{name}» разрешён только для себя. Перед отправкой его лучше заменить.","shareRevoice":"Пусть читает {name}","shareOwnVoice":"Своим голосом","shareAsIs":"Отправить как есть","shareLine":"Реплика {n} из {total}","shareSend":"Отправить","shareTelegram":"В Telegram-канал","shareWatch":"Страница «Смотри и выбирай»","shareWatchSub":"Ссылка на 30 дней. Выбор зрителей придёт сюда.","sentTelegram":"Опубликовано в Telegram: {to}","busyNow":"Сейчас идёт другая работа: {what}. Попробуйте чуть позже.","failedWork":"Не получилось","tileStart":"Короткие сериалы, где сюжет ведёте вы","tileTrial":"Новая проба","tileEpisode":"Новая серия {n}","tileShooting":"Снимается","tileFork":"Ждёт вашего выбора","tileLast":"Серия {n}"},
+  "tl": {"appTitle":"Feed","forYou":"Para sa iyo","forYouSub":"Magkakasunod na bagong pilot at ang mga serye mo","whatToWatch":"Ano ang panonoorin","more":"Higit pa","back":"Bumalik","close":"Isara","noAnswer":"Hindi sumasagot ang “Feed”: {problem}","allowTitle":"Kailangan ng “Feed” ang pahintulot mo","allowText":"Kapag pumayag ka, magsusulat ang “Feed” ng mga kuwento, bibigyan ang mga ito ng boses, at sasabihan ka kapag handa na ang episode.","allow":"Payagan","afterAllow":"Lalabas kapag pumayag ka","connect":"Ikonekta","percent":"{n}%","sizeMb":"{n} MB","sizeGb":"{n} GB","playerPlay":"I-play","playerPause":"I-pause","playerSeek":"Posisyon sa video","playerMute":"I-mute","playerUnmute":"I-unmute","playerMine":"PINILI MO","playerArchived":"Binura ang video para hindi kumain ng espasyo. Naaalala ng kuwento ang episode na ito.","playerBroken":"Hindi nabuksan ang video","reelUp":"Naunang video","reelDown":"Susunod na video","like":"Gusto ko","dislike":"Hindi para sa akin","share":"Ibahagi","whyNot":"Ano ang hindi mo gusto?","recall":"Pinili mo ang {mark} {title}","youChose":"Pinili mo ang “{title}”","votes":"Pinili sa link: ① {a}, ② {b}","episodeN":"Episode {n}","episodeOf":"Episode {n} sa {of}","lookFlat":"Itsurang “{name}”","lookDeep":"Itsurang may lalim na “{name}”","readBy":"Binabasa ni {name}","readNobody":"Walang boses","pickUnlike":"Basta pinili, hindi katulad ng mga katabi nito","pickNear":"Katulad ng nagustuhan mo","pickBeside":"Malapit sa hilig mo, pero sa bagong genre","pickFar":"Tungkol sa ibang-iba, para maiba naman","toSeries":"Buksan ang serye","wishLabel":"Hiling para sa susunod na episode","wishFor":"Hiling para sa episode {n}","wishHint":"Hiling mo, kung mayroon","wishSend":"Ipadala ang hiling","wishTaken":"Tatandaan ko: “{text}”","setTitle":"Pinipili para sa iyo","setOther":"Ibang mga kuwento","fiveMore":"Lima pang pilot","rowShooting":"kinukunan","rowFirst":"susunod","rowLiked":"nagustuhan","rowDisliked":"hindi para sa akin","rowDropped":"inalis","rowOpen":"Pilot {n}","rowPicking":"pinipili","tapFirst":"Ito ang isunod","pathTitle":"Ang landas mo","rowChoice":"pipili ka pa","rowAfterChoice":"pagkatapos mong pumili","rowQueued":"nakapila","rowNight":"bago mag-umaga","rowFailed":"hindi natuloy","rowModel":"kailangan ng modelo","rowAsk":"puwede nang kunan","rowFinale":"Finale","guessed":"{right} sa {total} ang nahulaan","nextShooting":"Kinukunan ang episode {n}","nextQueued":"Nakapila ang episode {n}","nextNight":"Nandito na ang episode {n} bago mag-umaga","nextNightText":"Kukunan ito ng computer mo sa gabi.","nextFailed":"Hindi natuloy ang episode {n}","nextBusy":"Tatapusin ko muna ang “{what}”.","nextAfterChoice":"Magsisimula ito sa pipiliin mo sa episode {n}.","nextNeedsModel":"Modelo ang nagsusulat ng kasunod. Hindi pa ito nakakonekta.","nextPicked":"Pinili mo ang “{title}”. Ipapakita ng episode kung ano ang kahihinatnan.","toFork":"Sa sangandaan","shootNext":"Kunan ang episode {n}","shootNow":"Kunan ngayon","again":"Subukan ulit","paceTick":"Kunan agad ang susunod","choicePast":"Nauna na ang kuwento, mananatili ang napili mo.","seasonOver":"Tapos na ang season","seasonText":"Kasunod ang parehong mundo na may bagong misteryo.","seasonNext":"Susunod na season","stepScript":"Isinusulat ang script","stepVoice":"Nilalagyan ng boses","stepPicture":"Iginuguhit ang mga frame","stepCheck":"Sinusuri","makingNext":"“{title}”, episode {n}","makingVoice":"Nilalagyan ulit ng boses ang episode","makingLeave":"Puwede kang umalis, kusang darating dito ang episode.","stop":"Itigil","stopping":"Itinitigil…","following":"Kasunod","choosing":"Pinipili ang susunod na kuwento","haltedFailed":"Hindi natuloy ang pagkuha","haltedStopped":"Itinigil ang pagkuha","goOn":"Ituloy ang pagkuha","dry":"Ubos na ang mga handang kuwento","dryNoModel":"Modelo ang nag-iisip ng mga bago. Hindi pa ito nakakonekta.","dryLater":"Wala pang naiisip na bago. Subukan ulit mamaya.","pickTitle":"Pipili ba ako ng mga kuwento para sa iyo?","pickText":"Kukuha ako ng limang maikling pilot na iba-iba ang genre. Makikita sa mga ito kung ano ang gusto mo.","pickStart":"Simulan","unseenTitle":"May hindi ka pa napapanood sa itaas","unseenText":"Magsisimula ang susunod na pilot kapag napanood mo na ang mga ito.","unseenWatch":"Panoorin","overTitle":"Alin ang itutuloy natin?","overText":"Nakuha ng mga kuwentong ito ang loob mo. Buksan ang alinman, at tutuloy ito.","overNone":"Wala pang tumatak sa iyo","overNoneText":"Susubok ako ng ibang genre at itsura. O kunan natin ang sarili mong ideya.","ownIdea":"Sarili mong ideya","ownIdeaHint":"Ideya mo: isang parola kung saan paatras ang mga orasan","ownShoot":"Kunan ang ideya mo","mine":"Mga serye ko","mineEmpty":"Dito lalabas ang mga serye kung saan ka pumili o nagbigay ng sarili mong ideya.","mineTrials":"Mga pilot","stateFresh":"bagong episode","stateAt":"episode {n} sa {of}","stateNone":"wala pang episode","stateShooting":"kinukunan ang episode {n}","stateQueued":"nakapila ang episode {n}","stateNight":"episode {n} bago mag-umaga","stateFailed":"hindi natuloy ang episode {n}","stateSeason":"tapos na ang season","stateChoice":"hinihintay ang pipiliin mo","drop":"Alisin","dropSeries":"Alisin ang serye","dropOne":"Alisin ang “{title}”","dropAsk":"Alisin ang “{title}”?","dropText":"Buburahin sa disk ang mga episode at hindi na maibabalik. Tatandaan ng “Feed” kung ano ang gusto mo.","whoTitle":"Sino ang nagbabasa","whoLoading":"Pinakikinggan ang mga boses…","whoHear":"Pakinggan: {name}","whoOther":"Ibang boses","whoPick":"Piliin","whoNarrator":"Sa boses ng narrator","whoAuto":"Awtomatikong pumili","whoAgain":"Bosesan ulit ang episode","whoVoiceIt":"Lagyan ng boses ang episode","whoAgainText":"Magsisimula ang mga bagong boses sa susunod na episode. Puwede ring lagyan ulit ng boses ang isang ito.","whoPaid":"Mga character ng ElevenLabs: {n}.","whoUndo":"Ibalik sa dati","whoFew":"Iisa lang ang boses sa computer na ito, kaya mas mataas o mas mababa ang pagbasa nito sa mga karakter. Kapag may isa pang boses, mas mag-iiba sila.","whoOwn":"Sariling recording mo ang nasa episode na ito. Ang mga boses sa ibaba ay maririnig simula sa susunod.","whoSingle":"Sa ngayon, ang narrator ang nagbabasa ng lahat ng papel.","whoRoles":"Bigyan ng boses ang mga karakter","voicingAgain":"Nilalagyan ulit ng boses. Nandito pa rin muna ang dating video.","voiceHere":"sa computer na ito","cloud":"mula sa cloud","voiceSelfOnly":"para sa iyo lang","voiceNone":"Wala pang boses sa computer na ito","voiceNoneLang":"Wala pang boses para sa wika ng mga kuwento. Magkakaroon ng subtitle ang mga episode, walang boses.","voiceAdd":"Magdagdag ng boses","voiceGone":"Wala na sa computer na ito ang “{name}”. Pumili ng ibang boses.","voiceMore":{"one":"{count} pang boses","other":"{count} pang boses"},"narrator":"Narrator","narratorSub":"Pindutin ang isang boses para piliin at pakinggan ito.","elevenTitle":"Mga boses sa cloud ng ElevenLabs","elevenAbout":"Gamit ang sarili mong key. Mga 650 character ng plan mo ang nagagamit sa isang episode.","elevenKey":"Magdagdag ng key","elevenCheck":"Suriin","elevenChecking":"Sinusuri…","elevenNoKey":"Wala pang key. Idinadagdag ito sa mga setting ng boses.","elevenOn":"Nakakonekta","elevenLeft":"Natitirang character: {left} sa {limit}","settings":"Settings ng “Feed”","where":"Saan ipapakita","whereMenu":"Lugar sa menu","whereMenuSub":"Sa kaliwa, sa ibaba, o sa Desk lang","newEpisodes":"Mga bagong episode","pace":"Kunan ang susunod","paceNow":"Agad","paceNight":"Bago mag-umaga","paceAsk":"Kapag pinindot","paceNowSub":"Magsisimula ang pagkuha pagkapili mo","paceNightSub":"Sa gabi kumukuha ang computer mo","paceAskSub":"Magsisimula ang pagkuha kapag pinindot mo ang “Kunan”","how":"Paano kukunan","howUsual":"Normal","howDirector":"Direktor","howUsualSub":"Handang itsura at mga eksena, ilang minuto bawat episode","howDirectorSub":"May sariling larawan ang bawat episode. Inaabot ng 10 hanggang 25 minuto at kailangan ng malakas na modelo.","directorPerDay":"Mga episode ng direktor sa isang araw, hanggang","writer":"Sino ang susulat ng script","writerSub":"Modelo mula sa mga setting ng bahay mo","writerSmart":"“Matalino”","writerFast":"“Mabilis”","writerNone":"Wala pang nakakonektang modelo","writerGone":"Hindi na nakakonekta ang “{model}”","writerCloud":"Nasa cloud ang modelo: doon napupunta ang pinili at mga hiling mo","stories":"Mga kuwento","language":"Wika ng mga kuwento","languageSub":"Dito isinusulat, binabasa, at nilalagyan ng titik ang mga kuwento","picture":"Larawan","pictureAny":"Kahit ano","pictureFlat":"Patag","pictureDeep":"May lalim","pictureAnySub":"Salitan ang patag na itsura at ang may lalim","pictureFlatSub":"Mas mabilis kunan","pictureDeepSub":"Lumalakad ang camera sa eksena, mas matagal ang pagkuha","pictureNoDeep":"Hindi gumuguhit ang computer na ito ng itsurang may lalim","looks":"Mga itsura","looksSub":"Pindutin ang itsurang ayaw mong makita","renew":"Kusang dumarating ang mga bagong kuwento","renewSub":"{n} ang mayroon ngayon, bersyon {version}. Kasabay nilang ina-update ang mga tuntunin sa pagsulat ng episode.","renewOff":"Mananatili ang {n} na narito ngayon, bersyon {version}. Darating ang mga bago kasabay ng update ng app.","renewNone":"Mga handang kuwento","roles":"Boses ng mga karakter","rolesEach":"May sariling boses ang bawat isa","rolesEachSub":"Pinipili ng “Feed” ang mga ito ayon sa edad at ugali ng karakter","rolesOneSub":"Ang narrator ang nagbabasa ng lahat ng papel","rolesWho":"Sino ang puwedeng magbasa ng mga karakter","rolesWhere":"Sa tapos nang episode, pinapalitan ang mga boses sa tabi mismo ng video, sa “Sino ang nagbabasa”.","knowsTitle":"Ano ang alam ng “Feed” tungkol sa iyo","knowsWhere":"Nakatago sa bahay mo, sa folder ng “Feed”.","knowsNothing":"Wala pa. Nakikilala ang hilig mo habang nanonood ka.","knowsWishes":"Hiniling mo","knowsSaid":"Sinabi mo","knowsOf":"“{title}”: {text}","memory":"Gamitin ang memorya ng bahay","memorySub":"Halimbawa, na mahal mo ang dagat","memoryCloud":"Nasa cloud ang modelo: kasama sa hiling na ipapadala roon ang mga hilig mo","forget":"Kalimutan","forgetOne":"Kalimutan: {what}","forgetAll":"Kalimutan lahat","forgetAllAsk":"Kalimutan ang lahat tungkol sa panlasa mo?","forgetAllText":"Hindi na ito maibabalik. Kikilalanin ka ulit ng “Feed” mula sa simula.","ready":"Kapag handa na ang episode","announce":"Sabihin nang malakas at magpadala ng notification","announceSub":"Habang bukas ang page ng “Feed”, lalabas lang doon ang episode","keep":"Ilang episode ang itatago","keepSub":"{size} ang nagagamit ngayon. Binubura ang mga lumang video, naiiwan ang kuwento.","spent":"Nagamit: {credits} credit ng ElevenLabs, {tokens} token ng modelo","shareWhat":"Ano ang ipapadala","shareVideo":"Video","shareCard":"Card","shareVideoSub":"Kopyang ipapadala, puwede rin sa mga messaging app","shareCardSub":"Isang larawan: ang frame ng sangandaan at ang pamagat","shareSelfOnly":"Para sa iyo lang ang boses na “{name}”. Mas mabuting palitan ito bago ipadala ang video.","shareRevoice":"Si {name} ang magbasa","shareOwnVoice":"Sa sarili mong boses","shareAsIs":"Ipadala nang ganito","shareLine":"Linya {n} sa {total}","shareSend":"Ipadala","shareTelegram":"Sa Telegram channel","shareWatch":"Page na “Manood at pumili”","shareWatchSub":"Link na tatagal nang 30 araw. Dito darating ang pinili ng mga manonood.","sentTelegram":"Na-publish sa Telegram: {to}","busyNow":"May iba pang ginagawa ngayon: {what}. Subukan ulit mamaya.","failedWork":"Hindi natuloy","tileStart":"Maiikling serye na ikaw ang nagdadala ng kuwento","tileTrial":"Bagong pilot","tileEpisode":"Bagong episode {n}","tileShooting":"Kinukunan","tileFork":"Hinihintay ang pipiliin mo","tileLast":"Episode {n}"},
+  "tr": {"appTitle":"Akış","forYou":"Senin için","forYouSub":"Yeni pilot bölümler ve senin dizilerin arka arkaya","whatToWatch":"Ne izlesem","more":"Daha fazla","back":"Geri","close":"Kapat","noAnswer":"“Akış” yanıt vermiyor: {problem}","allowTitle":"“Akış” için iznin gerekiyor","allowText":"İzin verirsen “Akış” hikâyeler yazar, seslendirir ve bölüm hazır olunca haber verir.","allow":"İzin ver","afterAllow":"İzin verince görünür","connect":"Bağla","percent":"%{n}","sizeMb":"{n} MB","sizeGb":"{n} GB","playerPlay":"Oynat","playerPause":"Duraklat","playerSeek":"Videodaki konum","playerMute":"Sesi kapat","playerUnmute":"Sesi aç","playerMine":"SENİN SEÇİMİN","playerArchived":"Yer kaplamasın diye video silindi. Hikâye bu bölümü hatırlıyor.","playerBroken":"Video açılmadı","reelUp":"Önceki video","reelDown":"Sonraki video","like":"Beğendim","dislike":"Bana göre değil","share":"Paylaş","whyNot":"Neyi beğenmedin?","recall":"Seçimin: {mark} {title}","youChose":"“{title}” seçtin","votes":"Bağlantıdan seçilenler: ① {a}, ② {b}","episodeN":"{n}. bölüm","episodeOf":"{n}. bölüm, toplam {of}","lookFlat":"Görünüm “{name}”","lookDeep":"Derinlikli görünüm “{name}”","readBy":"Okuyan: {name}","readNobody":"Sessiz","pickUnlike":"Rastgele seçildi, yanındakilere benzemiyor","pickNear":"Beğendiklerine benziyor","pickBeside":"Zevkine yakın ama yeni bir türde","pickFar":"Değişiklik olsun diye bambaşka bir şey","toSeries":"Diziyi aç","wishLabel":"Sonraki bölüm için dilek","wishFor":"{n}. bölüm için dilek","wishHint":"Varsa bir dileğin","wishSend":"Dileği gönder","wishTaken":"Not aldım: “{text}”","setTitle":"Sana göre seçiyorum","setOther":"Diğer hikâyeler","fiveMore":"Beş pilot bölüm daha","rowShooting":"çekiliyor","rowFirst":"sıradaki","rowLiked":"beğenildi","rowDisliked":"bana göre değil","rowDropped":"kaldırıldı","rowOpen":"Pilot {n}","rowPicking":"seçiliyor","tapFirst":"Sıradaki bu olsun","pathTitle":"Senin yolun","rowChoice":"seçim ileride","rowAfterChoice":"seçiminden sonra","rowQueued":"sırada","rowNight":"sabaha","rowFailed":"olmadı","rowModel":"model gerekiyor","rowAsk":"çekime hazır","rowFinale":"Final","guessed":"{total} tahminden {right} doğru","nextShooting":"{n}. bölüm çekiliyor","nextQueued":"{n}. bölüm sırada","nextNight":"{n}. bölüm sabaha hazır olur","nextNightText":"Bilgisayarın onu gece çeker.","nextFailed":"{n}. bölüm olmadı","nextBusy":"Önce “{what}” bitecek.","nextAfterChoice":"{n}. bölümdeki seçiminle başlar.","nextNeedsModel":"Devamını bir model yazar. Henüz bağlı değil.","nextPicked":"“{title}” seçtin. Bundan ne çıkacağını bölüm gösterecek.","toFork":"Yol ayrımına git","shootNext":"{n}. bölümü çek","shootNow":"Şimdi çek","again":"Tekrar dene","paceTick":"Sonrakini hemen çek","choicePast":"Hikâye çoktan ilerledi, seçim olduğu gibi kalıyor.","seasonOver":"Sezon bitti","seasonText":"Sırada aynı dünya ve yeni bir gizem var.","seasonNext":"Sonraki sezon","stepScript":"Senaryo yazılıyor","stepVoice":"Seslendiriliyor","stepPicture":"Kareler çiziliyor","stepCheck":"Kontrol ediliyor","makingNext":"“{title}”, {n}. bölüm","makingVoice":"Bölüm yeniden seslendiriliyor","makingLeave":"Çıkabilirsin, bölüm kendiliğinden buraya gelir.","stop":"Durdur","stopping":"Durduruluyor…","following":"Ardından","choosing":"Sonraki hikâye seçiliyor","haltedFailed":"Çekim olmadı","haltedStopped":"Çekim durduruldu","goOn":"Çekime devam et","dry":"Hazır hikâyeler bitti","dryNoModel":"Yenilerini bir model uydurur. Henüz bağlı değil.","dryLater":"Şimdilik yeni bir şey çıkmadı. Biraz sonra tekrar dene.","pickTitle":"Sana göre hikâyeler seçeyim mi?","pickText":"Farklı türlerde beş kısa pilot bölüm çekeceğim. Neyi sevdiğin onlardan anlaşılacak.","pickStart":"Başla","unseenTitle":"Yukarıda izlemediklerin var","unseenText":"Bunları izleyince sonraki pilot bölüm başlar.","unseenWatch":"İzle","overTitle":"Hangisiyle devam edelim?","overText":"Bu hikâyeler seni sardı. Birini aç, devam etsin.","overNone":"Henüz saran olmadı","overNoneText":"Başka türler ve görünümler denerim. Ya da senin fikrini çekeriz.","ownIdea":"Kendi fikrin","ownIdeaHint":"Fikrin: saatlerin geriye işlediği bir deniz feneri","ownShoot":"Kendi fikrini çek","mine":"Dizilerim","mineEmpty":"Seçim yaptığın ya da kendi fikrini verdiğin diziler burada görünür.","mineTrials":"Pilot bölümler","stateFresh":"yeni bölüm","stateAt":"{n}. bölüm, toplam {of}","stateNone":"henüz bölüm yok","stateShooting":"{n}. bölüm çekiliyor","stateQueued":"{n}. bölüm sırada","stateNight":"{n}. bölüm sabaha","stateFailed":"{n}. bölüm olmadı","stateSeason":"sezon bitti","stateChoice":"seçimini bekliyor","drop":"Kaldır","dropSeries":"Diziyi kaldır","dropOne":"“{title}” dizisini kaldır","dropAsk":"“{title}” kaldırılsın mı?","dropText":"Bölümler diskten kalıcı olarak silinir. Neyi sevdiğini “Akış” unutmaz.","whoTitle":"Kim okuyor","whoLoading":"Sesleri dinliyorum…","whoHear":"Dinle: {name}","whoOther":"Başka ses","whoPick":"Seç","whoNarrator":"Anlatıcının sesiyle","whoAuto":"Otomatik seç","whoAgain":"Bölümü yeniden seslendir","whoVoiceIt":"Bölümü seslendir","whoAgainText":"Yeni sesler sonraki bölümden başlar. Bu bölüm de yeniden seslendirilebilir.","whoPaid":"ElevenLabs karakteri: {n}.","whoUndo":"Eski hâline getir","whoFew":"Bu bilgisayarda tek ses var, bu yüzden karakterleri daha ince ve daha kalın okuyor. Bir ses daha olursa birbirlerinden daha çok ayrılırlar.","whoOwn":"Bu bölümde senin kaydın var. Aşağıdaki sesler sonraki bölümden başlar.","whoSingle":"Şu anda bütün rolleri anlatıcı okuyor.","whoRoles":"Karakterlere ses ver","voicingAgain":"Yeniden seslendiriliyor. Önceki video bu sırada yerinde.","voiceHere":"bu bilgisayarda","cloud":"buluttan","voiceSelfOnly":"yalnızca kişisel kullanım","voiceNone":"Bu bilgisayarda henüz ses yok","voiceNoneLang":"Hikâyelerin dilinde henüz ses yok. Bölümler altyazılı ve sessiz olur.","voiceAdd":"Ses ekle","voiceGone":"“{name}” artık bu bilgisayarda yok. Başka bir ses seç.","voiceMore":{"one":"{count} ses daha","other":"{count} ses daha"},"narrator":"Anlatıcı","narratorSub":"Seçmek ve dinlemek için bir sese dokun.","elevenTitle":"ElevenLabs bulut sesleri","elevenAbout":"Kendi anahtarınla. Bir bölüm planından yaklaşık 650 karakter harcar.","elevenKey":"Anahtar ekle","elevenCheck":"Kontrol et","elevenChecking":"Kontrol ediliyor…","elevenNoKey":"Henüz anahtar yok. Ses ayarlarından eklenir.","elevenOn":"Bağlı","elevenLeft":"Kalan karakter: {left} / {limit}","settings":"“Akış” ayarları","where":"Nerede görünsün","whereMenu":"Menüdeki yeri","whereMenuSub":"Solda, altta ya da yalnızca ana ekranda","newEpisodes":"Yeni bölümler","pace":"Sonrakini çek","paceNow":"Hemen","paceNight":"Sabaha","paceAsk":"Düğmeyle","paceNowSub":"Çekim seçiminden hemen sonra başlar","paceNightSub":"Bilgisayarın gece çeker","paceAskSub":"Çekim “Çek” düğmesine basınca başlar","how":"Nasıl çekilsin","howUsual":"Normal","howDirector":"Yönetmen","howUsualSub":"Hazır görünümler ve sahneler, bölüm başına birkaç dakika","howDirectorSub":"Her bölümün kendi görüntüsü olur. 10 ile 25 dakika sürer, güçlü bir model ister.","directorPerDay":"Günde en fazla yönetmen bölümü","writer":"Senaryoyu kim yazsın","writerSub":"Evinin ayarlarındaki bir model","writerSmart":"“Akıllı”","writerFast":"“Hızlı”","writerNone":"Henüz bağlı model yok","writerGone":"“{model}” artık bağlı değil","writerCloud":"Model bulutta: seçimin ve dileklerin oraya gider","stories":"Hikâyeler","language":"Hikâyelerin dili","languageSub":"Metin, seslendirme ve yazılar bu dilde olur","picture":"Görüntü","pictureAny":"Fark etmez","pictureFlat":"Düz","pictureDeep":"Derinlikli","pictureAnySub":"Düz ve derinlikli görünümler karışık","pictureFlatSub":"Daha çabuk çekilir","pictureDeepSub":"Kamera sahnede dolaşır, çekim daha uzun sürer","pictureNoDeep":"Bu bilgisayar derinlikli görünümleri çizmiyor","looks":"Görünümler","looksSub":"Görmek istemediğin görünüme dokun","renew":"Yeni hikâyeler kendiliğinden gelir","renewSub":"Şu an {n} hikâye var, sürüm {version}. Onlarla birlikte bölümlerin yazıldığı kurallar da yenilenir.","renewOff":"Şu anki {n} hikâye kalır, sürüm {version}. Yenileri uygulama güncellemesiyle gelir.","renewNone":"Hazır hikâyeler","roles":"Karakterlerin sesleri","rolesEach":"Herkesin kendi sesi var","rolesEachSub":"“Akış” onları karakterin yaşına ve huyuna göre seçer","rolesOneSub":"Bütün rolleri anlatıcı okur","rolesWho":"Karakterleri kim okuyabilir","rolesWhere":"Biten bir bölümde sesler videonun yanındaki “Kim okuyor” bölümünden değişir.","knowsTitle":"“Akış” senin hakkında ne biliyor","knowsWhere":"Evinde, “Akış” klasöründe durur.","knowsNothing":"Henüz hiçbir şey. Zevkin sen izledikçe ortaya çıkar.","knowsWishes":"İstediklerin","knowsSaid":"Söylediklerin","knowsOf":"“{title}”: {text}","memory":"Evin belleğini kullan","memorySub":"Örneğin denizi sevdiğini","memoryCloud":"Model bulutta: ilgi alanların istekle birlikte oraya gider","forget":"Unut","forgetOne":"Unut: {what}","forgetAll":"Her şeyi unut","forgetAllAsk":"Zevkinle ilgili her şey unutulsun mu?","forgetAllText":"Geri alınamaz. “Akış” seni baştan tanımaya başlar.","ready":"Bölüm hazır olunca","announce":"Sesli söyle ve bildirim gönder","announceSub":"“Akış” sayfası açıkken bölüm orada kendiliğinden görünür","keep":"Kaç bölüm saklansın","keepSub":"Şu an {size} yer kaplıyor. Eski videolar silinir, hikâye kalır.","spent":"Harcanan: {credits} ElevenLabs kredisi, {tokens} model jetonu","shareWhat":"Ne gönderilsin","shareVideo":"Video","shareCard":"Kart","shareVideoSub":"Göndermek için bir kopya, mesajlaşma uygulamalarına da uyar","shareCardSub":"Tek resim: yol ayrımı karesi ve başlık","shareSelfOnly":"“{name}” sesi yalnızca kişisel kullanım için. Videoyu göndermeden önce değiştirmek daha iyi.","shareRevoice":"{name} okusun","shareOwnVoice":"Kendi sesinle","shareAsIs":"Olduğu gibi gönder","shareLine":"Replik {n}/{total}","shareSend":"Gönder","shareTelegram":"Telegram kanalına","shareWatch":"“İzle ve seç” sayfası","shareWatchSub":"30 günlük bir bağlantı. İzleyenlerin seçimi buraya gelir.","sentTelegram":"Telegram’da yayımlandı: {to}","busyNow":"Şu an başka bir iş sürüyor: {what}. Biraz sonra tekrar dene.","failedWork":"Olmadı","tileStart":"Hikâyeyi senin yönettiğin kısa diziler","tileTrial":"Yeni pilot bölüm","tileEpisode":"Yeni: {n}. bölüm","tileShooting":"Çekiliyor","tileFork":"Seçimini bekliyor","tileLast":"{n}. bölüm"},
+  "uk": {"appTitle":"Стрічка","forYou":"Для вас","forYouSub":"Нові проби й ваші серіали поспіль","whatToWatch":"Що подивитися","more":"Ще","back":"Назад","close":"Закрити","noAnswer":"«Стрічка» не відповідає: {problem}","allowTitle":"«Стрічці» потрібен ваш дозвіл","allowText":"З ним вона пише історії, озвучує їх і повідомляє, що серія готова.","allow":"Дозволити","afterAllow":"З’явиться після дозволу","connect":"Підключити","percent":"{n}%","sizeMb":"{n} МБ","sizeGb":"{n} ГБ","playerPlay":"Дивитися","playerPause":"Пауза","playerSeek":"Перемотування","playerMute":"Вимкнути звук","playerUnmute":"Увімкнути звук","playerMine":"ВАШ ВИБІР","playerArchived":"Ролик видалено, щоб не займати місце. Історія цю серію пам’ятає.","playerBroken":"Ролик не відкрився","reelUp":"Попередній ролик","reelDown":"Наступний ролик","like":"Подобається","dislike":"Не те","share":"Поділитися","whyNot":"Що не те?","recall":"Ви обрали {mark} {title}","youChose":"Ви обрали «{title}»","votes":"За посиланням обрали: ① {a}, ② {b}","episodeN":"Серія {n}","episodeOf":"Серія {n} з {of}","lookFlat":"Стиль «{name}»","lookDeep":"Об’ємний стиль «{name}»","readBy":"Читає {name}","readNobody":"Без озвучення","pickUnlike":"Взято навмання, несхожа на сусідні","pickNear":"Схожа на те, що вам сподобалося","pickBeside":"Поруч із вашим смаком, але в новому жанрі","pickFar":"Зовсім про інше, для різноманіття","toSeries":"Відкрити серіал","wishLabel":"Побажання до наступної серії","wishFor":"Побажання до серії {n}","wishHint":"Побажання, якщо є","wishSend":"Надіслати побажання","wishTaken":"Врахую: «{text}»","setTitle":"Добираю для вас","setOther":"Інші історії","fiveMore":"Ще п’ять проб","rowShooting":"знімається","rowFirst":"наступна","rowLiked":"сподобалася","rowDisliked":"не те","rowDropped":"прибрано","rowOpen":"Проба {n}","rowPicking":"добираю","tapFirst":"Зняти наступною","pathTitle":"Ваш шлях","rowChoice":"вибір попереду","rowAfterChoice":"після вибору","rowQueued":"у черзі","rowNight":"до ранку","rowFailed":"не вийшла","rowModel":"потрібна модель","rowAsk":"можна знімати","rowFinale":"Фінал","guessed":"Вгадано {right} з {total}","nextShooting":"Знімаю серію {n}","nextQueued":"Серія {n} у черзі","nextNight":"Серія {n} буде до ранку","nextNightText":"Комп’ютер зніме її вночі.","nextFailed":"Серія {n} не вийшла","nextBusy":"Спершу закінчу «{what}».","nextAfterChoice":"Вона почнеться з вашого вибору в серії {n}.","nextNeedsModel":"Продовження пише модель. Її ще не підключено.","nextPicked":"Ви обрали «{title}». Що з цього вийде, покаже серія.","toFork":"До розвилки","shootNext":"Зняти серію {n}","shootNow":"Зняти зараз","again":"Спробувати ще раз","paceTick":"Знімати наступну одразу","choicePast":"Історія вже пішла далі, вибір лишається той самий.","seasonOver":"Сезон завершено","seasonText":"Далі той самий світ і нова загадка.","seasonNext":"Наступний сезон","stepScript":"Пишу сценарій","stepVoice":"Озвучую","stepPicture":"Малюю кадри","stepCheck":"Перевіряю","makingNext":"«{title}», серія {n}","makingVoice":"Озвучую серію заново","makingLeave":"Можна піти, серія прийде сюди сама.","stop":"Зупинити","stopping":"Зупиняю…","following":"Далі","choosing":"Добираю наступну історію","haltedFailed":"Зняти не вийшло","haltedStopped":"Знімання зупинено","goOn":"Знімати далі","dry":"Готові історії закінчилися","dryNoModel":"Нові вигадує модель. Її ще не підключено.","dryLater":"Нових поки не вигадалося. Спробуйте трохи пізніше.","pickTitle":"Дібрати історії для вас?","pickText":"Зніму п’ять коротких проб у різних жанрах. З них стане видно, що вам подобається.","pickStart":"Почати добір","unseenTitle":"Вище є непереглянуте","unseenText":"Наступна проба почнеться, коли ви подивитеся ці.","unseenWatch":"Дивитися","overTitle":"Що продовжимо?","overText":"Ці історії вас зачепили. Відкрийте будь-яку, і вона піде далі.","overNone":"Поки повз","overNoneText":"Візьму інші жанри й стилі. Або знімемо за вашою ідеєю.","ownIdea":"Своя ідея","ownIdeaHint":"Своя ідея: маяк, де годинники йдуть назад","ownShoot":"Зняти за своєю ідеєю","mine":"Мої серіали","mineEmpty":"Тут з’являться серіали, де ви зробили вибір або дали свою ідею.","mineTrials":"Проби","stateFresh":"нова серія","stateAt":"серія {n} з {of}","stateNone":"серій ще немає","stateShooting":"знімається серія {n}","stateQueued":"серія {n} у черзі","stateNight":"серія {n} до ранку","stateFailed":"серія {n} не вийшла","stateSeason":"сезон завершено","stateChoice":"чекає на ваш вибір","drop":"Прибрати","dropSeries":"Прибрати серіал","dropOne":"Прибрати «{title}»","dropAsk":"Прибрати «{title}»?","dropText":"Серії видаляться з диска, повернути їх не можна. Що вам подобається, «Стрічка» запам’ятає.","whoTitle":"Хто читає","whoLoading":"Слухаю голоси…","whoHear":"Послухати: {name}","whoOther":"Інший голос","whoPick":"Вибрати","whoNarrator":"Голосом оповідача","whoAuto":"Підібрати автоматично","whoAgain":"Озвучити серію заново","whoVoiceIt":"Озвучити серію","whoAgainText":"Нові голоси зазвучать із наступної серії. Цю теж можна озвучити заново.","whoPaid":"Символів ElevenLabs: {n}.","whoUndo":"Повернути як було","whoFew":"На комп’ютері один голос, тому героїв він читає вище й нижче. Ще з одним голосом вони різнитимуться сильніше.","whoOwn":"У цій серії звучить ваш запис. Голоси нижче зазвучать із наступної.","whoSingle":"Зараз усі ролі читає оповідач.","whoRoles":"Дати героям голоси","voicingAgain":"Озвучую заново. Попередній ролик поки на місці.","voiceHere":"на цьому комп’ютері","cloud":"із хмари","voiceSelfOnly":"лише для себе","voiceNone":"На цьому комп’ютері ще немає голосів","voiceNoneLang":"Голосу мовою історій поки немає. Серії будуть із субтитрами, без озвучення.","voiceAdd":"Додати голос","voiceGone":"«{name}» на цьому комп’ютері більше немає. Виберіть інший голос.","voiceMore":{"one":"ще {count} голос","few":"ще {count} голоси","many":"ще {count} голосів"},"narrator":"Оповідач","narratorSub":"Натисніть на голос, щоб вибрати його й почути.","elevenTitle":"Хмарні голоси ElevenLabs","elevenAbout":"За вашим ключем. Одна серія витрачає близько 650 символів тарифу.","elevenKey":"Додати ключ","elevenCheck":"Перевірити","elevenChecking":"Перевіряю…","elevenNoKey":"Ключа поки немає. Він додається в налаштуваннях голосу.","elevenOn":"Підключено","elevenLeft":"Лишилося символів: {left} з {limit}","settings":"Налаштування «Стрічки»","where":"Де показувати","whereMenu":"Місце в меню","whereMenuSub":"Ліворуч, унизу або лише на головному екрані","newEpisodes":"Нові серії","pace":"Знімати наступну","paceNow":"Одразу","paceNight":"До ранку","paceAsk":"За кнопкою","paceNowSub":"Знімання починається одразу після вашого вибору","paceNightSub":"Комп’ютер знімає вночі","paceAskSub":"Знімання починається, коли ви натиснете «Зняти»","how":"Як знімати","howUsual":"Звичайний","howDirector":"Режисер","howUsualSub":"Готові стилі й сцени, кілька хвилин на серію","howDirectorSub":"Своя картинка в кожній серії. Від 10 до 25 хвилин, потрібна сильна модель.","directorPerDay":"Серій режисера на день, не більше","writer":"Хто пише сценарій","writerSub":"Модель із налаштувань дому","writerSmart":"«Розумна»","writerFast":"«Швидка»","writerNone":"Модель ще не підключено","writerGone":"«{model}» більше не підключена","writerCloud":"Модель у хмарі: туди йдуть ваш вибір і побажання","stories":"Історії","language":"Мова історій","languageSub":"Нею пишуть, читають і малюють написи","picture":"Картинка","pictureAny":"Будь-яка","pictureFlat":"Пласка","pictureDeep":"Об’ємна","pictureAnySub":"Пласкі й об’ємні стилі впереміш","pictureFlatSub":"Знімається швидше","pictureDeepSub":"Камера ходить сценою, знімання довше","pictureNoDeep":"Об’ємні стилі цей комп’ютер не малює","looks":"Стилі","looksSub":"Натисніть на стиль, який не хочете бачити","renew":"Нові історії приходять самі","renewSub":"Зараз їх {n}, версія {version}. Разом із ними оновлюються правила, за якими пишуться серії.","renewOff":"Лишаються ті {n}, що є, версія {version}. Нові прийдуть з оновленням додатка.","renewNone":"Готові історії","roles":"Голоси героїв","rolesEach":"У кожного свій голос","rolesEachSub":"«Стрічка» добирає їх за віком і характером героя","rolesOneSub":"Усі ролі читає оповідач","rolesWho":"Хто може читати героїв","rolesWhere":"У готовій серії голоси змінюються просто біля ролика, у «Хто читає».","knowsTitle":"Що «Стрічка» про вас знає","knowsWhere":"Зберігається у вас удома, у теці «Стрічки».","knowsNothing":"Поки нічого. Смак складається, поки ви дивитеся.","knowsWishes":"Ви просили","knowsSaid":"Ви казали","knowsOf":"«{title}»: {text}","memory":"Зважати на пам’ять дому","memorySub":"Наприклад, що ви любите море","memoryCloud":"Модель у хмарі: ваші інтереси підуть туди разом із запитом","forget":"Забути","forgetOne":"Забути: {what}","forgetAll":"Забути все","forgetAllAsk":"Забути все про ваш смак?","forgetAllText":"Повернути не можна. «Стрічка» почне пізнавати вас заново.","ready":"Коли серія готова","announce":"Сказати голосом і надіслати сповіщення","announceSub":"Поки сторінка «Стрічки» відкрита, серія просто з’являється на ній","keep":"Скільки серій зберігати","keepSub":"Зараз зайнято {size}. Старі ролики видаляються, історія лишається.","spent":"Витрачено: кредитів ElevenLabs {credits}, токенів моделі {tokens}","shareWhat":"Що надіслати","shareVideo":"Відео","shareCard":"Картка","shareVideoSub":"Копія для надсилання, підходить і месенджерам","shareCardSub":"Одна картинка: кадр із розвилкою й назва","shareSelfOnly":"Голос «{name}» дозволений лише для себе. Перед надсиланням його краще замінити.","shareRevoice":"Нехай читає {name}","shareOwnVoice":"Своїм голосом","shareAsIs":"Надіслати як є","shareLine":"Репліка {n} з {total}","shareSend":"Надіслати","shareTelegram":"У Telegram-канал","shareWatch":"Сторінка «Дивись і обирай»","shareWatchSub":"Посилання на 30 днів. Вибір глядачів прийде сюди.","sentTelegram":"Опубліковано в Telegram: {to}","busyNow":"Зараз триває інша робота: {what}. Спробуйте трохи пізніше.","failedWork":"Не вийшло","tileStart":"Короткі серіали, де сюжет ведете ви","tileTrial":"Нова проба","tileEpisode":"Нова серія {n}","tileShooting":"Знімається","tileFork":"Чекає на ваш вибір","tileLast":"Серія {n}"},
+  "ur": {"appTitle":"فیڈ","forYou":"آپ کے لیے","forYouSub":"نئی پائلٹ قسطیں اور آپ کی سیریز ایک کے بعد ایک","whatToWatch":"کیا دیکھیں","more":"مزید","back":"واپس","close":"بند کریں","noAnswer":"”فیڈ“ جواب نہیں دے رہی: {problem}","allowTitle":"”فیڈ“ کو آپ کی اجازت چاہیے","allowText":"اجازت ملنے پر ”فیڈ“ کہانیاں لکھتی ہے، انہیں آواز دیتی ہے اور قسط تیار ہونے پر بتاتی ہے۔","allow":"اجازت دیں","afterAllow":"اجازت دینے کے بعد نظر آئے گا","connect":"جوڑیں","percent":"{n}%","sizeMb":"{n} MB","sizeGb":"{n} GB","playerPlay":"چلائیں","playerPause":"روکیں","playerSeek":"ویڈیو میں مقام","playerMute":"آواز بند کریں","playerUnmute":"آواز چالو کریں","playerMine":"آپ کا انتخاب","playerArchived":"جگہ بچانے کے لیے ویڈیو ہٹا دی گئی۔ کہانی کو یہ قسط یاد ہے۔","playerBroken":"ویڈیو نہیں کھلی","reelUp":"پچھلی ویڈیو","reelDown":"اگلی ویڈیو","like":"پسند","dislike":"میرے لیے نہیں","share":"شیئر کریں","whyNot":"کیا اچھا نہیں لگا؟","recall":"آپ نے چنا {mark} {title}","youChose":"آپ نے ”{title}“ چنا","votes":"لنک سے چنا گیا: ① {a}، ② {b}","episodeN":"قسط {n}","episodeOf":"قسط {n} از {of}","lookFlat":"انداز ”{name}“","lookDeep":"گہرائی والا انداز ”{name}“","readBy":"{name} پڑھ رہا ہے","readNobody":"بغیر آواز","pickUnlike":"یوں ہی چنی گئی، آس پاس والیوں سے الگ","pickNear":"آپ کی پسند سے ملتی جلتی","pickBeside":"آپ کی پسند کے قریب، مگر نئی صنف میں","pickFar":"بالکل الگ چیز، تبدیلی کے لیے","toSeries":"سیریز کھولیں","wishLabel":"اگلی قسط کے لیے خواہش","wishFor":"قسط {n} کے لیے خواہش","wishHint":"کوئی خواہش ہو تو لکھیں","wishSend":"خواہش بھیجیں","wishTaken":"نوٹ کر لیا: ”{text}“","setTitle":"آپ کے لیے چنا جا رہا ہے","setOther":"دوسری کہانیاں","fiveMore":"پانچ اور پائلٹ قسطیں","rowShooting":"بن رہی ہے","rowFirst":"اگلی","rowLiked":"پسند آئی","rowDisliked":"میرے لیے نہیں","rowDropped":"ہٹا دی گئی","rowOpen":"پائلٹ {n}","rowPicking":"چنی جا رہی ہے","tapFirst":"پہلے یہ بنائیں","pathTitle":"آپ کی راہ","rowChoice":"آپ کا انتخاب آگے ہے","rowAfterChoice":"آپ کے انتخاب کے بعد","rowQueued":"قطار میں","rowNight":"صبح تک","rowFailed":"نہیں بن سکی","rowModel":"ماڈل چاہیے","rowAsk":"بنانے کے لیے تیار","rowFinale":"آخری قسط","guessed":"{total} میں سے {right} صحیح اندازے","nextShooting":"قسط {n} بن رہی ہے","nextQueued":"قسط {n} قطار میں ہے","nextNight":"قسط {n} صبح تک آ جائے گی","nextNightText":"آپ کا کمپیوٹر اسے رات کو بنائے گا۔","nextFailed":"قسط {n} نہیں بن سکی","nextBusy":"پہلے ”{what}“ مکمل ہو گی۔","nextAfterChoice":"یہ قسط {n} میں آپ کے انتخاب سے شروع ہو گی۔","nextNeedsModel":"آگے کی کہانی ماڈل لکھتا ہے۔ وہ ابھی جڑا نہیں ہے۔","nextPicked":"آپ نے ”{title}“ چنا۔ اس کا نتیجہ قسط دکھائے گی۔","toFork":"دوراہے پر جائیں","shootNext":"قسط {n} بنائیں","shootNow":"ابھی بنائیں","again":"دوبارہ کوشش کریں","paceTick":"اگلی فوراً بنائیں","choicePast":"کہانی آگے بڑھ چکی ہے، انتخاب وہی رہے گا۔","seasonOver":"سیزن ختم","seasonText":"آگے وہی دنیا اور ایک نیا راز ہے۔","seasonNext":"اگلا سیزن","stepScript":"اسکرپٹ لکھا جا رہا ہے","stepVoice":"آواز دی جا رہی ہے","stepPicture":"فریم بن رہے ہیں","stepCheck":"جانچ ہو رہی ہے","makingNext":"”{title}“، قسط {n}","makingVoice":"قسط کو دوبارہ آواز دی جا رہی ہے","makingLeave":"آپ جا سکتے ہیں، قسط خود یہاں آ جائے گی۔","stop":"روکیں","stopping":"روکا جا رہا ہے…","following":"اس کے بعد","choosing":"اگلی کہانی چنی جا رہی ہے","haltedFailed":"قسط نہیں بن سکی","haltedStopped":"کام روک دیا گیا ہے","goOn":"کام جاری رکھیں","dry":"تیار کہانیاں ختم ہو گئیں","dryNoModel":"نئی کہانیاں ماڈل سوچتا ہے۔ وہ ابھی جڑا نہیں ہے۔","dryLater":"ابھی کوئی نئی کہانی نہیں سوجھی۔ تھوڑی دیر بعد کوشش کریں۔","pickTitle":"آپ کے لیے کہانیاں چنیں؟","pickText":"الگ الگ صنفوں کی پانچ چھوٹی پائلٹ قسطیں بنیں گی۔ ان سے پتا چلے گا کہ آپ کو کیا پسند ہے۔","pickStart":"شروع کریں","unseenTitle":"اوپر کچھ ان دیکھا ہے","unseenText":"انہیں دیکھنے کے بعد اگلی پائلٹ قسط شروع ہو گی۔","unseenWatch":"دیکھیں","overTitle":"کسے آگے بڑھائیں؟","overText":"یہ کہانیاں آپ کو بھا گئیں۔ کوئی بھی کھولیں، وہ آگے بڑھے گی۔","overNone":"ابھی کچھ جچا نہیں","overNoneText":"اب دوسری صنفیں اور انداز آئیں گے۔ یا آپ کے خیال پر قسط بنائیں۔","ownIdea":"اپنا خیال","ownIdeaHint":"آپ کا خیال: ایک لائٹ ہاؤس جہاں گھڑیاں الٹی چلتی ہیں","ownShoot":"اپنے خیال پر بنائیں","mine":"میری سیریز","mineEmpty":"یہاں وہ سیریز نظر آئیں گی جن میں آپ نے انتخاب کیا یا اپنا خیال دیا۔","mineTrials":"پائلٹ قسطیں","stateFresh":"نئی قسط","stateAt":"قسط {n} از {of}","stateNone":"ابھی کوئی قسط نہیں","stateShooting":"قسط {n} بن رہی ہے","stateQueued":"قسط {n} قطار میں","stateNight":"قسط {n} صبح تک","stateFailed":"قسط {n} نہیں بن سکی","stateSeason":"سیزن ختم","stateChoice":"آپ کے انتخاب کا انتظار","drop":"ہٹائیں","dropSeries":"سیریز ہٹائیں","dropOne":"”{title}“ ہٹائیں","dropAsk":"”{title}“ ہٹائیں؟","dropText":"قسطیں ڈسک سے ہمیشہ کے لیے ہٹ جائیں گی۔ آپ کو کیا پسند ہے، ”فیڈ“ یاد رکھے گی۔","whoTitle":"کون پڑھتا ہے","whoLoading":"آوازیں سنی جا رہی ہیں…","whoHear":"سنیں: {name}","whoOther":"دوسری آواز","whoPick":"چنیں","whoNarrator":"راوی کی آواز میں","whoAuto":"خود بخود چنیں","whoAgain":"قسط کو دوبارہ آواز دیں","whoVoiceIt":"قسط کو آواز دیں","whoAgainText":"نئی آوازیں اگلی قسط سے شروع ہوں گی۔ اسے بھی دوبارہ آواز دی جا سکتی ہے۔","whoPaid":"ElevenLabs کے حروف: {n}۔","whoUndo":"پہلے جیسا کریں","whoFew":"اس کمپیوٹر پر ایک ہی آواز ہے، اس لیے وہ کرداروں کو باریک اور بھاری آواز میں پڑھتی ہے۔ ایک اور آواز ہو تو وہ زیادہ الگ لگیں گے۔","whoOwn":"اس قسط میں آپ کی ریکارڈنگ ہے۔ نیچے کی آوازیں اگلی قسط سے سنائی دیں گی۔","whoSingle":"ابھی سارے کردار راوی پڑھتا ہے۔","whoRoles":"کرداروں کو آواز دیں","voicingAgain":"دوبارہ آواز دی جا رہی ہے۔ تب تک پرانی ویڈیو یہیں ہے۔","voiceHere":"اس کمپیوٹر پر","cloud":"کلاؤڈ سے","voiceSelfOnly":"صرف اپنے لیے","voiceNone":"اس کمپیوٹر پر ابھی کوئی آواز نہیں","voiceNoneLang":"کہانیوں کی زبان کے لیے ابھی کوئی آواز نہیں۔ قسطوں میں سب ٹائٹل ہوں گے، آواز نہیں۔","voiceAdd":"آواز شامل کریں","voiceGone":"”{name}“ اب اس کمپیوٹر پر نہیں ہے۔ کوئی اور آواز چنیں۔","voiceMore":{"one":"{count} اور آواز","other":"{count} اور آوازیں"},"narrator":"راوی","narratorSub":"کسی آواز کو چننے اور سننے کے لیے اس پر ٹیپ کریں۔","elevenTitle":"ElevenLabs کی کلاؤڈ آوازیں","elevenAbout":"آپ کی اپنی کلید سے۔ ایک قسط میں پلان کے تقریباً 650 حروف لگتے ہیں۔","elevenKey":"کلید شامل کریں","elevenCheck":"جانچیں","elevenChecking":"جانچ ہو رہی ہے…","elevenNoKey":"ابھی کلید نہیں ہے۔ اسے آواز کی ترتیبات میں شامل کیا جاتا ہے۔","elevenOn":"جڑی ہوئی ہیں","elevenLeft":"باقی حروف: {limit} میں سے {left}","settings":"”فیڈ“ کی ترتیبات","where":"کہاں دکھائیں","whereMenu":"مینو میں جگہ","whereMenuSub":"ایک طرف، نیچے یا صرف ڈیسک پر","newEpisodes":"نئی قسطیں","pace":"اگلی بنائیں","paceNow":"فوراً","paceNight":"صبح تک","paceAsk":"بٹن دبانے پر","paceNowSub":"آپ کے انتخاب کے فوراً بعد کام شروع ہوتا ہے","paceNightSub":"آپ کا کمپیوٹر رات کو بناتا ہے","paceAskSub":"جب آپ ”بنائیں“ دباتے ہیں تب کام شروع ہوتا ہے","how":"کیسے بنائیں","howUsual":"عام","howDirector":"ڈائریکٹر","howUsualSub":"تیار انداز اور مناظر، ایک قسط چند منٹ میں","howDirectorSub":"ہر قسط کی اپنی تصویر ہوتی ہے۔ 10 سے 25 منٹ لگتے ہیں، مضبوط ماڈل چاہیے۔","directorPerDay":"روزانہ ڈائریکٹر کی قسطیں، زیادہ سے زیادہ","writer":"اسکرپٹ کون لکھے","writerSub":"آپ کے گھر کی ترتیبات کا ایک ماڈل","writerSmart":"”سمجھدار“","writerFast":"”تیز“","writerNone":"ابھی کوئی ماڈل جڑا نہیں ہے","writerGone":"”{model}“ اب جڑا نہیں ہے","writerCloud":"ماڈل کلاؤڈ میں ہے: آپ کا انتخاب اور خواہشیں وہاں جاتی ہیں","stories":"کہانیاں","language":"کہانیوں کی زبان","languageSub":"لکھائی، آواز اور تصویر پر تحریر اسی زبان میں ہوتی ہے","picture":"تصویر","pictureAny":"کوئی بھی","pictureFlat":"سپاٹ","pictureDeep":"گہرائی والی","pictureAnySub":"سپاٹ اور گہرائی والے انداز باری باری","pictureFlatSub":"جلدی بنتی ہے","pictureDeepSub":"کیمرا منظر میں چلتا ہے، بنانے میں زیادہ وقت لگتا ہے","pictureNoDeep":"یہ کمپیوٹر گہرائی والے انداز نہیں بنا سکتا","looks":"انداز","looksSub":"جو انداز نہیں دیکھنا چاہتے، اس پر ٹیپ کریں","renew":"نئی کہانیاں خود آ جاتی ہیں","renewSub":"اس وقت {n} ہیں، ورژن {version}۔ ان کے ساتھ قسطیں لکھنے کے اصول بھی اپ ڈیٹ ہوتے ہیں۔","renewOff":"ابھی کی {n} ہی رہیں گی، ورژن {version}۔ نئی ایپ کے اپ ڈیٹ کے ساتھ آئیں گی۔","renewNone":"تیار کہانیاں","roles":"کرداروں کی آوازیں","rolesEach":"ہر ایک کی اپنی آواز","rolesEachSub":"”فیڈ“ کردار کی عمر اور مزاج دیکھ کر آواز چنتی ہے","rolesOneSub":"سارے کردار راوی پڑھتا ہے","rolesWho":"کرداروں کو کون پڑھ سکتا ہے","rolesWhere":"تیار قسط میں آوازیں ویڈیو کے پاس ہی بدلتی ہیں، ”کون پڑھتا ہے“ میں۔","knowsTitle":"”فیڈ“ آپ کے بارے میں کیا جانتی ہے","knowsWhere":"یہ آپ کے گھر پر، ”فیڈ“ کے فولڈر میں رہتا ہے۔","knowsNothing":"ابھی کچھ نہیں۔ دیکھتے دیکھتے آپ کی پسند کا پتا چلتا ہے۔","knowsWishes":"آپ نے چاہا تھا","knowsSaid":"آپ نے کہا تھا","knowsOf":"”{title}“: {text}","memory":"گھر کی یادداشت استعمال کریں","memorySub":"مثلاً یہ کہ آپ کو سمندر پسند ہے","memoryCloud":"ماڈل کلاؤڈ میں ہے: آپ کی دلچسپیاں درخواست کے ساتھ وہاں جائیں گی","forget":"بھلا دیں","forgetOne":"بھول جائیں: {what}","forgetAll":"سب بھلا دیں","forgetAllAsk":"آپ کی پسند کے بارے میں سب کچھ بھلا دیں؟","forgetAllText":"اسے واپس نہیں لایا جا سکتا۔ ”فیڈ“ آپ کو نئے سرے سے جانے گی۔","ready":"جب قسط تیار ہو","announce":"بول کر بتائیں اور اطلاع بھیجیں","announceSub":"”فیڈ“ کا صفحہ کھلا ہو تو قسط بس وہیں نظر آ جاتی ہے","keep":"کتنی قسطیں رکھیں","keepSub":"ابھی {size} جگہ لگی ہے۔ پرانی ویڈیوز ہٹتی ہیں، کہانی رہتی ہے۔","spent":"خرچ ہوا: ElevenLabs کے {credits} کریڈٹ، ماڈل کے {tokens} ٹوکن","shareWhat":"کیا بھیجنا ہے","shareVideo":"ویڈیو","shareCard":"کارڈ","shareVideoSub":"بھیجنے کے لیے ایک کاپی، میسجنگ ایپس کے لیے بھی ٹھیک","shareCardSub":"ایک تصویر: دوراہے کا فریم اور عنوان","shareSelfOnly":"آواز ”{name}“ صرف آپ کے اپنے لیے ہے۔ ویڈیو بھیجنے سے پہلے اسے بدلنا بہتر ہے۔","shareRevoice":"{name} سے پڑھوائیں","shareOwnVoice":"اپنی آواز میں","shareAsIs":"جیسی ہے ویسی بھیجیں","shareLine":"مکالمہ {n} از {total}","shareSend":"بھیجیں","shareTelegram":"ٹیلی گرام چینل پر","shareWatch":"”دیکھو اور چنو“ صفحہ","shareWatchSub":"30 دن کے لیے ایک لنک۔ دیکھنے والوں کا انتخاب یہیں آئے گا۔","sentTelegram":"ٹیلی گرام پر شائع ہو گئی: {to}","busyNow":"ابھی دوسرا کام چل رہا ہے: {what}۔ تھوڑی دیر بعد کوشش کریں۔","failedWork":"نہیں ہو سکا","tileStart":"چھوٹی سیریز جن کی کہانی آپ چلاتے ہیں","tileTrial":"نئی پائلٹ قسط","tileEpisode":"نئی قسط {n}","tileShooting":"بن رہی ہے","tileFork":"آپ کے انتخاب کا انتظار","tileLast":"قسط {n}"},
+  "vi": {"appTitle":"Bảng tin","forYou":"Dành cho bạn","forYouSub":"Tập thử mới và loạt phim của bạn nối tiếp nhau","whatToWatch":"Xem gì","more":"Thêm","back":"Quay lại","close":"Đóng","noAnswer":"“Bảng tin” không trả lời: {problem}","allowTitle":"“Bảng tin” cần bạn cho phép","allowText":"Khi được phép, “Bảng tin” viết truyện, lồng tiếng và báo cho bạn khi tập phim đã xong.","allow":"Cho phép","afterAllow":"Sẽ hiện ra sau khi bạn cho phép","connect":"Kết nối","percent":"{n}%","sizeMb":"{n} MB","sizeGb":"{n} GB","playerPlay":"Phát","playerPause":"Tạm dừng","playerSeek":"Vị trí trong video","playerMute":"Tắt tiếng","playerUnmute":"Bật tiếng","playerMine":"LỰA CHỌN CỦA BẠN","playerArchived":"Video đã được xóa để đỡ tốn chỗ. Câu chuyện vẫn nhớ tập này.","playerBroken":"Không mở được video","reelUp":"Video trước","reelDown":"Video tiếp theo","like":"Thích","dislike":"Không hợp","share":"Chia sẻ","whyNot":"Chỗ nào không hợp?","recall":"Bạn đã chọn {mark} {title}","youChose":"Bạn đã chọn “{title}”","votes":"Chọn qua liên kết: ① {a}, ② {b}","episodeN":"Tập {n}","episodeOf":"Tập {n} trên {of}","lookFlat":"Phong cách “{name}”","lookDeep":"Phong cách có chiều sâu “{name}”","readBy":"{name} đọc","readNobody":"Không có giọng đọc","pickUnlike":"Chọn ngẫu nhiên, khác hẳn các tập bên cạnh","pickNear":"Giống những gì bạn đã thích","pickBeside":"Gần gu của bạn, nhưng thể loại mới","pickFar":"Một chuyện khác hẳn, để đổi gió","toSeries":"Mở loạt phim","wishLabel":"Mong muốn cho tập tiếp theo","wishFor":"Mong muốn cho tập {n}","wishHint":"Mong muốn của bạn, nếu có","wishSend":"Gửi mong muốn","wishTaken":"Đã ghi nhận: “{text}”","setTitle":"Đang chọn cho bạn","setOther":"Truyện khác","fiveMore":"Thêm năm tập thử","rowShooting":"đang quay","rowFirst":"tiếp theo","rowLiked":"đã thích","rowDisliked":"không hợp","rowDropped":"đã bỏ","rowOpen":"Tập thử {n}","rowPicking":"đang chọn","tapFirst":"Quay tập này trước","pathTitle":"Con đường của bạn","rowChoice":"sắp đến lượt bạn chọn","rowAfterChoice":"sau khi bạn chọn","rowQueued":"đang chờ","rowNight":"trước sáng mai","rowFailed":"không thành công","rowModel":"cần một mô hình","rowAsk":"có thể quay","rowFinale":"Tập cuối","guessed":"Đoán đúng {right} trên {total}","nextShooting":"Đang quay tập {n}","nextQueued":"Tập {n} đang chờ","nextNight":"Tập {n} sẽ xong trước sáng mai","nextNightText":"Máy tính của bạn sẽ quay vào ban đêm.","nextFailed":"Tập {n} không thành công","nextBusy":"Làm xong “{what}” trước đã.","nextAfterChoice":"Tập này bắt đầu từ lựa chọn của bạn ở tập {n}.","nextNeedsModel":"Phần tiếp theo do một mô hình viết. Hiện chưa kết nối mô hình nào.","nextPicked":"Bạn đã chọn “{title}”. Tập phim sẽ cho thấy chuyện gì xảy ra.","toFork":"Đến ngã rẽ","shootNext":"Quay tập {n}","shootNow":"Quay ngay","again":"Thử lại","paceTick":"Quay luôn tập tiếp theo","choicePast":"Câu chuyện đã đi tiếp, lựa chọn vẫn giữ nguyên.","seasonOver":"Hết mùa","seasonText":"Tiếp theo vẫn là thế giới ấy, với một bí ẩn mới.","seasonNext":"Mùa tiếp theo","stepScript":"Đang viết kịch bản","stepVoice":"Đang lồng tiếng","stepPicture":"Đang vẽ khung hình","stepCheck":"Đang kiểm tra","makingNext":"“{title}”, tập {n}","makingVoice":"Đang lồng tiếng lại tập phim","makingLeave":"Bạn cứ rời đi, tập phim sẽ tự hiện ra ở đây.","stop":"Dừng","stopping":"Đang dừng…","following":"Tiếp theo","choosing":"Đang chọn truyện tiếp theo","haltedFailed":"Quay không thành công","haltedStopped":"Đã dừng quay","goOn":"Quay tiếp","dry":"Đã hết truyện có sẵn","dryNoModel":"Truyện mới do một mô hình nghĩ ra. Hiện chưa kết nối mô hình nào.","dryLater":"Chưa nghĩ ra truyện mới. Hãy thử lại sau ít phút.","pickTitle":"Chọn truyện cho bạn nhé?","pickText":"Sẽ có năm tập thử ngắn thuộc nhiều thể loại. Qua đó sẽ thấy bạn thích gì.","pickStart":"Bắt đầu","unseenTitle":"Phía trên còn tập chưa xem","unseenText":"Tập thử tiếp theo sẽ bắt đầu khi bạn xem xong những tập này.","unseenWatch":"Xem","overTitle":"Mình xem tiếp truyện nào?","overText":"Những truyện này đã cuốn hút bạn. Mở một truyện bất kỳ để xem tiếp.","overNone":"Chưa có truyện nào hợp","overNoneText":"Lần tới sẽ là thể loại và phong cách khác. Hoặc quay theo ý tưởng của bạn.","ownIdea":"Ý tưởng của bạn","ownIdeaHint":"Ý tưởng của bạn: ngọn hải đăng nơi đồng hồ chạy ngược","ownShoot":"Quay theo ý tưởng của bạn","mine":"Phim của tôi","mineEmpty":"Những loạt phim bạn đã chọn hướng đi hoặc đưa ra ý tưởng sẽ hiện ở đây.","mineTrials":"Tập thử","stateFresh":"tập mới","stateAt":"tập {n} trên {of}","stateNone":"chưa có tập nào","stateShooting":"đang quay tập {n}","stateQueued":"tập {n} đang chờ","stateNight":"tập {n} trước sáng mai","stateFailed":"tập {n} không thành công","stateSeason":"hết mùa","stateChoice":"chờ bạn chọn","drop":"Bỏ","dropSeries":"Bỏ loạt phim","dropOne":"Bỏ “{title}”","dropAsk":"Bỏ “{title}”?","dropText":"Các tập sẽ bị xóa hẳn khỏi ổ đĩa. “Bảng tin” vẫn nhớ bạn thích gì.","whoTitle":"Ai đọc","whoLoading":"Đang nghe các giọng…","whoHear":"Nghe: {name}","whoOther":"Giọng khác","whoPick":"Chọn","whoNarrator":"Bằng giọng người kể chuyện","whoAuto":"Tự động chọn","whoAgain":"Lồng tiếng lại tập này","whoVoiceIt":"Lồng tiếng tập này","whoAgainText":"Giọng mới bắt đầu từ tập sau. Tập này cũng có thể lồng tiếng lại.","whoPaid":"Số ký tự ElevenLabs: {n}.","whoUndo":"Trả lại như cũ","whoFew":"Máy tính này chỉ có một giọng, nên giọng ấy đọc các nhân vật cao hơn và trầm hơn. Có thêm một giọng, các nhân vật sẽ khác nhau rõ hơn.","whoOwn":"Tập này dùng bản thu của bạn. Các giọng bên dưới bắt đầu từ tập sau.","whoSingle":"Hiện người kể chuyện đọc mọi vai.","whoRoles":"Cho nhân vật giọng riêng","voicingAgain":"Đang lồng tiếng lại. Video cũ vẫn ở đây trong lúc chờ.","voiceHere":"trên máy tính này","cloud":"từ đám mây","voiceSelfOnly":"chỉ dùng riêng","voiceNone":"Máy tính này chưa có giọng nào","voiceNoneLang":"Chưa có giọng cho ngôn ngữ của truyện. Các tập sẽ có phụ đề, không có giọng đọc.","voiceAdd":"Thêm giọng","voiceGone":"“{name}” không còn trên máy tính này. Hãy chọn giọng khác.","voiceMore":{"other":"Thêm {count} giọng"},"narrator":"Người kể chuyện","narratorSub":"Chạm vào một giọng để chọn và nghe thử.","elevenTitle":"Giọng đám mây ElevenLabs","elevenAbout":"Dùng khóa của bạn. Mỗi tập tốn khoảng 650 ký tự trong gói.","elevenKey":"Thêm khóa","elevenCheck":"Kiểm tra","elevenChecking":"Đang kiểm tra…","elevenNoKey":"Chưa có khóa. Thêm khóa trong phần cài đặt giọng nói.","elevenOn":"Đã kết nối","elevenLeft":"Số ký tự còn lại: {left} trên {limit}","settings":"Cài đặt “Bảng tin”","where":"Hiển thị ở đâu","whereMenu":"Vị trí trong menu","whereMenuSub":"Bên trái, bên dưới hoặc chỉ ở màn hình chính","newEpisodes":"Tập mới","pace":"Quay tập tiếp theo","paceNow":"Ngay","paceNight":"Trước sáng mai","paceAsk":"Khi bấm nút","paceNowSub":"Bắt đầu quay ngay sau khi bạn chọn","paceNightSub":"Máy tính của bạn quay vào ban đêm","paceAskSub":"Bắt đầu quay khi bạn bấm “Quay”","how":"Cách quay","howUsual":"Thường","howDirector":"Đạo diễn","howUsualSub":"Phong cách và cảnh có sẵn, vài phút mỗi tập","howDirectorSub":"Mỗi tập có hình ảnh riêng. Mất 10 đến 25 phút, cần một mô hình mạnh.","directorPerDay":"Số tập của đạo diễn mỗi ngày, tối đa","writer":"Ai viết kịch bản","writerSub":"Một mô hình trong phần cài đặt của nhà bạn","writerSmart":"“Thông minh”","writerFast":"“Nhanh”","writerNone":"Chưa kết nối mô hình nào","writerGone":"“{model}” không còn kết nối","writerCloud":"Mô hình ở trên đám mây: lựa chọn và mong muốn của bạn được gửi lên đó","stories":"Truyện","language":"Ngôn ngữ của truyện","languageSub":"Dùng cho kịch bản, giọng đọc và chữ trên hình","picture":"Hình ảnh","pictureAny":"Bất kỳ","pictureFlat":"Phẳng","pictureDeep":"Có chiều sâu","pictureAnySub":"Xen kẽ phong cách phẳng và phong cách có chiều sâu","pictureFlatSub":"Quay nhanh hơn","pictureDeepSub":"Máy quay đi trong cảnh, quay lâu hơn","pictureNoDeep":"Máy tính này không vẽ được phong cách có chiều sâu","looks":"Phong cách","looksSub":"Chạm vào phong cách bạn không muốn xem","renew":"Truyện mới tự đến","renewSub":"Hiện có {n} truyện, phiên bản {version}. Quy tắc viết tập phim cũng được cập nhật cùng lúc.","renewOff":"Giữ nguyên {n} truyện hiện có, phiên bản {version}. Truyện mới sẽ đến cùng bản cập nhật ứng dụng.","renewNone":"Truyện có sẵn","roles":"Giọng nhân vật","rolesEach":"Mỗi người một giọng","rolesEachSub":"“Bảng tin” chọn theo tuổi và tính cách nhân vật","rolesOneSub":"Người kể chuyện đọc mọi vai","rolesWho":"Ai có thể đọc các nhân vật","rolesWhere":"Với tập đã xong, đổi giọng ngay cạnh video, ở mục “Ai đọc”.","knowsTitle":"“Bảng tin” biết gì về bạn","knowsWhere":"Lưu tại nhà bạn, trong thư mục của “Bảng tin”.","knowsNothing":"Chưa có gì. Gu của bạn lộ dần khi bạn xem.","knowsWishes":"Bạn đã yêu cầu","knowsSaid":"Bạn đã nói","knowsOf":"“{title}”: {text}","memory":"Dùng trí nhớ của nhà","memorySub":"Ví dụ, rằng bạn yêu biển","memoryCloud":"Mô hình ở trên đám mây: sở thích của bạn được gửi kèm yêu cầu","forget":"Quên","forgetOne":"Quên: {what}","forgetAll":"Quên tất cả","forgetAllAsk":"Quên mọi thứ về gu của bạn?","forgetAllText":"Không thể hoàn tác. “Bảng tin” sẽ tìm hiểu bạn lại từ đầu.","ready":"Khi tập phim đã xong","announce":"Nói thành tiếng và gửi thông báo","announceSub":"Khi trang “Bảng tin” đang mở, tập phim chỉ hiện ra ở đó","keep":"Giữ bao nhiêu tập","keepSub":"Đang dùng {size}. Video cũ sẽ bị xóa, câu chuyện vẫn còn.","spent":"Đã dùng: {credits} tín dụng ElevenLabs, {tokens} token của mô hình","shareWhat":"Gửi gì","shareVideo":"Video","shareCard":"Thẻ","shareVideoSub":"Một bản để gửi, hợp cả với ứng dụng nhắn tin","shareCardSub":"Một ảnh: khung hình ngã rẽ và tên phim","shareSelfOnly":"Giọng “{name}” chỉ được dùng cho riêng bạn. Nên đổi giọng trước khi gửi video.","shareRevoice":"Để {name} đọc","shareOwnVoice":"Bằng giọng của bạn","shareAsIs":"Gửi nguyên bản","shareLine":"Câu {n} trên {total}","shareSend":"Gửi","shareTelegram":"Lên kênh Telegram","shareWatch":"Trang “Xem và chọn”","shareWatchSub":"Liên kết dùng được 30 ngày. Lựa chọn của người xem sẽ về đây.","sentTelegram":"Đã đăng lên Telegram: {to}","busyNow":"Đang có việc khác: {what}. Hãy thử lại sau ít phút.","failedWork":"Không thành công","tileStart":"Phim ngắn nhiều tập, bạn dẫn dắt câu chuyện","tileTrial":"Tập thử mới","tileEpisode":"Tập {n} mới","tileShooting":"Đang quay","tileFork":"Chờ bạn chọn","tileLast":"Tập {n}"},
 };
-/** A task's kind by its title in any language the engine may speak (every key but `lane` and `running`). */
-const kindOf = (title) => Object.keys(TASKS).find((kind) => Object.entries(TASKS[kind]).some(([key, value]) => key !== "lane" && key !== "running" && value === title)) ?? null;
-const laneOf = (title) => TASKS[kindOf(title)]?.lane ?? "shoot";
-const runningText = (title) => (kindOf(title) ? tx(TASKS[kindOf(title)].running) : title);
-/** Примеры команд для поля ввода — на языке пульта (движок понимает команды и по-английски). */
-const hints = () => [tx("hint1"), tx("hint2"), tx("hint3"), tx("hint4"), tx("hint5")];
-const ASKING = /«да»|разреш|“yes”/i;
+const STYLE = ".fd { position: relative; height: 100%; min-height: 0; overflow: hidden; container: fd / size; color: var(--k-text); font-family: var(--k-font); font-size: 14px; line-height: 20px; }\nhtml:not(.is-filled) .fd { height: 720px; }\n.fd [hidden] { display: none !important; }\n:where(.fd, .fd-tile) :where(button) { font: inherit; color: inherit; }\n:where(.fd) :where(h1, h2, h3, p, ul, ol) { margin: 0; }\n:where(.fd) :where(ul, ol) { padding: 0; list-style: none; }\n.fd i, .fd em, .fd-tile i { font-style: normal; }\n.fd :is(button, a):focus-visible { outline: 2px solid var(--k-text); outline-offset: 2px; }\n[dir='rtl'] .fd-chev { scale: -1 1; }\n.fd-back .fd-chev { rotate: 180deg; }\n.fd-watch { position: absolute; inset: 0; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 216px minmax(0, 1fr) 264px; gap: 20px; padding: 0 24px; }\n.fd-watch[inert] { visibility: hidden; }\n.is-middle .fd-watch { grid-template-columns: minmax(0, 1fr) 240px; padding: 0 20px 0 12px; }\n.is-narrow .fd-watch { display: block; max-width: none; padding: 0; }\n:is(.is-middle, .is-narrow) .fd-left, .is-narrow :is(.fd-right, .fd-steps-by) { display: none; }\n.fd-amb { position: absolute; inset: 0 -4%; opacity: 0.42; pointer-events: none; -webkit-mask-image: radial-gradient(closest-side, #000 12%, transparent 100%); mask-image: radial-gradient(closest-side, #000 12%, transparent 100%); }\n[data-theme='dark'] .fd-amb { opacity: 0.55; }\n.fd-amb > * { position: absolute; inset: 0; width: 100%; height: 100%; }\n.fd-amb canvas { filter: blur(44px) saturate(1.35); opacity: 0; transition: opacity 0.6s ease; }\n.fd-amb.is-film canvas { opacity: 1; }\n.fd-amb .fd-still { border-radius: 0; background: none; filter: blur(60px) saturate(1.2); animation: fd-in 0.6s ease both; }\n.fd-amb.is-film .fd-still { display: none; }\n.fd-amb svg { display: none; }\n.fd-top { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 6px 14px; pointer-events: none; }\n.fd-top > * { pointer-events: auto; }\n.fd-switch { display: inline-flex; align-items: center; gap: 6px; min-width: 0; height: 36px; padding: 0 10px; border: 0; border-radius: 10px; background: none; font-size: 15px; cursor: pointer; }\n.fd-switch b { min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.fd-switch svg { flex: none; }\n.fd-switch:hover, .fd-switch[aria-expanded='true'] { background: var(--k-hover); }\n.fd-switch { max-width: 232px; }\n.fd-top .fd-dots { width: 36px; height: 36px; }\n.is-narrow .fd-top { inset-inline: 0; margin: 0 auto; width: min(100cqw, 100cqh * 9 / 16); box-sizing: border-box; padding: 8px 8px 0; color: #fff; }\n.is-narrow .fd-switch { max-width: 70%; font-size: 16px; text-shadow: 0 1px 8px rgb(0 0 0 / 0.6); }\n.is-narrow .fd-top :is(.fd-switch, .fd-switch[aria-expanded='true'], .fd-dots, .fd-dots:hover) { color: #fff; background: none; }\n.is-narrow .fd-top svg { filter: drop-shadow(0 1px 4px rgb(0 0 0 / 0.55)); }\n.is-narrow .fd-top .fd-dots { width: 44px; height: 44px; }\n.fd-left, .fd-right { position: relative; z-index: 1; min-height: 0; display: flex; flex-direction: column; justify-content: safe center; gap: 12px; padding: 48px 0 20px; overflow-y: auto; scrollbar-width: none; }\n.fd-mid { position: relative; z-index: 1; min-height: 0; container: mid / size; }\n.is-narrow .fd-mid { position: absolute; inset: 0; }\n.fd-reel { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; }\n.fd-reel::-webkit-scrollbar, .fd-left::-webkit-scrollbar, .fd-right::-webkit-scrollbar, .fd-wait-in::-webkit-scrollbar { display: none; }\n.fd-stops > i { display: block; height: 100cqh; scroll-snap-align: start; scroll-snap-stop: always; }\n.fd-slot { position: absolute; left: 0; right: 0; height: 100cqh; display: grid; place-items: center; }\n.fd-steps-by { position: absolute; left: calc(50% + min(50cqw - 36px, (100cqh - 28px) * 9 / 32 + 14px)); top: 50%; translate: 0 -50%; display: grid; gap: 8px; }\n.fd-steps-by .fd-step { width: 40px; height: 40px; border-radius: 50%; background: var(--k-surface); box-shadow: var(--k-ring); }\n.fd-steps-by .fd-step:hover { background: var(--k-hover); }\n.fd-screen { position: relative; height: min(100cqh - 28px, 100cqw * 16 / 9); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #101010; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.14), 0 3px 11px rgb(0 0 0 / 0.2); container: scr / size; --k-text: #fff; --k-sub: rgb(255 255 255 / 0.76); --k-hover: rgb(255 255 255 / 0.14); --k-chip: rgb(255 255 255 / 0.14); --k-surface: rgb(255 255 255 / 0.16); --k-ink: #fff; --k-on-ink: #111; --k-switch-off: rgb(255 255 255 / 0.32); color: #fff; }\n.is-narrow .fd-screen { height: min(100cqh, 100cqw * 16 / 9); border-radius: 14px; box-shadow: none; }\n.fd-film { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }\n.fd-film > video, .fd-film-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }\n.fd-film:not(.is-empty)::after { content: ''; position: absolute; inset: auto 0 0; height: 84px; background: linear-gradient(transparent, rgb(0 0 0 / 0.5)); pointer-events: none; }\n.fd-film-hand { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; margin: 0; padding: 0; border: 0; border-radius: inherit; background: none; color: #fff; cursor: pointer; touch-action: pan-y pinch-zoom; }\n.fd .fd-film-hand:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }\n.fd-film-sign { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: rgb(0 0 0 / 0.55); opacity: 0; transform: scale(1.25); transition: opacity 0.18s ease, transform 0.18s ease; pointer-events: none; }\n.fd-film.is-paused .fd-film-sign { opacity: 1; transform: none; }\n.fd-film.is-fork .fd-film-sign { display: none; }\n.fd-film-fast, .fd-film-time { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); white-space: nowrap; border-radius: 99px; background: rgb(0 0 0 / 0.6); font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; opacity: 0; transition: opacity 0.12s ease; }\n.fd-film-fast { top: 14px; display: flex; align-items: center; gap: 5px; padding: 5px 10px 5px 12px; font-size: 14px; line-height: 18px; }\n.fd-film-fast span { display: flex; }\n.fd-film-fast svg + svg { margin-left: -4px; }\n.fd-film-time { bottom: 46px; padding: 4px 12px; font-size: clamp(15px, 7.5cqw, 24px); line-height: 1.35; }\n.fd-film.is-fast .fd-film-fast, .fd-film.is-seek .fd-film-time { opacity: 1; }\n.fd-film-line { position: absolute; z-index: 2; inset: auto 0 0; height: 32px; padding: 0 16px; display: flex; align-items: center; cursor: pointer; touch-action: none; }\n.fd-film-line:focus-visible { outline: none; }\n.fd-film-line:focus-visible .fd-film-track { outline: 2px solid #fff; outline-offset: 3px; }\n.fd-film-rail { position: relative; flex: 1; height: 14px; display: flex; align-items: center; }\n.fd-film-track { flex: 1; height: 3px; border-radius: 99px; background: rgb(255 255 255 / 0.35); overflow: hidden; transition: height 0.12s ease; }\n.fd-film-done { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left center; }\n.fd-film-fork { position: absolute; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #ffd400; }\n.fd-film-knob { position: absolute; top: 50%; left: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.4); transform: scale(0); transition: transform 0.12s ease; }\n.fd-film.is-seek .fd-film-track { height: 6px; }\n.fd-film.is-seek .fd-film-knob { transform: none; }\n@media (hover: hover) {\n  .fd-film-line:hover .fd-film-track { height: 6px; }\n  .fd-film-line:hover .fd-film-knob { transform: none; }\n}\n@media (pointer: coarse) { .fd-film-line { height: 40px; } .fd-film-time { bottom: 54px; } }\n.fd-film-kept { position: absolute; z-index: 2; left: 50%; top: 16%; translate: -50% 0; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px 0 13px; border: 0; border-radius: 99px; background: #fff; color: #111; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; box-shadow: 0 2px 12px rgb(0 0 0 / 0.3); }\n.fd-film-broken { position: absolute; inset: auto 10% 45%; text-align: center; font-size: 15px; }\n.fd-mine { position: absolute; top: 8.4%; left: 50%; translate: -50% 0; padding: 4px 10px; border-radius: 6px; background: #ffd400; color: #000; font-weight: 800; font-size: 11px; line-height: 16px; letter-spacing: 0.05em; white-space: nowrap; pointer-events: none; }\n.fd-film-over { position: absolute; inset: 0; pointer-events: none; transition: opacity 0.12s ease; }\n.fd-film-over > :is(.fd-wait, .fd-corner, .fd-rail-in) { pointer-events: auto; }\n.fd-film:is(.is-fast, .is-seek) .fd-film-over { opacity: 0; }\n.fd .fd-round { width: 44px; height: 44px; border-radius: 50%; background: rgb(0 0 0 / 0.42); color: #fff; }\n.fd .fd-round:hover { background: rgb(0 0 0 / 0.66); }\n.fd .fd-round.is-on { background: #fff; color: #111; }\n.fd .fd-screen :is(.fd-round, .fd-card, .k-btn, .fd-quiet, .fd-story, .fd-line-row):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }\n.fd-corner { position: absolute; top: 12px; inset-inline-end: 12px; }\n.fd-corner .fd-round { width: 36px; height: 36px; }\n.fd-rail, .fd-rail-in { display: flex; flex-direction: column; gap: 10px; }\n.fd-rail-in { position: absolute; inset-inline-end: 10px; bottom: 44px; }\n.is-fork .fd-rail-in { inset-inline: 0; bottom: 5%; justify-content: center; }\n.is-fork :is(.fd-rail, .fd-rail-in) { flex-direction: row; }\n.is-fork:has(.is-made) .fd-rail-in { display: none; }\n.fd-foot { position: absolute; inset: auto 0 0; padding: 70px 72px 40px 18px; background: linear-gradient(transparent, rgb(0 0 0 / 0.72)); }\n[dir='rtl'] .fd-foot { padding: 70px 18px 40px 72px; }\n.fd-foot h2 { font-size: 18px; line-height: 23px; font-weight: 700; text-wrap: balance; }\n.fd-foot p { font-size: 13px; line-height: 18px; opacity: 0.9; }\n.fd:not(.is-narrow) .fd-foot, .is-fork .fd-foot { display: none; }\n.fd-fork { position: absolute; inset: 0; animation: fd-in 0.3s ease both; }\n.fd-fork.has-view { background: rgb(10 10 12 / 0.72); }\n.fd-card { position: absolute; left: 3.7%; width: 92.6%; height: 27.6%; margin: 0; padding: 0; border: 0; border-radius: 6px; background: none; color: #fff; text-align: start; cursor: pointer; pointer-events: auto; transition: opacity 0.25s, box-shadow 0.2s, background-color 0.2s; }\n.fd-card.is-a { top: 13.02%; --c: #ff7a6b; }\n.fd-card.is-b { top: 45.83%; --c: #ffc233; }\n.fd-card:not(.is-chosen, .is-other, :disabled) { animation: fd-call 1.8s ease-in-out 0.6s infinite alternate; }\n@keyframes fd-call { to { box-shadow: 0 0 0 4px rgb(255 255 255 / 0.62); } }\n@media (hover: hover) { .fd .fd-card:not(:disabled):hover { box-shadow: 0 0 0 4px #fff; animation: none; } }\n.fd .fd-card:focus-visible { box-shadow: 0 0 0 4px #fff; outline: none; animation: none; }\n.fd-card.is-other { background: rgb(8 8 10 / 0.62); }\n.fd .fd-card.is-chosen { box-shadow: 0 0 0 5px #fff; }\n.fd-card:disabled { cursor: default; }\n.fd-card.has-view { background: rgb(28 28 32 / 0.9); box-shadow: inset 0 0 0 2px var(--c); }\n.fd-card.has-view.is-other { opacity: 0.4; }\n.fd-card.has-view > span { position: absolute; inset-inline: 5%; bottom: 9%; display: grid; gap: 0.25em; font-size: 4.2cqw; line-height: 1.25; }\n.fd-card em { font-weight: 700; font-size: 1.6em; line-height: 1; color: var(--c); }\n.fd-card b { font-weight: 800; font-size: 1.5em; line-height: 1.1; }\n.fd-card small { font-size: max(11px, 0.92em); font-weight: 600; opacity: 0.92; }\n.fd-fork > p { position: absolute; inset-inline: 3.7%; top: 40.7%; height: 5%; display: grid; place-items: center; text-align: center; font-weight: 800; font-size: 5cqw; line-height: 1.05; }\n.fd-after { position: absolute; inset-inline: 3.7%; top: 75%; bottom: 40px; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 6px 14px; border-radius: 14px; background: rgb(14 14 17 / 0.86); pointer-events: auto; animation: fd-up 0.25s ease both; }\n.fd-after-row { display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 14px; line-height: 19px; }\n.fd-after-row > span { flex: 1 1 auto; min-width: 0; }\n.fd-after-row b { font-weight: 600; }\n.fd-after-row.is-tick { font-size: 13px; line-height: 18px; color: rgb(255 255 255 / 0.86); }\n.fd-after-row.is-tick > span { cursor: pointer; }\n.fd-after .k-toggle { height: 36px; }\n.fd-screen .k-toggle[aria-checked='true'] .k-toggle-knob { background: #111; }\n.fd .k-btn.fd-white { background: #fff; color: #111; font-weight: 600; }\n.fd .k-btn.fd-white:hover { background: rgb(255 255 255 / 0.86); }\n.fd-spin { flex: none; display: block; box-sizing: border-box; width: 16px; height: 16px; border-radius: 50%; border: 2px solid color-mix(in srgb, currentColor 28%, transparent); border-top-color: currentColor; animation: fd-turn 0.9s linear infinite; }\n.fd-spin.is-big { width: 28px; height: 28px; border-width: 3px; }\n@keyframes fd-turn { to { rotate: 1turn; } }\n@keyframes fd-in { from { opacity: 0; } }\n@keyframes fd-up { from { opacity: 0; translate: 0 10px; } }\n.fd-wait { position: absolute; inset: 0; overflow: hidden; background: #18181b; }\n.fd .fd-wait-back { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; object-fit: cover; filter: blur(22px) brightness(0.42); scale: 1.2; }\n.fd-wait-back svg { display: none; }\n.fd-wait-in { position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: safe center; gap: 14px; padding: 52px 10% 28px; overflow-y: auto; scrollbar-width: none; }\n.fd-wait h2 { font-size: clamp(19px, 6.4cqw, 24px); line-height: 1.24; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }\n.fd-wait p { font-size: 14px; line-height: 20px; opacity: 0.88; text-wrap: pretty; }\n.fd-wait p.is-soft { font-size: 13px; line-height: 19px; opacity: 0.72; }\n.fd-wait .k-btn { height: 46px; white-space: normal; line-height: 18px; }\n.fd-making { display: grid; gap: 11px; padding: 4px 0; }\n.fd-making li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 20px; opacity: 0.52; }\n.fd-making li > :first-child { flex: none; margin-top: 2px; }\n.fd-making li > i { box-sizing: border-box; width: 15px; height: 15px; border-radius: 50%; border: 2px solid rgb(255 255 255 / 0.45); }\n.fd-making li small { display: block; font-size: 13px; line-height: 18px; font-weight: 400; opacity: 0.8; }\n.fd-making li.is-ok { opacity: 0.8; }\n.fd-making li.is-now { opacity: 1; font-weight: 600; }\n.fd-making li.is-now > i { border-color: rgb(255 255 255 / 0.3); border-top-color: #fff; animation: fd-turn 0.9s linear infinite; }\n.fd-quiet { align-self: flex-start; margin-inline-start: -10px; padding: 7px 10px; border: 0; border-radius: 10px; background: none; font-size: 13px; line-height: 18px; opacity: 0.8; cursor: pointer; }\n.fd-quiet:hover { background: var(--k-hover); opacity: 1; }\n.fd-following { display: grid; gap: 8px; margin-top: 4px; }\n.fd-following > small { font-size: 13px; line-height: 18px; opacity: 0.72; }\n.fd-following > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }\n.fd-story { position: relative; aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: #222; text-align: start; cursor: pointer; }\n.fd-story img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 0.3s ease; }\n.fd-story > span { position: absolute; inset: auto 0 0; padding: 28px 8px 8px; background: linear-gradient(transparent, rgb(0 0 0 / 0.82)); }\n.fd-story b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 12px; line-height: 15px; font-weight: 600; overflow-wrap: anywhere; }\n.fd-story small { display: block; font-size: 11px; line-height: 15px; opacity: 0.86; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.fd-story.is-first { box-shadow: 0 0 0 2px #fff; }\n@media (hover: hover) { .fd-story:hover img { scale: 1.06; } }\n.fd-over-list { display: grid; gap: 6px; }\n.fd-wait .fd-line-row { background: var(--k-hover); }\n.fd-wait p.fd-score-big { font-size: 17px; line-height: 24px; font-weight: 600; opacity: 1; }\n.fd-wait textarea { box-sizing: border-box; width: 100%; resize: none; padding: 11px 13px; border: 0; border-radius: 12px; background: rgb(255 255 255 / 0.15); color: #fff; font: inherit; font-size: 15px; line-height: 21px; }\n.fd-wait :is(input, textarea)::placeholder { color: rgb(255 255 255 / 0.72); opacity: 1; }\n.fd-wait textarea:focus { outline: 2px solid #fff; }\n.fd-still { position: relative; flex: none; display: grid; place-items: center; width: 38px; height: 54px; border-radius: 8px; overflow: hidden; background: var(--k-hover); color: var(--k-sub); }\n.fd-still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }\n.fd-left h3, .fd-pane-side h3 { padding-inline-start: 8px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--k-sub); }\n.fd-paths { display: grid; gap: 2px; }\n.fd-line-row { box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 10px; margin: 0; padding: 6px 8px; border: 0; border-radius: 12px; background: none; text-align: start; cursor: pointer; }\n.fd-line-row > span { flex: 1 1 auto; min-width: 0; }\n.fd-line-row :is(b, small) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.fd-line-row b { font-size: 14px; line-height: 19px; font-weight: 500; }\n.fd-line-row small { font-size: 12px; line-height: 17px; color: var(--k-sub); }\n.fd-line-row > svg { flex: none; color: var(--k-sub); }\n.fd-line-row:not(.is-off):hover { background: var(--k-hover); }\n.fd-line-row.is-now { background: var(--k-surface); box-shadow: var(--k-ring); }\n.fd-line-row.is-off { cursor: default; }\n.fd-line-row.is-off:not(.is-now) { opacity: 0.62; }\n.fd-line-row.is-plain { min-height: 42px; }\n.fd-line-row.is-plain > svg { color: inherit; }\n.fd-new { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--k-mark-ok); }\n.fd-guess { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--k-hover); font-size: 12px; font-weight: 600; color: var(--k-sub); }\n.fd-guess.is-ok { background: var(--k-tint-ok); color: var(--k-mark-ok); }\n.fd-guess.is-bad { background: var(--k-tint-danger); color: var(--k-mark-danger); }\n.fd-score { padding-inline-start: 8px; font-size: 13px; line-height: 18px; color: var(--k-sub); }\n.fd-text { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 34px; padding: 0 10px 0 8px; border: 0; border-radius: 10px; background: none; font-size: 13px; line-height: 18px; font-weight: 500; text-align: start; cursor: pointer; }\n.fd-text svg { flex: none; }\n.fd-text span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }\n.fd-text:hover { background: var(--k-hover); }\n.fd-right h2 { font-size: 25px; line-height: 30px; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; overflow-wrap: break-word; }\n.fd-of { margin-top: -8px !important; font-size: 13px; line-height: 19px; color: var(--k-sub); }\n.fd-about { font-size: 15px; line-height: 22px; text-wrap: pretty; }\n.fd-right .fd-recall { font-size: 13px; line-height: 19px; }\n.fd-acts { display: flex; gap: 4px; margin: 2px -6px 0; }\n.fd-act { flex: 0 1 auto; min-width: 76px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 6px; border: 0; border-radius: 12px; background: none; font-size: 12px; line-height: 16px; text-align: center; cursor: pointer; }\n.fd-act:hover { background: var(--k-hover); }\n.fd-act.is-on { font-weight: 600; }\n.fd-act.is-on:nth-child(2) { background: var(--k-hover); }\n.fd-why { display: flex; flex-wrap: wrap; gap: 6px; }\n.fd-why > span { width: 100%; font-size: 13px; line-height: 18px; color: var(--k-sub); }\n.fd-chip { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; box-sizing: border-box; min-height: 32px; padding: 4px 12px; border: 0; border-radius: 16px; background: var(--k-chip); font-size: 13px; line-height: 18px; text-align: start; cursor: pointer; }\n.fd-chip > span { min-width: 0; overflow-wrap: anywhere; }\n.fd-chip svg { flex: none; }\n.fd-chip:hover { background: color-mix(in srgb, var(--k-chip) 88%, var(--k-text)); }\n.fd-chip[aria-pressed='true'] { background: var(--k-ink); color: var(--k-on-ink); }\n.fd-chip.is-less { color: var(--k-sub); }\n.fd-note { font-size: 13px; line-height: 19px; color: var(--k-sub); text-wrap: pretty; }\n.fd-note.is-warn { color: var(--k-text); }\n.fd-right > .fd-text { margin-inline: -8px 0; }\n.fd-right > .fd-text + .fd-text { margin-top: -8px; }\n.fd-read svg:last-child { color: var(--k-sub); }\n.fd-ask { box-sizing: border-box; width: 100%; display: flex; align-items: center; height: 44px; padding-inline: 14px 6px; border-radius: 12px; background: var(--k-surface); box-shadow: var(--k-ring); }\n.fd-ask:focus-within { box-shadow: var(--k-ring-strong); }\n.fd-ask input { flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; outline: none; }\n.fd-ask input::placeholder { color: var(--k-sub); opacity: 1; }\n.fd-ask .k-icon-btn { width: 34px; height: 34px; border-radius: 9px; }\n.fd-ask.is-big { max-width: 560px; }\n.fd-wait .fd-ask { background: rgb(255 255 255 / 0.15); box-shadow: none; }\n.fd-wait .fd-ask:focus-within { box-shadow: 0 0 0 2px #fff; }\n.fd-veil { position: absolute; inset: 0; z-index: 20; }\n.fd-pane { position: absolute; top: 48px; box-sizing: border-box; width: 292px; max-height: calc(100% - 62px); display: flex; flex-direction: column; padding: 6px; border-radius: 16px; background: var(--k-ground); box-shadow: var(--k-shadow-window); outline: none; animation: fd-in 0.12s ease both; }\n.fd-veil { --side: max(14px, calc((100% - 1240px) / 2 + 14px)); }\n.is-start > .fd-pane { inset-inline-start: var(--side); }\n:is(.is-end, .is-right) > .fd-pane { inset-inline-end: var(--side); }\n.is-right > .fd-pane { top: 14px; width: 356px; max-height: calc(100% - 28px); }\n.fd-pane-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; padding-inline: 10px 2px; }\n.fd-pane-head b { font-size: 16px; line-height: 22px; font-weight: 600; }\n.fd-pane-head .fd-pane-close { width: 36px; height: 36px; }\n.fd:not(.is-narrow) :is(.is-start, .is-end) > .fd-pane > .fd-pane-head { display: none; }\n.fd-pane-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }\n.is-right .fd-pane-body { padding: 4px 8px 10px; }\n.fd-pane .fd-ask { margin: 6px 0 0; }\n.fd-pane-side { display: grid; gap: 8px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--k-line-soft); }\n.is-narrow .fd-veil { background: rgb(0 0 0 / 0.42); animation: fd-in 0.18s ease both; }\n.is-narrow .fd-veil > .fd-pane { top: auto; bottom: 0; inset-inline: 0; margin: 0 auto; width: 100%; max-width: 560px; max-height: 86%; padding: 6px 8px 14px; border-radius: 22px 22px 0 0; animation: fd-sheet 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }\n@keyframes fd-sheet { from { transform: translateY(40%); opacity: 0; } }\n.fd-toast { position: absolute; z-index: 40; left: 50%; bottom: 72px; translate: -50% 0; box-sizing: border-box; width: max-content; max-width: min(440px, 88%); padding: 10px 16px; border-radius: 14px; background: var(--k-ink); color: var(--k-on-ink); font-size: 14px; line-height: 20px; text-align: center; overflow-wrap: anywhere; animation: fd-up 0.2s ease both; }\n.fd-first { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: var(--k-sub); }\n.fd-allow { max-width: 420px; display: grid; justify-items: center; gap: 14px; color: var(--k-text); }\n.fd-allow h2 { font-size: 22px; line-height: 28px; font-weight: 600; text-wrap: balance; }\n.fd-allow p { color: var(--k-sub); text-wrap: pretty; }\n.fd-allow ul { display: grid; gap: 8px; text-align: start; }\n.fd-allow li { display: flex; gap: 10px; }\n.fd-allow li svg { flex: none; margin-top: 2px; color: var(--k-mark-ok); }\n.fd-who, .fd-share { display: grid; gap: 12px; }\n.fd-readers { display: grid; }\n.fd-reader + .fd-reader { border-top: 1px solid var(--k-line-soft); }\n.fd-reader-row { display: flex; align-items: center; gap: 10px; min-height: 52px; }\n.fd-reader-row > span:not(.fd-hear) { flex: 1 1 auto; min-width: 0; }\n.fd-reader-row :is(b, small) { display: block; overflow: hidden; text-overflow: ellipsis; }\n.fd-reader-row b { font-size: 14px; line-height: 19px; font-weight: 500; }\n.fd-reader-row small { font-size: 12px; line-height: 16px; color: var(--k-sub); }\n.fd-reader-row .k-btn-sm { padding: 0 10px; }\n.fd .fd-hear { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--k-chip); }\n.fd .fd-hear:not(.is-still):hover { background: color-mix(in srgb, var(--k-chip) 86%, var(--k-text)); }\n.fd .fd-hear[aria-pressed='true'] { background: var(--k-ink); color: var(--k-on-ink); }\n.fd .fd-hear.is-still { background: none; color: var(--k-sub); }\n.fd-others { display: grid; gap: 4px; margin: 0 0 10px; padding: 4px 10px 8px; border-radius: 12px; background: var(--k-hover); }\n.fd-btns { display: flex; flex-wrap: wrap; gap: 6px; }\n.fd-again { display: grid; gap: 8px; }\n.fd-again small { font-size: 12px; line-height: 17px; color: var(--k-sub); text-wrap: pretty; }\n.fd-few { display: grid; justify-items: start; gap: 4px; }\n.fd-few .k-btn { margin-inline-start: -10px; padding-inline: 10px; }\n.fd-who .fd-set { padding-inline: 0; }\n.fd-voices { display: grid; padding: 6px; }\n.fd-voice { display: flex; align-items: center; padding-inline-end: 8px; border-radius: 11px; }\n.fd-voice:hover { background: var(--k-hover); }\n.fd-voice > button:first-child { position: relative; flex: 1 1 auto; min-width: 0; padding: 8px; padding-inline-start: 38px; border: 0; border-radius: 11px; background: none; text-align: start; cursor: pointer; }\n.fd-voice > button:first-child::before { content: ''; position: absolute; inset-inline-start: 11px; top: 50%; width: 16px; height: 16px; box-sizing: border-box; translate: 0 -50%; border-radius: 50%; border: 1.5px solid var(--k-sub); }\n.fd-voice.is-on > button:first-child::before { border: 5px solid var(--k-text); }\n.fd-voice b { display: block; font-size: 14px; line-height: 20px; font-weight: 500; }\n.fd-voice small { display: block; font-size: 12px; line-height: 17px; color: var(--k-sub); }\n.fd .k-group > .fd-text { margin: 4px 8px 8px; }\n.fd .k-group > .fd-note { padding: 10px 16px; }\n.fd-share-what { display: flex; gap: 14px; }\n.fd-share-what .fd-still { width: 76px; height: 135px; border-radius: 12px; }\n.fd-share-what > div { min-width: 0; display: grid; align-content: center; gap: 10px; }\n.fd-self { display: grid; gap: 10px; padding: 12px; border-radius: 14px; background: var(--k-hover); }\n.fd-sending { display: grid; gap: 8px; justify-items: start; }\n.fd-sending span { min-width: 0; }\n.fd-sending b { display: block; font-size: 14px; line-height: 20px; font-weight: 500; }\n.fd-sending small { font-size: 12px; line-height: 17px; color: var(--k-sub); }\n.fd-bar { width: 100%; height: 6px; border-radius: 99px; overflow: hidden; background: var(--k-tabs); }\n.fd-bar b { display: block; height: 100%; background: var(--k-ink); transform-origin: left; transition: transform 0.3s ease; }\n.fd-page { position: absolute; inset: 0; z-index: 10; overflow-y: auto; scrollbar-width: thin; }\n.fd-page-in { box-sizing: border-box; max-width: 720px; margin: 0 auto; padding: 10px 20px 48px; display: flex; flex-direction: column; gap: 24px; }\n.fd-page-in.is-wide { max-width: 920px; }\n.fd-page-head { display: flex; align-items: center; gap: 6px; margin-inline-start: -10px; }\n.fd-page-head .fd-back { width: 40px; height: 40px; }\n.fd-page .fd-note { padding-inline: 4px; }\n.fd-set { text-align: start; }\n.fd-set.is-wide { flex-wrap: wrap; }\n.fd-set.is-wide > .k-row-main { flex: 1 1 220px; }\n.fd-set.is-wide > .k-row-end { max-width: 100%; }\nbutton.fd-set { width: 100%; border: 0; background: none; cursor: pointer; }\n.is-narrow .fd-set.is-wide > .k-row-end:has(> .fd-seg) { width: 100%; }\n.is-narrow .fd-seg { width: 100%; }\n.is-narrow .k-seg.fd-seg .k-seg-item { flex: 1 1 auto; height: auto; min-height: 36px; min-width: 0; padding: 4px 6px; line-height: 16px; white-space: normal; text-align: center; text-wrap: balance; }\n.fd-set .k-row-end > svg { color: var(--k-sub); }\n.fd .fd-select { width: auto; max-width: 280px; text-overflow: ellipsis; }\n.fd .fd-select.is-short { min-width: 84px; }\n.fd-danger { color: var(--k-mark-danger); }\n.fd-group-head { padding: 12px 16px 6px; font-size: 13px; line-height: 18px; color: var(--k-sub); border-bottom: 0 !important; }\n.fd .fd-taste { flex-wrap: wrap; gap: 8px; min-height: 0; padding-block: 12px; }\n.fd-taste > small { width: 100%; font-size: 13px; line-height: 18px; color: var(--k-sub); }\n.fd-taste .fd-chip svg:last-child { opacity: 0.6; }\n.fd .fd-looks-row { display: grid; gap: 12px; padding-block: 14px 16px; }\n.fd-looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }\n.fd-look { position: relative; display: grid; gap: 6px; padding: 0; border: 0; border-radius: 12px; background: none; font-size: 12px; line-height: 15px; text-align: center; cursor: pointer; }\n.fd-look img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; display: block; background: var(--k-chip); transition: opacity 0.15s ease, filter 0.15s ease; }\n.fd-look > span { hyphens: auto; overflow-wrap: anywhere; }\n.fd-look > i { position: absolute; top: 6px; inset-inline-end: 6px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgb(0 0 0 / 0.6); color: #fff; }\n.fd-look.is-off { color: var(--k-sub); }\n.fd-look.is-off img { opacity: 0.32; filter: grayscale(1); }\n.fd-posters { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 16px; }\n.fd-posters.is-small { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 16px 12px; }\n.fd-poster { position: relative; }\n.fd-poster > button:first-child { width: 100%; display: block; padding: 0; border: 0; border-radius: 14px; background: none; text-align: start; cursor: pointer; }\n.fd-poster .fd-still { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 14px; }\n.fd-poster .fd-still + .fd-new { position: absolute; top: 10px; inset-inline-start: 10px; width: 10px; height: 10px; box-shadow: 0 0 0 3px rgb(0 0 0 / 0.35); }\n.fd-poster b { display: block; margin-top: 8px; font-size: 14px; line-height: 19px; font-weight: 500; }\n.fd-poster small { display: block; font-size: 12px; line-height: 17px; color: var(--k-sub); }\n.fd .fd-poster-drop { position: absolute; top: 6px; inset-inline-end: 6px; width: 34px; height: 34px; border-radius: 50%; background: rgb(0 0 0 / 0.5); color: #fff; }\n.fd .fd-poster-drop:hover { background: rgb(0 0 0 / 0.72); }\n@media (hover: hover) {\n  .fd .fd-poster-drop { opacity: 0; transition: opacity 0.12s ease; }\n  .fd-poster:is(:hover, :focus-within) .fd-poster-drop { opacity: 1; }\n}\n.fd-tile { position: relative; display: flex; gap: 14px; box-sizing: border-box; width: 100%; height: 100vh; margin: 0; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: none; color: var(--k-text); font-family: var(--k-font); text-align: start; cursor: pointer; }\n.fd-tile.is-free { height: auto; aspect-ratio: 9 / 16; max-height: 420px; }\n.fd-tile-pic { position: relative; flex: 1 1 auto; display: flex; overflow: hidden; border-radius: 12px; background: #18181b; color: #fff; }\n.fd-tile-pic > img, .fd-tile-pic > .fd-still { flex: 1 1 0; min-width: 0; width: 100%; height: 100%; border-radius: 0; object-fit: cover; background: none; }\n.fd-tile:is(.is-wide, .is-large) .fd-tile-pic { flex: none; height: 100%; aspect-ratio: 9 / 16; }\n.fd-tile.is-first:is(.is-wide, .is-large) .fd-tile-pic { aspect-ratio: 27 / 20; }\n.fd-tile.is-first:not(.is-wide, .is-large) .fd-tile-pic > img + img { display: none; }\n.fd-tile-play { position: absolute; inset: 0; margin: auto; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: rgb(0 0 0 / 0.5); }\n.fd-tile:is(.is-small, .is-wide) .fd-tile-play { width: 34px; height: 34px; }\n.fd-tile:is(.is-small, .is-tall, .is-free) .fd-tile-play { bottom: 30%; }\n.fd-tile-foot { position: absolute; inset: auto 0 0; padding: 34px 10px 9px; background: linear-gradient(transparent, rgb(0 0 0 / 0.82)); color: #fff; }\n.fd-tile:is(.is-wide, .is-large) .fd-tile-foot { position: static; flex: 1 1 0; min-width: 0; align-self: center; padding: 0; background: none; color: inherit; }\n.fd-tile-foot > * { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }\n.fd-tile-foot b { font-size: 14px; line-height: 18px; font-weight: 600; }\n.fd-tile.is-large .fd-tile-foot b { font-size: 17px; line-height: 22px; -webkit-line-clamp: 3; }\n.fd-tile-foot small { margin-top: 2px; font-size: 12px; line-height: 16px; opacity: 0.9; }\n.fd-tile:is(.is-wide, .is-large) .fd-tile-foot small { color: var(--k-sub); opacity: 1; }\n.fd-tile-foot > span { display: none; margin-top: 10px; font-size: 13px; line-height: 18px; -webkit-line-clamp: 6; }\n.fd-tile.is-large .fd-tile-foot > span { display: -webkit-box; }\n.fd-tile.is-small .fd-tile-foot b { -webkit-line-clamp: 1; }\n.fd-tile.is-small .fd-tile-pic > * { object-position: 50% 30%; }\n.fd-tile:focus-visible { outline: 2px solid var(--k-text); outline-offset: -2px; }\n@media (prefers-reduced-motion: reduce) {\n  .fd *, .fd *::after { transition: none !important; }\n  .fd-pane, .fd-veil, .fd-after, .fd-toast, .fd-fork, .fd-amb .fd-still { animation: none !important; }\n  .fd-card:not(.is-chosen, .is-other, :disabled) { animation: none; box-shadow: 0 0 0 4px rgb(255 255 255 / 0.62); }\n}";
 
-// ——— Вид ———
+// ——— base.js ———
 
-const STYLE = `
-.fd { display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 20px; color: var(--text); min-width: 0; }
-.fd-display { margin: 0; font-family: 'Inter Tight', 'Inter', system-ui, sans-serif; font-weight: 300; font-size: 28px; line-height: 1.16; letter-spacing: -0.02em; }
-.fd-label { font-size: 12px; line-height: 18px; color: var(--sub); }
-.fd-lead { margin: 0; color: var(--sub); }
-.fd-h { font-size: 16px; line-height: 24px; font-weight: 500; }
-.fd-cap { font-size: 12px; line-height: 16px; color: var(--sub); }
-.fd-section { display: flex; flex-direction: column; gap: 8px; }
-.fd-card { background: var(--field-bg, #fff); border-radius: 16px; box-shadow: 0 0 0 1px var(--glass-border); padding: 12px; }
-.fd-soft { background: var(--chip-bg); border-radius: 16px; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
-.fd-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.fd-grow { flex: 1; min-width: 0; }
+// What every part of the window leans on: its words, the signs drawn with lines, the small parts of a page.
 
-.fd-btn { height: 44px; padding: 0 16px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; background: var(--field-bg, #fff); color: var(--text); border: 1px solid var(--glass-border); text-decoration: none; white-space: nowrap; }
-.fd-btn:hover:not(:disabled) { background: var(--hover-bg); }
-.fd-btn:disabled { opacity: 0.5; cursor: default; }
-.fd-btn.is-small { height: 32px; padding: 0 12px; font-size: 13px; }
-.fd-btn.is-ink { background: var(--ink-bg); color: var(--ink-fg); border-color: transparent; }
-.fd-btn.is-ink:hover:not(:disabled) { background: var(--ink-hi); }
-.fd-btn.is-danger { color: #b91c1c; }
-html[data-theme='dark'] .fd-btn.is-danger { color: #f87171; }
-.fd-btn[aria-pressed='true'].is-like { background: #15803d; border-color: #15803d; color: #fff; }
-.fd-btn[aria-pressed='true'].is-dislike { background: #b91c1c; border-color: #b91c1c; color: #fff; }
-.fd-round { width: 44px; height: 44px; padding: 0; border-radius: 999px; border: 1px solid var(--glass-border); background: var(--field-bg, #fff); color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; }
-.fd-round:hover:not(:disabled) { background: var(--hover-bg); }
-.fd-round:disabled { opacity: 0.4; cursor: default; }
-.fd-round.is-small { width: 32px; height: 32px; }
-.fd-go { width: 100%; height: 48px; border-radius: 999px; border: 0; background: var(--accent); color: var(--on-accent); box-shadow: var(--talk-shadow); font: inherit; font-size: 15px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
-.fd-go:hover:not(:disabled) { background: var(--accent-hi); box-shadow: var(--talk-shadow-hi); }
-.fd-go:disabled { background: var(--track); color: var(--sub); box-shadow: none; cursor: default; }
-.fd-go small { font-size: 13px; font-weight: 400; opacity: 0.72; }
+const ID = "p-8711b037a2db";
+/** The name the app gave its page: the panel leads there under whatever address the page stands. */
+const PAGE = "feed";
 
-.fd-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 1px; }
-.fd-chips::-webkit-scrollbar { display: none; }
-.fd-chips.is-wrap { flex-wrap: wrap; overflow: visible; }
-.fd-chip { flex: none; height: 32px; padding: 0 12px; border-radius: 999px; border: 0; background: var(--chip-bg); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
-.fd-chip:hover { box-shadow: 0 0 0 1px var(--glass-border); }
-.fd-chip[aria-pressed='true'] { background: var(--ink-bg); color: var(--ink-fg); }
-.fd-badge { font-size: 11px; line-height: 14px; padding: 3px 8px; border-radius: 999px; background: var(--chip-bg); color: var(--text); white-space: nowrap; flex: none; }
-.fd-badge.is-ok { background: var(--pill-own-bg); color: var(--pill-own-fg); }
-.fd-badge.is-warn { background: var(--pill-yandex-bg); color: var(--pill-yandex-fg); }
-.fd-badge.is-agent { background: var(--pill-agent-bg); color: var(--pill-agent-fg); }
-.fd-badge.is-ink { background: var(--ink-bg); color: var(--ink-fg); }
+/* global WORDS -- words/, by language: panel/build.mjs puts them in */
+/** The words of the window in the language of the panel; the root draws them anew when it changes (useLocale). */
+const tx = (key, params) => t(WORDS, key, params);
 
-.fd-option { width: 100%; text-align: left; cursor: pointer; padding: 10px 14px; border-radius: 16px; background: var(--field-bg, #fff); color: var(--text); border: 1px solid var(--glass-border); margin: 1px 0; font: inherit; display: flex; flex-direction: column; gap: 2px; }
-.fd-option:hover:not(:disabled) { background: var(--hover-bg); }
-.fd-option:disabled { opacity: 0.5; cursor: default; }
-.fd-option[aria-pressed='true'] { border: 2px solid var(--ink-bg); margin: 0; }
-.fd-option-head { display: flex; align-items: center; gap: 8px; }
-.fd-option-title { font-size: 15px; line-height: 22px; font-weight: 500; flex: 1; min-width: 0; }
-.fd-option-sub { font-size: 13px; line-height: 18px; color: var(--sub); }
-.fd-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-
-.fd-field { height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 999px; border: 1px solid var(--glass-border); background: var(--field-bg, #fff); color: var(--text); font: inherit; font-size: 14px; min-width: 0; flex: 1 1 160px; }
-select.fd-field { padding-right: 10px; }
-.fd-ask { position: relative; }
-.fd-ask input { width: 100%; box-sizing: border-box; height: 48px; border-radius: 16px; border: 1px solid var(--glass-border); background: var(--field-bg, #fff); color: var(--text); font: inherit; font-size: 14px; padding: 0 56px 0 14px; }
-.fd-ask button { position: absolute; right: 6px; top: 6px; width: 36px; height: 36px; border-radius: 999px; border: 0; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; cursor: pointer; }
-.fd-ask button:disabled { background: var(--track); color: var(--sub); cursor: default; }
-
-.fd-stories { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.fd-story { position: relative; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; border: 0; padding: 0; margin: 0; cursor: pointer; background: #111; color: #fff; text-align: left; font: inherit; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color 0.15s, transform 0.15s; }
-.fd-story img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
-.fd-story::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.8)); }
-.fd-story-text { position: absolute; left: 10px; right: 10px; bottom: 9px; z-index: 1; display: flex; flex-direction: column; gap: 1px; }
-.fd-story-title { font-weight: 500; font-size: 14px; line-height: 18px; }
-.fd-story-sub { font-size: 11px; line-height: 14px; opacity: 0.8; }
-.fd-story[aria-pressed='true'] { outline-color: var(--ink-bg); }
-.fd-story:hover { transform: translateY(-1px); }
-.fd-voice { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 16px; background: var(--field-bg, #fff); color: var(--text); border: 1px solid var(--glass-border); margin: 1px 0; cursor: pointer; font: inherit; text-align: left; }
-.fd-voice:hover { background: var(--hover-bg); }
-.fd-voice[aria-pressed='true'] { border: 2px solid var(--ink-bg); margin: 0; }
-.fd-play { width: 32px; height: 32px; border-radius: 999px; background: var(--ink-bg); color: var(--ink-fg); display: flex; align-items: center; justify-content: center; flex: none; }
-.fd-ask-rights { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: var(--pill-own-bg); color: var(--text); }
-.fd-ask-rights > span { flex: 1; min-width: 0; }
-.fd-note { margin: 0; font-size: 13px; line-height: 18px; padding: 10px 12px; border-radius: 14px; background: var(--chip-bg); }
-.fd-note.is-warn { background: var(--pill-yandex-bg); color: var(--text); }
-.fd-said { margin: 0; padding: 10px 14px; border-radius: 16px; background: var(--chip-bg); font-size: 13px; line-height: 18px; }
-
-.fd-main { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
-.fd-player { position: relative; flex: 0 0 196px; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #000; color: #fff; }
-.fd.is-page .fd-player { flex-basis: 320px; }
-.fd-player video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.fd-player-empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; font-size: 12px; opacity: 0.8; }
-.fd-mine { position: absolute; top: 14%; left: 50%; transform: translateX(-50%); padding: 4px 10px; border-radius: 6px; background: #ffd400; color: #000; font-weight: 800; font-size: 11px; letter-spacing: 0.05em; white-space: nowrap; pointer-events: none; }
-.fd-full { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 999px; background: rgb(0 0 0 / 0.5); color: #fff; cursor: pointer; }
-.fd-full:hover { background: rgb(0 0 0 / 0.72); }
-.fd-full:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.fd-info { flex: 1 1 240px; min-width: 220px; display: flex; flex-direction: column; gap: 14px; }
-.fd-logline { margin: 4px 0 0; }
-.fd-nav { display: flex; align-items: center; gap: 6px; color: var(--sub); font-size: 12px; }
-.fd-foot { display: flex; gap: 8px; align-items: center; }
-.fd-foot .fd-go { flex: 1; width: auto; height: 44px; }
-
-.fd-steps { padding: 4px 14px; }
-.fd-step { display: flex; flex-direction: column; gap: 6px; padding: 9px 0; }
-.fd-step + .fd-step { border-top: 1px solid var(--row-line, var(--divider)); }
-.fd-step-head { display: flex; align-items: center; gap: 10px; }
-.fd-step-mark { width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; flex: none; color: var(--bar-own); }
-.fd-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--bar-own); }
-.fd-dot.is-agent { background: var(--bar-agent); }
-.fd-ring { width: 10px; height: 10px; border-radius: 999px; border: 1.5px solid var(--mute, rgba(0, 0, 0, 0.38)); box-sizing: border-box; }
-.fd-step.is-todo { color: var(--sub); }
-.fd-step.is-now .fd-step-title { font-weight: 500; }
-.fd-step-title { flex: 1; min-width: 0; }
-.fd-step-time { font-size: 12px; color: var(--sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.fd-step-detail { font-size: 12px; line-height: 16px; color: var(--sub); margin-left: 28px; }
-.fd-step .fd-bar { margin-left: 28px; }
-.fd-bar { height: 6px; border-radius: 999px; background: var(--track); overflow: hidden; }
-.fd-bar > span { display: block; width: 100%; height: 100%; border-radius: 999px; background: var(--ink-bg); transform-origin: left center; transition: transform 0.4s linear; }
-@keyframes fd-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.65); opacity: 0.55; } }
-.fd-step.is-now .fd-dot { animation: fd-pulse 1.4s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .fd-step.is-now .fd-dot { animation: none; } }
-.fd-world { display: flex; gap: 12px; }
-.fd-world img { width: 84px; height: 150px; object-fit: cover; border-radius: 10px; flex: none; background: #111; }
-.fd-world-facts { display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 18px; min-width: 0; }
-.fd-world-key { color: var(--sub); }
-.fd-next { position: relative; border-radius: 16px; overflow: hidden; background: #0f2a2d; color: #f5f3f1; }
-.fd-next-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.28; filter: blur(6px); transform: scale(1.08); }
-.fd-next-body { position: relative; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
-.fd-next .fd-label, .fd-next .fd-step-time, .fd-next .fd-step-detail { color: rgba(245, 243, 241, 0.7); }
-.fd-next .fd-steps { padding: 0; }
-.fd-next .fd-step + .fd-step { border-top-color: rgba(245, 243, 241, 0.12); }
-.fd-next .fd-step.is-todo { color: rgba(245, 243, 241, 0.6); }
-.fd-next .fd-step-mark { color: #b6f36a; }
-.fd-next .fd-dot { background: #b6f36a; }
-.fd-next .fd-dot.is-agent { background: #a78bfa; }
-.fd-next .fd-ring { border-color: rgba(245, 243, 241, 0.6); }
-.fd-next .fd-bar { background: rgba(245, 243, 241, 0.16); }
-.fd-next .fd-bar > span { background: #b6f36a; }
-.fd-next .fd-btn { background: transparent; color: #f5f3f1; border-color: rgba(245, 243, 241, 0.3); }
-.fd-next .fd-btn:hover:not(:disabled) { background: rgba(245, 243, 241, 0.08); }
-.fd-next .fd-btn.is-danger { color: #fca5a5; }
-.fd-prev { display: flex; gap: 10px; align-items: center; padding: 8px; }
-.fd-prev img { width: 40px; height: 71px; object-fit: cover; border-radius: 8px; background: #111; flex: none; }
-.fd-seg { display: flex; padding: 4px; border-radius: 999px; background: var(--track); gap: 4px; }
-.fd-seg button { flex: 1; height: 36px; border-radius: 999px; border: 0; background: transparent; color: var(--seg-off-fg, var(--sub)); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
-.fd-seg button[aria-pressed='true'] { background: var(--seg-on-bg, #fff); color: var(--seg-on-fg, var(--text)); box-shadow: var(--seg-shadow); }
-.fd-preview { display: flex; gap: 12px; align-items: center; }
-.fd-preview img { width: 54px; height: 96px; object-fit: cover; border-radius: 10px; background: #111; flex: none; }
-.fd-amber { background: var(--pill-yandex-bg); border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
-.fd-amber-dot { width: 8px; height: 8px; border-radius: 999px; background: #d97706; margin-top: 5px; flex: none; }
-.fd-head { display: flex; align-items: center; gap: 8px; }
-.fd-head > b { flex: 1; font-size: 16px; line-height: 24px; font-weight: 500; }
-.fd-rows { display: flex; flex-direction: column; }
-.fd-set { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 0; flex-wrap: wrap; }
-.fd-rows > .fd-set + .fd-set { border-top: 1px solid var(--row-line, var(--divider)); }
-.fd-set-name { width: 84px; flex: none; color: var(--sub); }
-.fd-set-value { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.fd-switch-text { flex: 1; min-width: 0; color: var(--sub); font-size: 13px; line-height: 18px; cursor: pointer; }
-.fd-taste { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 2px; }
-@media (max-width: 460px) {
-  .fd-player { flex-basis: 100%; max-width: 300px; margin: 0 auto; }
-  .fd-info { min-width: 0; flex-basis: 100%; }
-  .fd-modes { grid-template-columns: 1fr; }
-  .fd-set-name { width: 70px; }
-  .fd-display { font-size: 26px; }
-}
-`;
-
-if (typeof document !== "undefined" && !document.getElementById("fd-style")) {
-  const style = document.createElement("style");
-  style.id = "fd-style";
-  style.textContent = STYLE;
-  document.head.appendChild(style);
-}
-
-// ——— Значки (линия 1,8, как в макете) ———
-
-const PATHS = {
-  gear: [
-    "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
-    "M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
-  ],
-  heart: ["M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"],
-  x: ["M18 6L6 18M6 6l12 12"],
-  share: ["M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"],
-  check: ["M20 6L9 17l-5-5"],
-  prev: ["M15 18l-6-6 6-6"],
-  next: ["M9 6l6 6-6 6"],
-  expand: ["M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"],
-  send: ["M5 12h14M13 6l6 6-6 6"],
-  refresh: ["M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"],
-  plus: ["M12 5v14M5 12h14"],
+const LINES = {
+  heart: "M12 19.5s-7.5-4.4-7.5-9.7A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.2c0 5.3-7.5 9.7-7.5 9.7z",
+  nope: "M12 19.5s-7.5-4.4-7.5-9.7A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.2c0 5.3-7.5 9.7-7.5 9.7zM5 4.5l14 15",
+  share: "M12 15V4M8 7.5L12 3.5l4 4M6 11H5v9h14v-9h-1",
+  sound: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11",
+  mute: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4zM16 9.5l5 5M21 9.5l-5 5",
+  voice: "M9 5.5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0v-5zM5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v3.5",
+  up: "M6 15l6-6 6 6",
+  down: "M6 9l6 6 6-6",
+  next: "M9 6l6 6-6 6",
+  close: "M6 6l12 12M18 6L6 18",
+  check: "M5 12.5l4.5 4.5L19 7.5",
+  plus: "M12 5v14M5 12h14",
+  send: "M12 19V5M6 11l6-6 6 6",
+  gear: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.26 13.42L21.63 14.69L20.71 16.91L18.14 16.13L16.13 18.14L16.91 20.71L14.69 21.63L13.42 19.26L10.58 19.26L9.31 21.63L7.09 20.71L7.87 18.14L5.86 16.13L3.29 16.91L2.37 14.69L4.74 13.42L4.74 10.58L2.37 9.31L3.29 7.09L5.86 7.87L7.87 5.86L7.09 3.29L9.31 2.37L10.58 4.74L13.42 4.74L14.69 2.37L16.91 3.29L16.13 5.86L18.14 7.87L20.71 7.09L21.63 9.31L19.26 10.58Z",
+  tune: "M4 8h9M19 8h1M4 16h1M11 16h9M16 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8 13.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
+  grid: "M5.5 4h4A1.5 1.5 0 0 1 11 5.5v4A1.5 1.5 0 0 1 9.5 11h-4A1.5 1.5 0 0 1 4 9.5v-4A1.5 1.5 0 0 1 5.5 4zM14.5 4h4A1.5 1.5 0 0 1 20 5.5v4a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 13 9.5v-4A1.5 1.5 0 0 1 14.5 4zM5.5 13h4a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 9.5 20h-4A1.5 1.5 0 0 1 4 18.5v-4A1.5 1.5 0 0 1 5.5 13zM14.5 13h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4a1.5 1.5 0 0 1 1.5-1.5z",
+  bin: "M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10.5 10.5v5.5M13.5 10.5v5.5",
+  full: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",
+  moon: "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z",
+  menu: "M4 7h16M4 12h16M4 17h10",
+  again: "M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5",
 };
-
-function icon(name, size = 16, width = 1.8) {
-  return h(
-    "svg",
-    { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" },
-    PATHS[name].map((d) => h("path", { key: d, d })),
-  );
-}
-
-const playIcon = () => h("svg", { width: 12, height: 12, viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true" }, h("path", { d: "M7 4v16l13-8z" }));
-
-// ——— Мелкое ———
-
-/** Кнопка в языке макета: `kind` — "ink", "danger", "like", "dislike"; `small` — 32 точки. */
-const btn = (label, onClick, extra = {}) =>
+/** A sign drawn with a line; `full`, it is filled too. */
+const icon = (name, size = 18, { full = false, width = 1.75 } = {}) =>
   h(
-    "button",
-    {
-      type: "button",
-      class: `fd-btn${extra.kind ? ` is-${extra.kind}` : ""}${extra.small ? " is-small" : ""}`,
-      onClick,
-      disabled: extra.disabled,
-      "aria-pressed": extra.pressed,
-      "aria-label": extra.aria,
-      title: extra.aria,
-    },
-    extra.icon && icon(extra.icon),
-    label,
+    "svg",
+    { class: name === "next" ? "fd-chev" : undefined, width: size, height: size, viewBox: "0 0 24 24", fill: full ? "currentColor" : "none", stroke: "currentColor", "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" },
+    h("path", { d: LINES[name] }),
   );
-const round = (name, onClick, aria, extra = {}) =>
-  h("button", { type: "button", class: `fd-round${extra.small ? " is-small" : ""}`, onClick, disabled: extra.disabled, "aria-label": aria, title: aria }, icon(name, extra.small ? 14 : 18));
-const note = (text, warn) => text && h("p", { class: `fd-note${warn ? " is-warn" : ""}` }, text);
-const set = (name, ...value) => h("div", { class: "fd-set" }, h("span", { class: "fd-set-name" }, name), h("div", { class: "fd-set-value" }, ...value));
-/** Переключатель с видимой подписью (у Switch она только для чтения с экрана); подпись тоже переключает. */
-const toggle = (on, text, onChange) => [h(Switch, { on, label: text, onChange }), h("span", { class: "fd-switch-text", onClick: () => onChange(!on) }, text)];
+/** The signs that are spots and not lines. */
+const playSign = (size = 18) => h("svg", { width: size, height: size, viewBox: "0 0 24 24", fill: "currentColor", stroke: "currentColor", "stroke-width": 2, "stroke-linejoin": "round", "aria-hidden": "true" }, h("path", { d: "M8 5.500v13l10.500-6.500z" }));
+const stopSign = (size = 18) => h("svg", { width: size, height: size, viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true" }, h("rect", { x: 6.5, y: 6.5, width: 11, height: 11, rx: 2 }));
+const spots = (list, r) => list.map(([x, y]) => h("circle", { key: `${x} ${y}`, cx: x, cy: y, r, fill: "currentColor", stroke: "none" }));
+const dotsSign = (size = 18) => h("svg", { width: size, height: size, viewBox: "0 0 24 24", "aria-hidden": "true" }, spots([[5, 12], [12, 12], [19, 12]], 1.6));
+const diceSign = (size = 18) =>
+  h("svg", { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": 1.75, "aria-hidden": "true" }, h("rect", { x: 4, y: 4, width: 16, height: 16, rx: 4 }), spots([[8.5, 8.5], [15.5, 8.5], [12, 12], [8.5, 15.5], [15.5, 15.5]], 1.4));
 
-const lookImage = (look) => `/media/packages/${ID}/looks/${look}.jpg`;
-/** Имя голоса с большой буквы: голоса компьютера приходят именем файла («denis»). */
-const cap = (text) => (text ? String(text)[0].toUpperCase() + String(text).slice(1) : text);
+const names = (...list) => list.filter(Boolean).join(" ");
+
+/** A button of the kit: `kind` is dark, outline, ghost or danger, `small` the lower one. */
+const btn = (label, onClick, { kind, small, icon: sign, ...rest } = {}) => h("button", { type: "button", class: names("k-btn", kind && `k-btn-${kind}`, small && "k-btn-sm"), onClick, ...rest }, sign, label);
+/** A button that is only a sign: `label` says it aloud and in the tip. */
+const signBtn = (sign, label, onClick, { class: more, ...rest } = {}) => h("button", { type: "button", class: names("k-icon-btn is-plain", more), "aria-label": label, title: label, onClick, ...rest }, sign);
+
+/** Names of voices come as names of files: with a capital they look like names. */
+const cap = (text) => (text ? String(text)[0].toUpperCase() + String(text).slice(1) : "");
+const markOf = (side) => (side === "a" ? "①" : "②");
 
 function bytes(n) {
-  if (!n) return tx("sizeMb", { n: 0 });
-  return n > 1024 ** 3 ? tx("sizeGb", { n: (n / 1024 ** 3).toFixed(1) }) : tx("sizeMb", { n: Math.round(n / 1024 ** 2) });
+  if (n > 1024 ** 3) return tx("sizeGb", { n: (n / 1024 ** 3).toFixed(1) });
+  return tx("sizeMb", { n: Math.round((n ?? 0) / 1024 ** 2) });
 }
 
-function clock(ms) {
-  const seconds = Math.max(0, Math.round(ms / 1000));
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+/** A picture of a look lies in the package: the panel gives it without asking anybody. */
+const lookPicture = (look) => `/media/packages/${ID}/looks/${look}.jpg`;
+
+/** A still in 9:16: the poster of a film, else the picture of its look. */
+function Still({ file, look, class: more }) {
+  const src = useAddress(file) ?? (look ? lookPicture(look) : null);
+  return h("i", { class: names("fd-still", more) }, src ? h("img", { src, alt: "", loading: "lazy", draggable: false }) : diceSign(18));
 }
 
-/** Цена на «Далее»: что стоит следующая серия. */
-function price(status) {
-  const voice = status.voice ?? {};
-  return [voice.kind === "elevenlabs" ? tx("priceCredits") : tx("priceFree"), status.mode === "director" ? tx("timeDirector") : tx("timeUsual")].join(" · ");
-}
-
-/** Ответ движка «уже идёт другая работа» — словами. */
-const busyText = (answer) => (answer?.busy ? tx("busyWait", { what: runningText(answer.busy).toLowerCase() }) : null);
-
-const modelValue = (pick) => (!pick ? "" : pick === "fast" ? "fast" : `${pick.provider}|${pick.model}`);
-const modelOf = (value) => {
-  if (!value) return null;
-  if (value === "fast") return "fast";
-  const [provider, ...rest] = value.split("|");
-  return { provider, model: rest.join("|") };
-};
-
-/** Секунды для живого «идёт 1:10»: тикает, пока `active`. */
-function useNow(active) {
-  const [now, setNow] = useState(Date.now());
+/** The address of a film or a picture from the app's folder. A place that shows another one now never shows the former. */
+function useAddress(name) {
+  const [known, setKnown] = useState(null);
   useEffect(() => {
-    if (!active) return undefined;
-    const timer = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(timer);
-  }, [active]);
+    if (!name) return undefined;
+    let here = true;
+    mediaUrl(name).then((url) => here && setKnown({ name, url }), () => here && setKnown({ name, url: null }));
+    return () => {
+      here = false;
+    };
+  }, [name]);
+  return known && known.name === name ? known.url : null;
+}
+
+/** The last value seen by whoever is called later than drawn. */
+function useNow(value) {
+  const now = useRef(value);
+  now.current = value;
   return now;
 }
 
-// ——— Данные ———
+/** The width and the height of a part, so that the page lays itself out by its own size and not by the screen's. */
+function useSize(part) {
+  const [size, setSize] = useState(null);
+  useEffect(() => {
+    const measure = () => part.current && setSize((was) => (was?.width === part.current.clientWidth && was?.height === part.current.clientHeight ? was : { width: part.current.clientWidth, height: part.current.clientHeight }));
+    const watch = new ResizeObserver(measure);
+    watch.observe(part.current);
+    measure();
+    return () => watch.disconnect();
+  }, []);
+  return size;
+}
 
-function useFeed() {
-  const api = useApi(ID);
-  const { version, go } = usePanelState();
-  const { task, tasks, ready } = useTask();
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** When a person was last seen before the window: a touch, a move of the pointer, a film that was playing. */
+let seenAt = Date.now();
+const seen = () => void (seenAt = Date.now());
+/** So long after that a film that comes does not start by itself in an empty room, and is told of by voice instead. */
+const AWAY_MS = 5 * 60_000;
+const atHand = () => !document.hidden && Date.now() - seenAt < AWAY_MS;
+if (typeof document !== "undefined") for (const sign of ["pointerdown", "pointermove", "keydown", "wheel"]) document.addEventListener(sign, seen, { capture: true, passive: true });
+
+/** The page is out of sight: another tab, a closed window, a screen put to sleep. */
+function useHidden() {
+  const [hidden, setHidden] = useState(document.hidden);
+  useEffect(() => {
+    const look = () => setHidden(document.hidden);
+    document.addEventListener("visibilitychange", look);
+    return () => document.removeEventListener("visibilitychange", look);
+  }, []);
+  return hidden;
+}
+
+// ——— feed.js ———
+
+// What the window knows and does: the state of the feed from its program, the works that go on, and the calls.
+
+/** The state of the feed. `page`: somebody has the page before them, and is not told by voice what they see here. */
+function useFeed({ page = false } = {}) {
+  const program = useApi(ID);
+  // This device may speak another language than the home: the program answers in the window's.
+  const tongue = useLocale();
+  const api = { ...program, call: (name, input) => program.call(name, { ...input, tongue }) };
+  const place = usePanelState();
+  const { tasks } = useTask();
   const [status, setStatus] = useState(null);
   const [problem, setProblem] = useState(null);
-  const reload = () =>
-    api
-      .call("status")
-      .then((next) => {
-        setStatus(next);
-        setProblem(null);
-      })
-      .catch((error) => setProblem(error.message));
-  // Перемена любой своей задачи (их может идти две) и новый шаг съёмки (мир сериала готов после сценария) —
-  // данные перечитываются.
-  const tasksKey = (tasks ?? []).map((one) => `${one.id}:${one.state}:${one.state === "running" ? Math.floor((one.percent ?? 0) / 24) : ""}`).join(",");
-  useEffect(() => {
-    reload();
-  }, [version, tasksKey]);
-  return { api, go, task, tasks: tasks ?? [], ready, status, setStatus, problem, reload };
-}
-
-/** Модели пульта, голоса и «да» приложения — для знакомства и настроек. */
-function useChoices(api) {
-  const [models, setModels] = useState(null);
-  const [voices, setVoices] = useState(null);
-  const [access, setAccess] = useState(null);
-  const load = () => {
-    api.call("models").then(setModels).catch((error) => setModels({ models: [], problem: error.message }));
-    api.call("voices").then(setVoices).catch((error) => setVoices([{ problem: error.message }]));
-    rights().then(setAccess).catch(() => setAccess(null));
-  };
-  useEffect(() => {
-    load();
-  }, []);
-  return { models, voices, access, setAccess, load };
-}
-
-// ——— Выбор: модель, голос, как снимать, память, «да» ———
-
-function ModelPick({ models, pick, onPick, go }) {
-  if (!models) return h("span", { class: "fd-cap" }, "…");
-  const list = models.models ?? [];
-  if (!list.length && !models.ready) {
-    const asking = ASKING.test(models.problem ?? "");
-    return h("div", { class: "fd-row" }, h("span", { class: "fd-cap fd-grow" }, asking ? tx("afterAllow") : tx("modelNone")), !asking && btn(tx("connect"), () => go("character", "brain"), { small: true, kind: "ink" }));
-  }
-  const find = (one) => one && list.find((model) => model.provider === one.provider && model.model === one.model);
-  const active = pick === "fast" ? find(models.fast) : pick ? find(pick) : find(models.smart);
-  return h(
-    "div",
-    { class: "fd-row" },
-    h(
-      "select",
-      { class: "fd-field", value: modelValue(pick), onChange: (event) => onPick(modelOf(event.target.value)), "aria-label": tx("modelAria") },
-      h("option", { value: "" }, `${tx("modelSmart")}${models.smart ? ` — ${models.smart.model}` : ""}`),
-      h("option", { value: "fast" }, `${tx("modelFast")}${models.fast ? ` — ${models.fast.model}` : ""}`),
-      pick && pick !== "fast" && !find(pick) && h("option", { value: modelValue(pick) }, tx("modelGone", { model: pick.model })),
-      list.map((one) => h("option", { key: `${one.provider}|${one.model}`, value: `${one.provider}|${one.model}` }, `${one.model} · ${one.title}${one.cloud ? ` · ${tx("cloud")}` : ""}`)),
-    ),
-    active?.cloud && h("span", { class: "fd-badge is-warn" }, tx("inCloud")),
-  );
-}
-
-/** Голоса карточками, как в макете: нажали — выбран и читает начало истории; лицензия — бейджем. */
-function VoicePick({ api, voices, voice, onPick, pitch, go, withKey = true }) {
-  const [sample, setSample] = useState(null);
-  const [more, setMore] = useState(false);
-  const [problem, setProblem] = useState(null);
-  const src = useMedia(sample);
-  if (!voices) return h("span", { class: "fd-cap" }, "…");
-  const list = voices.filter((one) => !one.problem);
-  const trouble = voices.find((one) => one.problem)?.problem;
-  if (!list.length) {
-    const asking = ASKING.test(trouble ?? "");
-    if (asking) return h("span", { class: "fd-cap" }, tx("afterAllow"));
-    return h(
-      "div",
-      { class: "fd-soft" },
-      h("div", { class: "fd-row" }, h("span", { class: "fd-grow" }, tx("voiceNone")), btn(tx("voiceAdd"), () => go("character", "voice"), { small: true, kind: "ink" })),
-      // Ключ ElevenLabs — у шлюза, на той же странице «Голос» пульта («Облачные голоса»): «Лента» его не видит.
-      withKey && h("span", { class: "fd-cap" }, problem ?? tx("voiceKeyHint")),
-    );
-  }
-  const current = list.find((one) => one.id === voice?.id) ?? null;
-  const gone = voice?.id && !current;
-  const pickVoice = (one) => {
-    onPick(one);
-    if (one.kind !== "computer") return;
-    setSample(null);
+  const turn = useRef(0);
+  const take = (answer, mine) => {
+    // The answers may come in another order than they were asked for: the last one asked is the one that counts.
+    if (mine !== turn.current) return;
+    setStatus(answer);
     setProblem(null);
-    api.call("sample", { voice: one, text: (pitch || "").slice(0, 200) }).then((answer) => setSample(answer?.file ?? null)).catch((error) => setProblem(error.message));
   };
-  const shown = more ? list : list.slice(0, 3);
-  const rest = list.length - shown.length;
-  return h(
-    "div",
-    { class: "fd-section", style: { gap: "6px" } },
-    gone && h("span", { class: "fd-badge is-warn", style: { alignSelf: "flex-start" } }, tx("voiceGone", { name: cap(voice.title ?? voice.id) })),
-    shown.map((one) =>
-      h(
-        "button",
-        { type: "button", key: one.id, class: "fd-voice", "aria-pressed": current?.id === one.id, onClick: () => pickVoice(one) },
-        h("span", { class: "fd-play" }, playIcon()),
-        h(
-          "span",
-          { class: "fd-grow", style: { display: "flex", flexDirection: "column" } },
-          h("span", { style: { fontWeight: 500 } }, cap(one.title ?? one.id)),
-          h("span", { class: "fd-cap" }, [one.kind === "computer" ? tx("voiceOnComputer") : one.kind === "cloud" ? tx("cloud") : "ElevenLabs", one.license].filter(Boolean).join(" · ")),
-        ),
-        h("span", { class: `fd-badge ${one.publish ? "is-ok" : "is-warn"}` }, one.publish ? tx("voicePublish") : tx("voiceSelfOnly")),
-      ),
-    ),
-    rest > 0 && h("button", { type: "button", class: "fd-voice", onClick: () => setMore(true) }, h("span", { class: "fd-grow", style: { fontWeight: 500 } }, tx("voiceMore", { count: rest })), icon("next")),
-    src && h("audio", { key: src, src, autoPlay: true, style: { display: "none" } }),
-    problem && h("span", { class: "fd-cap" }, problem),
-  );
-}
-
-function ModePick({ mode, onPick }) {
-  const card = (id, title, text, meta, badge) =>
-    h(
-      "button",
-      { type: "button", class: "fd-option", "aria-pressed": (mode === "director") === (id === "director"), onClick: () => onPick(id) },
-      h("span", { class: "fd-option-head" }, h("span", { class: "fd-option-title" }, title), badge && h("span", { class: "fd-badge is-agent" }, badge)),
-      h("span", { style: { fontSize: "13px", lineHeight: "18px" } }, text),
-      h("span", { class: "fd-option-sub", style: { fontSize: "12px" } }, meta),
-    );
-  return h(
-    "div",
-    { class: "fd-modes" },
-    card("data", tx("modeDataTitle"), tx("modeDataText"), tx("modeDataMeta")),
-    card("director", tx("modeDirectorTitle"), tx("modeDirectorText"), tx("modeDirectorMeta"), tx("modeDirectorBadge")),
-  );
-}
-
-/** Все «да» приложения одним листом: модель, голос, сообщения, память… */
-function RightsBar({ access, onAsked }) {
-  const [problem, setProblem] = useState(null);
-  if (!access?.pending) return null;
-  const words = access.asked
-    .filter((one) => !one.allowed)
-    .map((one) => one.words)
-    .join(", ");
-  const allow = () =>
-    askRights()
-      .then((next) => onAsked(next))
-      .catch((error) => setProblem(error.message));
-  return h(
-    "div",
-    { class: "fd-ask-rights" },
-    h("span", null, h("b", null, tx("rightsTitle")), h("br"), h("span", { class: "fd-cap" }, problem ?? words)),
-    btn(tx("allow"), allow, { kind: "ink", small: true }),
-  );
-}
-
-// ——— Знакомство одним экраном ———
-
-function Stories({ api, lang, languages, onLang, story, onPick, own, onOwn }) {
-  const [stories, setStories] = useState(null);
-  const more = () =>
-    api
-      .call("stories", { lang })
-      .then((list) => {
-        setStories(list ?? []);
-        if (list?.[0] && !own.trim()) onPick(list[0]);
-      })
-      .catch(() => setStories([]));
-  // Another language — its own stories.
-  useEffect(() => {
-    more();
-  }, [lang]);
-  const picked = stories?.find((one) => one.id === story?.id);
-  return h(
-    "div",
-    { class: "fd-section" },
-    h(
-      "div",
-      { class: "fd-row" },
-      h("span", { class: "fd-label fd-grow" }, tx("storyLabel")),
-      languages?.length > 1 &&
-        h(
-          "select",
-          { class: "fd-field", style: { flex: "none", height: "32px" }, value: lang, onChange: (event) => onLang(event.target.value), "aria-label": tx("storyLanguage") },
-          languages.map((one) => h("option", { key: one.code, value: one.code }, one.title)),
-        ),
-      btn(tx("storyMore"), more, { small: true, icon: "refresh" }),
-    ),
-    h(
-      "div",
-      { class: "fd-stories" },
-      (stories ?? [null, null, null]).map((one, index) =>
-        one
-          ? h(
-              "button",
-              { type: "button", key: one.id, class: "fd-story", "aria-pressed": !own.trim() && story?.id === one.id, onClick: () => (onPick(one), onOwn("")) },
-              h("img", { src: `/media/packages/${ID}/${one.frame.replace(/^assets\//, "")}`, alt: "" }),
-              h("span", { class: "fd-story-text" }, h("span", { class: "fd-story-title" }, one.title), h("span", { class: "fd-story-sub" }, `${one.genre} · ${one.lookTitle}`)),
-            )
-          : h("div", { key: index, class: "fd-story", "aria-hidden": "true" }),
-      ),
-    ),
-    !own.trim() &&
-      picked &&
-      h("div", { class: "fd-card", style: { display: "flex", flexDirection: "column", gap: "6px" } }, h("div", { class: "fd-row" }, h("span", { class: "fd-badge" }, `${picked.genre} · ${picked.lookTitle}`)), h("span", null, picked.pitch)),
-    h("input", { class: "fd-field", style: { flex: "none" }, type: "text", placeholder: tx("storyOwnPlaceholder"), value: own, onInput: (event) => onOwn(event.target.value), "aria-label": tx("storyOwnAria") }),
-  );
-}
-
-function Setup({ feed, again, busy, onDone, onBack }) {
-  const { api, go, status } = feed;
-  const choices = useChoices(api);
-  const [story, setStory] = useState(null);
-  const [own, setOwn] = useState("");
-  // The story's language: the home's by default; the voice reads it, a language without a voice plays with subtitles.
-  const [lang, setLang] = useState(status.lang);
-  const [mode, setMode] = useState(status.mode ?? "data");
-  const [model, setModel] = useState(status.model ?? null);
-  const [voice, setVoice] = useState(null);
-  const [memory, setMemory] = useState(!!status.memory);
-  const [starting, setStarting] = useState(false);
-  const [problem, setProblem] = useState(null);
-  const voices = choices.voices?.filter((one) => !one.problem) ?? [];
-  // Голос по умолчанию — прежний, если он есть на компьютере, иначе первый, который можно публиковать.
-  const chosenVoice = voice ?? voices.find((one) => one.id === status.voice?.id) ?? voices.find((one) => one.kind === "computer" && one.publish) ?? voices[0] ?? null;
-  const pitch = own.trim() || story?.pitch || "";
-  const models = choices.models;
-  const noModel = models && !models.ready && !(models.models ?? []).length && !ASKING.test(models.problem ?? "");
-
-  const start = async () => {
-    setStarting(true);
-    setProblem(null);
+  const reload = () => {
+    const mine = ++turn.current;
+    return api.call("status", { page: page && atHand() }).then((answer) => take(answer, mine), (error) => mine === turn.current && setProblem(error.message));
+  };
+  // Every change of a work of the app is a reason to look: a film has come, a file is ready.
+  const works = (tasks ?? []).map((one) => `${one.id}:${one.state}`).join();
+  useEffect(() => void reload(), [place.version, works, tongue]);
+  /** A call that changes something: its answer, and the state after it. A refusal goes to `failed`. */
+  const act = async (call, input, failed = setProblem) => {
     try {
-      if (choices.access?.pending) {
-        const next = await askRights();
-        choices.setAccess(next);
-        if (next.pending) throw new Error(tx("setupNeedYes"));
-        choices.load();
-      }
-      const answer = again
-        ? await api.call("newStory", { story: own.trim() ? null : story?.id, own, lang })
-        : await api.call("intro", { mode, story: own.trim() ? null : story?.id, own, voice: chosenVoice, model, memory, lang });
-      if (answer?.busy) throw new Error(busyText(answer));
-      onDone();
+      const answer = await api.call(call, input);
+      if (answer?.series && answer?.trials) take(answer, ++turn.current);
+      else await reload();
+      return answer;
     } catch (error) {
-      setProblem(error.message);
-    } finally {
-      setStarting(false);
+      failed(error.message);
+      return null;
     }
   };
+  /** What a person has just done is seen at once: the program says the same a moment later. */
+  const mark = (id, change) => setStatus((now) => now && { ...now, episodes: now.episodes.map((one) => (one.id === id ? { ...one, ...change } : one)) });
+  return { api, place, go: place.go, tasks: tasks ?? [], status, problem, setProblem, reload, act, mark };
+}
 
+/** What the app still has to be allowed, by the panel's own list. */
+function useRights() {
+  const [access, setAccess] = useState(null);
+  const load = () => rights().then(setAccess, () => setAccess({ asked: [], pending: 0 }));
+  useEffect(() => void load(), []);
+  return [access, setAccess];
+}
+const waitsFor = (access, right) => !!access?.asked?.some((one) => one.right === right && !one.allowed);
+
+/** Works begun from this window: what each gives when it is done. Returns the way to wait for one by its id. */
+function useAwaited(tasks, failed) {
+  const waited = useRef(new Map());
+  const ends = tasks.filter((one) => waited.current.has(one.id) && one.state !== "running");
+  const key = ends.map((one) => one.id).join();
+  useEffect(() => {
+    for (const one of ends) {
+      const done = waited.current.get(one.id);
+      waited.current.delete(one.id);
+      if (one.state === "done") done(one.result ?? {});
+      else if (one.state !== "cancelled") failed(one.error || tx("failedWork"));
+    }
+  }, [key]);
+  return (id, done) => void waited.current.set(id, done);
+}
+
+// ——— What follows from the state ———
+
+const seriesOf = (status, id) => status.series.find((one) => one.id === id) ?? null;
+const episodesOf = (status, id) => status.episodes.filter((one) => one.series === id).sort((a, b) => a.n - b.n);
+/** The episode before this one: whose fork it answers. */
+const beforeOf = (status, episode) => status.episodes.find((one) => one.id === episode?.after?.id) ?? null;
+/** Whether the way chosen at a fork was the right one: the next episode knows it. Null: nobody knows yet. */
+function guessed(status, episode) {
+  if (!episode?.choice || !episode.chosen) return null;
+  const next = status.episodes.find((one) => one.after?.id === episode.id);
+  return next?.wrong ? episode.chosen !== next.wrong : null;
+}
+function scoreOf(status, id) {
+  const known = episodesOf(status, id).map((one) => guessed(status, one)).filter((one) => one !== null);
+  return { right: known.filter(Boolean).length, total: known.length };
+}
+
+/**
+ * What is with the episode after the last one of a series, `state`:
+ * `choice`, it waits for a choice at the fork; `film`, it is there already; `shooting`; `queued`, the camera is busy with
+ * another one; `night`, by morning; `failed`; `season`, the last one ended a season; `model`, nobody to write it; `ask`, it
+ * is shot when it is asked for.
+ */
+function nextOf(status, id) {
+  const own = seriesOf(status, id);
+  const list = episodesOf(status, id);
+  const last = list.at(-1) ?? null;
+  const n = (last?.n ?? 0) + 1;
+  const camera = status.lanes?.shoot;
+  const wanted = status.queue.find((one) => one.series === id);
+  if (camera?.kind === "shoot" && camera.series === id) return { state: "shooting", n, last, task: camera.task };
+  if (own?.failed) return { state: "failed", n, last, text: own.failed.text };
+  if (wanted) return { state: wanted.by === "night" ? "night" : "queued", n, last };
+  if (last && last.n % status.season === 0) return { state: "season", n, last };
+  if (last?.choice && !last.chosen) return { state: "choice", n, last };
+  // The first episode of a story of ours is written already; whatever follows is written by a model.
+  if (status.brain !== "ready" && (last || !own?.story)) return { state: "model", n, last };
+  return { state: "ask", n, last };
+}
+/** Whether the story has gone on after an episode: its fork is behind then. */
+const wentOn = (status, episode) => status.episodes.some((one) => one.series === episode.series && one.n > episode.n);
+
+// ——— hands.js ———
+
+// What hands do with a film. Nothing here knows of the page: tests/player.test.mjs leads a pretend film by it.
+
+/** A press as long as this is a hold and not a tap; a finger trembles by so many points, and wanders by so many while it holds. */
+const HOLD_MS = 300;
+const TREMBLE = 8;
+const WANDER = 24;
+/** A hold at a side plays this fast. */
+const FAST = 2;
+/** What an arrow key leads by, in seconds. */
+const STEP = 3;
+
+const filmTime = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+
+/**
+ * What hands do with a film, the way people know it from short videos. A tap stops it and starts it. A press held at the
+ * left or the right third plays it twice as fast until it is let go or led away. A finger led across the picture leads
+ * through the film from where it was, a finger on the line below puts it where the finger is; the film waits meanwhile and
+ * goes on after. A mouse does the same, and so do two fingers on a trackpad and the arrow keys. A finger led up or down
+ * scrolls the page.
+ *
+ * `tell(mode, playing)` hears what goes on: "fast", "seek" or null. `used()` may take a tap for something else, a sound the
+ * browser has kept back. The element may be given another film. Returns what takes the hands off.
+ */
+function hands({ film, hand, line, rail, paint, used }, tell) {
+  let mode = null; // what goes on: "fast", "seek" or null
+  let press = null; // the finger that is down
+  let roll = null; // two fingers on a trackpad: they have no "up", only silence
+  let target = null; // where the film is being led to
+  let rough = null; // the last place it was sent to roughly
+  let skip = false; // the click at the end of a hold or of a drag is not a tap
+  let frame = 0;
+
+  const show = (next, playing) => {
+    mode = next;
+    tell(next, playing);
+  };
+  const length = () => (Number.isFinite(film.duration) ? film.duration : 0);
+  const inside = (seconds) => Math.min(Math.max(seconds, 0), Math.max(0, length() - 0.05));
+  const draw = () => paint(target ?? film.currentTime, length());
+  const run = () => {
+    cancelAnimationFrame(frame); // a film stopped and started within one frame is not drawn twice
+    draw();
+    frame = film.paused ? 0 : requestAnimationFrame(run);
+  };
+  const play = () => film.play().catch(() => tell(mode, !film.paused));
+
+  // One place at a time: a finger gives more of them than the browser can find, the last one is what counts. Safari finds
+  // the nearest whole picture five times as fast as the very one, and on a long way that is enough: there is one a second.
+  const off = () => (target === null ? 0 : Math.abs(film.currentTime - target));
+  const go = () => {
+    if (off() > 1 && film.fastSeek && rough !== target) film.fastSeek((rough = target));
+    else film.currentTime = target;
+  };
+  const lead = (seconds) => {
+    target = inside(seconds);
+    if (!film.seeking) go();
+    draw();
+  };
+  const found = () => {
+    if (off() > 0.01) go();
+    draw();
+  };
+  const take = () => {
+    // A film that has come to its end goes on too when it is led back.
+    const was = !film.paused || film.ended;
+    film.pause();
+    show("seek");
+    return was;
+  };
+  const leave = (was) => {
+    if (off() > 0.01) film.currentTime = target;
+    target = rough = null;
+    if (was) play();
+    show(null, was);
+    draw();
+  };
+  const settle = () => {
+    const { on, was, timer } = roll ?? {};
+    clearTimeout(timer);
+    roll = null;
+    if (on) leave(was);
+  };
+
+  const hold = () => {
+    // At its end a film has nothing to speed up, and a finger may be about to lead it back.
+    if (press?.mode !== "wait" || !press.side || film.ended) return;
+    press.mode = "fast";
+    skip = true;
+    press.was = !film.paused;
+    film.playbackRate = FAST;
+    // A phone lets a film with a sound start by a tap only: then there is nothing to speed up.
+    if (film.paused) film.play().catch(() => press?.mode === "fast" && end({ pointerId: press.id }));
+    show("fast", true);
+  };
+  const down = (event) => {
+    if (press || event.button) return;
+    settle();
+    skip = false;
+    film.preload = "auto";
+    const on = event.currentTarget;
+    const box = (on === line ? rail : on).getBoundingClientRect();
+    press = { id: event.pointerId, on, x: event.clientX, y: event.clientY, left: box.left, width: box.width, mode: "wait" };
+    try {
+      on.setPointerCapture(event.pointerId);
+    } catch {
+      // the pointer is gone already
+    }
+    if (on === line) {
+      press.mode = "seek";
+      press.was = take();
+      lead(((press.x - press.left) / press.width) * length());
+      return;
+    }
+    const at = (press.x - press.left) / press.width;
+    press.side = at < 1 / 3 || at > 2 / 3;
+    press.timer = setTimeout(hold, HOLD_MS);
+  };
+  const move = (event) => {
+    if (event.pointerId !== press?.id) return;
+    const x = event.clientX - press.x;
+    const y = event.clientY - press.y;
+    if (press.mode === "seek") {
+      lead(press.on === line ? ((event.clientX - press.left) / press.width) * length() : press.from + (x / press.width) * length());
+      return;
+    }
+    // A finger laid at a side and led slowly has sped the film up on the way: from here on it leads.
+    if (press.mode === "none" || Math.hypot(x, y) < (press.mode === "fast" ? WANDER : TREMBLE)) return;
+    const across = Math.abs(x) > Math.abs(y);
+    if (press.mode === "fast" && !across) return;
+    clearTimeout(press.timer);
+    skip = true;
+    // Up or down is the page's: the browser scrolls it and takes the finger away.
+    if (!across) return void (press.mode = "none");
+    film.playbackRate = 1;
+    const was = take();
+    Object.assign(press, { mode: "seek", x: event.clientX, from: film.currentTime, was: press.was ?? was });
+  };
+  const end = (event) => {
+    if (event.pointerId !== press?.id) return;
+    const { mode, was, timer } = press;
+    clearTimeout(timer);
+    press = null;
+    if (mode === "seek") leave(was);
+    if (mode === "fast") {
+      film.playbackRate = 1;
+      if (!was) film.pause();
+      show(null, was);
+    }
+  };
+  const tap = (event) => {
+    // A key has no hold and no drag before it.
+    if (skip && event.detail) return void (skip = false);
+    // Not every browser gives a pressed button the keys, and the arrows are to work after a tap.
+    hand.focus({ preventScroll: true });
+    if (used?.()) return;
+    if (film.paused) play();
+    else film.pause();
+  };
+  // While the finger speeds the film up or leads it the page under it stays.
+  const still = (event) => {
+    if ((press?.mode === "fast" || press?.mode === "seek") && event.cancelable) event.preventDefault();
+  };
+  const menu = (event) => press && event.preventDefault();
+
+  const wheel = (event) => {
+    if (press || (!roll?.on && Math.abs(event.deltaX) <= Math.abs(event.deltaY))) return;
+    // Or the browser goes a page back.
+    event.preventDefault();
+    roll ??= { on: false, far: 0 };
+    const x = event.deltaMode ? event.deltaX * 16 : event.deltaX;
+    roll.far += x;
+    clearTimeout(roll.timer);
+    roll.timer = setTimeout(settle, 200);
+    if (!roll.on) {
+      if (Math.abs(roll.far) < TREMBLE) return;
+      Object.assign(roll, { on: true, was: take() });
+      target = film.currentTime;
+    }
+    // Fingers to the right lead forward, as they do on the picture.
+    lead(target - (x / hand.clientWidth) * length());
+  };
+  const key = (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return; // the browser's own
+    const by = { ArrowRight: STEP, ArrowLeft: -STEP }[event.key];
+    const to = by ? film.currentTime + by : { Home: 0, End: length() }[event.key];
+    if (event.key === " " && event.currentTarget === line) tap(event);
+    else if (to === undefined) return;
+    else film.currentTime = inside(to);
+    event.preventDefault();
+    draw();
+  };
+
+  const anew = () => {
+    clearTimeout(press?.timer);
+    clearTimeout(roll?.timer);
+    press = roll = target = rough = null;
+    skip = false;
+    show(null, false);
+    draw();
+  };
+
+  const own = [
+    ...[hand, line].flatMap((on) => [
+      [on, "pointerdown", down],
+      [on, "pointermove", move],
+      [on, "pointerup", end],
+      [on, "pointercancel", end],
+      [on, "lostpointercapture", end],
+      [on, "touchmove", still, { passive: false }],
+      [on, "contextmenu", menu],
+      [on, "wheel", wheel, { passive: false }],
+      [on, "keydown", key],
+    ]),
+    [hand, "click", tap],
+    [film, "emptied", anew],
+    [film, "seeked", found],
+    [film, "play", run],
+    [film, "timeupdate", draw],
+    [film, "loadedmetadata", draw],
+  ];
+  for (const [on, name, act, options] of own) on.addEventListener(name, act, options);
+  return () => {
+    cancelAnimationFrame(frame);
+    clearTimeout(press?.timer);
+    clearTimeout(roll?.timer);
+    for (const [on, name, act, options] of own) on.removeEventListener(name, act, options);
+  };
+}
+
+// ——— film.js ———
+
+// The film: one element that plays, its hands, its line, its sound.
+
+/** Without a sound in one film, without it in the next: the person's own word. */
+let quiet = false;
+/** The elements that play; they live as long as the page. */
+const films = new Set();
+let touched = false;
+/**
+ * A browser lets a film sound after a person has touched the page, and Safari asks for a touch of every element: being
+ * loaded in the moment of a press is enough. Called at every press, it does its work once.
+ */
+function letThemSound() {
+  if (touched) return;
+  touched = true;
+  for (const one of films) if (one.paused) one.load();
+}
+
+/** So long a film has to go before it counts as watched, and this share of the way to its fork before it is not «skipped». */
+const SEEN_MS = 1200;
+const WATCHED = 0.5;
+
+/**
+ * `episode` may be another one at any time, or none: the element stays. `current`: it is the one before the person;
+ * `held`: something lies over it and it waits. `tell(what)` hears the signs: seen, ended, again, skipped. `glow(film)`
+ * gets the element some four times a second while it plays. `lead`, a ref, holds what may be done with the film that is
+ * current, by the names of engine/remote.mjs; `goes({ plays, ended })` hears how it goes. `children` is a function of
+ * `{ time, length, playing, fork }`: what stands over the film.
+ */
+function Film({ episode, current, held, near, mine, tell, glow, lead, goes, children }) {
+  const film = useRef(null);
+  const hand = useRef(null);
+  const line = useRef(null);
+  const rail = useRef(null);
+  const done = useRef(null);
+  const knob = useRef(null);
+  const told = useRef(null);
+  const src = useAddress(episode?.file);
+  const poster = useAddress(episode?.still);
+  const [mode, setMode] = useState(null);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(quiet);
+  const [length, setLength] = useState(0);
+  const [time, setTime] = useState(0);
+  const [kept, setKept] = useState(false); // the browser has kept the sound back
+  const [broken, setBroken] = useState(false);
+  const went = useRef(true); // whether it went on when it was held
+  const over = useRef(false); // it has come to its end since it was put here
+  const keptNow = useNow(kept);
+  const say = useNow(tell);
+  const how = useNow(goes);
+
+  useEffect(() => {
+    const one = film.current;
+    films.add(one);
+    // Sixty times a second and not through the state: the line goes evenly and nothing else is drawn anew.
+    const paint = (at, all) => {
+      const share = all ? Math.min(1, at / all) : 0;
+      done.current.style.transform = `scaleX(${share})`;
+      knob.current.style.left = `${share * 100}%`;
+      const text = `${filmTime(at)} / ${filmTime(all)}`;
+      if (told.current.textContent === text) return;
+      told.current.textContent = text;
+      line.current.setAttribute("aria-valuenow", String(Math.round(at)));
+      line.current.setAttribute("aria-valuetext", text);
+    };
+    const off = hands({ film: one, hand: hand.current, line: line.current, rail: rail.current, paint, used: () => keptNow.current && (unmute(), true) }, (next, on) => {
+      setMode(next);
+      if (on !== undefined) setPlaying(on);
+    });
+    return () => {
+      off();
+      films.delete(one);
+    };
+  }, []);
+
+  const start = () => {
+    const one = film.current;
+    if (one.ended) one.currentTime = 0;
+    one.muted = quiet;
+    one.play().catch((error) => {
+      if (error.name !== "NotAllowedError" || one.muted) return;
+      one.muted = true;
+      setKept(true);
+      one.play().catch(() => {});
+    });
+  };
+  const unmute = () => {
+    quiet = false;
+    setKept(false);
+    film.current.muted = false;
+    if (film.current.paused) start();
+  };
+  const sound = () => {
+    if (keptNow.current) return unmute();
+    quiet = !film.current.muted;
+    film.current.muted = quiet;
+  };
+
+  useEffect(() => {
+    over.current = false;
+    went.current = true;
+    setTime(0);
+    setLength(0);
+    setKept(false);
+    setBroken(false);
+  }, [src]);
+  useEffect(() => {
+    if (!src || !current) return undefined;
+    // A film that came by itself waits for a press when nobody has been here for a while.
+    went.current = atHand();
+    if (!held && went.current) start();
+    return () => film.current?.pause();
+  }, [src, current]);
+  useEffect(() => {
+    if (!src || !current) return;
+    if (held) {
+      went.current = !film.current.paused;
+      film.current.pause();
+    } else if (went.current) start();
+  }, [held]);
+
+  // What it was for the person. A film passed by before it has said anything was passed by.
+  useEffect(() => {
+    if (!current || !playing || !episode || episode.seen) return undefined;
+    const timer = setTimeout(() => say.current("seen"), SEEN_MS);
+    return () => clearTimeout(timer);
+  }, [current, playing, episode?.id]);
+  const far = useNow({ time, length, episode });
+  useEffect(() => {
+    if (!current || !episode) return undefined;
+    return () => {
+      const { time: at, length: all, episode: one } = far.current;
+      if (one?.id !== episode.id || one.ended || one.chosen || over.current) return;
+      if (at < (one.choiceAt ?? all ?? 0) * WATCHED || !all) say.current("skipped", episode);
+    };
+  }, [current, episode?.id]);
+
+  // What is said aloud does with the film what a hand does.
+  useEffect(() => {
+    if (!current || !lead) return undefined;
+    const one = film.current;
+    const hands = !src
+      ? null
+      : {
+          play: () => one.paused && start(),
+          pause: () => one.pause(),
+          again: () => ((one.currentTime = 0), start()),
+          mute: () => (one.muted = quiet = true),
+          sound: () => {
+            const went = !one.paused;
+            quiet = false;
+            setKept(false);
+            one.muted = false;
+            // A browser that has not been touched stops a film that begins to sound: it goes on as it went before.
+            setTimeout(() => went && one.paused && start(), 120);
+          },
+        };
+    lead.current = hands;
+    // The film that comes may have taken the place already.
+    return () => {
+      if (lead.current === hands) lead.current = null;
+    };
+  }, [current, src]);
+  useEffect(() => {
+    if (current) how.current?.({ plays: playing, ended: !playing && over.current });
+  }, [current, playing, src]);
+
+  const fork = !!episode?.choiceAt && time >= episode.choiceAt - 0.1;
+  const name = tx(playing ? "playerPause" : "playerPlay");
+  const cover = !episode || !src || (time === 0 && !playing);
+  // A film goes from the left to the right in every language.
   return h(
     "div",
-    { class: "fd" },
-    again
-      ? h("div", { class: "fd-head" }, h("b", null, tx("newSeries")), btn(tx("back"), onBack, { small: true }))
-      : h(
-          "div",
-          { class: "fd-section", style: { gap: "6px" } },
-          h("span", { class: "fd-label" }, tx("setupLabel")),
-          h("h2", { class: "fd-display" }, tx("setupTitle")),
-          h("p", { class: "fd-lead" }, tx("setupLead")),
-        ),
-    h(Stories, { api, lang, languages: status.languages, onLang: (code) => (setLang(code), setStory(null)), story, onPick: setStory, own, onOwn: setOwn }),
-    !again && h("div", { class: "fd-section" }, h("span", { class: "fd-label" }, tx("setupVoice")), h(VoicePick, { api, voices: choices.voices, voice: chosenVoice, onPick: setVoice, pitch, go })),
-    !again && h("div", { class: "fd-section" }, h("span", { class: "fd-label" }, tx("howToShoot")), h(ModePick, { mode, onPick: setMode })),
-    !again && h("div", { class: "fd-section" }, h("span", { class: "fd-label" }, tx("whoWrites")), h(ModelPick, { models, pick: model, onPick: setModel, go })),
-    !again && h("div", { class: "fd-row" }, ...toggle(memory, tx("memoryToggle"), setMemory)),
-    h(RightsBar, { access: choices.access, onAsked: (next) => (choices.setAccess(next), choices.load()) }),
-    note(problem, true),
-    noModel && note(tx("setupNoModel"), true),
-    busy && note(tx("setupBusy", { what: runningText(busy.title).toLowerCase() })),
+    { class: names("fd-screen fd-film", mode ? `is-${mode}` : playing || !src ? "" : "is-paused", fork && "is-fork", !episode && "is-empty"), dir: "ltr" },
+    h("video", {
+      ref: film,
+      // A phone shows nothing of a film before it is started, unless it is asked for a moment of it.
+      src: src ? `${src}#t=0.001` : undefined,
+      playsInline: true,
+      disablePictureInPicture: true,
+      preload: near ? "auto" : "metadata",
+      hidden: !episode,
+      onPlay: (event) => {
+        setPlaying(true);
+        if (over.current && event.target.currentTime < 1) (over.current = false), say.current("again");
+      },
+      onPause: () => setPlaying(false),
+      onEnded: () => {
+        over.current = true;
+        say.current("ended");
+      },
+      onVolumeChange: (event) => setMuted(event.target.muted),
+      onLoadedMetadata: (event) => setLength(event.target.duration),
+      onLoadedData: (event) => current && glow(event.target),
+      onTimeUpdate: (event) => {
+        setTime(event.target.currentTime);
+        if (!current) return;
+        glow(event.target);
+        if (!event.target.paused) seen();
+      },
+      onError: () => src && setBroken(true),
+    }),
+    cover && poster && h("img", { class: "fd-film-cover", src: poster, alt: "" }),
+    h("button", { type: "button", ref: hand, class: "fd-film-hand", "aria-label": name, hidden: !episode }, h("span", { class: "fd-film-sign" }, playSign(26))),
+    broken && h("p", { class: "fd-film-broken" }, tx("playerBroken")),
+    mine && time >= mine[0] && time <= mine[1] && h("div", { class: "fd-mine" }, tx("playerMine")),
+    h("div", { class: "fd-film-fast", "aria-hidden": "true" }, `${FAST}×`, h("span", null, playSign(10), playSign(10))),
+    h("div", { ref: told, class: "fd-film-time", "aria-hidden": "true" }),
+    kept && h("button", { type: "button", class: "fd-film-kept", onClick: unmute }, icon("mute", 17), tx("playerUnmute")),
+    h("div", { class: "fd-film-over", dir: document.documentElement.dir || "ltr" }, children({ time, length, playing, fork, sound, muted: muted || kept })),
     h(
-      "button",
-      { type: "button", class: "fd-go", disabled: starting || !pitch || noModel || !!busy, onClick: start },
-      starting ? tx("setupStarting") : again ? tx("shootFirst") : tx("setupStart"),
-      !starting && h("small", null, mode === "director" && !again ? tx("timeDirector") : tx("timeUsual")),
+      "div",
+      { ref: line, class: "fd-film-line", role: "slider", tabIndex: episode ? 0 : -1, "aria-label": tx("playerSeek"), "aria-valuemin": 0, "aria-valuemax": Math.round(length), hidden: !episode },
+      h(
+        "div",
+        { ref: rail, class: "fd-film-rail" },
+        h("div", { class: "fd-film-track" }, h("i", { ref: done, class: "fd-film-done" })),
+        episode?.choiceAt > 0 && length > episode.choiceAt && h("i", { class: "fd-film-fork", style: { left: `${(episode.choiceAt / length) * 100}%` } }),
+        h("i", { ref: knob, class: "fd-film-knob" }),
+      ),
     ),
-    !again && h("span", { class: "fd-cap", style: { textAlign: "center" } }, tx("setupVoiceHint")),
   );
 }
 
-// ——— Процесс создания ———
+const soundBtn = (muted, onClick) => signBtn(icon(muted ? "mute" : "sound", 20), tx(muted ? "playerUnmute" : "playerMute"), onClick, { class: "fd-round fd-sound" });
 
-/** Шаги съёмки по ходу задачи: сценарий (до 24 %), голос (до 45 %), картинка (до 93 %), проверка. */
-function stepsOf(task, { director, voiceTitle, n }) {
-  const percent = task.percent ?? 0;
-  const list = [
-    { title: director ? tx("stepScriptDirector") : tx("stepScript"), from: 0, to: 24, done: n > 1 ? tx("stepScriptDoneNext") : tx("stepScriptDoneFirst") },
-    { title: tx("stepVoice"), from: 24, to: 45, done: voiceTitle ? tx("stepVoiceBy", { name: cap(voiceTitle) }) : tx("stepVoiceDone") },
-    { title: director ? tx("stepRender") : tx("stepPicture"), from: 45, to: 93, done: tx("stepPictureDone") },
-    { title: tx("stepCheck"), from: 93, to: 100, done: tx("stepCheckWhat"), todo: tx("stepCheckWhat") },
-  ];
-  return list.map((step) => {
-    const state = percent >= step.to ? "done" : percent >= step.from ? "now" : "todo";
-    return { ...step, state, share: Math.max(0, Math.min(1, (percent - step.from) / (step.to - step.from))) };
+// ——— said.js ———
+
+// The page and what is said aloud: it tells the program what a person has before them, and hears what they said to it
+// (engine/remote.mjs). «Первый» and «нравится» are then about the film on the screen, «пауза» and «дальше» are done by it.
+
+/** The name of this window among the open ones: a word is for one of them. */
+const NAME = `p${Math.random().toString(36).slice(2, 10)}`;
+/** The program forgets a page that has been silent for 45 s. */
+const TELL_MS = 20_000;
+/** A film that gives way to the next one stops and starts within a moment: it is told of once. */
+const SETTLE_MS = 150;
+/** An older panel has no such word, and then nothing is said to the page. */
+const useWord = sdk.useWord ?? (() => {});
+
+/** `shows`: what is on the screen, as Remote.here takes it. `lead(what)` does what was said, a name of ORDERS there. */
+function useSaid({ api, reload }, shows, hidden, lead) {
+  const now = useNow(shows);
+  const tell = useNow((gone) => api.call("here", gone ? { page: NAME, gone } : { page: NAME, ...now.current }).catch(() => {}));
+  useEffect(() => {
+    if (hidden) return void tell.current(true);
+    const settled = setTimeout(() => atHand() && tell.current(), SETTLE_MS);
+    const again = setInterval(() => atHand() && tell.current(), TELL_MS);
+    return () => {
+      clearTimeout(settled);
+      clearInterval(again);
+    };
+  }, [hidden, JSON.stringify(shows)]);
+  useEffect(() => () => void tell.current(true), []);
+  useWord((word) => {
+    const [what, page] = String(word).split(":");
+    if (page !== NAME) return;
+    // Something was changed by the words: a choice, a mark, a voice. It is seen at once.
+    if (what === "look") reload();
+    else lead(what);
   });
 }
 
-function Steps({ steps, task, director, elapsed }) {
-  return h(
-    "div",
-    { class: "fd-steps" },
-    steps.map((step) =>
-      h(
-        "div",
-        { key: step.title, class: `fd-step is-${step.state}` },
-        h(
-          "div",
-          { class: "fd-step-head" },
-          h("span", { class: "fd-step-mark" }, step.state === "done" ? icon("check", 18, 2.2) : step.state === "now" ? h("span", { class: `fd-dot${director ? " is-agent" : ""}` }) : h("span", { class: "fd-ring" })),
-          h("span", { class: "fd-step-title" }, step.state === "done" ? `${step.title} — ${step.done}` : step.state === "todo" && step.todo ? `${step.title} — ${step.todo}` : step.title),
-          step.state === "now" && elapsed && h("span", { class: "fd-step-time" }, elapsed),
-        ),
-        step.state === "now" && task.text && h("div", { class: "fd-step-detail" }, task.text),
-        step.state === "now" && step.share > 0.02 && h("div", { class: "fd-bar" }, h("span", { style: { transform: `scaleX(${step.share.toFixed(3)})` } })),
-      ),
-    ),
-  );
-}
+// ——— fork.js ———
 
-/** Первая серия сериала: светлая карточка — «Снимаю «Сторожа», серию 1», мир сериала и шаги. */
-function Building({ task, series, world, status, onStop }) {
-  const now = useNow(true);
-  const director = status.mode === "director";
-  const elapsed = task.startedAt ? clock(now - task.startedAt) : null;
-  const steps = stepsOf(task, { director, voiceTitle: status.voice?.title, n: 1 });
-  return h(
-    "div",
-    { class: "fd-section", style: { gap: "12px" } },
-    h("span", { class: "fd-label" }, tx("buildingLabel")),
-    h("h2", { class: "fd-display" }, tx("buildingTitle", { title: series?.title ?? tx("buildingSeries") })),
-    h(
-      "div",
-      { class: "fd-card fd-world" },
-      series?.look && h("img", { src: lookImage(series.look), alt: "" }),
-      h(
-        "div",
-        { class: "fd-world-facts" },
-        h("b", { style: { fontWeight: 500 } }, tx("buildingWorld")),
-        world?.length ? world.map((fact) => h("div", { key: fact.key }, h("span", { class: "fd-world-key" }, `${fact.key}: `), fact.value)) : h("div", null, series?.pitch ?? tx("buildingWorldPending")),
-      ),
-    ),
-    h("div", { class: "fd-card", style: { padding: 0 } }, h(Steps, { steps, task, director, elapsed })),
-    h("span", null, tx("buildingAway")),
-    h(
-      "div",
-      { class: "fd-row" },
-      h("span", { class: "fd-cap fd-grow" }, [tx("buildingHere"), director ? tx("modeDirector") : tx("modeUsual"), status.voice?.title ? tx("buildingVoice", { name: cap(status.voice.title) }) : null].filter(Boolean).join(" · ")),
-      btn(task.cancelRequested ? tx("cancelling") : tx("cancel"), onStop, { kind: "danger", small: true, disabled: task.cancelRequested }),
-    ),
-  );
-}
+// The fork at the end of a film: the cards the film itself draws are the buttons, and what comes of the choice stands
+// under them.
 
-/** Следующая серия: тёмная панель с кадром прошлой серии — «Снимаю следующую серию» и шаги. */
-function NextUp({ task, last, status, onStop }) {
-  const now = useNow(true);
-  const poster = useMedia(last?.poster);
-  const director = status.mode === "director";
-  const elapsed = task.startedAt ? clock(now - task.startedAt) : null;
-  const steps = stepsOf(task, { director, voiceTitle: status.voice?.title, n: (last?.n ?? 0) + 1 });
-  const fork = last?.choice && last?.chosen ? tx("nextFork", { n: last.n }) : null;
-  const picked = last?.chosen && last?.choice ? tx("nextPicked", { mark: last.chosen === "a" ? "①" : "②", title: String(last.choice[last.chosen]?.title ?? "").toLowerCase() }) : null;
-  const rated = last?.rating === "like" ? tx("nextLiked") : last?.rating === "dislike" ? tx("nextDisliked") : null;
-  return h(
-    "div",
-    { class: "fd-section", style: { gap: "10px" } },
-    last &&
-      h(
-        "div",
-        { class: "fd-card fd-prev" },
-        poster && h("img", { src: poster, alt: "" }),
-        h("div", { class: "fd-grow", style: { display: "flex", flexDirection: "column" } }, h("span", { style: { fontWeight: 500 } }, tx("episodeOf", { title: last.title, n: last.n })), h("span", { class: "fd-cap" }, [picked, rated].filter(Boolean).join(" · ") || tx("nextPrevious"))),
-      ),
-    h(
-      "div",
-      { class: "fd-next" },
-      poster && h("img", { class: "fd-next-bg", src: poster, alt: "" }),
-      h(
-        "div",
-        { class: "fd-next-body" },
-        h("span", { class: "fd-label" }, [tx("episodeN", { n: (last?.n ?? 0) + 1 }), fork].filter(Boolean).join(" · ")),
-        h("h2", { class: "fd-display", style: { fontSize: "26px" } }, director ? tx("nextTitleDirector") : tx("nextTitle")),
-        h(Steps, { steps, task, director, elapsed }),
-        h(
-          "div",
-          { class: "fd-row" },
-          h("span", { class: "fd-label fd-grow" }, [elapsed ? tx("nextElapsed", { time: elapsed }) : null, director ? tx("nextUsualDirector") : tx("nextUsual")].filter(Boolean).join(" · ")),
-          btn(task.cancelRequested ? tx("cancelling") : tx("cancel"), onStop, { kind: "danger", small: true, disabled: task.cancelRequested }),
-        ),
-      ),
-    ),
-  );
-}
+/** So long the choice is looked at before the reel goes on by itself. */
+const LOOK_MS = 1900;
 
-/** Отправка — своей дорожкой: строка хода, как в макете «Поделиться». */
-function SendRow({ task, onStop }) {
-  const percent = Math.round(task.percent ?? 0);
-  return h(
-    "div",
-    { class: "fd-card", style: { display: "flex", flexDirection: "column", gap: "8px", padding: "10px 14px" } },
-    h("div", { class: "fd-row" }, h("span", { class: "fd-grow", style: { fontWeight: 500 } }, runningText(task.title)), h("span", { style: { fontWeight: 500, fontVariantNumeric: "tabular-nums" } }, tx("percent", { n: percent }))),
-    h("div", { class: "fd-bar", role: "progressbar", "aria-valuenow": percent }, h("span", { style: { transform: `scaleX(${(Math.max(2, percent) / 100).toFixed(3)})` } })),
-    h("div", { class: "fd-row" }, h("span", { class: "fd-cap fd-grow" }, task.text || "…"), btn(task.cancelRequested ? tx("cancelling") : tx("cancel"), onStop, { small: true, disabled: task.cancelRequested })),
-  );
-}
-
-/** Задача дорожки: пульт её знает — «Отменить» отменяет её; пока не знает — просит движок. */
-function Lane({ api, task, lane, render, onStopped, onProblem }) {
-  const own = useTask(task.id ?? "—");
-  const live = own.task ?? task;
-  const stop = () => (own.task ? own.cancel() : api.call("cancel", { lane })).then(onStopped).catch((error) => onProblem(error.message));
-  return render(live, stop);
-}
-
-// ——— Плеер ———
-
-/** Значок «во весь экран»: углы рамки. */
-const FULL_ICON = h(
-  "svg",
-  { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" },
-  h("path", { d: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" }),
-);
-
-function Player({ episode, previous }) {
-  const src = useMedia(episode?.file);
-  const video = useRef(null);
-  const [time, setTime] = useState(0);
-  // «Во весь экран» — просмотрщик пульта, тем же движком показа: с той же секунды; закрыли — ролик здесь идёт оттуда.
-  // Пульт постарше просмотрщика не знает — тогда кнопки нет.
-  const full = typeof openMedia === "function" && src
-    ? () => {
-        const element = video.current;
-        const at = element?.currentTime ?? 0;
-        element?.pause();
-        openMedia({ path: episode.file, title: episode.title ? tx("episodeOf", { title: episode.title, n: episode.n }) : undefined }, { at })
-          .then((closed) => {
-            if (closed?.at != null && video.current) video.current.currentTime = closed.at;
-          })
-          .catch(() => {});
-      }
-    : null;
-  // «Ваш выбор» — на той ветке прошлой развилки, которую выбрал человек.
-  const chosen = previous?.chosen ?? null;
-  const times = episode?.branchTimes;
-  let mine = null;
-  if (chosen && times && episode.wrong) mine = chosen === episode.wrong ? times.wrong : times.right;
-  const showMine = mine && time >= mine[0] && time <= mine[1];
-  return h(
-    "div",
-    { class: "fd-player" },
-    !episode?.file
-      ? h("div", { class: "fd-player-empty" }, episode?.archived ? tx("playerArchived") : tx("playerNone"))
-      : src
-        ? h("video", { key: src, ref: video, src, controls: true, playsInline: true, preload: "metadata", onTimeUpdate: (event) => setTime(event.target.currentTime) })
-        : h("div", { class: "fd-player-empty" }, "…"),
-    showMine && h("div", { class: "fd-mine" }, tx("playerMine")),
-    full && h("button", { type: "button", class: "fd-full", onClick: full, "aria-label": tx("playerFull"), title: tx("playerFull") }, FULL_ICON),
-  );
-}
-
-// ——— Отправка ———
-
-function Share({ api, episode, busy, onTask, onBack }) {
-  const [problem, setProblem] = useState(null);
-  const [voices, setVoices] = useState(null);
-  const [tab, setTab] = useState("video");
-  const [asIs, setAsIs] = useState(!!episode.voice?.publish);
-  const [recording, setRecording] = useState(null);
-  const poster = useMedia(episode.poster);
+/**
+ * `shown`: the cards are on the picture now, `current`: before the person. `choose(side)` says the choice. `onward()` leads
+ * to what comes next. A director's film draws its fork wherever it likes, so its cards are drawn here.
+ */
+function Fork({ feed, episode, shown, current, choose, onward }) {
+  const { status, act } = feed;
+  const { choice } = episode;
+  const past = wentOn(status, episode);
+  const own = episode.mode === "code";
+  // Chosen just now, before these eyes: then the reel goes on by itself.
+  const [fresh, setFresh] = useState(false);
+  const stay = useRef(false);
+  const next = nextOf(status, episode.series);
+  const goes = ["shooting", "queued", "night"].includes(next.state);
+  const go = useNow(onward);
+  useEffect(() => setFresh(false), [episode.id]);
+  // Chosen aloud: the same as by a press.
+  const was = useRef(episode);
   useEffect(() => {
-    api.call("voices").then(setVoices).catch(() => setVoices([]));
-  }, []);
-  const publishable = (voices ?? []).filter((one) => one.publish && !one.problem);
-  const run = (call, input) =>
-    api
-      .call(call, input)
-      .then((answer) => (answer?.busy ? setProblem(busyText(answer)) : onTask(answer?.task)))
-      .catch((error) => setProblem(error.message));
-  const recordOwn = async () => {
-    try {
-      const { lines } = await api.call("lines", { id: episode.id });
-      const files = {};
-      for (const [index, line] of lines.entries()) {
-        const title = tx("shareLine", { n: index + 1, total: lines.length });
-        setRecording(title);
-        const taken = await record({ title, text: line.text, maxSeconds: 30 });
-        files[line.id] = taken.file;
-      }
-      setRecording(null);
-      run("ownVoice", { id: episode.id, files });
-    } catch (error) {
-      setRecording(null);
-      setProblem(error.message);
-    }
+    const before = was.current;
+    was.current = episode;
+    if (before.id === episode.id && !before.chosen && episode.chosen && shown && current) setFresh(true);
+  }, [episode.id, episode.chosen]);
+  useEffect(() => {
+    if (!fresh || !goes) return undefined;
+    let timer = 0;
+    const wait = () => (timer = setTimeout(() => (stay.current ? wait() : (setFresh(false), go.current())), LOOK_MS));
+    wait();
+    return () => clearTimeout(timer);
+  }, [fresh, goes]);
+  if (!shown && !own) return null;
+  const pick = (side) => {
+    if (past || episode.chosen === side) return;
+    setFresh(true);
+    choose(side);
+  };
+  const card = (side) => {
+    const { title, price } = choice[side];
+    return h(
+      "button",
+      {
+        type: "button", key: side, disabled: past, "aria-pressed": episode.chosen === side, onClick: () => pick(side),
+        class: names("fd-card", `is-${side}`, own && "has-view", episode.chosen && (episode.chosen === side ? "is-chosen" : "is-other")),
+        "aria-label": [markOf(side), title, price].filter(Boolean).join(" "),
+      },
+      own && h("span", null, h("em", null, markOf(side)), h("b", null, title), price && h("small", null, price)),
+    );
   };
   return h(
     "div",
-    { class: "fd" },
-    h("div", { class: "fd-head" }, h("b", null, tx("shareTitle", { n: episode.n })), round("x", onBack, tx("close"), { small: true })),
-    h(
-      "div",
-      { class: "fd-seg", role: "group", "aria-label": tx("shareWhat") },
-      h("button", { type: "button", "aria-pressed": tab === "video", onClick: () => setTab("video") }, tx("shareVideo")),
-      h("button", { type: "button", "aria-pressed": tab === "card", onClick: () => setTab("card") }, tx("shareCard")),
-    ),
-    h(
-      "div",
-      { class: "fd-preview" },
-      poster && h("img", { src: poster, alt: "" }),
-      h(
-        "div",
-        { style: { display: "flex", flexDirection: "column", gap: "4px", fontSize: "13px", lineHeight: "18px" } },
-        h("b", { style: { fontWeight: 500 } }, tab === "video" ? tx("shareVideoTitle") : tx("shareCardTitle")),
-        h("span", { class: "fd-cap" }, tab === "video" ? tx("shareVideoSub", { title: episode.title, n: episode.n }) : tx("shareCardSub")),
-      ),
-    ),
-    !asIs &&
-      h(
-        "div",
-        { class: "fd-amber" },
-        h(
-          "div",
-          { style: { display: "flex", gap: "10px" } },
-          h("span", { class: "fd-amber-dot" }),
-          h("span", { style: { fontSize: "13px", lineHeight: "18px" } }, tx("shareSelfOnly", { name: episode.voice?.title ?? tx("shareThisVoice"), license: episode.voice?.license ?? tx("shareNoLicense") })),
-        ),
-        h(
-          "div",
-          { class: "fd-row" },
-          publishable.slice(0, 2).map((one) => btn(tx("shareRevoice", { name: one.title ?? one.id }), () => run("revoice", { id: episode.id, voice: one }), { small: true, kind: "ink" })),
-          btn(recording ?? tx("shareOwnVoice"), recordOwn, { small: true, disabled: !!recording }),
-          btn(
-            tx("shareAsIs"),
-            () => {
-              api.call("shareChoice", { id: episode.id, choice: "как есть" }).catch(() => {});
-              setAsIs(true);
-            },
-            { small: true },
-          ),
-        ),
-      ),
-    asIs &&
-      h(
-        "button",
-        { type: "button", class: "fd-go", disabled: !!busy, onClick: () => run("prepareShare", { id: episode.id, kind: tab }) },
-        tab === "video" ? tx("sharePrepareVideo") : tx("sharePrepareCard"),
-        h("small", null, tx("sharePrepareThen")),
-      ),
-    asIs &&
-      h(
-        "div",
-        { class: "fd-row" },
-        btn(tx("shareTelegram"), () => run("publishTelegram", { id: episode.id }), { small: true, disabled: !!busy }),
-        btn(tx("shareWatch"), () => run("watchLink", { id: episode.id }), { small: true, disabled: !!busy }),
-      ),
-    busy && h("span", { class: "fd-cap" }, tx("shareBusy", { what: runningText(busy.title).toLowerCase() })),
-    episode.watch && h("span", { class: "fd-cap" }, tx("shareWatchExists", { path: episode.watch.path })),
-    note(problem, true),
+    { class: names("fd-fork", own && "has-view", episode.chosen && "is-made"), hidden: !shown },
+    card("a"),
+    own && h("p", null, choice.q),
+    card("b"),
+    episode.chosen &&
+      !past &&
+      h("div", { class: "fd-after", onPointerEnter: () => (stay.current = true), onPointerLeave: () => (stay.current = false) }, h(After, { feed, next, series: episode.series, act })),
   );
 }
 
-// ——— Настройки внутри виджета ———
+/** What comes after a choice, in a line, and the tick that decides about it. */
+function After({ feed, next, series }) {
+  const { status, act, go } = feed;
+  const { n } = next;
+  const ask = (call, input) => () => act(call, input);
+  if (next.state === "season") return h("div", { class: "fd-after-row" }, h("b", null, tx("seasonOver")));
+  if (next.state === "model") return h("div", { class: "fd-after-row" }, h("span", null, tx("nextNeedsModel")), btn(tx("connect"), () => go("character", "brain"), { small: true, class: "k-btn k-btn-sm fd-white" }));
+  const words = { shooting: "nextShooting", queued: "nextQueued", night: "nextNight", failed: "nextFailed", film: "nextShooting" }[next.state];
+  return [
+    h(
+      "div",
+      { class: "fd-after-row", key: "next" },
+      next.state === "ask" || next.state === "failed" || next.state === "night"
+        ? [words && h("span", { key: "words" }, tx(words, { n })), btn(tx(next.state === "ask" ? "shootNext" : next.state === "night" ? "shootNow" : "again", { n }), ask("next", { series }), { small: true, class: "k-btn k-btn-sm fd-white", key: "shoot" })]
+        : [h("i", { class: "fd-spin", key: "spin" }), h("span", { key: "words" }, tx(words ?? "nextQueued", { n }))],
+    ),
+    h("div", { class: "fd-after-row is-tick", key: "tick" }, h("span", { onClick: ask("configure", { pace: status.pace === "now" ? "ask" : "now" }) }, tx("paceTick")), h(Switch, { on: status.pace === "now", label: tx("paceTick"), onChange: (on) => act("configure", { pace: on ? "now" : "ask" }) })),
+  ];
+}
+
+/** The sign of a way chosen: right, wrong, or not known yet. */
+const guessSign = (right, n) => h("em", { class: names("fd-guess", right === true && "is-ok", right === false && "is-bad") }, right === null ? n : icon(right ? "check" : "close", 13, { width: 2.4 }));
+
+// ——— pane.js ———
+
+// What opens over the page: a card at a side of a wide page, a sheet from below on a narrow one.
+
+/** `at`: where the card stands on a wide page, "start", "end" or "right". Closed by Escape and by a press beside it. */
+function Pane({ title, at = "end", wide, onClose, children }) {
+  const card = useRef(null);
+  useEffect(() => {
+    const before = document.activeElement;
+    card.current.focus({ preventScroll: true });
+    return () => before?.focus?.({ preventScroll: true });
+  }, []);
+  const key = (event) => {
+    if (event.key !== "Escape") return;
+    event.stopPropagation();
+    onClose();
+  };
+  return h(
+    "div",
+    { class: names("fd-veil", `is-${at}`), onClick: (event) => event.target === event.currentTarget && onClose(), onKeyDown: key },
+    h(
+      "div",
+      { ref: card, class: names("fd-pane", wide && "is-wide"), role: "dialog", "aria-label": title, tabIndex: -1 },
+      h("div", { class: "fd-pane-head" }, h("b", null, title), signBtn(icon("close", 17), tx("close"), onClose, { class: "fd-pane-close" })),
+      h("div", { class: "fd-pane-body" }, children),
+    ),
+  );
+}
+
+/** A row of a list in a pane or in a column: a picture or a sign, a name, a word under it. */
+function Line({ picture, name, sub, end, now, onClick, plain, title }) {
+  const inner = [picture, h("span", { key: "text" }, h("b", null, name), sub && h("small", null, sub)), end];
+  return onClick ? h("button", { type: "button", class: names("fd-line-row", now && "is-now", plain && "is-plain"), "aria-current": now ? "true" : undefined, title, onClick }, inner) : h("div", { class: names("fd-line-row is-off", now && "is-now", plain && "is-plain") }, inner);
+}
+
+/** A field of one line with a button to send it: a wish, an idea of one's own. There are no forms in an app's window. */
+function Ask({ label, hint, sent, onSend, value, onInput, big }) {
+  const send = () => value.trim() && onSend(value.trim());
+  return h(
+    "div",
+    { class: names("fd-ask", big && "is-big") },
+    h("input", {
+      type: "text", value, placeholder: hint, "aria-label": label, maxLength: 600, enterkeyhint: "send",
+      onInput: (event) => onInput(event.target.value),
+      onKeyDown: (event) => event.key === "Enter" && !event.isComposing && (event.preventDefault(), send()),
+    }),
+    signBtn(icon("send", 17), sent, send, { disabled: !value.trim() }),
+  );
+}
+
+// ——— wait.js ———
+
+// The last place of a reel, where there is no film yet: what is being shot, what it waits for, what a person may do.
+
+/** The steps of a film by the percent of its work (engine/build.mjs). */
+const STEPS = [["stepScript", 24], ["stepVoice", 45], ["stepPicture", 93], ["stepCheck", 101]];
+
+function Steps({ percent, text }) {
+  const now = STEPS.findIndex(([, to]) => percent < to);
+  return h(
+    "ol",
+    { class: "fd-making" },
+    STEPS.map(([name], i) => h("li", { key: name, class: i < now ? "is-ok" : i === now ? "is-now" : "" }, i < now ? icon("check", 15, { width: 2.4 }) : h("i"), h("span", null, tx(name), i === now && text && h("small", null, text)))),
+  );
+}
+
+/** A film being made: whose it is, how far it is, how to stop it. */
+function Making({ feed, camera, children }) {
+  const { status, act } = feed;
+  const { task } = useTask(camera.task ?? "—");
+  const own = seriesOf(status, camera.series);
+  const again = camera.kind === "revoice";
+  return [
+    h("h2", { key: "title" }, again ? tx("makingVoice") : camera.n > 1 ? tx("makingNext", { title: own?.title ?? camera.title, n: camera.n }) : own?.title ?? camera.title),
+    !again && camera.n === 1 && own?.pitch && h("p", { key: "pitch" }, own.pitch),
+    h(Steps, { key: "steps", percent: again ? Math.max(24, task?.percent ?? 0) : (task?.percent ?? 0), text: task?.text }),
+    h("p", { key: "leave", class: "is-soft" }, tx("makingLeave")),
+    children,
+    h("button", { key: "stop", type: "button", class: "fd-quiet", disabled: task?.cancelRequested, onClick: () => act("cancel", { lane: "shoot" }) }, tx(task?.cancelRequested ? "stopping" : "stop")),
+  ];
+}
+
+/** Stories known already while the first one is shot: a tap puts another first. */
+function Following({ feed }) {
+  const { status, act } = feed;
+  const cards = status.trials.rows.filter((row) => row.state === "card");
+  if (!cards.length) return null;
+  return h(
+    "div",
+    { class: "fd-following" },
+    h("small", null, tx("following")),
+    h(
+      "div",
+      null,
+      cards.map((row) =>
+        h(
+          "button",
+          { type: "button", key: row.story, class: names("fd-story", row.tapped && "is-first"), onClick: () => act("tap", { story: row.story }), title: tx("tapFirst") },
+          h("img", { src: lookPicture(row.look), alt: "", draggable: false }),
+          h("span", null, h("b", null, row.title), h("small", null, row.tapped ? tx("rowFirst") : row.genre)),
+        ),
+      ),
+    ),
+  );
+}
+
+/** The slot of «Для вас»: the trials and whatever else is on the camera. */
+function WaitForYou({ feed, open }) {
+  const { status, act, go } = feed;
+  const { trials, halted, lanes } = status;
+  const camera = lanes.shoot;
+  const picture = camera ? seriesOf(status, camera.series)?.look : trials.rows.find((row) => row.look && row.state !== "film")?.look;
+  const inside = () => {
+    if (camera) return h(Making, { feed, camera }, h(Following, { key: "following", feed }));
+    if (trials.over) return h(Over, { feed, open });
+    if (halted?.why === "failed") return [h("h2", { key: "t" }, tx("haltedFailed")), h("p", { key: "p" }, halted.text), btn(tx("again"), () => act("resume"), { key: "b", class: "k-btn fd-white" })];
+    if (halted?.why === "stopped") return [h("h2", { key: "t" }, tx("haltedStopped")), btn(tx("goOn"), () => act("resume"), { key: "b", class: "k-btn fd-white" }), h(Following, { key: "following", feed })];
+    if (halted?.why === "dry" && status.brain !== "ready") return [h("h2", { key: "t" }, tx("dry")), h("p", { key: "p" }, tx("dryNoModel")), btn(tx("connect"), () => go("character", "brain"), { key: "b", class: "k-btn fd-white" })];
+    if (halted) return [h("h2", { key: "t" }, tx("dry")), h("p", { key: "p" }, tx("dryLater")), btn(tx("again"), () => act("resume"), { key: "b", class: "k-btn fd-white" })];
+    if (!trials.on) return [h("h2", { key: "t" }, tx("pickTitle")), h("p", { key: "p" }, tx("pickText")), btn(tx("pickStart"), () => act("more"), { key: "b", class: "k-btn fd-white", icon: diceSign(17) })];
+    const unseen = status.episodes.find((one) => one.file && !one.seen);
+    if (unseen) return [h("h2", { key: "t" }, tx("unseenTitle")), h("p", { key: "p" }, tx("unseenText")), btn(tx("unseenWatch"), () => open(unseen.id), { key: "b", class: "k-btn fd-white", icon: playSign(15) })];
+    return [h("i", { key: "s", class: "fd-spin is-big" }), h("h2", { key: "t" }, tx("choosing")), h(Following, { key: "following", feed })];
+  };
+  return h("div", { class: "fd-wait" }, picture && h("img", { class: "fd-wait-back", src: lookPicture(picture), alt: "", draggable: false }), h("div", { class: "fd-wait-in" }, inside()));
+}
+
+/** All five were shown: what has caught goes on, or five more. */
+function Over({ feed, open }) {
+  const { status, act, go } = feed;
+  const [idea, setIdea] = useState("");
+  const caught = status.series.filter((one) => status.episodes.some((film) => film.series === one.id && (film.chosen || film.rating === "like")));
+  const own = async (text) => {
+    const answer = await act("intro", { own: text });
+    if (answer?.series) go("feed", "series", answer.series);
+  };
+  return [
+    h("h2", { key: "t" }, tx(caught.length ? "overTitle" : "overNone")),
+    h("p", { key: "p" }, tx(caught.length ? "overText" : "overNoneText")),
+    caught.length > 0 && h("div", { key: "list", class: "fd-over-list" }, caught.slice(-3).reverse().map((one) => h(Line, { key: one.id, picture: h(Still, { file: episodesOf(status, one.id).at(-1)?.still, look: one.look }), name: one.title, sub: stateOf(status, one.id), end: icon("next", 16), onClick: () => go("feed", "series", one.id) }))),
+    h(Ask, { key: "own", label: tx("ownIdea"), hint: tx("ownIdeaHint"), sent: tx("ownShoot"), value: idea, onInput: setIdea, onSend: own }),
+    btn(tx("fiveMore"), () => act("more"), { key: "more", class: "k-btn fd-white", icon: diceSign(17) }),
+  ];
+}
+
+/** A series in a word: what is with its next episode. */
+function stateOf(status, id) {
+  const next = nextOf(status, id);
+  const fresh = status.episodes.some((one) => one.series === id && one.file && !one.seen);
+  if (fresh) return tx("stateFresh");
+  if (next.state === "ask" || next.state === "model") return next.last ? tx("stateAt", { n: next.last.n, of: Math.ceil(next.last.n / status.season) * status.season }) : tx("stateNone");
+  return tx({ shooting: "stateShooting", queued: "stateQueued", night: "stateNight", failed: "stateFailed", season: "stateSeason", choice: "stateChoice" }[next.state], { n: next.n });
+}
+
+/** The slot after the last episode of a series. */
+function WaitNext({ feed, id, back }) {
+  const { status, act, go } = feed;
+  const [wish, setWish] = useState("");
+  const own = seriesOf(status, id);
+  const next = nextOf(status, id);
+  const { n, last } = next;
+  const camera = status.lanes.shoot;
+  const shoot = () => act("next", { series: id, ...(wish.trim() ? { wish: wish.trim() } : {}) });
+  const white = (label, onClick) => btn(label, onClick, { key: "b", class: "k-btn fd-white" });
+  const title = (name) => h("h2", { key: "t" }, tx(name, { n }));
+  const inside = () => {
+    if (next.state === "shooting") return h(Making, { feed, camera });
+    if (next.state === "choice") return [title("episodeN"), h("p", { key: "p" }, tx("nextAfterChoice", { n: last.n })), white(tx("toFork"), back)];
+    if (next.state === "queued") return [h("i", { key: "s", class: "fd-spin is-big" }), title("nextQueued"), camera && h("p", { key: "p" }, tx("nextBusy", { what: seriesOf(status, camera.series)?.title ?? camera.title }))];
+    if (next.state === "night") return [title("nextNight"), h("p", { key: "p" }, tx("nextNightText")), white(tx("shootNow"), shoot)];
+    if (next.state === "failed") return [title("nextFailed"), next.text && h("p", { key: "p" }, next.text), white(tx("again"), shoot)];
+    if (next.state === "model") return [title("episodeN"), h("p", { key: "p" }, tx("nextNeedsModel")), white(tx("connect"), () => go("character", "brain"))];
+    if (next.state === "season") {
+      const { right, total } = scoreOf(status, id);
+      return [title("seasonOver"), total > 0 && h("p", { key: "g", class: "fd-score-big" }, tx("guessed", { right, total })), h("p", { key: "p" }, tx("seasonText")), white(tx("seasonNext"), shoot)];
+    }
+    const picked = last?.chosen && last.choice?.[last.chosen]?.title;
+    return [
+      title("episodeN"),
+      h("p", { key: "p" }, picked ? tx("nextPicked", { title: picked }) : (own?.pitch ?? "")),
+      h("textarea", { key: "w", rows: 2, value: wish, maxLength: 600, "aria-label": tx("wishLabel"), placeholder: own?.wish || tx("wishHint"), onInput: (event) => setWish(event.target.value) }),
+      white(tx("shootNext", { n }), shoot),
+    ];
+  };
+  return h("div", { class: "fd-wait" }, h(Still, { file: last?.still, look: own?.look, class: "fd-wait-back" }), h("div", { class: "fd-wait-in" }, inside()));
+}
+
+// ——— mine.js ———
+
+// «Мои серии»: the series a person goes on with, and the trials that were only looked at.
+
+/** A series is begun when a person had a word in it: a choice, an idea of their own, a second episode. */
+const isBegun = (status, one) => !one.trial || one.episodes > 1 || status.episodes.some((film) => film.series === one.id && film.chosen);
+/** The series, the last touched first. */
+function begunOf(status) {
+  const last = (one) => episodesOf(status, one.id).at(-1)?.builtAt ?? one.startedAt ?? "";
+  return status.series.filter((one) => isBegun(status, one)).sort((a, b) => last(b).localeCompare(last(a)));
+}
+
+/** To remove a series is asked about first: its films go from the disk. */
+const dropSeries = async ({ act }, one) => (await ask({ title: tx("dropAsk", { title: one.title }), text: tx("dropText"), ok: tx("drop"), danger: true })) && act("drop", { id: one.id });
+
+function Poster({ feed, one, small }) {
+  const { status, go } = feed;
+  const films = episodesOf(status, one.id);
+  const fresh = films.some((film) => film.file && !film.seen);
+  return h(
+    "li",
+    { class: "fd-poster" },
+    h("button", { type: "button", onClick: () => go("feed", "series", one.id) }, h(Still, { file: films.at(-1)?.still, look: one.look }), fresh && h("i", { class: "fd-new" }), h("b", null, one.title), h("small", null, small ? one.genre : stateOf(status, one.id))),
+    signBtn(icon("bin", 16), tx("dropOne", { title: one.title }), () => dropSeries(feed, one), { class: "fd-poster-drop" }),
+  );
+}
+
+function Mine({ feed, onBack }) {
+  const { status, act, go } = feed;
+  const [idea, setIdea] = useState("");
+  const begun = begunOf(status);
+  const trials = status.series.filter((one) => !isBegun(status, one) && one.episodes > 0);
+  const own = async (text) => {
+    const answer = await act("intro", { own: text });
+    if (answer?.series) go("feed", "series", answer.series);
+  };
+  return h(
+    "div",
+    { class: "fd-page" },
+    h(
+      "div",
+      { class: "fd-page-in is-wide" },
+      h("div", { class: "fd-page-head" }, h("button", { type: "button", class: "k-icon-btn is-plain fd-back", "aria-label": tx("back"), title: tx("back"), onClick: onBack }, icon("next", 20)), h("h1", { class: "k-h1" }, tx("mine"))),
+      h(Ask, { label: tx("ownIdea"), hint: tx("ownIdeaHint"), sent: tx("ownShoot"), value: idea, onInput: setIdea, onSend: own, big: true }),
+      begun.length > 0 ? h("ul", { class: "fd-posters" }, begun.map((one) => h(Poster, { key: one.id, feed, one }))) : h("p", { class: "k-lead" }, tx("mineEmpty")),
+      trials.length > 0 && h("h2", { class: "k-h3" }, tx("mineTrials")),
+      trials.length > 0 && h("ul", { class: "fd-posters is-small" }, trials.map((one) => h(Poster, { key: one.id, feed, one, small: true }))),
+    ),
+  );
+}
+
+// ——— reel.js ———
+
+// The reel: one thing on the screen, the next one a swipe, a turn of a wheel or an arrow away. The browser scrolls it and
+// stops at every place itself. Three elements play for the whole reel, each goes from the place it has left to the one that
+// comes, so a sound that was once allowed stays allowed.
+
+/** After a step of a mouse wheel the next one waits so long: a wheel that is spun is one step. */
+const REST_MS = 420;
+/** A wheel falls silent for so long between two gestures. */
+const SILENCE_MS = 160;
+
+/** A wheel with steps of a mouse and not two fingers on a trackpad: the browser says it in lines, or in whole notches. */
+const notched = (event) => event.deltaMode !== 0 || (event.wheelDeltaY !== undefined && event.wheelDeltaY !== 0 && event.wheelDeltaY % 120 === 0 && Math.abs(event.deltaY) >= 40);
+
+/** Something under the pointer can still be scrolled that way: then the wheel is its own. */
+function ownScroll(event, reel) {
+  for (let part = event.target; part && part !== reel; part = part.parentElement) {
+    const room = event.deltaY > 0 ? part.scrollHeight - part.clientHeight - part.scrollTop : part.scrollTop;
+    if (room > 1 && part.scrollHeight > part.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(part).overflowY)) return true;
+  }
+  return false;
+}
 
 /**
- * ElevenLabs в настройках «Ленты»: ключ хранит шлюз и вставляется в пульте («Персонаж» → «Голос» → «Облачные
- * голоса»), «Лента» его не видит. Нет ключа — что это, куда идти и «Проверить» после возврата: голоса подгружаются
- * сразу, в список выше. Есть ключ — сколько голосов и сколько знаков осталось на тарифе.
+ * `keys` name the places in their order, `at` is the one on the screen, `onAt(i)` hears of another one. `place(i, how)`
+ * draws a place, `how` is `{ current, near }`; a place out of the reel is asked for with -1. `control` gets `{ step, to }`.
  */
-function ElevenBlock({ api, go, connected, onConnected }) {
+function Reel({ keys, at, onAt, place, control }) {
+  const reel = useRef(null);
+  const now = useNow({ at, count: keys.length, onAt });
+  const height = () => reel.current?.clientHeight ?? 0;
+  const to = (i, smooth = true) => {
+    const next = Math.min(Math.max(i, 0), now.current.count - 1);
+    const far = Math.abs(next - now.current.at) > 1;
+    reel.current?.scrollTo({ top: next * height(), behavior: smooth && !far && !calm() ? "smooth" : "instant" });
+  };
+  const step = (by) => to(now.current.at + by);
+  if (control) control.current = { step, to };
+
+  const scrolled = () => {
+    const all = height();
+    if (!all) return;
+    const next = Math.min(Math.max(Math.round(reel.current.scrollTop / all), 0), now.current.count - 1);
+    if (next !== now.current.at) now.current.onAt(next);
+  };
+  // Put to its place when the place was not come to by a scroll: another reel, a film more, another size of the window.
+  useEffect(() => {
+    const settle = () => {
+      const all = height();
+      if (all && Math.round(reel.current.scrollTop / all) !== now.current.at) reel.current.scrollTo({ top: now.current.at * all, behavior: "instant" });
+    };
+    settle();
+    let size = height();
+    const watch = new ResizeObserver(() => {
+      if (height() === size) return;
+      size = height();
+      reel.current.scrollTo({ top: now.current.at * size, behavior: "instant" });
+    });
+    watch.observe(reel.current);
+    return () => watch.disconnect();
+  }, [keys.join("|"), at]);
+
+  useEffect(() => {
+    const on = reel.current;
+    let rest = 0;
+    let last = 0;
+    let mouse = false;
+    const wheel = (event) => {
+      if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || ownScroll(event, on)) return;
+      // What a gesture is made with is said by its first word.
+      if (event.timeStamp - last > SILENCE_MS) mouse = notched(event);
+      last = event.timeStamp;
+      if (!mouse) return;
+      event.preventDefault();
+      if (event.timeStamp < rest) return;
+      rest = event.timeStamp + REST_MS;
+      step(Math.sign(event.deltaY));
+    };
+    on.addEventListener("wheel", wheel, { passive: false });
+    return () => on.removeEventListener("wheel", wheel);
+  }, []);
+
+  const seats = [0, 1, 2].map((seat) => {
+    const i = [at - 1, at, at + 1].find((one) => ((one % 3) + 3) % 3 === seat);
+    const there = i >= 0 && i < keys.length;
+    return h("section", { key: seat, class: "fd-slot", style: { top: `${Math.max(i, 0) * 100}%` }, hidden: !there, inert: i !== at, "aria-hidden": i !== at }, place(there ? i : -1, { current: there && i === at, near: i === at + 1 }));
+  });
+  return [
+    h("div", { key: "reel", ref: reel, class: "fd-reel", onScroll: scrolled }, h("div", { class: "fd-stops" }, keys.map((key) => h("i", { key }))), seats),
+    h("div", { key: "steps", class: "fd-steps-by" }, signBtn(icon("up", 20), tx("reelUp"), () => step(-1), { class: "fd-step", disabled: at <= 0 }), signBtn(icon("down", 20), tx("reelDown"), () => step(1), { class: "fd-step", disabled: at >= keys.length - 1 })),
+  ];
+}
+
+// ——— rows.js ———
+
+// The rows of the settings, as the panel's own pages have them.
+
+const Row = ({ name, sub, end, wide, onClick }) =>
+  h(onClick ? "button" : "div", { class: names("k-row fd-set", wide && "is-wide", onClick && "k-row-link"), ...(onClick ? { type: "button", onClick } : {}) }, h("span", { class: "k-row-main" }, h("span", { class: "k-row-t" }, name), sub && h("span", { class: "k-row-s" }, sub)), end && h("span", { class: "k-row-end" }, end));
+
+const Section = ({ title, note, children, plain }) =>
+  h("section", { class: "k-section" }, h("div", { class: "k-section-head" }, h("h2", { class: "k-section-title" }, title)), plain ? children : h("div", { class: "k-group" }, children), note && h("p", { class: "fd-note" }, note));
+
+/** One of a few, side by side. `list` is `[[value, name], …]`. */
+const OneOf = ({ label, value, list, onPick }) =>
+  h("div", { class: "k-seg is-sm fd-seg", role: "group", "aria-label": label }, list.map(([one, name]) => h("button", { type: "button", key: one, class: names("k-seg-item", one === value && "is-on"), "aria-pressed": one === value, onClick: () => one !== value && onPick(one) }, name)));
+
+const Tick = ({ on, name, sub, onChange }) => h(Row, { name, sub, end: h(Switch, { on, label: name, onChange }) });
+
+// ——— voices.js ———
+
+// Voices: heard by a few words, chosen for the narrator, given to everybody in a story («Кто читает»).
+
+/** Whether a voice can read a text in this language: the program says what each speaks, null is any (a voice of a cloud). */
+const speaks = (voice, lang) => !voice.language || !lang || voice.language === lang;
+
+/** The voices of the home, read again when `key` changes. */
+function useVoices(api, key) {
+  const [voices, setVoices] = useState(null);
+  const load = () => api.call("voices").then(setVoices, (error) => setVoices([{ problem: error.message }]));
+  useEffect(() => void load(), [key]);
+  return { list: voices?.filter((one) => !one.problem) ?? null, problem: voices?.find((one) => one.problem)?.problem ?? null, load };
+}
+
+/**
+ * A voice heard by a few words: one at a time, pressed again it falls silent. A voice of a cloud is not asked, it costs.
+ * `play(key, { voice, text, lang })`, `key` is what sounds or is being made now, `sound` goes into the page.
+ */
+function useSample(api) {
+  const [now, setNow] = useState(null);
+  const [problem, setProblem] = useState(null);
+  const turn = useRef(0);
+  const src = useAddress(now?.file);
+  const play = (key, what) => {
+    const mine = ++turn.current;
+    setProblem(null);
+    if (now?.key === key) return setNow(null);
+    setNow({ key, file: null });
+    api
+      .call("sample", what)
+      .then((answer) => turn.current === mine && setNow(answer?.file ? { key, file: answer.file } : null))
+      .catch((error) => turn.current === mine && (setNow(null), setProblem(error.message)));
+  };
+  return { key: now?.key ?? null, problem, play, sound: src && h("audio", { key: src, src, ref: (sound) => sound?.paused && sound.play().catch(() => setNow(null)), onEnded: () => setNow(null), hidden: true }) };
+}
+
+/** The button that lets a voice be heard; at one of a cloud there is a sign only. */
+function Hear({ sample, id, name, voice, text, lang }) {
+  if (voice.kind !== "computer") return h("span", { class: "fd-hear is-still", title: tx("cloud") }, icon("voice", 15));
+  const on = sample.key === id;
+  return signBtn(on ? stopSign(15) : playSign(13), tx("whoHear", { name }), () => sample.play(id, { voice, text, lang }), { class: "fd-hear", "aria-pressed": on });
+}
+
+/** What there is to know of a voice beside its name. */
+const about = (voice) => [voice.kind === "computer" ? tx("voiceHere") : voice.kind === "cloud" ? tx("cloud") : "ElevenLabs", !voice.publish && tx("voiceSelfOnly")].filter(Boolean).join(", ");
+
+/** No voice here, or none of this language, and where to get one. */
+const NoVoice = ({ other, go, access }) =>
+  waitsFor(access, "call:system/voice")
+    ? h(Row, { name: tx("afterAllow") })
+    : h(Row, { name: tx(other ? "voiceNoneLang" : "voiceNone"), end: btn(tx("voiceAdd"), () => go("character", "voice"), { small: true, kind: "dark" }) });
+
+/** The narrator's voice out of those that speak the language of the stories: a press chooses it and lets it be heard. */
+function VoicePick({ voices, access, voice, onPick, lang, sample, go }) {
+  const [more, setMore] = useState(false);
+  if (!voices) return h(Row, { name: tx("whoLoading") });
+  const able = voices.filter((one) => speaks(one, lang));
+  if (!able.length) return h(NoVoice, { other: voices.length > 0, go, access });
+  // Put in anew, the same voice may have a file of another name.
+  const own = (one) => one.id === voice?.id || (one.kind === "computer" && voice?.kind === "computer" && one.shown === (voice.shown ?? voice.title));
+  const current = able.find((one) => one.id === voice?.id) ?? able.find(own) ?? null;
+  const gone = voice?.id && !voices.some(own);
+  // The chosen one is always among the first.
+  const first = !current || able.indexOf(current) < 4 ? able.slice(0, 4) : [current, ...able.slice(0, 3)];
+  const shown = more || able.length <= 5 ? able : first;
+  return [
+    gone && h("p", { key: "gone", class: "fd-note is-warn" }, tx("voiceGone", { name: cap(voice.shown ?? voice.title ?? voice.id) })),
+    h(
+      "div",
+      { key: "list", role: "radiogroup", "aria-label": tx("narrator"), class: "fd-voices" },
+      shown.map((one) =>
+        h(
+          "div",
+          { key: one.id, class: names("fd-voice", one === current && "is-on") },
+          h("button", { type: "button", role: "radio", "aria-checked": one === current, onClick: () => (onPick(one), one.kind === "computer" && sample.key !== one.id && sample.play(one.id, { voice: one, lang })) }, h("b", null, one.shown ?? cap(one.title ?? one.id)), h("small", null, about(one))),
+          h(Hear, { sample, id: one.id, name: one.shown, voice: one, lang }),
+        ),
+      ),
+    ),
+    shown.length < able.length && h("button", { key: "more", type: "button", class: "fd-text", onClick: () => setMore(true) }, icon("down", 16), tx("voiceMore", { count: able.length - shown.length })),
+  ];
+}
+
+/** Which voices may read somebody of a story on their own: a tick at each. */
+function MayRead({ voices, status, onChange }) {
+  const [more, setMore] = useState(false);
+  const list = (voices ?? []).filter((one) => speaks(one, status.lang));
+  if (list.length < 2) return null;
+  const shown = more || list.length <= 5 ? list : list.slice(0, 5);
+  return [
+    shown.map((one) => h(Row, { key: one.id, name: one.shown, sub: about(one), end: h(Switch, { on: status.readers?.[one.id] ?? !!one.reads, label: one.shown, onChange: (may) => onChange({ readers: { [one.id]: may } }) }) })),
+    shown.length < list.length && h("button", { key: "more", type: "button", class: "fd-text", onClick: () => setMore(true) }, icon("down", 16), tx("voiceMore", { count: list.length - shown.length })),
+  ];
+}
+
+/** ElevenLabs by the home's key: the gateway keeps it, the app does not see it. */
+function Eleven({ api, connected, go, onConnected }) {
   const locale = useLocale();
   const [info, setInfo] = useState(null);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState(null);
   useEffect(() => {
-    if (connected) api.call("eleven").then(setInfo).catch((error) => setProblem(error.message));
+    if (connected) api.call("eleven").then(setInfo, (error) => setProblem(error.message));
   }, [connected]);
   const check = async () => {
     setBusy(true);
@@ -3976,442 +1308,766 @@ function ElevenBlock({ api, go, connected, onConnected }) {
     try {
       const next = await api.call("eleven");
       setInfo(next);
-      if (!next?.connected) throw new Error(next?.problem ?? tx("elevenNoKey"));
-      if (next.problem) throw new Error(tx("elevenNoAnswer", { problem: next.problem }));
-      await onConnected(next.voices ?? []);
+      if (!next?.connected || next.problem) setProblem(next?.problem ?? tx("elevenNoKey"));
+      else await onConnected(next.voices ?? []);
     } catch (error) {
       setProblem(error.message);
-    } finally {
-      setBusy(false);
     }
+    setBusy(false);
   };
   if (connected || info?.connected) {
-    const left = info?.balance?.limit ? Math.max(0, info.balance.limit - info.balance.used) : null;
-    return h(
-      "div",
-      { class: "fd-soft" },
-      h("div", { class: "fd-row" }, h("span", { class: "fd-badge is-ok" }, tx("elevenOn")), h("span", { class: "fd-cap fd-grow" }, info?.voices ? tx("elevenVoices", { count: info.voices.length }) : info?.problem ? "" : tx("elevenLoading"))),
-      left !== null && h("span", { class: "fd-cap" }, tx("elevenLeft", { count: left, left: left.toLocaleString(locale), limit: info.balance.limit.toLocaleString(locale) })),
-      (problem || info?.problem) && h("span", { class: "fd-cap" }, problem ?? info.problem),
-    );
+    const balance = info?.balance;
+    const left = balance?.limit ? Math.max(0, balance.limit - balance.used) : null;
+    const sub = problem ?? info?.problem ?? (left === null ? tx("elevenOn") : tx("elevenLeft", { count: left, left: left.toLocaleString(locale), limit: balance.limit.toLocaleString(locale) }));
+    return h(Row, { name: tx("elevenTitle"), sub });
   }
+  return h(Row, { name: tx("elevenTitle"), sub: problem ?? tx("elevenAbout"), wide: true, end: [btn(tx("elevenKey"), () => go("character", "voice"), { key: "key", small: true, kind: "outline" }), btn(tx(busy ? "elevenChecking" : "elevenCheck"), check, { key: "check", small: true, kind: "ghost", disabled: busy })] });
+}
+
+/** Somebody of an episode with the voice they have; opened, there are others that would suit, each heard by their words. */
+function Reader({ row, lang, narrator, sample, open, onOpen, onPick, go }) {
+  const [more, setMore] = useState(false);
+  const person = row.role !== "narrator";
+  // One more is not worth a button.
+  const shown = more || row.others.length <= 4 ? row.others : row.others.slice(0, 3);
+  // The narrator may read somebody too, when the person wants it so.
+  const asNarrator = person && narrator && row.voice.shown !== narrator.shown;
+  const hear = (voice, name) => h(Hear, { sample, id: `${row.role}|${voice.shown}|${voice.id}`, name, voice, text: row.words, lang });
   return h(
-    "div",
-    { class: "fd-soft" },
-    h("span", { style: { fontSize: "13px", lineHeight: "18px" } }, h("b", { style: { fontWeight: 500 } }, "ElevenLabs"), tx("elevenAbout")),
-    h("span", { class: "fd-cap" }, tx("elevenWhere")),
+    "li",
+    { class: names("fd-reader", open && "is-open") },
     h(
       "div",
-      { class: "fd-row" },
-      btn(tx("elevenOpenVoice"), () => go("character", "voice"), { small: true, kind: "ink" }),
-      btn(busy ? tx("elevenChecking") : tx("elevenCheck"), check, { small: true, disabled: busy }),
+      { class: "fd-reader-row" },
+      hear(row.voice, row.name),
+      h("span", null, h("b", null, row.name), h("small", null, [row.voice.shown, row.who].filter(Boolean).join(", "))),
+      btn(tx("whoOther"), () => onOpen(!open), { small: true, kind: "ghost", "aria-expanded": open }),
     ),
-    problem && h("span", { class: "fd-cap" }, problem),
+    open &&
+      h(
+        "div",
+        { class: "fd-others" },
+        shown.map((voice) => h("div", { class: "fd-reader-row", key: `${voice.id}${voice.shown}` }, hear(voice, voice.shown), h("span", null, h("b", null, voice.shown), h("small", null, about(voice))), btn(tx("whoPick"), () => onPick(voice), { small: true, kind: "outline" }))),
+        !row.others.length && h("p", { class: "fd-note" }, tx("whoFew")),
+        h(
+          "div",
+          { class: "fd-btns" },
+          shown.length < row.others.length && btn(tx("voiceMore", { count: row.others.length - shown.length }), () => setMore(true), { small: true, kind: "ghost" }),
+          asNarrator && btn(tx("whoNarrator"), () => onPick(narrator), { small: true, kind: "ghost" }),
+          person && row.voice.by === "person" && btn(tx("whoAuto"), () => onPick(null), { small: true, kind: "ghost" }),
+          !row.others.length && btn(tx("voiceAdd"), () => go("character", "voice"), { small: true, kind: "outline" }),
+        ),
+      ),
   );
 }
 
 /**
- * Голоса сериала (engine/cast.mjs): рассказчик, второй голос (рация, телефон, угроза), персонажи. Первую серию модель
- * подбирает их сама; здесь — поменять. Меняется со следующей серии; готовые — «Переозвучить».
+ * «Кто читает»: everybody who is heard in an episode and their voices (the engine's `who`). A choice is for the next
+ * episodes; this one is voiced again by the button, the film with the former voices plays meanwhile.
  */
-function CastBlock({ api, series, voice, voices, onChanged }) {
+function Readers({ feed, episode, onAgain }) {
+  const { api, go, reload, status } = feed;
+  const locale = useLocale();
+  const [scene, setScene] = useState(null);
+  const [open, setOpen] = useState(null);
+  const [changed, setChanged] = useState(false);
   const [problem, setProblem] = useState(null);
-  const list = (voices ?? []).filter((one) => !one.problem);
-  if (!series || !list.length) return null;
-  const cast = series.cast ?? {};
-  const narrator = cast.narrator ?? voice;
-  const set = (role, id) => {
+  const sample = useSample(api);
+  const failed = (error) => setProblem(error.message);
+  const load = () => api.call("who", { id: episode.id }).then(setScene, failed);
+  useEffect(() => void load(), [episode.id, episode.file]);
+  const change = (call, input) => {
     setProblem(null);
-    const chosen = id ? list.find((one) => one.id === id) ?? null : null;
-    api.call("cast", { series: series.id, role, voice: chosen }).then(onChanged).catch((error) => setProblem(error.message));
+    return api.call(call, input).then(() => Promise.all([load(), reload()])).catch(failed);
   };
-  const pick = (role, current, label, { empty } = {}) =>
-    h(
-      "div",
-      { class: "fd-row", key: role },
-      h("span", { class: "fd-cap", style: { minWidth: "112px" } }, label),
-      h(
-        "select",
-        { class: "fd-field fd-grow", value: current?.id ?? "", onChange: (event) => set(role, event.target.value), "aria-label": label },
-        empty && h("option", { value: "" }, empty),
-        current?.id && !list.some((one) => one.id === current.id) && h("option", { value: current.id }, tx("castGone", { name: cap(current.title ?? current.id) })),
-        list.map((one) => h("option", { key: one.id, value: one.id }, `${cap(one.title ?? one.id)}${one.kind !== "computer" ? ` · ${tx("cloud")}` : ""}${one.publish ? "" : ` · ${tx("castSelf")}`}`)),
-      ),
-    );
-  const characters = Object.entries(cast.characters ?? {});
-  return h(
-    "div",
-    { class: "fd-section", style: { gap: "6px" } },
-    h("span", { class: "fd-label" }, tx("castTitle", { title: series.title ?? "" })),
-    pick("narrator", narrator, tx("castNarrator")),
-    pick("second", cast.second, tx("castSecond"), { empty: tx("castSecondAuto") }),
-    characters.map(([name, one]) => pick(`character:${name}`, one, tx("castCharacter", { name }), { empty: tx("castByNarrator") })),
-    h("span", { class: "fd-cap" }, characters.length ? tx("castFromNext") : tx("castNone")),
-    problem && h("span", { class: "fd-cap" }, problem),
-  );
-}
-
-function Settings({ feed, onNewStory, onBack }) {
-  const { api, go, status, setStatus } = feed;
-  const choices = useChoices(api);
-  const [taste, setTaste] = useState(null);
-  const [problem, setProblem] = useState(null);
-  useEffect(() => {
-    api.call("taste").then(setTaste).catch(() => {});
-  }, []);
-  const change = (input) => api.call("configure", input).then(setStatus).catch((error) => setProblem(error.message));
-  const wipe = async (what) => {
-    if (!(await ask({ title: what === "all" ? tx("settingsForgetAllQ") : what === "wishes" ? tx("settingsForgetWishesQ") : tx("settingsForgetRatingsQ"), text: tx("settingsForgetText"), ok: tx("settingsForget"), danger: true }))) return;
-    api.call("forget", { what }).then(setTaste).catch((error) => setProblem(error.message));
+  const pick = (role) => (voice) => {
+    setOpen(null);
+    setChanged(true);
+    change("cast", { series: episode.series, role, voice });
   };
-  return h(
-    "div",
-    { class: "fd" },
-    h("div", { class: "fd-head" }, h("b", null, tx("settingsTitle")), btn(tx("done"), onBack, { kind: "ink", small: true })),
-    h(RightsBar, { access: choices.access, onAsked: (next) => (choices.setAccess(next), choices.load()) }),
-    h(
-      "div",
-      { class: "fd-section" },
-      h("span", { class: "fd-label" }, tx("settingsVoice")),
-      h(VoicePick, { api, voices: choices.voices, voice: status.voice, onPick: (voice) => voice && change({ voice }), pitch: "", go, withKey: false }),
-      h(ElevenBlock, {
-        api,
-        go,
-        connected: !!status.keys?.elevenlabs,
-        // Ключ вставили: голоса — в список; выбранного голоса на компьютере нет — «Лента» сразу берёт голос ElevenLabs.
-        onConnected: async (voices) => {
-          choices.load();
-          const list = ((await api.call("voices").catch(() => [])) ?? []).filter((one) => !one.problem);
-          const here = list.some((one) => one.id === status.voice?.id);
-          if (!here && voices[0]) await change({ voice: voices[0] });
-          else await feed.reload();
-        },
-      }),
-    ),
-    h(CastBlock, {
-      api,
-      series: (status.series ?? []).find((one) => one.id === status.current) ?? null,
-      voice: status.voice,
-      voices: choices.voices,
-      onChanged: () => feed.reload(),
-    }),
-    h("div", { class: "fd-section" }, h("span", { class: "fd-label" }, tx("howToShoot")), h(ModePick, { mode: status.mode, onPick: (mode) => change({ mode }) })),
-    h("div", { class: "fd-section" }, h("span", { class: "fd-label" }, tx("whoWrites")), h(ModelPick, { models: choices.models, pick: status.model ?? null, onPick: (model) => change({ model }), go })),
-    h(
-      "div",
-      { class: "fd-rows" },
-      set(tx("settingsMemory"), ...toggle(!!status.memory, tx("memoryToggle"), (memory) => change({ memory }))),
-      status.memory && status.lastModel?.cloud && set("", h("span", { class: "fd-badge is-warn" }, tx("settingsMemoryCloud"))),
-      set(tx("settingsAhead"), ...toggle(!!status.ahead, tx("settingsAheadText"), (ahead) => change({ ahead }))),
-      set(tx("settingsNight"), ...toggle(!!status.night, tx("settingsNightText"), (night) => change({ night }))),
-      set(
-        tx("settingsKeep"),
-        h("input", { class: "fd-field", type: "number", min: 3, max: 200, value: status.keep, style: { flex: "0 0 84px" }, onChange: (event) => change({ keep: Number(event.target.value) }), "aria-label": tx("settingsKeepAria") }),
-        h("span", { class: "fd-cap fd-grow" }, tx("settingsKeepText", { count: Number(status.keep), size: bytes(status.videoBytes) })),
-      ),
-    ),
-    h(
-      "div",
-      { class: "fd-soft" },
-      h("b", { style: { fontWeight: 500, fontSize: "13px" } }, tx("settingsTaste")),
-      !taste && h("span", { class: "fd-cap" }, "…"),
-      taste && (taste.lines.length ? h("ul", { class: "fd-taste" }, taste.lines.map((line, index) => h("li", { key: index }, line))) : h("span", { class: "fd-cap" }, tx("settingsTasteNone"))),
-      taste && h("div", { class: "fd-row" }, btn(tx("settingsForgetRatings"), () => wipe("ratings"), { small: true }), btn(tx("settingsForgetWishes"), () => wipe("wishes"), { small: true }), btn(tx("settingsForgetAll"), () => wipe("all"), { small: true, kind: "danger" })),
-      h("span", { class: "fd-cap" }, tx("settingsTasteWhere")),
-    ),
-    h(
-      "span",
-      { class: "fd-cap" },
-      tx("settingsSpent", { count: Number(status.budget?.spentCredits ?? 0), credits: status.budget?.spentCredits ?? 0, tokensIn: status.budget?.tokensIn ?? 0, tokensOut: status.budget?.tokensOut ?? 0 }),
-    ),
-    h("div", { class: "fd-row" }, btn(tx("settingsNewStory"), onNewStory, { icon: "plus" })),
-    note(problem, true),
-  );
-}
-
-// ——— Лента ———
-
-/** Сколько развилок угадано: серия после развилки знает неверную ветку (`wrong`). */
-function guessed(episodes) {
-  let right = 0;
-  let total = 0;
-  for (const one of episodes) {
-    if (!one.choice || !one.chosen) continue;
-    const next = episodes.find((other) => other.after?.id === one.id);
-    if (!next?.wrong) continue;
-    total += 1;
-    if (one.chosen !== next.wrong) right += 1;
-  }
-  return { right, total };
-}
-
-function Feed({ feed, page }) {
-  const { api, go, task, tasks, ready, status, setStatus, reload } = feed;
-  const [index, setIndex] = useState(null);
-  const [view, setView] = useState("feed");
-  const [text, setText] = useState("");
-  const [said, setSaid] = useState(null);
-  const [problem, setProblem] = useState(null);
-  const [done, setDone] = useState(null);
-  /** Законченные задачи, о которых окно уже знает: старые при открытии — не новость. */
-  const seen = useRef(null);
-  /** Пример команды в поле — номер, текст берётся при рисовании на языке пульта. */
-  const hint = useRef(Math.floor(Math.random() * hints().length));
-  const lookTitle = (id) => status.looks?.find((one) => one.id === id)?.title ?? id;
-
-  // Задача закончилась (их может идти две): готова копия — сразу меню «Поделиться» пульта с текстом к посту.
-  const doneKey = tasks
-    .filter((one) => one.state === "done")
-    .map((one) => one.id)
-    .join(",");
-  useEffect(() => {
-    if (!ready) return;
-    const finished = tasks.filter((one) => one.state === "done");
-    if (seen.current === null) {
-      seen.current = new Set(finished.map((one) => one.id));
-      return;
+  const again = async () => {
+    try {
+      const answer = await api.call("revoice", { id: episode.id });
+      if (answer?.busy) setProblem(tx("busyNow", { what: answer.busy }));
+      else onAgain();
+    } catch (error) {
+      failed(error);
     }
-    for (const one of finished) {
-      if (seen.current.has(one.id)) continue;
-      seen.current.add(one.id);
-      const kind = kindOf(one.title);
-      if ((kind === "shareFile" || kind === "card") && one.result?.file && one.result?.id) {
-        api
-          .call("shareText", { id: one.result.id })
-          .then((answer) => share({ file: one.result.file, text: answer?.text }))
-          .catch((error) => setProblem(error.message));
-      }
-      if (kind === "shoot") setIndex(null);
-      if (kind === "telegram") setDone(tx("feedDoneTelegram", { to: one.result?.to ?? "" }));
-      if (kind === "watch" && one.result?.path) {
-        setDone(tx("feedDoneWatch", { path: one.result.path }));
-        share({ text: one.result.path }).catch(() => {});
-      }
-    }
-  }, [ready, doneKey]);
-
-  // Что идёт — по дорожкам: задача шлюза; пока пульт о ней не узнал — слово самого движка (status.lanes).
-  const lane = (name) =>
-    tasks.find((one) => one.state === "running" && laneOf(one.title) === name) ??
-    (status.lanes?.[name] ? { id: null, title: status.lanes[name].title, percent: 0, text: "", cancelRequested: false } : null);
-  const shooting = lane("shoot");
-  const sharing = lane("share");
-
-  if (!status.current || view === "story") return h(Setup, { feed, again: true, busy: shooting, onBack: () => setView("feed"), onDone: () => (setView("feed"), setIndex(null), reload()) });
-  if (view === "settings") return h(Settings, { feed, onNewStory: () => setView("story"), onBack: () => setView("feed") });
-
-  const series = status.series.find((one) => one.id === status.current) ?? null;
-  const episodes = (status.episodes ?? []).filter((one) => one.series === status.current);
-  const shown = Math.min(index ?? episodes.length - 1, episodes.length - 1);
-  const episode = shown >= 0 ? episodes[shown] : null;
-  const previous = episode ? episodes.find((one) => one.id === episode.after?.id) ?? episodes[shown - 1] : null;
-  const last = shown === episodes.length - 1;
-  const lastEpisode = episodes.at(-1) ?? null;
-  const seasonEnd = status.seasonEnd && last;
-  const waiting = last && episode?.choice && !episode.chosen;
-  const recent = task && task.state !== "running" ? task : null;
-  const score = seasonEnd ? guessed(episodes) : null;
-
-  if (view === "share" && episode) return h(Share, { api, episode, busy: sharing, onBack: () => setView("feed"), onTask: () => (setView("feed"), reload()) });
-
-  const act = (call, input) => api.call(call, input).then(reload).catch((error) => setProblem(error.message));
-  const next = () => {
-    setProblem(null);
-    setSaid(null);
-    api
-      .call("next", {})
-      .then((answer) => {
-        if (answer?.busy) setProblem(busyText(answer));
-        return reload();
-      })
-      .catch((error) => setProblem(error.message));
   };
-  // Без <form>: окошко приложения — рамка без allow-forms, отправку формы браузер не пускает (и submit не приходит).
-  const send = () => {
-    const words = text.trim();
-    if (!words) return;
-    setProblem(null);
-    api
-      .call("command", { text: words, id: episode?.id })
-      .then((answer) => {
-        setSaid(answer?.say ?? null);
-        setText("");
-        if (answer?.did === "series" || answer?.did === "story" || answer?.did === "next") setIndex(null);
-        return reload();
-      })
-      .catch((error) => setProblem(error.message));
-  };
-  const switchTo = (id) =>
-    api
-      .call("switchSeries", { id })
-      .then((next) => (setIndex(null), setStatus(next)))
-      .catch((error) => setProblem(error.message));
-  const meta = episode
-    ? [episode.durationSec ? tx("seconds", { n: Math.round(episode.durationSec) }) : null, String(lookTitle(episode.look) ?? "").toLowerCase() || null, String(series?.direction ?? "").split(":")[0].trim() || null, episode.mode === "code" ? tx("modeDirector") : tx("modeUsual")].filter(Boolean).join(" · ")
-    : "";
-  const second = () =>
-    api
-      .call("season", { action: "second" })
-      .then((answer) => (answer?.busy ? setProblem(busyText(answer)) : reload()))
-      .catch((error) => setProblem(error.message));
-
+  const narrator = scene?.rows.find((row) => row.role === "narrator")?.voice ?? null;
+  const camera = status.lanes.shoot;
+  const lacks = scene?.lacks;
   return h(
     "div",
-    { class: `fd${page ? " is-page" : ""}` },
-    h(
-      "div",
-      { class: "fd-chips", role: "group", "aria-label": tx("feedSeries") },
-      status.series.map((one) => h("button", { type: "button", key: one.id, class: "fd-chip", "aria-pressed": status.current === one.id, onClick: () => switchTo(one.id) }, `${one.title} · ${one.episodes}`)),
-      h("button", { type: "button", class: "fd-chip", onClick: () => setView("story") }, icon("plus", 14), tx("newSeries")),
-    ),
-    sharing && h(Lane, { api, task: sharing, lane: "share", onStopped: reload, onProblem: setProblem, render: (live, stop) => h(SendRow, { task: live, onStop: stop }) }),
-    shooting &&
-      h(Lane, {
-        api,
-        task: shooting,
-        lane: "shoot",
-        onStopped: reload,
-        onProblem: setProblem,
-        render: (live, stop) =>
-          kindOf(live.title) !== "shoot"
-            ? h(SendRow, { task: live, onStop: stop })
-            : lastEpisode
-              ? h(NextUp, { task: live, last: lastEpisode, status, onStop: stop })
-              : h(Building, { task: live, series, world: status.world, status, onStop: stop }),
-      }),
-    !shooting && !sharing && recent?.state === "failed" && note(tx("feedFailed", { title: recent.title, error: recent.error ?? "" }), true),
-    !shooting && !sharing && recent?.state === "interrupted" && note(tx("feedInterrupted", { title: recent.title, error: recent.error ?? tx("feedRestarted") }), true),
-    episode &&
+    { class: "fd-who" },
+    !scene && !problem && h("p", { class: "fd-note" }, tx("whoLoading")),
+    lacks && h(NoVoice, { other: lacks === "language", go }),
+    scene && !lacks && h("ul", { class: "fd-readers" }, scene.rows.map((row) => h(Reader, { key: row.role, row, lang: scene.lang, narrator, sample, go, open: open === row.role, onOpen: (on) => setOpen(on ? row.role : null), onPick: pick(row.role) }))),
+    scene && !lacks && !scene.roles && h(Row, { name: tx("whoSingle"), end: btn(tx("whoRoles"), () => change("configure", { roles: true }), { small: true, kind: "outline" }) }),
+    scene?.own && h("p", { class: "fd-note" }, tx("whoOwn")),
+    scene &&
+      !lacks &&
+      !scene.own &&
+      !scene.fits &&
+      scene.film &&
       h(
         "div",
-        { class: "fd-main" },
-        h(Player, { episode, previous }),
+        { class: "fd-again" },
+        btn(tx(episode.silent ? "whoVoiceIt" : "whoAgain"), again, { kind: "dark", disabled: camera && !camera.trial }),
+        h("small", null, [!episode.silent && tx("whoAgainText"), scene.paid > 0 && tx("whoPaid", { n: scene.paid.toLocaleString(locale) })].filter(Boolean).join(" ")),
+      ),
+    changed && scene?.undo && h("button", { type: "button", class: "fd-text", onClick: () => (setChanged(false), change("cast", { series: episode.series, undo: true })) }, icon("again", 16), tx("whoUndo")),
+    scene?.few && !lacks && scene.roles && h("div", { class: "fd-few" }, h("p", { class: "fd-note" }, tx("whoFew")), btn(tx("voiceAdd"), () => go("character", "voice"), { small: true, kind: "ghost" })),
+    sample.sound,
+    (problem ?? sample.problem) && h("p", { class: "fd-note is-warn" }, problem ?? sample.problem),
+  );
+}
+
+// ——— settings.js ———
+
+// The settings of the feed: a page of the window, with the rows the panel's own settings have.
+
+/** How many films to keep; the ones watched long ago go first. */
+const KEEP = [10, 20, 30, 50, 100];
+
+/** Which model writes the stories: the home's clever one, the quick one, or one of those connected. */
+function Writer({ feed, access }) {
+  const { api, status, act, go } = feed;
+  const [models, setModels] = useState(null);
+  useEffect(() => void api.call("models").then(setModels, (error) => setModels({ models: [], problem: error.message })), [access?.pending]);
+  if (!models) return h(Row, { name: tx("writer") });
+  const list = models.models ?? [];
+  if (!list.length && !models.ready) {
+    if (waitsFor(access, "call:system/brain")) return h(Row, { name: tx("writer"), sub: tx("afterAllow") });
+    return h(Row, { name: tx("writer"), sub: tx("writerNone"), end: btn(tx("connect"), () => go("character", "brain"), { small: true, kind: "dark" }) });
+  }
+  const { model } = status;
+  const value = !model ? "" : model === "fast" ? "fast" : `${model.provider}|${model.model}`;
+  const find = (one) => one && list.find((other) => other.provider === one.provider && other.model === one.model);
+  const now = !model ? find(models.smart) : model === "fast" ? find(models.fast) : find(model);
+  const named = (key, one) => (one ? `${tx(key)}: ${one.model}` : tx(key));
+  const pick = (event) => {
+    const [provider, ...rest] = event.target.value.split("|");
+    act("configure", { model: !event.target.value ? null : event.target.value === "fast" ? "fast" : { provider, model: rest.join("|") } });
+  };
+  return h(Row, {
+    name: tx("writer"), wide: true, sub: model && model !== "fast" && !now ? tx("writerGone", { model: model.model }) : now?.cloud ? tx("writerCloud") : tx("writerSub"),
+    end: h("select", { class: "k-select fd-select", value, onChange: pick, "aria-label": tx("writer") }, h("option", { value: "" }, named("writerSmart", models.smart)), h("option", { value: "fast" }, named("writerFast", models.fast)), model && model !== "fast" && !now && h("option", { value }, model.model), list.map((one) => h("option", { key: `${one.provider}|${one.model}`, value: `${one.provider}|${one.model}` }, `${one.model}, ${one.title}`))),
+  });
+}
+
+/** «Что «Лента» о вас знает»: every thing is shown and forgotten by itself. */
+function Knows({ feed }) {
+  const { status, act } = feed;
+  const { drawn, away, wishes, said } = status.knows;
+  const forget = (what) => () => act("forget", { what });
+  const chip = (one, name, sign) => h("button", { type: "button", key: one.key, class: names("fd-chip", sign === "nope" && "is-less"), "aria-label": tx("forgetOne", { what: name }), title: tx("forgetOne", { what: name }), onClick: forget(one.key) }, sign && icon(sign, 14, { full: sign === "heart" }), h("span", null, name), icon("close", 12));
+  const all = async () => (await ask({ title: tx("forgetAllAsk"), text: tx("forgetAllText"), ok: tx("forget"), danger: true })) && act("forget", { what: "all" });
+  const any = drawn.length + away.length + wishes.length + said.length > 0;
+  return h(
+    Section,
+    { title: tx("knowsTitle"), note: tx("knowsWhere") },
+    !any && h(Row, { name: tx("knowsNothing") }),
+    drawn.length + away.length > 0 && h("div", { class: "k-row fd-taste" }, drawn.map((one) => chip(one, one.title, "heart")), away.map((one) => chip(one, one.title, "nope"))),
+    wishes.length > 0 && h("div", { class: "k-row fd-taste" }, h("small", null, tx("knowsWishes")), wishes.map((one) => chip(one, one.text))),
+    said.length > 0 && h("div", { class: "k-row fd-taste" }, h("small", null, tx("knowsSaid")), said.map((one) => chip(one, tx("knowsOf", { title: one.title, text: one.text }), one.rating === "like" ? "heart" : "nope"))),
+    h(Tick, { on: !!status.memory, name: tx("memory"), sub: status.memory && status.lastModel?.cloud ? tx("memoryCloud") : tx("memorySub"), onChange: (memory) => act("configure", { memory }) }),
+    any && h(Row, { name: h("span", { class: "fd-danger" }, tx("forgetAll")), onClick: all }),
+  );
+}
+
+/** The looks a story may have: a picture of each, pressed, it is not taken any more. */
+function Looks({ feed }) {
+  const { status, act } = feed;
+  const { looks, picture } = status;
+  const off = looks.filter((one) => one.off).map((one) => one.id);
+  const flip = (one) => () => act("configure", { looksOff: one.off ? off.filter((id) => id !== one.id) : [...off, one.id] });
+  const there = looks.filter((one) => (picture === "flat" ? !one.deep : picture === "deep" ? one.deep : status.deep || !one.deep));
+  return h(
+    "div",
+    { class: "fd-looks", role: "group", "aria-label": tx("looks") },
+    there.map((one) => h("button", { type: "button", key: one.id, class: names("fd-look", one.off && "is-off"), "aria-pressed": !one.off, onClick: flip(one) }, h("img", { src: lookPicture(one.id), alt: "", loading: "lazy", draggable: false }), h("span", null, one.title), h("i", null, icon(one.off ? "close" : "check", 13, { width: 2.4 })))),
+  );
+}
+
+/** The stories told ahead and the rules of writing: new ones come by themselves, where the hub can bring them. */
+function Stories({ texts, onChange }) {
+  const { version, auto, stories: n } = texts;
+  const sub = tx(auto ? "renewSub" : "renewOff", { n, version });
+  return auto === null ? h(Row, { name: tx("renewNone"), sub }) : h(Tick, { on: auto, name: tx("renew"), sub, onChange });
+}
+
+function Settings({ feed, onBack }) {
+  const { api, status, act, go, setProblem } = feed;
+  const [access] = useRights();
+  const own = useSettings(ID);
+  const { list, problem, load } = useVoices(api, `${status.keys.elevenlabs}|${access?.pending}`);
+  const sample = useSample(api);
+  const change = (input) => act("configure", input);
+  const keepOwn = (values) => saveSettings(values).catch((error) => setProblem(error.message));
+  const pace = { now: "paceNowSub", night: "paceNightSub", ask: "paceAskSub" }[status.pace];
+  const picture = { any: "pictureAnySub", flat: "pictureFlatSub", deep: "pictureDeepSub" }[status.picture];
+  const eleven = async (voices) => {
+    await load();
+    // The voice chosen is not on this computer: the first one of the cloud reads from now on.
+    if (!(list ?? []).some((one) => one.id === status.voice?.id) && voices[0]) await change({ voice: voices[0] });
+  };
+  return h(
+    "div",
+    { class: "fd-page" },
+    h(
+      "div",
+      { class: "fd-page-in" },
+      h("div", { class: "fd-page-head" }, h("button", { type: "button", class: "k-icon-btn is-plain fd-back", "aria-label": tx("back"), title: tx("back"), onClick: onBack }, icon("next", 20)), h("h1", { class: "k-h1" }, tx("settings"))),
+      typeof sdk.openPlaces === "function" && h(Section, { title: tx("where") }, h(Row, { name: tx("whereMenu"), sub: tx("whereMenuSub"), onClick: () => sdk.openPlaces(), end: icon("next", 16) })),
+      h(
+        Section,
+        { title: tx("newEpisodes") },
+        h(Row, { name: tx("pace"), sub: tx(pace), wide: true, end: h(OneOf, { label: tx("pace"), value: status.pace, onPick: (value) => change({ pace: value }), list: [["now", tx("paceNow")], ["night", tx("paceNight")], ["ask", tx("paceAsk")]] }) }),
+        h(Row, { name: tx("how"), sub: tx(status.mode === "director" ? "howDirectorSub" : "howUsualSub"), wide: true, end: h(OneOf, { label: tx("how"), value: status.mode === "director" ? "director" : "data", onPick: (mode) => change({ mode }), list: [["data", tx("howUsual")], ["director", tx("howDirector")]] }) }),
+        status.mode === "director" && h(Row, { name: tx("directorPerDay"), end: h("select", { class: "k-select fd-select is-short", "aria-label": tx("directorPerDay"), value: String(own.directorPerDay ?? 5), onChange: (event) => keepOwn({ directorPerDay: Number(event.target.value) }) }, [1, 2, 3, 5, 10, 20].map((n) => h("option", { key: n, value: String(n) }, n))) }),
+        h(Writer, { feed, access }),
+      ),
+      h(
+        Section,
+        { title: tx("stories") },
+        h(Row, { name: tx("language"), sub: tx("languageSub"), wide: true, end: h("select", { class: "k-select fd-select", "aria-label": tx("language"), value: status.lang, onChange: (event) => change({ lang: event.target.value }) }, status.languages.map((one) => h("option", { key: one.code, value: one.code }, one.title))) }),
+        h(Row, { name: tx("picture"), sub: status.deep ? tx(picture) : tx("pictureNoDeep"), wide: true, end: status.deep && h(OneOf, { label: tx("picture"), value: status.picture, onPick: (value) => change({ picture: value }), list: [["any", tx("pictureAny")], ["flat", tx("pictureFlat")], ["deep", tx("pictureDeep")]] }) }),
+        h("div", { class: "k-row fd-looks-row" }, h("span", { class: "k-row-main" }, h("span", { class: "k-row-t" }, tx("looks")), h("span", { class: "k-row-s" }, tx("looksSub"))), h(Looks, { feed })),
+        h(Stories, { texts: status.texts, onChange: (renew) => change({ renew }) }),
+      ),
+      h(Section, { title: tx("narrator"), note: tx("narratorSub") }, problem ? h(Row, { name: problem }) : h(VoicePick, { voices: list, access, voice: status.voice, lang: status.lang, sample, go, onPick: (voice) => change({ voice }) }), h(Eleven, { api, connected: status.keys.elevenlabs, go, onConnected: eleven })),
+      h(
+        Section,
+        { title: tx("roles"), note: tx("rolesWhere") },
+        h(Tick, { on: status.roles, name: tx("rolesEach"), sub: tx(status.roles ? "rolesEachSub" : "rolesOneSub"), onChange: (roles) => change({ roles }) }),
+        status.roles && (list ?? []).filter((one) => speaks(one, status.lang)).length > 1 && [h("p", { key: "head", class: "fd-group-head" }, tx("rolesWho")), h(MayRead, { key: "who", voices: list, status, onChange: change })],
+      ),
+      sample.sound,
+      h(Knows, { feed }),
+      h(
+        Section,
+        { title: tx("ready") },
+        h(Tick, { on: own.announce !== false, name: tx("announce"), sub: tx("announceSub"), onChange: (announce) => keepOwn({ announce }) }),
+        h(Row, { name: tx("keep"), sub: tx("keepSub", { size: bytes(status.videoBytes) }), end: h("select", { class: "k-select fd-select is-short", "aria-label": tx("keep"), value: String(status.keep), onChange: (event) => change({ keep: Number(event.target.value) }) }, [...new Set([...KEEP, status.keep])].sort((a, b) => a - b).map((n) => h("option", { key: n, value: String(n) }, n))) }),
+      ),
+      (status.budget?.spentCredits > 0 || status.budget?.tokensOut > 0) && h("p", { class: "fd-note" }, tx("spent", { credits: Math.round(status.budget.spentCredits ?? 0), tokens: (status.budget.tokensIn ?? 0) + (status.budget.tokensOut ?? 0) })),
+    ),
+  );
+}
+
+// ——— share.js ———
+
+// «Поделиться»: a copy of the film or a card, by the panel's own window, a channel in Telegram, a page to watch and choose.
+
+/** A work of sending: how far it is and how to leave it. */
+function Sending({ feed, lane }) {
+  const { task } = useTask(lane.task ?? "—");
+  const percent = Math.round(task?.percent ?? 0);
+  return h(
+    "div",
+    { class: "fd-sending" },
+    h("span", null, h("b", null, lane.title), h("small", null, task?.text ?? "")),
+    h("i", { class: "fd-bar", role: "progressbar", "aria-label": lane.title, "aria-valuenow": percent }, h("b", { style: { transform: `scaleX(${Math.max(2, percent) / 100})` } })),
+    btn(tx(task?.cancelRequested ? "stopping" : "stop"), () => feed.act("cancel", { lane: "share" }), { small: true, kind: "ghost", disabled: task?.cancelRequested }),
+  );
+}
+
+/** `wait(id, done)` hears of the end of a work even when this window is closed by then. */
+function Share({ feed, episode, wait, say, onAgain }) {
+  const { api, status, setProblem } = feed;
+  const [what, setWhat] = useState("video");
+  const [asIs, setAsIs] = useState(!!episode.voice?.publish || !!episode.silent);
+  const [recording, setRecording] = useState(null);
+  const { list } = useVoices(api, episode.id);
+  const lane = status.lanes.share;
+  const sent = (answer, done) => {
+    if (answer?.busy) setProblem(tx("busyNow", { what: answer.busy }));
+    else if (answer?.task) wait(answer.task, done);
+    feed.reload();
+  };
+  const run = (call, input, done) => api.call(call, input).then((answer) => sent(answer, done), (error) => setProblem(error.message));
+  const send = () =>
+    run("prepareShare", { id: episode.id, kind: what }, async ({ file }) => {
+      const { text } = await api.call("shareText", { id: episode.id }).catch(() => ({}));
+      share({ file, text }).catch((error) => setProblem(error.message));
+    });
+  const telegram = () => run("publishTelegram", { id: episode.id }, ({ to }) => say(tx("sentTelegram", { to: to ?? "" })));
+  const link = () => run("watchLink", { id: episode.id }, ({ path }) => share({ text: path }).catch((error) => setProblem(error.message)));
+  const own = async () => {
+    try {
+      const { lines } = await api.call("lines", { id: episode.id });
+      const files = {};
+      for (const [i, line] of lines.entries()) {
+        const title = tx("shareLine", { n: i + 1, total: lines.length });
+        setRecording(title);
+        files[line.id] = (await record({ title, text: line.text, maxSeconds: 30 })).file;
+      }
+      const answer = await api.call("ownVoice", { id: episode.id, files });
+      if (answer?.busy) setProblem(tx("busyNow", { what: answer.busy }));
+      else onAgain();
+    } catch (error) {
+      setProblem(error.message);
+    }
+    setRecording(null);
+  };
+  const again = (voice) => () => api.call("revoice", { id: episode.id, voice }).then((answer) => (answer?.busy ? setProblem(tx("busyNow", { what: answer.busy })) : onAgain()), (error) => setProblem(error.message));
+  const free = (list ?? []).filter((one) => one.publish && speaks(one, episode.lang)).slice(0, 2);
+  return h(
+    "div",
+    { class: "fd-share" },
+    h("div", { class: "fd-share-what" }, h(Still, { file: episode.still, look: episode.look }), h("div", null, h(OneOf, { label: tx("shareWhat"), value: what, onPick: setWhat, list: [["video", tx("shareVideo")], ["card", tx("shareCard")]] }), h("p", { class: "fd-note" }, tx(what === "video" ? "shareVideoSub" : "shareCardSub")))),
+    !asIs &&
+      h(
+        "div",
+        { class: "fd-self" },
+        h("p", null, tx("shareSelfOnly", { name: episode.voice?.shown ?? "" })),
         h(
           "div",
-          { class: "fd-info" },
-          h("div", null, h("div", { class: "fd-h" }, tx("episodeOf", { title: episode.title, n: episode.n })), meta && h("div", { class: "fd-label" }, meta), h("p", { class: "fd-logline" }, episode.logline)),
-          episode.silent &&
-            h(
-              "div",
-              { class: "fd-row" },
-              h("span", { class: "fd-badge is-warn" }, tx("feedSilent")),
-              btn(tx("feedVoiceIt"), () => api.call("revoice", { id: episode.id, voice: status.voice }).then((answer) => (answer?.busy ? setProblem(busyText(answer)) : reload())).catch((error) => setProblem(error.message)), { small: true, kind: "ink", disabled: !!shooting }),
-            ),
-          episode.note && h("span", { class: "fd-cap" }, episode.note),
-          episode.choice &&
-            h(
-              "div",
-              { class: "fd-section" },
-              h("div", null, h("div", { class: "fd-label" }, tx("feedFork")), h("div", { class: "fd-h" }, episode.choice.q)),
-              ["a", "b"].map((side) =>
-                h(
-                  "button",
-                  { type: "button", key: side, class: "fd-option", "aria-pressed": episode.chosen === side, onClick: () => act("choose", { id: episode.id, value: side }) },
-                  h("span", { class: "fd-option-head" }, h("span", { class: "fd-option-title" }, `${side === "a" ? "①" : "②"} ${episode.choice[side].title}`), episode.chosen === side && h("span", { class: "fd-badge is-ink" }, tx("feedYourChoice"))),
-                  episode.choice[side].price && h("span", { class: "fd-option-sub" }, episode.choice[side].price),
-                ),
-              ),
-              episode.publicVotes && h("span", { class: "fd-cap" }, tx("feedVotes", { a: episode.publicVotes.a, b: episode.publicVotes.b })),
-            ),
-          h(
-            "div",
-            { class: "fd-row" },
-            btn(tx("feedLike"), () => act("rate", { id: episode.id, value: "like" }), { kind: "like", icon: "heart", pressed: episode.rating === "like" }),
-            btn(tx("feedDislike"), () => act("rate", { id: episode.id, value: "dislike", reasons: episode.reasons ?? [] }), { kind: "dislike", icon: "x", pressed: episode.rating === "dislike" }),
-          ),
-          episode.rating === "dislike" &&
-            h(
-              "div",
-              { class: "fd-chips is-wrap", role: "group", "aria-label": tx("feedWhatsWrong") },
-              (status.reasons ?? []).map((reason) => {
-                const on = (episode.reasons ?? []).includes(reason);
-                return h(
-                  "button",
-                  { type: "button", key: reason, class: "fd-chip", "aria-pressed": on, onClick: () => act("rate", { id: episode.id, value: "dislike", reasons: on ? episode.reasons.filter((one) => one !== reason) : [...(episode.reasons ?? []), reason] }) },
-                  // Причина — ключ данных (русский), словами — на языке дома, как их дал движок.
-                  status.reasonTitles?.[reason] ?? reason,
-                );
-              }),
-            ),
-          episodes.length > 1 &&
-            h(
-              "div",
-              { class: "fd-nav" },
-              round("prev", () => setIndex(shown - 1), tx("feedPrev"), { small: true, disabled: shown <= 0 }),
-              h("span", null, tx("feedPosition", { n: shown + 1, total: episodes.length })),
-              round("next", () => setIndex(shown + 1), tx("feedNext"), { small: true, disabled: last }),
-            ),
+          { class: "fd-btns" },
+          free.map((one) => btn(tx("shareRevoice", { name: one.shown }), again(one), { key: one.id, small: true, kind: "outline" })),
+          btn(recording ?? tx("shareOwnVoice"), own, { small: true, kind: "outline", disabled: !!recording }),
+          btn(tx("shareAsIs"), () => (api.call("shareChoice", { id: episode.id, choice: "как есть" }).catch(() => {}), setAsIs(true)), { small: true, kind: "ghost" }),
         ),
       ),
-    !episode && !shooting && h("p", { class: "fd-lead" }, tx("feedEmpty")),
-    seasonEnd &&
-      h(
-        "div",
-        { class: "fd-section", style: { gap: "10px" } },
-        h("div", { class: "fd-row" }, h("h2", { class: "fd-display fd-grow" }, tx("feedSeasonEnd")), score?.total ? h("span", { class: "fd-badge is-ok" }, tx("feedGuessed", { right: score.right, total: score.total })) : null),
-        h("button", { type: "button", class: "fd-option", "aria-pressed": true, disabled: !!shooting, onClick: second }, h("span", { class: "fd-option-title" }, tx("feedSeason2")), h("span", { class: "fd-option-sub" }, tx("feedSeason2Sub"))),
-        h("button", { type: "button", class: "fd-option", onClick: () => setView("story") }, h("span", { class: "fd-option-title" }, tx("feedOtherStory")), h("span", { class: "fd-option-sub" }, tx("feedOtherStorySub"))),
-      ),
-    h(
-      "div",
-      { class: "fd-ask" },
-      h("input", {
-        type: "text",
-        enterkeyhint: "send",
-        value: text,
-        onInput: (event) => setText(event.target.value),
-        onKeyDown: (event) => {
-          if (event.key === "Enter" && !event.isComposing) {
-            event.preventDefault();
-            send();
-          }
-        },
-        placeholder: tx("feedAsk", { hint: hints()[hint.current] }),
-        "aria-label": tx("feedAskAria"),
-      }),
-      h("button", { type: "button", disabled: !text.trim(), onClick: send, "aria-label": tx("feedSend") }, icon("send", 16, 2)),
-    ),
-    said && h("p", { class: "fd-said" }, said),
-    h(
-      "div",
-      { class: "fd-foot" },
-      episode && btn(tx("feedShare"), () => setView("share"), { icon: "share" }),
-      !seasonEnd && h("button", { type: "button", class: "fd-go", disabled: !!shooting || waiting, onClick: next }, episode ? tx("feedGo") : tx("shootFirst"), h("small", null, shooting ? tx("feedShooting") : waiting ? tx("feedChooseFirst") : price(status))),
-      seasonEnd && h("span", { class: "fd-grow" }),
-      round("gear", () => setView("settings"), tx("settingsTitle")),
-      !page && round("expand", () => go("feed"), tx("feedOpenFull")),
-    ),
-    !seasonEnd &&
-      h(
-        "span",
-        { class: "fd-cap" },
-        shooting
-          ? tx("feedCapShooting")
-          : waiting
-            ? tx("feedCapWaiting")
-            : episode?.chosen
-              ? tx("feedCapChosen", { n: episode.n + 1 })
-              : tx("feedCapWish"),
-      ),
-    done && note(done),
-    note(problem, true),
+    lane
+      ? h(Sending, { feed, lane })
+      : asIs && [
+          btn(tx("shareSend"), send, { key: "send", kind: "dark", class: "k-btn k-btn-dark k-btn-wide", icon: icon("share", 17) }),
+          h("div", { key: "ways", class: "k-group" }, h(Row, { name: tx("shareTelegram"), onClick: telegram, end: icon("next", 16) }), h(Row, { name: tx("shareWatch"), sub: tx("shareWatchSub"), onClick: link, end: icon("next", 16) })),
+        ],
   );
 }
 
-/** Корень окна — и раздела, и виджета стола: useLocale перерисовывает все тексты, когда человек сменил язык пульта. */
-function FeedApp({ page }) {
-  useLocale();
-  const feed = useFeed();
-  if (!feed.status) return h("div", { class: "fd" }, h("p", { class: "fd-lead" }, feed.problem ? tx("feedNoAnswer", { problem: feed.problem }) : "…"));
-  if (!feed.status.introduced) return h(Setup, { feed, onDone: feed.reload });
-  return h(Feed, { feed, page });
+// ——— sides.js ———
+
+// What stands beside the film on a wide page: the set of trials or the way through a series at one side, what is known of
+// the film and what may be done with it at the other. On a narrow page the first is in the list at the top.
+
+const percentOf = (task) => (task?.percent ? tx("percent", { n: Math.round(task.percent) }) : null);
+
+/** The set: films made, the one being shot, stories known, places still open. */
+function Trials({ feed, now, open, wait }) {
+  const { status, act } = feed;
+  const { rows, over } = status.trials;
+  const { task } = useTask(status.lanes.shoot?.task ?? "—");
+  const line = (row) => {
+    const film = status.episodes.find((one) => one.id === row.episode);
+    if (row.state === "film") {
+      const said = row.dropped ? tx("rowDropped") : film?.rating === "like" ? tx("rowLiked") : film?.rating === "dislike" ? tx("rowDisliked") : film?.chosen ? film.choice[film.chosen].title : row.genre;
+      return h(Line, { picture: h(Still, { file: film?.still, look: row.look }), name: row.title, sub: said, now: row.episode === now, onClick: film?.file ? () => open(row.episode) : undefined, end: film && !film.seen ? h("i", { class: "fd-new", key: "new" }) : null });
+    }
+    if (row.state === "shooting") return h(Line, { picture: h(Still, { look: row.look }), name: row.title, sub: [tx("rowShooting"), percentOf(task)].filter(Boolean).join(" "), now: now === "wait", onClick: wait, end: h("i", { class: "fd-spin", key: "spin" }) });
+    if (row.state === "card") return h(Line, { picture: h(Still, { look: row.look }), name: row.title, sub: row.tapped ? tx("rowFirst") : row.genre, title: tx("tapFirst"), onClick: () => act("tap", { story: row.story }) });
+    return h(Line, { picture: h("i", { class: "fd-still", key: "dice" }, diceSign(18)), name: tx("rowOpen", { n: row.n }), sub: tx("rowPicking") });
+  };
+  return [
+    h("h3", { key: "head" }, tx("setTitle")),
+    h("ol", { key: "list", class: "fd-paths" }, rows.map((row) => h("li", { key: row.n }, line(row)))),
+    over
+      ? h("button", { key: "more", type: "button", class: "fd-text", onClick: () => act("more") }, diceSign(16), tx("fiveMore"))
+      : rows.some((row) => row.state === "card") && h("button", { key: "other", type: "button", class: "fd-text", onClick: () => act("another") }, diceSign(16), tx("setOther")),
+  ];
 }
+
+/** The way through a series: what was chosen, whether it was right, what comes. */
+function Path({ feed, id, now, open, wait }) {
+  const { status } = feed;
+  const list = episodesOf(status, id);
+  const next = nextOf(status, id);
+  const { task } = useTask(next.task ?? "—");
+  const { right, total } = scoreOf(status, id);
+  const to = { shooting: [tx("rowShooting"), percentOf(task)].filter(Boolean).join(" "), queued: tx("rowQueued"), night: tx("rowNight"), failed: tx("rowFailed"), choice: tx("rowAfterChoice"), model: tx("rowModel"), ask: tx("rowAsk"), season: tx("seasonNext") }[next.state];
+  return [
+    h("h3", { key: "head" }, tx("pathTitle")),
+    h(
+      "ol",
+      { key: "list", class: "fd-paths" },
+      list.map((one) =>
+        h(
+          "li",
+          { key: one.id },
+          h(Line, { picture: guessSign(guessed(status, one), one.n), name: one.name ?? tx("episodeN", { n: one.n }), sub: one.chosen ? one.choice?.[one.chosen]?.title : one.choice ? tx("rowChoice") : null, now: one.id === now, onClick: () => open(one.id), end: one.file && !one.seen ? h("i", { class: "fd-new", key: "new" }) : null }),
+        ),
+      ),
+      h("li", { key: "next" }, h(Line, { picture: h("em", { class: "fd-guess" }, next.n), name: tx("episodeN", { n: next.n }), sub: to, now: now === "wait", onClick: wait, end: next.state === "shooting" ? h("i", { class: "fd-spin", key: "spin" }) : null })),
+      next.n % status.season !== 0 && next.state !== "season" && h("li", { key: "last" }, h(Line, { picture: h("em", { class: "fd-guess" }, Math.ceil(next.n / status.season) * status.season), name: tx("rowFinale") })),
+    ),
+    total > 0 && h("p", { key: "score", class: "fd-score" }, tx("guessed", { right, total })),
+  ];
+}
+
+/** Why this trial is here, in a sentence. */
+const PICKS = { unlike: "pickUnlike", near: "pickNear", beside: "pickBeside", far: "pickFar" };
+
+/** Of the film on the screen. `pane` opens what has a window of its own. */
+function About({ feed, episode, pane, inSeries }) {
+  const { status, act, mark, go } = feed;
+  const own = seriesOf(status, episode.series);
+  const [wish, setWish] = useState("");
+  const [taken, setTaken] = useState(null);
+  useEffect(() => (setWish(""), setTaken(null)), [episode.id]);
+  const look = status.looks.find((one) => one.id === episode.look);
+  const first = episode.n === 1 && !inSeries;
+  const next = nextOf(status, episode.series);
+  const reader = episode.silent ? null : episode.voice?.shown;
+  const send = async (text) => {
+    const answer = await act("wish", { text, id: episode.id });
+    if (answer?.ok) (setTaken(text), setWish(""));
+  };
+  return [
+    h("h2", { key: "title" }, inSeries ? (episode.name ?? episode.title) : episode.title),
+    h("p", { key: "of", class: "fd-of" }, first ? [own?.genre && cap(own.genre), look && tx(look.deep ? "lookDeep" : "lookFlat", { name: look.title })].filter(Boolean).join(". ") : tx("episodeOf", { n: episode.n, of: Math.ceil(episode.n / status.season) * status.season })),
+    episode.logline && h("p", { key: "about", class: "fd-about" }, episode.logline),
+    !first && h(Recall, { key: "recall", status, episode }),
+    h(Acts, { key: "acts", feed, episode, pane }),
+    episode.rating === "dislike" && h(Reasons, { key: "why", feed, episode, pane }),
+    h("button", { key: "voice", type: "button", class: "fd-text fd-read", onClick: () => pane("who"), "aria-haspopup": "dialog" }, icon("voice", 17), h("span", null, reader ? tx("readBy", { name: reader }) : tx("readNobody")), icon("down", 14)),
+    first && own?.kind && PICKS[own.kind] && h("p", { key: "pick", class: "fd-note" }, tx(PICKS[own.kind])),
+    episode.note && h("p", { key: "note", class: "fd-note" }, episode.note),
+    !first && next.last?.id === episode.id && ["choice", "ask", "queued", "night"].includes(next.state) && h(Ask, { key: "wish", label: tx("wishLabel"), hint: tx("wishFor", { n: next.n }), sent: tx("wishSend"), value: wish, onInput: setWish, onSend: send }),
+    taken && h("p", { key: "taken", class: "fd-note" }, tx("wishTaken", { text: taken })),
+    first && next.n > 1 && next.state !== "choice" && h("button", { key: "series", type: "button", class: "fd-text", onClick: () => go("feed", "series", episode.series) }, icon("next", 16), tx("toSeries")),
+    episode.publicVotes && h("p", { key: "votes", class: "fd-note" }, tx("votes", { a: episode.publicVotes.a, b: episode.publicVotes.b })),
+  ];
+}
+
+/** «Нравится», «Не то», «Поделиться»: with words beside the film, as round signs over it. */
+function Acts({ feed, episode, pane, round }) {
+  const { act, mark } = feed;
+  const rate = (value) => () => {
+    const next = episode.rating === value ? null : value;
+    mark(episode.id, { rating: next, ...(next === "dislike" ? {} : { reasons: [] }) });
+    act("rate", { id: episode.id, value: next, reasons: next === "dislike" ? episode.reasons : [] });
+  };
+  const one = (name, label, onClick, on) => h("button", { type: "button", key: name, class: names(round ? "k-icon-btn fd-round" : "fd-act", on && "is-on"), "aria-pressed": on ?? undefined, "aria-label": label, title: round ? label : undefined, onClick }, icon(name, round ? 22 : 20, { full: on && name === "heart" }), !round && h("span", null, label));
+  return h("div", { class: round ? "fd-rail" : "fd-acts" }, one("heart", tx("like"), rate("like"), episode.rating === "like"), one("nope", tx("dislike"), rate("dislike"), episode.rating === "dislike"), one("share", tx("share"), () => pane("share")));
+}
+
+/** «Не то»: what exactly, so the next ones are chosen by it. */
+function Reasons({ feed, episode, pane }) {
+  const { status, act, mark } = feed;
+  const has = episode.reasons ?? [];
+  const press = (key) => () => {
+    const reasons = has.includes(key) ? has.filter((one) => one !== key) : [...has, key];
+    mark(episode.id, { reasons });
+    act("rate", { id: episode.id, value: "dislike", reasons });
+  };
+  return h(
+    "div",
+    { class: "fd-why", role: "group", "aria-label": tx("whyNot") },
+    h("span", null, tx("whyNot")),
+    status.reasons.map(({ key, title }) => h("button", { type: "button", key, class: "fd-chip", "aria-pressed": has.includes(key), onClick: press(key) }, title)),
+    has.includes("голос") && h("button", { type: "button", key: "voice", class: "fd-text", onClick: () => pane("who") }, icon("voice", 16), tx("whoOther")),
+  );
+}
+
+/** What was chosen before: the line over a film of a series («Вы выбрали …»). */
+function Recall({ status, episode }) {
+  const before = beforeOf(status, episode);
+  if (!before?.chosen || !before.choice) return null;
+  return h("p", { class: "fd-recall" }, tx("recall", { mark: markOf(before.chosen), title: before.choice[before.chosen].title }));
+}
+
+// ——— page.js ———
+
+// The page: the reel with what stands beside it and over it, the list of series, the settings.
+
+/** The slot at the end of a reel, where there is no film yet. */
+const WAIT = "wait";
+/** The page as it was left, for as long as the window lives: the reel of «Для вас» and of each series. */
+const left = new Map();
+
+/** Where a reel opens: what was not watched to its end, else the first film nobody has seen, else what comes. */
+function opens(status, films, id) {
+  const watching = films.find((one) => one.id === status.watching);
+  if (watching && !watching.ended && !watching.chosen) return watching.id;
+  const fresh = films.find((one) => one.file && !one.seen);
+  if (fresh) return fresh.id;
+  const last = films.at(-1);
+  const busy = status.lanes.shoot || (!id && !status.trials.over);
+  return last?.choice && !last.chosen && !busy ? last.id : WAIT;
+}
+
+function Page() {
+  const feed = useFeed({ page: true });
+  const { status, problem, setProblem, place, go, act, mark, tasks } = feed;
+  const [access, setAccess] = useRights();
+  const root = useRef(null);
+  const size = useSize(root);
+  const layout = !size || size.width >= 940 ? "is-wide" : size.width >= 640 ? "is-middle" : "is-narrow";
+  const [pane, setPane] = useState(null);
+  const [said, setSaid] = useState(null);
+  const wait = useAwaited(tasks, setProblem);
+  const allowed = access && access.pending === 0;
+  // The first time the feed begins by itself, once it may write and speak: no questions before the first film.
+  const opened = useRef(false);
+  useEffect(() => {
+    if (!allowed || opened.current) return;
+    opened.current = true;
+    act("open");
+  }, [allowed]);
+  const text = problem ?? said;
+  useEffect(() => {
+    if (!text) return undefined;
+    const timer = setTimeout(() => (setSaid(null), setProblem(null)), problem ? 7000 : 3200);
+    return () => clearTimeout(timer);
+  }, [text]);
+
+  const inner = !status || !access ? h("div", { class: "fd-first" }, problem ? h("p", null, tx("noAnswer", { problem })) : h("i", { class: "fd-spin is-big" })) : !allowed ? h(Allow, { access, onAsked: setAccess, failed: setProblem }) : h(Screens, { feed, layout, pane, setPane, wait, say: setSaid });
+  return h(
+    "div",
+    { ref: root, class: names("fd", layout), onClickCapture: letThemSound },
+    inner,
+    status && text && h("p", { class: names("fd-toast", problem && "is-warn"), role: "status" }, text),
+  );
+}
+
+/** What the app asks for, by the panel's words, before it does anything. */
+function Allow({ access, onAsked, failed }) {
+  const words = access.asked.filter((one) => !one.allowed).map((one) => one.words);
+  return h(
+    "div",
+    { class: "fd-first" },
+    h("div", { class: "fd-allow" }, h("h2", null, tx("allowTitle")), h("p", null, tx("allowText")), h("ul", null, words.map((one) => h("li", { key: one }, icon("check", 16), one))), btn(tx("allow"), () => askRights().then(onAsked, (error) => failed(error.message)), { kind: "dark" })),
+  );
+}
+
+function Screens({ feed, layout, pane, setPane, wait, say }) {
+  const narrow = layout === "is-narrow";
+  const { status, place, go, act, mark } = feed;
+  const { tab, item } = place;
+  // The settings and the list of series lie over the reel: its films stay where they were.
+  const over = tab === "settings" || tab === "mine" ? tab : null;
+  const was = useRef({ tab: null, item: null });
+  if (!over) was.current = { tab, item };
+  const now = was.current;
+  const series = now.tab === "series" ? seriesOf(status, now.item) : null;
+  const id = series?.id ?? null;
+  const films = useMemo(() => (id ? episodesOf(status, id) : status.episodes.filter((one) => one.file)), [status, id]);
+  const keys = [...films.map((one) => one.id), WAIT];
+  const which = id ?? "";
+  const [at, setAt] = useState(null); // { which, key, i }
+  const reel = useRef(null);
+  // The place on the screen goes by its film. Where a film was waited for, the film that has come stands now.
+  const key = at?.which === which ? at.key : left.get(which) ?? null;
+  let i = at?.which === which && key === WAIT ? Math.min(at.i, keys.length - 1) : keys.indexOf(key);
+  if (at?.which === which && i < 0) i = Math.min(at.i, keys.length - 1);
+  if (i < 0) i = keys.indexOf(opens(status, films, id));
+  const put = (next) => {
+    left.set(which, keys[next]);
+    setAt({ which, key: keys[next], i: next });
+  };
+  useEffect(() => {
+    if (at?.which !== which || at.key !== keys[i] || at.i !== i) put(i);
+  }, [which, keys[i], i]);
+  // An address of a film: «Серия готова» leads here, the tile too.
+  useEffect(() => {
+    if (now.tab !== "watch" || !now.item) return;
+    const there = keys.indexOf(now.item);
+    if (there >= 0) put(there);
+  }, [now.tab, now.item]);
+
+  const episode = films[i] ?? null;
+  const open = (one) => {
+    setPane(null);
+    const there = keys.indexOf(one);
+    if (there >= 0) put(there);
+    else go(PAGE, "watch", one);
+  };
+  const toWait = () => put(keys.length - 1);
+  const sign = (film) => (what, other = film) => {
+    if (!other) return;
+    if (what === "seen") mark(other.id, { seen: true });
+    if (what === "ended") mark(other.id, { ended: true });
+    feed.api.call("sign", { id: other.id, what }).catch(() => {});
+  };
+  const choose = (film) => async (side) => {
+    mark(film.id, { chosen: side });
+    const answer = await act("choose", { id: film.id, value: side });
+    if (answer?.then === "past") say(tx("choicePast"));
+  };
+  const hidden = useHidden();
+  const paused = !!over || ["who", "share"].includes(pane) || hidden;
+  // What is said aloud is about the film on the screen, and does with it what a hand does.
+  const lead = useRef(null);
+  const [goes, setGoes] = useState(null);
+  const shows = !over && episode?.file ? episode.id : null;
+  useSaid(feed, { film: shows, series: id, first: i <= 0, last: i >= films.length - 1, plays: !!shows && !!goes?.plays, ended: !!shows && !!goes?.ended }, hidden, (what) => {
+    if (over) return;
+    setPane(null);
+    if (what === "next" || what === "back") reel.current?.step(what === "next" ? 1 : -1);
+    else lead.current?.[what]?.();
+  });
+  const again = () => (setPane(null), say(tx("voicingAgain")));
+
+  // The light around the film is the film's own: its picture, a few points wide, spread over the page by the style.
+  const light = useRef(null);
+  const glow = (film) => {
+    const paper = light.current?.getContext("2d");
+    if (!paper || !film.videoWidth) return;
+    const other = light.current.dataset.of !== film.src;
+    light.current.dataset.of = film.src;
+    paper.globalAlpha = other ? 0.5 : 0.14;
+    paper.drawImage(film, 0, 0, light.current.width, light.current.height);
+  };
+  const slot = (n, { current, near }) => {
+    const film = films[n] ?? null;
+    const waiting = n === keys.length - 1;
+    const before = film && beforeOf(status, film);
+    const mine = before?.chosen && film.branchTimes && film.wrong ? film.branchTimes[before.chosen === film.wrong ? "wrong" : "right"] : null;
+    return h(Film, { episode: film?.file ? film : null, current, held: paused, near, mine, glow, lead, goes: setGoes, tell: sign(film) }, ({ fork, sound, muted }) => [
+      waiting && (id ? h(WaitNext, { key: "wait", feed, id, back: () => put(keys.length - 2) }) : h(WaitForYou, { key: "wait", feed, open })),
+      film && !film.file && h("div", { key: "gone", class: "fd-wait" }, h(Still, { file: film.still, look: film.look, class: "fd-wait-back" }), h("div", { class: "fd-wait-in" }, h("h2", null, tx("episodeN", { n: film.n })), film.logline && h("p", null, film.logline), film.chosen && h("p", null, tx("youChose", { title: film.choice[film.chosen].title })), h("p", { class: "is-soft" }, tx("playerArchived")))),
+      film?.file && h("div", { key: "foot", class: "fd-foot" }, h("h2", null, id ? (film.name ?? film.title) : film.title), h("p", null, film.n > 1 || id ? tx("episodeOf", { n: film.n, of: Math.ceil(film.n / status.season) * status.season }) : seriesOf(status, film.series)?.genre), id && current && h(Recall, { status, episode: film })),
+      film?.file && film.choice && h(Fork, { key: "fork", feed, episode: film, shown: fork, current, choose: choose(film), onward: () => reel.current?.step(1) }),
+      film?.file && narrow && h("div", { key: "rail", class: "fd-rail-in" }, h(Acts, { feed, episode: film, pane: setPane, round: true }), soundBtn(muted, sound)),
+      film?.file && !narrow && h("div", { key: "corner", class: "fd-corner" }, soundBtn(muted, sound)),
+    ]);
+  };
+
+  const title = series?.title ?? tx("forYou");
+  const side = id ? h(Path, { feed, id, now: episode?.id ?? WAIT, open, wait: () => (setPane(null), toWait()) }) : h(Trials, { feed, now: episode?.id ?? WAIT, open, wait: () => (setPane(null), toWait()) });
+  const panes = {
+    list: () => h(Pane, { title: tx("whatToWatch"), at: "start", onClose: () => setPane(null) }, h(Watch, { feed, id, onDone: () => setPane(null) }), layout !== "is-wide" && h("div", { class: "fd-pane-side" }, side)),
+    more: () => h(Pane, { title: tx("more"), at: "end", onClose: () => setPane(null) }, h(More, { feed, episode, series, setPane })),
+    who: () => episode && h(Pane, { title: tx("whoTitle"), at: "right", wide: true, onClose: () => setPane(null) }, h(Readers, { feed, episode, onAgain: again })),
+    share: () => episode && h(Pane, { title: tx("share"), at: "right", wide: true, onClose: () => setPane(null) }, h(Share, { feed, episode, wait, say, onAgain: again })),
+  };
+  // The keys are heard by the whole window: a film that has gone aside takes the focus away with it.
+  const keyed = useNow((event) => {
+    const on = event.target;
+    if (over || pane || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || /^(input|textarea|select)$/i.test(on.tagName)) return;
+    const by = { ArrowDown: 1, PageDown: 1, j: 1, ArrowUp: -1, PageUp: -1, k: -1 }[event.key];
+    if (by) return event.preventDefault(), reel.current?.step(by);
+    // The rest is for the film (hands.js), which hears it itself while it has the focus.
+    const hand = on === document.body && document.querySelector(".fd-slot:not([inert]) .fd-film-hand:not([hidden])");
+    if (!hand) return;
+    if (event.key === " ") hand.click();
+    else if (hand.dispatchEvent(new KeyboardEvent("keydown", { key: event.key, cancelable: true }))) return;
+    event.preventDefault();
+  });
+  useEffect(() => {
+    const hear = (event) => keyed.current(event);
+    document.addEventListener("keydown", hear);
+    return () => document.removeEventListener("keydown", hear);
+  }, []);
+  return [
+    h(
+      "div",
+      { key: "watch", class: "fd-watch", inert: !!over, "aria-hidden": !!over },
+      h("div", { class: names("fd-amb", episode?.file && "is-film") }, h("canvas", { ref: light, width: 9, height: 16 }), h(Still, { key: episode?.id ?? WAIT, look: episode?.look ?? (series ?? seriesOf(status, status.lanes.shoot?.series))?.look })),
+      h("div", { class: "fd-top" }, h("button", { type: "button", class: "fd-switch", "aria-expanded": pane === "list", onClick: () => setPane("list") }, h("b", null, title), icon("down", 16)), signBtn(dotsSign(20), tx("more"), () => setPane("more"), { class: "fd-dots", "aria-expanded": pane === "more" })),
+      h("aside", { class: "fd-left" }, side),
+      h("div", { class: "fd-mid" }, h(Reel, { keys: keys.map((one) => `${which}/${one}`), at: i, onAt: put, place: slot, control: reel })),
+      h("aside", { class: "fd-right" }, episode?.file && !narrow && h(About, { key: episode.id, feed, episode, pane: setPane, inSeries: !!id })),
+    ),
+    over === "settings" && h(Settings, { key: "settings", feed, onBack: () => go(PAGE, now.tab ?? undefined, now.item ?? undefined) }),
+    over === "mine" && h(Mine, { key: "mine", feed, onBack: () => go(PAGE, now.tab ?? undefined, now.item ?? undefined) }),
+    pane && panes[pane]?.(),
+  ];
+}
+
+/** «Для вас» and the series: what the reel shows. */
+function Watch({ feed, id, onDone }) {
+  const { status, go, act } = feed;
+  const [idea, setIdea] = useState("");
+  const begun = begunOf(status);
+  const to = (...where) => (onDone(), go(PAGE, ...where));
+  const own = async (text) => {
+    const answer = await act("intro", { own: text });
+    if (answer?.series) to("series", answer.series);
+  };
+  return [
+    h(Line, { key: "you", picture: h("i", { class: "fd-still" }, diceSign(20)), name: tx("forYou"), sub: tx("forYouSub"), now: !id, onClick: () => to() }),
+    begun.slice(0, 5).map((one) => h(Line, { key: one.id, picture: h(Still, { file: episodesOf(status, one.id).at(-1)?.still, look: one.look }), name: one.title, sub: stateOf(status, one.id), now: one.id === id, onClick: () => to("series", one.id) })),
+    h(Line, { key: "mine", plain: true, picture: icon("grid", 18), name: tx("mine"), onClick: () => to("mine") }),
+    h(Ask, { key: "own", label: tx("ownIdea"), hint: tx("ownIdeaHint"), sent: tx("ownShoot"), value: idea, onInput: setIdea, onSend: own }),
+  ];
+}
+
+/** «···»: what is done with the film on the screen and where the rest of the page is. */
+function More({ feed, episode, series, setPane }) {
+  const { go } = feed;
+  const one = (name, label, onClick) => h(Line, { key: name, plain: true, picture: icon(name, 18), name: label, onClick });
+  const to = (...where) => () => (setPane(null), go(PAGE, ...where));
+  return [
+    episode?.file && one("voice", tx("whoTitle"), () => setPane("who")),
+    episode?.file && one("share", tx("share"), () => setPane("share")),
+    one("grid", tx("mine"), to("mine")),
+    typeof sdk.openPlaces === "function" && one("menu", tx("whereMenu"), () => (setPane(null), sdk.openPlaces())),
+    one("gear", tx("settings"), to("settings")),
+    series && one("bin", tx("dropSeries"), async () => (setPane(null), (await dropSeries(feed, series)) && go(PAGE))),
+  ];
+}
+
+// ——— tile.js ———
+
+// «Лента» on the desk: a poster of what waits for the person, a press opens the page at it.
+
+/** The tile's size on the desk. A panel before 0.43 has it without a name, and a named import of what it has not does not load at all. */
+const useBox = sdk.useTileBox ?? (() => null);
+
+/** The looks an empty tile is dressed in. */
+const INVITES = ["toon", "night", "ink"];
+
+/** What the tile is about now: a film nobody has watched, a fork that waits, a film being shot, else the last film. */
+function newsOf(status) {
+  const films = status.episodes.filter((one) => one.file);
+  const film = (one, sub) => ({ kind: "film", film: one, title: one.title, about: one.logline, sub, to: ["watch", one.id] });
+  const fresh = films.find((one) => !one.seen);
+  if (fresh) return film(fresh, tx(fresh.n > 1 ? "tileEpisode" : "tileTrial", { n: fresh.n }));
+  const camera = status.lanes.shoot;
+  const own = camera && seriesOf(status, camera.series);
+  if (own) return { kind: "shooting", look: own.look, title: own.title, about: own.pitch, sub: tx("tileShooting"), task: camera.task, to: camera.n > 1 ? ["series", own.id] : [] };
+  const fork = [...films].reverse().find((one) => one.choice && !one.chosen && nextOf(status, one.series).state === "choice");
+  if (fork) return film(fork, tx("tileFork"));
+  const last = films.at(-1);
+  return last ? film(last, tx("tileLast", { n: last.n })) : null;
+}
+
+function Tile() {
+  const feed = useFeed();
+  const box = useBox();
+  const { status, go } = feed;
+  const news = status?.introduced ? newsOf(status) : null;
+  const { task } = useTask(news?.task ?? "—");
+  const percent = news?.kind === "shooting" && task?.percent ? tx("percent", { n: Math.round(task.percent) }) : null;
+  const name = news?.title ?? tx("tileStart");
+  const sub = news && [news.sub, percent].filter(Boolean).join(" ");
+  return h(
+    "button",
+    { type: "button", class: names("fd-tile", `is-${box?.size ?? "free"}`, !news && "is-first"), onClick: () => go("feed", ...(news?.to ?? [])), "aria-label": [name, sub].filter(Boolean).join(". ") },
+    h(
+      "span",
+      { class: "fd-tile-pic" },
+      news ? h(Still, { file: news.film?.still, look: news.look ?? news.film?.look }) : INVITES.map((look) => h("img", { key: look, src: lookPicture(look), alt: "", draggable: false })),
+      news && h("span", { class: "fd-tile-play" }, news.kind === "film" ? playSign(18) : h("i", { class: "fd-spin" })),
+    ),
+    // Nothing is said before the program has answered: a tile that changes its mind blinks.
+    status && h("span", { class: "fd-tile-foot" }, h("b", null, name), sub && h("small", null, sub), news?.about && h("span", null, news.about)),
+  );
+}
+
+// ——— main.js ———
+
+// «Лента» in the panel: its page in the menu (docs/plans/feed-2.md) and its tile on the desk. The parts are joined into
+// panel.js by panel/build.mjs.
+//
+// The films and the pictures come from the app's folder through the panel, the works are tasks of the gateway, whatever is
+// decided is decided by the app's program (engine/server.mjs): the window shows it and says what a person did.
+
+/* global STYLE -- style.css: panel/build.mjs puts it in */
+if (typeof document !== "undefined" && !document.getElementById("fd-style")) document.head.append(Object.assign(document.createElement("style"), { id: "fd-style", textContent: STYLE }));
+
+/** Drawn anew when the person changes the language of the panel. */
+const spoken = (Part) => () => (useLocale(), h(Part));
 
 export default definePlugin({
   id: ID,
-  // Подписи раздела и виджета — геттерами: на языке пульта в ту минуту, когда пульт их читает.
-  sections: [{ id: "feed", get title() { return tx("appTitle"); }, icon: icons.sparkle, nav: "link", Screen: () => h(FeedApp, { page: true }) }],
+  // The names are read by the panel when it draws them: in its language of that minute.
+  sections: [{ id: PAGE, get title() { return tx("appTitle"); }, icon: icons.sparkle, nav: "link", Screen: spoken(Page) }],
   slots: {
-    "desk.widgets": [{ id: "feed", get title() { return tx("appTitle"); }, icon: icons.sparkle, size: "large", initial: true, under: true, Component: () => h(FeedApp, {}) }],
+    "desk.widgets": [{ id: PAGE, get title() { return tx("appTitle"); }, icon: icons.sparkle, size: "tall", sizes: ["small", "wide", "tall", "large"], initial: true, Component: spoken(Tile) }],
   },
 });

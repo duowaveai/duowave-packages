@@ -10,6 +10,118 @@
   "chega",
   "interromp"
  ],
+ "cancel": [
+  "cancel",
+  "anul"
+ ],
+ "pause": [
+  "paus",
+  "espera",
+  "congela",
+  "para",
+  "pare",
+  "pára"
+ ],
+ "again": [
+  "de novo",
+  "outra vez",
+  "mais uma vez",
+  "do começo",
+  "do comeco",
+  "do início",
+  "do inicio",
+  "desde o começo",
+  "desde o início",
+  "novamente",
+  "repet",
+  "repit",
+  "reinici"
+ ],
+ "back": [
+  "anterior",
+  "volta",
+  "atrás",
+  "atras"
+ ],
+ "skip": [
+  "próxim",
+  "proxim",
+  "seguinte",
+  "avanç",
+  "avanc",
+  "pula",
+  "pule",
+  "passa",
+  "mais",
+  "continu"
+ ],
+ "play": [
+  "continu",
+  "toca",
+  "toque",
+  "reproduz",
+  "retom",
+  "play"
+ ],
+ "sound": [
+  "som",
+  "áudio",
+  "audio"
+ ],
+ "mute": [
+  "mudo",
+  "silenci",
+  "sem som",
+  "tira o som",
+  "tire o som"
+ ],
+ "open": [
+  "abr",
+  "mostr",
+  "exib"
+ ],
+ "film": [
+  "vídeo",
+  "video",
+  "filme",
+  "episódio",
+  "episodio",
+  "o",
+  "a",
+  "os",
+  "as",
+  "um",
+  "uma",
+  "no",
+  "na",
+  "em",
+  "do",
+  "da",
+  "de",
+  "com",
+  "me",
+  "pra",
+  "coloca",
+  "coloque",
+  "põe",
+  "poe",
+  "bota",
+  "liga",
+  "ligue",
+  "ativa",
+  "ative",
+  "por",
+  "favor"
+ ],
+ "settings": [
+  "configura",
+  "ajust"
+ ],
+ "mine": [
+  "minhas",
+  "meus",
+  "lista"
+ ],
  "whatsNew": [
   "o que há de novo",
   "o que tem de novo",
@@ -293,5 +405,143 @@
   "cinquenta": 50,
   "cem": 100,
   "cento": 100
+ },
+ "voices": {
+  "who": [
+   "quem "
+  ],
+  "reads": [
+   "lê",
+   "leia",
+   "ler",
+   "fal",
+   "dubl",
+   "soa"
+  ],
+  "other": [
+   "outr",
+   "mud",
+   "troc",
+   "diferent"
+  ],
+  "undo": [
+   "volt",
+   "desfaz",
+   "como antes",
+   "como estava",
+   "anterior",
+   "devolv"
+  ],
+  "too": [
+   "demais",
+   "demasiad"
+  ],
+  "roles": [
+   "por papéis",
+   "por personagens",
+   "vozes diferentes",
+   "sua própria voz"
+  ],
+  "single": [
+   "uma só voz",
+   "uma única voz",
+   "voz única"
+  ],
+  "older": [
+   "velh",
+   "idos",
+   "madur"
+  ],
+  "younger": [
+   "jove",
+   "mais nov"
+  ],
+  "man": [
+   "homem",
+   "masculin"
+  ],
+  "woman": [
+   "mulher",
+   "feminin"
+  ],
+  "child": [
+   "criança",
+   "infantil",
+   "menin"
+  ],
+  "merrier": [
+   "alegre",
+   "animad",
+   "divertid",
+   "vivaz"
+  ],
+  "calmer": [
+   "calm",
+   "tranquil",
+   "séri",
+   "sever",
+   "suave",
+   "seren"
+  ],
+  "rougher": [
+   "rouc",
+   "áspe",
+   "rude",
+   "gross",
+   "ranzinza"
+  ],
+  "lower": [
+   "grave",
+   "baix",
+   "profund"
+  ],
+  "higher": [
+   "agud",
+   "alt",
+   "fina",
+   "fino"
+  ],
+  "filler": [
+   "faz",
+   "faça",
+   "deixa",
+   "deixe",
+   "põe",
+   "coloca",
+   "dá",
+   "que",
+   "a",
+   "o",
+   "as",
+   "os",
+   "um",
+   "uma",
+   "de",
+   "do",
+   "da",
+   "ao",
+   "à",
+   "para",
+   "pra",
+   "com",
+   "seja",
+   "é",
+   "seu",
+   "sua",
+   "lhe",
+   "mais",
+   "pouco",
+   "por",
+   "favor",
+   "quero",
+   "e",
+   "em",
+   "no",
+   "na",
+   "agora",
+   "episódio",
+   "série",
+   "muito"
+  ]
  }
 }

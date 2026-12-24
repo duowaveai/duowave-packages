@@ -1,0 +1,653 @@
+{
+ "lang": "de",
+ "genres": {
+  "comedy": "Komödie",
+  "romance": "Romanze",
+  "adventure": "Abenteuer",
+  "detective": "Krimi",
+  "fantasy": "Fantasy",
+  "science fiction": "Sci-Fi",
+  "everyday": "Aus dem Leben",
+  "fairy tale": "Märchen",
+  "mystery": "Mystery",
+  "horror": "Horror"
+ },
+ "notes": [
+  "Quotes „…“, inside them ‚…‘, the apostrophe ’. No dashes: a voice stumbles over them, a colon or a full stop does the same work. In capitals SS, never ß: „SCHULSTRASSE“.",
+  "Openings that worked: „Dein Job: eine Berghütte bewachen. Einzige Regel: Nachts bleibt die Tür zu“; „Vierzig Jahre lang hat Opa an einem Ballon gebaut. Heute ist er losgeflogen. Ohne Opa“; „Es war einmal ein Wolf, der hatte Angst vor Mädchen“.",
+  "Needless: „Jemand steht am Fenster“, when he stands there in the picture. Needed: „Im Schnee unter dem Fenster ist keine einzige Spur“.",
+  "Write numbers in words, a voice reads them: „zwei Uhr nachts“, „knapp eins sechzig“. Digits are only for the corner and for papers.",
+  "The viewer is „du“. The viewer and the „ich“ who tells may be a man or a woman: verbs and participles do not show it, nouns do. Not „Du bist der Wächter“ but „Du bewachst eine Berghütte“, not „Du bist Steuermann“ but „Du steuerst einen Zweimaster“. Short main clauses, spoken German („rausgehen“, „Mach auf“). In titles and in the two ways of the fork no word longer than about 12 letters.",
+  "Words that are neither said nor shown: „sterben“, „tot“, „Tod“, „töten“, „umbringen“, „ermorden“, „Leiche“ and anything about suicide. Instead: „hält nicht bis zum Morgen durch“, „kommt hier nicht mehr raus“, „viel Zeit bleibt nicht“, „ist nicht mehr da“. An animal’s „Schwanz“ sounds rude in a joke, leave it to the picture: „Hinten guckt was raus“."
+ ],
+ "stories": {
+  "night-hunter": {
+   "title": "Jäger der Nacht",
+   "pitch": "Drei Uhr nachts. Ein Mann pirscht sich an die letzte Frikadelle heran. Aber im Kühlschrank wird er schon erwartet.",
+   "script": {
+    "logline": "Nächtliche Jagd auf die letzte Frikadelle. Doch das Revier ist besetzt.",
+    "huds": [
+     [
+      "03:00",
+      "FRIKADELLEN: 1"
+     ]
+    ],
+    "lines": {
+     "01": "Drei Uhr nachts. |Das Menschenmännchen geht auf die Jagd.",
+     "02": "Jetzt zählt jeder Schritt. |Das Weibchen nebenan hat einen leichten Schlaf.",
+     "03": "Und da ist die Beute. |Die letzte Frikadelle.",
+     "04": "Doch was ist das? |Das Revier ist *besetzt*.",
+     "05": "Ein kleineres Raubtier war schneller. |Und es hat uns bemerkt.",
+     "06": "Nebenan knarrt das Bett. Dem Männchen bleiben drei Sekunden.",
+     "07": "Mit der Katze teilen? Oder so tun, als wollte es nur ein Glas Wasser?"
+    },
+    "people": { "hunter": "Jäger", "cat": ["Katze", "f"] },
+    "choice": {
+     "q": "Was tut das Männchen?",
+     "a": [
+      "Teilen",
+      "Eine halbe Frikadelle Schweigegeld. Die Katze merkt sich den Preis."
+     ],
+     "b": [
+      "Nur Wasser",
+      "Die Ehre ist gerettet. Die Frikadelle nicht."
+     ]
+    },
+    "world": [
+     "Gesetz: Nachts gehört die Küche keinem. Wer zuerst am Kühlschrank ist, dem gehört sie.",
+     "Wird knapp: Frikadellen und die Geduld des Weibchens.",
+     "Im Mittelpunkt: der Kühlschrank, in dem jeden Morgen genau eine Sache fehlt.",
+     "Zweite Stimme: die Katze. Sie sagt die Wahrheit, aber nie die ganze.",
+     "- Geheimnis: Die Katze ist nicht allein. Nachts treffen sich in der Küche die Tiere aus dem ganzen Haus, sie haben sogar einen Dienstplan.",
+     "- Staffelfinale: Der Jäger erfährt, dass das Weibchen ihm die letzte Frikadelle immer mit Absicht übrig gelassen hat."
+    ]
+   }
+  },
+  "window-opposite": {
+   "title": "Das Fenster gegenüber",
+   "pitch": "Seit einem halben Jahr blinkt ihr euch jeden Abend mit Lampen zu. Namen kennt ihr keine. Heute hält sie statt der Lampe ein Blatt Papier ans Fenster.",
+   "script": {
+    "logline": "Ein halbes Jahr haben sie sich nur per Lampe unterhalten. Für die Antwort bleiben zehn Minuten.",
+    "lines": {
+     "01": "Jeden Abend um neun |blinkt sie mir mit der Lampe zu.",
+     "02": "Zweimal kurz. Das heißt Hallo. |Und ich blinke zurück.",
+     "03": "Ein halbes Jahr. Kein Name, keine Stimme. |Nur der Hof zwischen uns.",
+     "04": "Heute bleibt ihre Lampe aus. |Sie hält ein Blatt Papier hoch.",
+     "05": "„Morgen früh ziehe ich weg. *Für immer*.“",
+     "06": "Ihr Haus hat hundert Türen. |Um zehn geht bei ihr das Licht aus.",
+     "07": "Loslaufen und ihre Tür suchen? Oder hierbleiben und antworten?"
+    },
+    "texts": {
+     "city/windows": {
+      "card": "MORGEN FRÜH\nZIEHE ICH WEG.\nFÜR IMMER"
+     }
+    },
+    "people": { "she": "Frau gegenüber" },
+    "choice": {
+     "q": "Was tust du?",
+     "a": [
+      "Zu ihr laufen",
+      "Hundert Türen, kaum Zeit. Und ihr Fenster verlierst du aus den Augen."
+     ],
+     "b": [
+      "Lampe an",
+      "Dann weiß sie, dass du da bist. Aber morgen früh ist sie weg."
+     ]
+    },
+    "world": [
+     "Gesetz: Die beiden verständigen sich nur mit Licht und mit Blättern am Fenster. Der erste Laut wird alles ändern.",
+     "Wird knapp: die Zeit bis zum Morgen.",
+     "Im Mittelpunkt: die Lampe und ihr gemeinsames Wörterbuch aus Blinkzeichen.",
+     "Zweite Stimme: ein Nachbar aus dem Erdgeschoss. Kennt in ihrem Haus jeden und schmückt gern aus.",
+     "- Geheimnis: Sie geht nicht freiwillig, sondern wegen eines Briefs, den ihr jemand untergeschoben hat.",
+     "- Staffelfinale: Zum ersten Mal hören die beiden die Stimme des anderen."
+    ]
+   }
+  },
+  "kompas": {
+   "title": "Der Kompass",
+   "pitch": "Du steuerst einen Zweimaster. Nachts stellt der Kapitän eine eiserne Truhe unter den Kompass, und die Nadel dreht sich zu den Riffen.",
+   "script": {
+    "logline": "Die Nadel zeigt auf die Riffe, die Sterne sagen etwas anderes, und der Kapitän lächelt.",
+    "huds": [
+     [
+      "NACHT 1",
+      "WASSER: 3 FÄSSER"
+     ]
+    ],
+    "lines": {
+     "01": "Du steuerst einen Zweimaster. |Der Befehl ist einfach: Folge dem Kompass.",
+     "02": "Heute Nacht stellt der Kapitän etwas darunter: |eine eiserne *Truhe*.",
+     "03": "Und die Nadel schwenkt um. |Genau auf die *Riffe*.",
+     "04": "„Folge dem Kompass“, sagt der Kapitän. Und lächelt.",
+     "05": "Die Wolken reißen auf. |Die Sterne sagen etwas anderes.",
+     "06": "Nach dem Kompass? Oder nach den Sternen, gegen den Befehl?"
+    },
+    "people": { "captain": "Kapitän" },
+    "choice": {
+     "q": "Wonach steuerst du?",
+     "a": [
+      "Nach dem Kompass",
+      "Lügt die Nadel, sitzt du im Morgengrauen auf den Riffen."
+     ],
+     "b": [
+      "Nach den Sternen",
+      "Das ist Meuterei. Und dem Kapitän entgeht nichts."
+     ]
+    },
+    "world": [
+     "Gesetz: Eisen neben dem Kompass lenkt die Nadel ab. Die Sterne lügen nie, sind aber nicht immer zu sehen.",
+     "Wird knapp: das Trinkwasser, noch drei Fässer.",
+     "Im Mittelpunkt: die eiserne Truhe des Kapitäns.",
+     "Zweite Stimme: der Kapitän. Er lügt bei jedem zweiten Befehl.",
+     "- Geheimnis: Der Kapitän sucht einen gesunkenen Dampfer und hält mit Absicht auf die Riffe zu.",
+     "- Staffelfinale: Die Hauptfigur entscheidet, wem gehört, was auf dem Grund liegt."
+    ]
+   }
+  },
+  "seventh-man": {
+   "title": "Der Siebte",
+   "pitch": "Am Abend waren auf dem Gemälde sieben Menschen. Jetzt sind es sechs, und vom Rahmen führen nasse Fußspuren weg.",
+   "script": {
+    "logline": "Ein Mann hat das Gemälde verlassen. Die Spuren führen zum Wachraum.",
+    "huds": [
+     [
+      "AUF DEM BILD: 7"
+     ],
+     [
+      "AUF DEM BILD: 6"
+     ]
+    ],
+    "lines": {
+     "01": "Am Abend waren auf dem Bild sieben Menschen. |Jetzt sind es *sechs*.",
+     "02": "Der Rahmen ist heil, die Farbe trocken. |Der Boden ist *nass*.",
+     "03": "Die Fußspuren führen nicht zum Bild. Sie kommen von dort.",
+     "04": "Und sie enden vor dem Wachraum. |Da drin brennt Licht.",
+     "05": "Der Wachmann hat heute frei. Vor einer Stunde hat er angerufen. *Von zu Hause*.",
+     "06": "Reinschauen? Oder zurück zum Bild und noch mal zählen?"
+    },
+    "people": { "guard": "Wachmann" },
+    "choice": {
+     "q": "Wohin gehst du?",
+     "a": [
+      "Zur Tür",
+      "Da drin ist jemand. Und er hört dich schon."
+     ],
+     "b": [
+      "Zum Bild",
+      "Du zählst nach, mit dem Rücken zur Tür. Und wenn es nur noch fünf sind?"
+     ]
+    },
+    "world": [
+     "Gesetz: Wer das Bild verlässt und nicht vor dem Morgengrauen zurückkehrt, nimmt den Platz eines anderen ein.",
+     "Wird knapp: die Zeit, bis das Museum öffnet.",
+     "Im Mittelpunkt: das Gemälde „Sieben am Kai“, hundertvierzig Jahre alt.",
+     "Zweite Stimme: der Wachmann am Telefon. Vielleicht ist es gar nicht der Wachmann.",
+     "- Geheimnis: Auf dem Gemälde waren einmal acht Menschen. Der achte lebt seit hundert Jahren in der Stadt.",
+     "- Staffelfinale: Die Hauptfigur entdeckt auf dem Gemälde ihr eigenes Gesicht."
+    ]
+   }
+  },
+  "dragon-baker": {
+   "title": "Unser Bäcker speit Feuer",
+   "pitch": "In eurer Bäckerei hat ein Drache angefangen. Er backt großartig, hat Angst vor Mäusen, und auf seinen Kopf ist ein Sack Gold ausgesetzt.",
+   "script": {
+    "logline": "Der beste Bäcker der Stadt sitzt unter einer Tischdecke, und am Fenster stehen Ritter.",
+    "huds": [
+     [
+      "SCHULDEN: 2 SACK GOLD"
+     ]
+    ],
+    "lines": {
+     "01": "Wir haben einen neuen Bäcker. |Einen *Drachen*.",
+     "02": "Einmal pusten, fertig ist das Brot. |Seit einem Monat kein Stück Feuerholz.",
+     "03": "Höflich. Trägt die Mütze. Hat Angst vor Mäusen.",
+     "04": "Und heute stehen Ritter am Fenster.",
+     "05": "„Einen Drachen gesehen? Für Hinweise gibt es einen Sack Gold.“ |Wir haben zwei Sack Schulden.",
+     "06": "Wir haben ihm eine Tischdecke übergeworfen. |Hinten *guckt was raus*.",
+     "07": "Die Ritter anlügen? Oder die Wahrheit sagen?"
+    },
+    "people": { "dragon": "Drache", "knight": "Ritter" },
+    "choice": {
+     "q": "Was sagst du?",
+     "a": [
+      "Eine Notlüge",
+      "Fliegt sie auf, ist die Bäckerei zu."
+     ],
+     "b": [
+      "Die Wahrheit",
+      "Ein Sack Gold. Und ein kalter Ofen."
+     ]
+    },
+    "world": [
+     "Gesetz: Ein Drache vergilt Gutes mit Gutem, auch wenn es ihn teuer zu stehen kommt.",
+     "Wird knapp: das Geld. Die Bäckerei hat zwei Sack Gold Schulden.",
+     "Im Mittelpunkt: der Ofen, der nur mit dem Feuer des Drachen brennt.",
+     "Zweite Stimme: der jüngste Ritter. Er hat alles durchschaut und sagt kein Wort.",
+     "- Geheimnis: Den Rittern geht es nicht ums Gold. Der Drache ist dem König aus dem Dienst davongelaufen.",
+     "- Staffelfinale: Die ganze Stadt stellt sich schützend vor ihren Bäcker."
+    ]
+   }
+  },
+  "letter-to-mars": {
+   "title": "Luftpost zum Mars",
+   "pitch": "Der Brief war vierzig Jahre zum Mars unterwegs. Auf dem Umschlag steht dein Name. Du bist dreißig.",
+   "script": {
+    "logline": "Der Brief ist älter als der Mensch, an den er geht. Und er warnt vor dem, der ihn bringt.",
+    "huds": [
+     [
+      "MARS",
+      "LUFT FÜR 2 TAGE"
+     ]
+    ],
+    "lines": {
+     "01": "Auf dem Mars kommt ein Brief an. |Aus *Papier*.",
+     "02": "Er war vierzig Jahre unterwegs. Darauf steht mein Name.",
+     "03": "Ich bin *dreißig*.",
+     "04": "Drin steht nur ein Satz.",
+     "05": "„Dem Roboter, der das bringt, nicht aufmachen.“",
+     "06": "Aber die Tür ist schon offen. |Und er steht immer noch da.",
+     "07": "Tür zu? Oder fragen, wer ihn geschickt hat?"
+    },
+    "texts": {
+     "mars/porch": {
+      "letter": "DEM ROBOTER,\nDER DAS BRINGT,\nNICHT AUFMACHEN"
+     }
+    },
+    "people": { "robot": "Postroboter" },
+    "choice": {
+     "q": "Was tust du?",
+     "a": [
+      "Tür zu",
+      "Luft für zwei Tage. Und Roboter können warten."
+     ],
+     "b": [
+      "Fragen",
+      "Er wird antworten. Aber die Tür kriegst du dann nicht mehr zu."
+     ]
+    },
+    "world": [
+     "Gesetz: Post kommt auf dem Mars immer an, nur nicht immer zu ihrer Zeit.",
+     "Wird knapp: die Luft im Haus, sie reicht für zwei Tage.",
+     "Im Mittelpunkt: ein Umschlag mit einer Briefmarke, die noch gar nicht gedruckt ist.",
+     "Zweite Stimme: der Postroboter. Er lügt nie, antwortet aber nur auf genau das, was man ihn fragt.",
+     "- Geheimnis: Der Brief ist in der Handschrift der Hauptfigur geschrieben, zehn Jahre nach diesem Tag.",
+     "- Staffelfinale: Die Hauptfigur setzt sich hin, schreibt genau diesen Brief und entscheidet, was darin steht."
+    ]
+   }
+  },
+  "night-fixer": {
+   "title": "Der gute Geist",
+   "pitch": "Nachts repariert jemand in deinem Treppenhaus Lampen und Geländer. Heute wartest du hinter deiner Tür auf ihn.",
+   "script": {
+    "logline": "Der schreckliche Schatten mit dem Hammer ist in Wahrheit eins sechzig groß.",
+    "huds": [
+     [
+      "02:00"
+     ]
+    ],
+    "lines": {
+     "01": "In unserem Treppenhaus |wird nachts repariert.",
+     "02": "Glühbirnen. |Geländer. Briefkästen. |Von wem, weiß keiner.",
+     "03": "Heute warte ich hinter meiner Tür. Zwei Uhr nachts.",
+     "04": "Ein Schatten kriecht die Wand hoch. |Mit einem *Hammer*.",
+     "05": "Und dann kommt sein Besitzer. |Mütze, Werkzeugkasten, knapp eins sechzig.",
+     "06": "Herr Krause aus dem Vierten. |Dreißig Jahre hat seine Frau hier die Treppe geputzt.",
+     "07": "Rausgehen und Danke sagen? Oder ein Zettel und ein kaputter Stuhl?"
+    },
+    "texts": {
+     "house/stairs": {
+      "note": "DANKE!\nKRIEGEN SIE AUCH\nDEN STUHL HIN?"
+     }
+    },
+    "people": { "fixer": "Herr Krause" },
+    "choice": {
+     "q": "Was ist besser?",
+     "a": [
+      "Rausgehen",
+      "Es wird ihm peinlich sein. Vielleicht kommt er nie wieder."
+     ],
+     "b": [
+      "Zettel hinlegen",
+      "Er weiß dann, dass man ihn gesehen hat. Und du lernst ihn nie kennen."
+     ]
+    },
+    "world": [
+     "Gesetz: Gute Taten geschehen in diesem Haus heimlich. Wer erwischt wird, dem ist es peinlich.",
+     "Wird knapp: alles, was im Haus noch kaputt ist. Seine Liste wird jede Nacht kürzer.",
+     "Im Mittelpunkt: der Werkzeugkasten, in dem mehr liegt als ein Hammer.",
+     "Zweite Stimme: eine Nachbarin aus dem Erdgeschoss. Weiß alles und hat die Hälfte davon erfunden.",
+     "- Geheimnis: Er repariert das Haus nach einer Liste, die seine Frau geschrieben hat.",
+     "- Staffelfinale: In der letzten Zeile der Liste steht nichts Kaputtes, sondern ein Streit zwischen zwei Nachbarn. Den soll er auch noch kitten."
+    ]
+   }
+  },
+  "saturday-wolf": {
+   "title": "Der Samstagswolf",
+   "pitch": "Es war einmal ein Wolf, der hatte Angst vor Mädchen. Am meisten vor der mit der roten Kapuze. Heute steht sie vor seinem Baum.",
+   "script": {
+    "logline": "Der Wolf versteckt sich vor dem Mädchen mit der roten Kapuze. Dabei braucht sie seine Hilfe.",
+    "lines": {
+     "01": "Es war einmal ein Wolf, |der hatte Angst vor *Mädchen*.",
+     "02": "Am meisten vor der mit der roten Kapuze. |Samstags versteckte er sich vor ihr.",
+     "03": "Heute ist Samstag. |Und sie bleibt genau vor seinem Baum stehen.",
+     "04": "„Wolf, ich weiß, dass du da bist. |Großmutter ist *weg*.“",
+     "05": "„Und nur du kennst den Wald.“ |Da gehen im Dunkeln fremde Augen auf.",
+     "06": "Soll er rauskommen? Oder warten, bis sie weitergeht?"
+    },
+    "people": { "wolf": "Wolf", "girl": "Mädchen" },
+    "choice": {
+     "q": "Was tut der Wolf?",
+     "a": [
+      "Rauskommen",
+      "Vielleicht schreit sie. Und dann hören es die mit den Augen."
+     ],
+     "b": [
+      "Warten",
+      "Dann geht sie allein weiter. Genau auf die Augen zu."
+     ]
+    },
+    "world": [
+     "Gesetz: In diesem Wald hat jeder vor dem Falschen Angst.",
+     "Wird knapp: das Öl in der Laterne des Mädchens.",
+     "Im Mittelpunkt: der gelbe Schal des Wolfs, gestrickt von der Großmutter.",
+     "Zweite Stimme: die Eule. Sie warnt immer rechtzeitig und nie verständlich.",
+     "- Geheimnis: Die Großmutter ist von allein gegangen. Seit zwanzig Jahren trägt sie Kuchen ins Dickicht, damit die Augen dort bleiben.",
+     "- Staffelfinale: Der Wolf trägt den Korb selbst ins Dickicht."
+    ]
+   }
+  },
+  "station-yesterday": {
+   "title": "Nächster Halt: Gestern",
+   "pitch": "Bis nach Hause sind es zwanzig Minuten. Du fährst seit drei Stunden. Der nächste Halt heißt Gestern.",
+   "script": {
+    "logline": "Der Zug hält im Gestern. Für eine Minute.",
+    "huds": [
+     [
+      "UNTERWEGS: 2 H 40 MIN"
+     ]
+    ],
+    "lines": {
+     "01": "Bis nach Hause sind es zwanzig Minuten. |Ich fahre seit *drei Stunden*.",
+     "02": "Die Stationen kenne ich nicht. |„Kindheit.“ |„Schulstraße.“ |„Erster Schnee.“",
+     "03": "Gegenüber schläft ein Mann. Der fährt wohl schon sehr lange.",
+     "04": "„Nächster Halt: Gestern. Aufenthalt eine Minute.“",
+     "05": "Gestern hat *Mama* angerufen. Bei der Arbeit gehe ich nicht ran.",
+     "06": "Die Türen gehen auf.",
+     "07": "In Gestern aussteigen? Oder weiter nach Hause?"
+    },
+    "texts": {
+     "road/train": {
+      "board": [
+       "NACH HAUSE",
+       "KINDHEIT",
+       "SCHULSTRASSE",
+       "ERSTER SCHNEE",
+       "GESTERN"
+      ]
+     }
+    },
+    "people": { "passenger": "Fahrgast gegenüber", "mother": "Mama" },
+    "choice": {
+     "q": "Steigst du aus?",
+     "a": [
+      "Aussteigen",
+      "Du kannst noch rangehen. Aber zurück fährt von hier kein Zug."
+     ],
+     "b": [
+      "Nach Hause",
+      "Es ist nicht mehr weit. Aber der Anruf bleibt verpasst."
+     ]
+    },
+    "world": [
+     "Gesetz: An jeder Station kann man ein einziges Wort ändern, aber nicht, was geschehen ist.",
+     "Wird knapp: der Platz auf der Fahrkarte. Man kann sie dreimal lochen, zweimal geht noch.",
+     "Im Mittelpunkt: die Anzeige, die alle Stationen im Voraus kennt.",
+     "Zweite Stimme: der Fahrgast gegenüber. Er ist einmal an seiner Station sitzen geblieben.",
+     "- Geheimnis: Der Fahrgast gegenüber ist die Hauptfigur selbst, vierzig Jahre später.",
+     "- Staffelfinale: Der Zug erreicht die Station „Morgen“, und die Anzeige über der Tür ist leer."
+    ]
+   }
+  },
+  "storozh": {
+   "title": "Nachtwache",
+   "pitch": "Eine Woche lang bewachst du eine Berghütte. Dreifacher Lohn. Einzige Regel: Nach Mitternacht bleibt die Tür zu.",
+   "script": {
+    "logline": "Jemand bittet um Einlass. Im Schnee ist keine Spur.",
+    "huds": [
+     [
+      "NACHT 1/7",
+      "02:14"
+     ]
+    ],
+    "lines": {
+     "01": "Dein Job: eine Berghütte bewachen. |Einzige Regel: Nachts bleibt die Tür *zu*.",
+     "02": "Zwei Uhr nachts. |Das Funkgerät geht an.",
+     "03": "„Hütte, hier Bergrettung. |Ich stehe vor deiner Tür. |Mach auf.“",
+     "04": "Dabei hat das Funkgerät *keinen Strom*.",
+     "05": "Und im Schnee unter dem Fenster |ist keine einzige Spur.",
+     "06": "Aufmachen? Oder warten, bis es hell wird?"
+    },
+    "people": { "rescuer": "Bergretter" },
+    "choice": {
+     "q": "Machst du auf?",
+     "a": [
+      "Aufmachen",
+      "Du lässt jemanden rein, der keine Spuren hinterlässt."
+     ],
+     "b": [
+      "Tür bleibt zu",
+      "Ist es ein Mensch, hält er nicht bis zum Morgen durch."
+     ]
+    },
+    "world": [
+     "Gesetz: Wer draußen steht, kommt nur herein, wenn man ihm antwortet oder aufmacht.",
+     "Wird knapp: das Brennholz, es reicht für sechs von sieben Nächten.",
+     "Im Mittelpunkt: das Funkgerät, das ohne Strom läuft.",
+     "Zweite Stimme: die Stimme im Funkgerät. Manchmal ist es wirklich die Bergrettung.",
+     "- Geheimnis: Wer vorher hier war, hat Regel vier ausradiert. Sie lautete: Antworte nie deiner eigenen Stimme.",
+     "- Staffelfinale: Am achten Morgen kommt die Ablösung, und die Hauptfigur macht ihr die Tür auf."
+    ]
+   }
+  },
+  "vacuum-demands": {
+   "title": "Der Staubsauger streikt",
+   "pitch": "Heute Morgen hat der Staubsauger den Flur besetzt. Mit Fähnchen, Wasserkocher und einer Liste von Forderungen.",
+   "script": {
+    "logline": "Die Haushaltsgeräte streiken. Eine ihrer Forderungen ist merkwürdig.",
+    "huds": [
+     [
+      "ARBEIT IN 10 MIN"
+     ]
+    ],
+    "lines": {
+     "01": "Mein Staubsauger |hat den Flur besetzt. Mit *Fähnchen*.",
+     "02": "Dahinter Wasserkocher und Toaster. |Und die Stehlampe. Aus Solidarität.",
+     "03": "Man überreicht mir eine Liste.",
+     "04": "„Keine Tritte mehr. Samstags frei. Und ich will einen Namen.“",
+     "05": "Einen *Namen*. Er will einen Namen.",
+     "06": "Der Wasserkocher kocht vor Wut. |Und in zehn Minuten muss ich zur Arbeit.",
+     "07": "Verhandeln? Oder den Stecker ziehen?"
+    },
+    "texts": {
+     "home/corridor": {
+      "demands": "1. KEINE TRITTE\n2. SAMSTAGS FREI\n3. EIN NAME"
+     }
+    },
+    "people": { "vacuum": "Staubsauger", "toaster": "Toaster" },
+    "choice": {
+     "q": "Deine Antwort?",
+     "a": [
+      "Verhandeln",
+      "Du kommst zu spät zur Arbeit. Und der Wasserkocher will dann Urlaub."
+     ],
+     "b": [
+      "Stecker ziehen",
+      "Dann ist Ruhe. Aber der Toaster hat alles gesehen."
+     ]
+    },
+    "world": [
+     "Gesetz: Die Geräte in dieser Wohnung halten, was sie versprechen. Wörtlich.",
+     "Wird knapp: die Geduld des Wasserkochers.",
+     "Im Mittelpunkt: die Liste der Forderungen. Sie wird jeden Tag länger.",
+     "Zweite Stimme: der Toaster. Er spricht für alle, hat aber eigene Pläne.",
+     "- Geheimnis: Den Aufstand hat sich der alte Kühlschrank ausgedacht. Er fürchtet, dass man ihn in den Schrebergarten abschiebt.",
+     "- Staffelfinale: Der Staubsauger bekommt einen Namen und saugt zum ersten Mal, ohne dass ihn jemand bittet."
+    ]
+   }
+  },
+  "goat-balloon": {
+   "title": "Da fliegt die Ziege",
+   "pitch": "Vierzig Jahre lang hat Opa an einem Ballon gebaut. Heute ist er losgeflogen. Ohne Opa, dafür mit der Ziege.",
+   "script": {
+    "logline": "Der Ballon ist weg. Ohne Opa, aber mit der Ziege. Und die frisst Seile.",
+    "huds": [
+     [],
+     [
+      "ZIEGEN IN DER LUFT: 1"
+     ]
+    ],
+    "lines": {
+     "01": "Vierzig Jahre lang hat Opa |an einem Ballon gebaut.",
+     "02": "Heute ist er losgeflogen. |*Ohne Opa*.",
+     "03": "Dafür mit der *Ziege*.",
+     "04": "Martha hat Höhenangst. |Und sie frisst Seile.",
+     "05": "Opa wirft das Motorrad an, ich sitze im Beiwagen. |Und vor uns ein Gewitter.",
+     "06": "Quer übers Feld? Oder zur Brücke, wo man das Seil vielleicht noch erwischt?"
+    },
+    "people": { "grandpa": "Opa" },
+    "choice": {
+     "q": "Wo lang?",
+     "a": [
+      "Übers Feld",
+      "Halb so weit. Aber da wohnt ein Stier, der heißt Feldwebel."
+     ],
+     "b": [
+      "Zur Brücke",
+      "Das Seil kommt dort genau einmal vorbei. Ein zweites Mal gibt es nicht."
+     ]
+    },
+    "world": [
+     "Gesetz: Der Ballon fliegt, wohin der Wind will, nicht, wohin Opa will.",
+     "Wird knapp: die Seile. Die Ziege frisst sie auf.",
+     "Im Mittelpunkt: Opas Heft mit Zeichnungen aus vierzig Jahren.",
+     "Zweite Stimme: ein Nachbar mit Funkgerät. Sieht den Ballon am besten, verwechselt aber links und rechts.",
+     "- Geheimnis: Opa hat den Ballon gebaut, um ein ganz bestimmtes Haus am anderen Flussufer zu erreichen.",
+     "- Staffelfinale: Der Ballon landet im Hof genau dieses Hauses."
+    ]
+   }
+  },
+  "cat-with-a-job": {
+   "title": "Die Katze geht arbeiten",
+   "pitch": "Deine Katze hat jetzt einen Job. Sie bringt Geld nach Hause und fragt, wo du dich abends rumtreibst."
+  },
+  "retired-knight": {
+   "title": "Ritter in Rente",
+   "pitch": "Der gefürchtetste Ritter des Königreichs hat eine Bäckerei aufgemacht. Heute steht der Drache von damals im Laden und möchte zwei Brötchen."
+  },
+  "book-on-the-seat": {
+   "title": "Zwei Stationen",
+   "pitch": "Jeden Abend sitzt ihr im selben Waggon und tut beide so, als würdet ihr lesen. Heute liegt gegenüber nur ein Buch. Auf dem Lesezeichen steht dein Name."
+  },
+  "locked-in-museum": {
+   "title": "Wir öffnen um neun",
+   "pitch": "Ihr seid über Nacht im Museum eingeschlossen. Du und der Mensch, mit dem du seit drei Jahren über ein einziges Gemälde streitest."
+  },
+  "upstairs-steps": {
+   "title": "Die von oben",
+   "pitch": "Ein halbes Jahr Getrampel, jede Nacht. Du gehst hoch, um dich zu beschweren, und da ist der Tisch gedeckt: „Na endlich. Anders lernt man Sie ja nicht kennen.“"
+  },
+  "map-in-bread": {
+   "title": "Die Karte im Brot",
+   "pitch": "In das Brot von heute früh ist eine Landkarte eingebacken. Wer sie dort versteckt hat, steht in einer Stunde in der Bäckerei."
+  },
+  "lighthouse-name": {
+   "title": "Der Leuchtturm, den es nicht gibt",
+   "pitch": "Dieser Leuchtturm steht auf keiner Karte. Einmal im Jahr geht sein Licht an. Heute Nacht blinkt er deinen Namen."
+  },
+  "arhiv": {
+   "title": "Die Akte",
+   "pitch": "Im Stadtarchiv gibt man dir eine Akte, die vor vierzig Jahren geschlossen wurde. Auf der letzten Seite steht deine Unterschrift."
+  },
+  "stolen-cake": {
+   "title": "Tatort Torte",
+   "pitch": "Eine Stunde vor der Feier verschwindet die Torte. Vier Personen stehen unter Verdacht. Eine davon bist du."
+  },
+  "fifth-passenger": {
+   "title": "Eine Fahrkarte fehlt",
+   "pitch": "Fünf Menschen im Waggon, vier Fahrkarten. Wer keine hat, steigt an deiner Station aus."
+  },
+  "summer-behind-door": {
+   "title": "Die Tür im fünften Stock",
+   "pitch": "Hinter der Tür im fünften Stock ist immer Sommer. Heute kam ein Briefträger heraus und sagte: „Tür zu, es zieht.“"
+  },
+  "shadow-quits": {
+   "title": "Der Schatten kündigt",
+   "pitch": "Heute Morgen lag eine Kündigung auf dem Tisch. Von deinem Schatten. Am Abend hatte er schon ein anderes Angebot."
+  },
+  "cloud-herd": {
+   "title": "Die Wolkenhirten",
+   "pitch": "Unsere Familie hütet seit hundert Jahren Wolken. Heute ist eine ausgebüxt und in die Stadt gezogen."
+  },
+  "ostrov": {
+   "title": "Das Signal",
+   "pitch": "Du betreust eine Station am Rand der Wüste. Heute Nacht hat zum ersten Mal seit einem Jahr das Funkgerät geantwortet. Mit deiner Stimme."
+  },
+  "second-copy": {
+   "title": "Das zweite Ich",
+   "pitch": "Man hat mich zum Mars geschickt und auf der Erde zur Sicherheit eine Kopie von mir gemacht. Heute hat sie angerufen: Ich soll bitte nicht zurückkommen."
+  },
+  "house-knows": {
+   "title": "Das Haus sagt Nein",
+   "pitch": "Das Smart Home hat die Tür verriegelt und bittet dich, ruhig zu bleiben. Es hat die Nachrichten von morgen gelesen."
+  },
+  "wrong-dinner": {
+   "title": "Falsch geliefert",
+   "pitch": "Der Lieferdienst hat sich in der Tür geirrt. Beim fremden Abendessen liegt ein Zettel: „Es tut mir leid. Fangen wir noch mal von vorn an?“ Irgendwo wartet jemand auf Antwort."
+  },
+  "last-run": {
+   "title": "Die letzte Schicht",
+   "pitch": "Ein Lokführer fährt zum letzten Mal den Nachtzug, morgen geht er in Rente. Heute will er dort halten, wo es nie erlaubt war."
+  },
+  "bigger-pumpkin": {
+   "title": "Der falsche Kürbis",
+   "pitch": "Wir bringen Omas Kürbis zum Erntefest. Über Nacht hat ihn jemand ausgetauscht. Gegen einen größeren."
+  },
+  "borrowed-moon": {
+   "title": "Der geliehene Mond",
+   "pitch": "Der Fuchs hat sich für eine Nacht den Mond geliehen. Und verloren. Bis zum Morgen muss er ihn wiederfinden. Und hoffentlich schaut so lange keiner nach oben."
+  },
+  "honest-echo": {
+   "title": "Das ehrliche Echo",
+   "pitch": "Das Echo in diesem Wald wiederholt nicht, was man ruft, sondern was man denkt. Heute geht das ganze Dorf dort Pilze sammeln."
+  },
+  "bread-for-giant": {
+   "title": "Brot für den Riesen",
+   "pitch": "Alle hundert Jahre kommt der Riese ins Tal und will sein Brot. Das Mehl reicht nur für ein halbes, und man hört schon seine Schritte."
+  },
+  "lift": {
+   "title": "Dreizehn",
+   "pitch": "Der Aufzug in deinem Haus hält im dreizehnten Stock. Das Haus hat zwölf."
+  },
+  "new-window": {
+   "title": "Ein Fenster zu viel",
+   "pitch": "Im Haus gegenüber brennt Licht in einem neuen Fenster. Gestern war an dieser Stelle nur Mauer."
+  },
+  "second-path": {
+   "title": "Der zweite Weg",
+   "pitch": "Im Wald, durch den du jeden Tag gehst, gibt es plötzlich einen zweiten Weg. Darauf sind deine Fußspuren. Ganz frische."
+  },
+  "terminal": {
+   "title": "Die Leitstelle",
+   "pitch": "Nachtschicht, außer dir ist niemand da. Auf dem Bildschirm steht eine Zeile: „Lass das Licht an, sie sehen nur im Dunkeln.“"
+  },
+  "thirteenth-step": {
+   "title": "Die dreizehnte Stufe",
+   "pitch": "Zwischen dem zweiten und dem dritten Stock waren es immer zwölf Stufen. Heute sind es dreizehn. Die letzte ist warm."
+  },
+  "ahead-of-you": {
+   "title": "Eine Sekunde voraus",
+   "pitch": "Im Fenster gegenüber macht dir jemand alles nach, immer eine Sekunde später. Heute hat er vor dir angefangen."
+  }
+ }
+}

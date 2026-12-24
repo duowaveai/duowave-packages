@@ -3,6 +3,7 @@
 
 import React from 'react';
 import { fonts } from '../../lib/kit';
+import { Say, Written } from '../../lib/say';
 import { H, W } from '../../looks/scene';
 import { Defs, Finish, INK, Plate } from './ship';
 
@@ -55,7 +56,7 @@ export const Pier: React.FC<{ near: number; t: number; p?: string }> = ({ near, 
           <circle cx={780} cy={560} r={70} fill={INK.yellow} />
         </Plate>
         <text x={730} y={1056} textAnchor="middle" style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: 34, letterSpacing: '0.12em' }} fill={INK.paper}>
-          АЛЫЙ
+          <Say ru="АЛЫЙ" en="SCARLET" />
         </text>
       </g>
       {/* наш нос снизу */}
@@ -65,7 +66,7 @@ export const Pier: React.FC<{ near: number; t: number; p?: string }> = ({ near, 
       <Plate>
         <path d="M 0 1920 L 0 1680 L 540 1420 L 1080 1680 L 1080 1920 Z" fill={INK.teal} opacity={0.35} />
       </Plate>
-      <Finish p={p} />
+      <Finish />
     </svg>
   );
 };
@@ -105,7 +106,7 @@ export const Lighthouse: React.FC<{ beam: number; keeper: number; t: number; p?:
         <path d={`M 760 300 L ${80} ${200 + a * 6} L ${80} ${420 + a * 6} Z`} fill={`url(#${p}-y30)`} opacity={beam} />
       </Plate>
       <circle cx={760} cy={300} r={14} fill={INK.paper} />
-      <Finish p={p} />
+      <Finish />
     </svg>
   );
 };
@@ -113,6 +114,8 @@ export const Lighthouse: React.FC<{ beam: number; keeper: number; t: number; p?:
 /** Раскрытый ящик и журнал: золото сверху, страница с записью; `entry` 0…1 — запись проступает, `map` 0…1 — карта. */
 export const Treasure: React.FC<{ entry: number; map: number; p?: string }> = ({ entry, map, p = 'tr' }) => {
   const page = { x: 140, y: 820, w: 800, h: 900 };
+  // How far the lines of the log go: the close-up shows the page up to here, and a language may begin on the right.
+  const LOG = 632;
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute', left: 0, top: 0, background: INK.paper }}>
       <Defs p={p} />
@@ -138,27 +141,25 @@ export const Treasure: React.FC<{ entry: number; map: number; p?: string }> = ({
         <rect x={page.x + 10} y={page.y + 14} width={page.w} height={page.h} fill={INK.dark} opacity={0.6} />
         <rect x={page.x} y={page.y} width={page.w} height={page.h} fill={INK.paper} />
         <rect x={page.x} y={page.y} width={page.w} height={page.h} fill="none" stroke={INK.teal} strokeWidth={6} style={{ mixBlendMode: 'multiply' }} />
-        <text x={page.x + 40} y={page.y + 80} style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: 36, letterSpacing: '0.06em' }} fill={INK.teal}>
-          ЖУРНАЛ «СЕВЕРЯНИНА»
-        </text>
+        <Written x={page.x + 40} y={page.y + 80} w={LOG} size={36} even={0.84} style={{ fontFamily: fonts.display, fontWeight: 900, letterSpacing: '0.06em' }} fill={INK.teal} ru="ЖУРНАЛ «СЕВЕРЯНИНА»" en="THE NORTHERNER’S LOG" />
         {[0, 1, 2, 3, 4, 5, 6].map((i) => (
           <path key={i} d={`M ${page.x + 40} ${page.y + 150 + i * 64} H ${page.x + page.w - 40}`} stroke="#d8cfbd" strokeWidth={2} />
         ))}
         <g style={{ fontFamily: hand, fontWeight: 600 }} fill={INK.dark} opacity={entry}>
-          <text x={page.x + 44} y={page.y + 196} fontSize={50}>Компас сбит.</text>
-          <text x={page.x + 44} y={page.y + 260} fontSize={50}>Звёзд не видно.</text>
-          <text x={page.x + 44} y={page.y + 324} fontSize={50} fill="#c4433f">Идём на рифы.</text>
+          <Written x={page.x + 44} y={page.y + 196} w={LOG - 4} line={64} size={50} even={0.5} ru="Компас сбит." en="Compass is off." />
+          <Written x={page.x + 44} y={page.y + 260} w={LOG - 4} line={64} size={50} even={0.5} ru="Звёзд не видно." en="No stars in sight." />
+          <Written x={page.x + 44} y={page.y + 324} w={LOG - 4} line={64} size={50} even={0.5} fill="#c4433f" ru="Идём на рифы." en="Heading for the reefs." />
         </g>
         {/* карта второго парохода */}
         <g opacity={map}>
           <path d={`M ${page.x + 60} ${page.y + 820} Q ${page.x + 260} ${page.y + 600} ${page.x + 420} ${page.y + 700} T ${page.x + 740} ${page.y + 460}`} fill="none" stroke={INK.teal} strokeWidth={6} strokeDasharray="20 14" style={{ mixBlendMode: 'multiply' }} />
           <path d={`M ${page.x + 700} ${page.y + 420} l 60 60 m 0 -60 l -60 60`} stroke="#c4433f" strokeWidth={12} strokeLinecap="round" />
-          <text x={page.x + 600} y={page.y + 540} style={{ fontFamily: hand, fontWeight: 600 }} fontSize={40} fill={INK.dark}>
-            север
+          <text x={page.x + 684} y={page.y + 540} textAnchor="end" style={{ fontFamily: hand, fontWeight: 600 }} fontSize={40} fill={INK.dark}>
+            <Say ru="север" en="north" />
           </text>
         </g>
       </g>
-      <Finish p={p} />
+      <Finish />
     </svg>
   );
 };

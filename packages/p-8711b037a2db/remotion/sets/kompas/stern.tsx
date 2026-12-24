@@ -3,6 +3,7 @@
 
 import React from 'react';
 import { fonts } from '../../lib/kit';
+import { Say } from '../../lib/say';
 import { H, W } from '../../looks/scene';
 import { Defs, Finish, INK, Plate } from './ship';
 
@@ -59,10 +60,10 @@ export const Stern: React.FC<{ boat: number; lamp: number; t: number; p?: string
       <g transform={`translate(${bx} ${by}) scale(${k})`} opacity={lamp}>
         <circle cx={150} cy={-110} r={8} fill={INK.paper} />
         <text x={-20} y={22} textAnchor="middle" style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: 40, letterSpacing: '0.12em' }} fill={INK.paper}>
-          АЛЫЙ
+          <Say ru="АЛЫЙ" en="SCARLET" />
         </text>
       </g>
-      <Finish p={p} />
+      <Finish />
     </svg>
   );
 };
@@ -100,22 +101,22 @@ export const CoastChart: React.FC<{ left: number; right: number; p?: string }> =
       </Plate>
       <g style={{ fontFamily: fonts.display, fontWeight: 900, letterSpacing: '0.05em', mixBlendMode: 'multiply' }}>
         <text x={port.x} y={port.y + 110} textAnchor="middle" fontSize={40} fill={INK.orange}>
-          ПОРТ АЛЫЙ
+          <Say ru="ПОРТ АЛЫЙ" en="SCARLET PORT" />
         </text>
         <text x={port.x} y={port.y + 150} textAnchor="middle" fontSize={28} fill={INK.teal}>
-          1 день
+          <Say ru="1 день" en="1 day" />
         </text>
         <text x={light.x} y={light.y + 130} textAnchor="middle" fontSize={40} fill={INK.teal}>
-          МАЯК
+          <Say ru="МАЯК" en="LIGHTHOUSE" />
         </text>
         <text x={light.x} y={light.y + 170} textAnchor="middle" fontSize={28} fill={INK.teal}>
-          2 дня
+          <Say ru="2 дня" en="2 days" />
         </text>
         <text x={ship.x + 54} y={ship.y + 90} fontSize={30} fill={INK.teal}>
-          МЫ
+          <Say ru="МЫ" en="US" />
         </text>
       </g>
-      <Finish p={p} />
+      <Finish />
     </svg>
   );
 };

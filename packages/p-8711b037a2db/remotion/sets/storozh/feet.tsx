@@ -2,6 +2,7 @@
 // чтобы старые и новые серии сериала рисовались одинаково. Единый вид для серии данными — в ./index.tsx.
 
 import React from 'react';
+import { Texture } from '../../lib/texture';
 import { H, W, rng } from '../../looks/scene';
 import { C, Defs } from './room';
 
@@ -57,7 +58,7 @@ export const Feet: React.FC<{ light: number; own?: number; p?: string }> = ({ li
         <path d="M 570 1920 L 570 1560 Q 570 1330 660 1320 Q 750 1330 750 1560 L 750 1920 Z" fill="hsl(24 26% 13%)" />
         <path d="M 350 1480 H 490 M 590 1480 H 730" fill="none" strokeWidth={5} />
       </g>
-      <rect width={W} height={H} filter={`url(#${p}-streak)`} style={{ mixBlendMode: 'multiply' }} opacity={0.6} />
+      <Texture name="streak" style={{ mixBlendMode: 'multiply' }} opacity={0.6} />
     </svg>
   );
 };

@@ -1,15 +1,16 @@
 {
   "name": "duowave-feed",
-  "version": "0.4.2",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
-  "description": "«Лента» для DuoWave: мини-сериалы, которые снимает ваш компьютер. Движок на Node, картинка — Remotion.",
+  "description": "«Лента» для DuoWave: короткие сериалы, которые снимает ваш компьютер. Движок на Node, картинка — Remotion.",
   "license": "Apache-2.0",
   "dependencies": {
     "@remotion/bundler": "4.0.540",
     "@remotion/renderer": "4.0.540",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "remotion": "4.0.540"
+    "remotion": "4.0.540",
+    "three": "0.186.1"
   }
 }

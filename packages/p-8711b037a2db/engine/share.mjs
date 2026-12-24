@@ -7,12 +7,13 @@
 // (композиция `share`) — дольше, ход тот же. Карточка серии — кадр развилки с названием, плашкой и ДиВи.
 
 import { existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 
 import { duration, run, tools } from './ffmpeg.mjs';
 import { bundleOnce, renderPicture, renderVideo } from './render.mjs';
 import { L, inLanguage } from './i18n.mjs';
-import { episodeDir, folder } from './state.mjs';
+import { voiceName } from './skill.mjs';
+import { filmOf, folder } from './state.mjs';
 
 const DAY = 24 * 3600 * 1000;
 
@@ -58,10 +59,12 @@ async function parts(serveUrl, lang, waiting) {
  */
 export async function shareCopy(episode, { progress = () => {}, cancelled = () => false } = {}) {
     sweep();
-    const out = join(shareDir(), `${episode.id}.mp4`);
-    if (existsSync(out)) return `share/${episode.id}.mp4`;
-    const video = join(episodeDir(episode.id), 'episode.mp4');
-    if (!existsSync(video)) throw new Error(L('ролика серии нет на диске — пересоберите её', 'the episode’s video is not on the disk — rebuild it'));
+    // Another film of the same episode is another copy.
+    const name = `${episode.id}${/-\d+(?=\.mp4$)/.exec(episode.file ?? '')?.[0] ?? ''}.mp4`;
+    const out = join(shareDir(), name);
+    if (existsSync(out)) return `share/${name}`;
+    const video = filmOf(episode);
+    if (!video) throw new Error(L('ролика этой серии нет на диске', 'the episode’s video is not on the disk'));
     const lang = episode.lang ?? 'ru';
     const length = episode.durationSec ?? duration(video);
     const total = length + 4;
@@ -69,7 +72,7 @@ export async function shareCopy(episode, { progress = () => {}, cancelled = () =
     const serveUrl = await bundleOnce();
     const part = `${out}.part.mp4`;
     // Рисованию Remotion — очередь (идёт съёмка — копия подождёт её рисунка); ffmpeg идёт сразу.
-    const waiting = () => progress(0.02, L('Жду: дорисовывается новая серия — потом сразу', 'Waiting: a new episode is being drawn — right after it'));
+    const waiting = () => progress(0.02, L('Жду, пока дорисуется новая серия', 'Waiting until the new episode is drawn'));
     if (tools().full) {
         const files = await parts(serveUrl, lang, waiting);
         const choice = episode.choiceAt ?? null;
@@ -98,7 +101,7 @@ export async function shareCopy(episode, { progress = () => {}, cancelled = () =
         await renderVideo(
             serveUrl,
             'share',
-            { src: `${episode.id}/episode.mp4`, duration: length, choiceAt: episode.choiceAt ?? null, lang },
+            { src: `${episode.id}/${basename(video)}`, duration: length, choiceAt: episode.choiceAt ?? null, lang },
             part,
             { scale: 2 / 3, progress: (share) => progress(Math.min(0.99, share), L('Готовим файл к отправке', 'Preparing the file to send')), cancelled, waiting },
         );
@@ -106,7 +109,7 @@ export async function shareCopy(episode, { progress = () => {}, cancelled = () =
     const { renameSync } = await import('node:fs');
     renameSync(part, out);
     progress(1, L('Файл готов', 'File ready'));
-    return `share/${episode.id}.mp4`;
+    return `share/${name}`;
 }
 
 /** Карточка серии для отправки картинкой: кадр развилки, название, плашка, ДиВи. */
@@ -118,9 +121,9 @@ export async function shareCard(episode, { progress = () => {} } = {}) {
     await renderPicture(
         serveUrl,
         'card',
-        { frame: `${episode.id}/poster.jpg`, title: episode.title, n: episode.n, q: null, lang: episode.lang ?? 'ru' },
+        { frame: `${episode.id}/poster.jpg`, title: episode.title, n: episode.n, lang: episode.lang ?? 'ru' },
         out,
-        { waiting: () => progress(0.05, L('Жду: дорисовывается новая серия — потом сразу', 'Waiting: a new episode is being drawn — right after it')) },
+        { waiting: () => progress(0.05, L('Жду, пока дорисуется новая серия', 'Waiting until the new episode is drawn')) },
     );
     return `share/${episode.id}-card.png`;
 }
@@ -128,7 +131,7 @@ export async function shareCard(episode, { progress = () => {} } = {}) {
 /** Готовый текст к посту: название, о чём, развилка, строка о голосе (лицензии CC BY требуют автора). */
 export function postText(episode, lang = 'ru') {
     const W = (ru, en, params) => inLanguage(lang, ru, en, params);
-    const lines = [W('{title} — серия {n}', '{title} — episode {n}', { title: episode.title, n: episode.n })];
+    const lines = [W('{title}, серия {n}', '{title}, episode {n}', { title: episode.title, n: episode.n })];
     if (episode.logline) lines.push(episode.logline);
     if (episode.choice) {
         lines.push('');
@@ -138,11 +141,11 @@ export function postText(episode, lang = 'ru') {
         lines.push(W('Пиши в комментариях: ① или ②', 'Comment: ① or ②'));
     }
     // Голоса серии — весь состав (рассказчик, второй голос, персонажи): лицензии CC BY требуют назвать каждый.
-    const voices = Array.isArray(episode.voices) && episode.voices.length ? episode.voices : episode.voice ? [episode.voice] : [];
+    const voices = (episode.voices?.length ? episode.voices : [episode.voice]).filter((voice) => voice && voice.kind !== 'silent');
     if (voices.length) {
         lines.push('');
         const label = voices.length > 1 ? W('Голоса', 'Voices') : W('Голос', 'Voice');
-        lines.push(`${label}: ${voices.map((voice) => `${voice.title ?? voice.id}${voice.license ? `, ${voice.license}` : ''}`).join('; ')}`);
+        lines.push(`${label}: ${voices.map((voice) => `${voiceName(voice, lang)}${voice.license ? `, ${voice.license}` : ''}`).join('; ')}`);
     }
     lines.push(W('Снято на моём компьютере в DuoWave · duowave.ai', 'Shot on my computer with DuoWave · duowave.ai'));
     return lines.join('\n');

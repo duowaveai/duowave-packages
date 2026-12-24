@@ -45,19 +45,38 @@ export type ReadJson = (path: string) => Promise<unknown>;
 /** Пауза перед репликой: по языку, по реплике или общая. */
 export const preOf = (pacing: Pacing, lang: Lang, id: string) => pacing.preLang?.[lang]?.[id] ?? pacing.pre[id] ?? pacing.defaultPre;
 
+/**
+ * The words of a line, with where each begins. Only an ordinary space parts them: French puts one that does not break
+ * before «?» and inside its quotes. A dash or a mark standing alone belongs to the word before it, an opening quote to
+ * the word after. The engine counts words the same way (engine/skill.mjs, wordsIn): a shot may come on a word.
+ */
+export function wordsIn(text: string): { text: string; at: number; end: number }[] {
+  const out: { text: string; at: number; end: number }[] = [];
+  let open = '';
+  let from = 0;
+  for (const m of text.matchAll(/[^ \t\n\r]+/g)) {
+    const end = m.index + m[0].length;
+    if (/^[«“„‘"(]+$/.test(m[0])) {
+      if (!open) from = m.index;
+      open += `${m[0]} `;
+    } else if (/^[^\p{L}\p{N}]+$/u.test(m[0]) && !open && out.length) out[out.length - 1]!.text += ` ${m[0]}`;
+    else {
+      out.push({ text: open + m[0], at: open ? from : m.index, end });
+      open = '';
+    }
+  }
+  return out;
+}
+
 // Субтитры показывают `text`, а озвучен `speak` (например, «2:47» прочитано как «два сорок семь»).
 // Слова текста раскладываются по таймингам пропорционально позиции символа; когда text === speak — точно.
 function wordsOf(text: string, alignment: Alignment, offset: number): Word[] {
   const n = alignment.characters.length;
   const words: Word[] = [];
-  const re = /\S+/g;
-  for (let m = re.exec(text); m; m = re.exec(text)) {
-    const a = Math.min(n - 1, Math.floor((m.index / text.length) * n));
-    const b = Math.min(n - 1, Math.floor(((m.index + m[0].length - 1) / text.length) * n));
-    const w = { text: m[0], start: offset + alignment.character_start_times_seconds[a]!, end: offset + alignment.character_end_times_seconds[b]! };
-    // Одинокое тире приклеиваем к предыдущему слову, чтобы оно не висело отдельной строкой.
-    if (/^[—–-]$/.test(w.text) && words.length) words[words.length - 1]!.text += ' ' + w.text;
-    else words.push(w);
+  for (const word of wordsIn(text)) {
+    const a = Math.min(n - 1, Math.floor((word.at / text.length) * n));
+    const b = Math.min(n - 1, Math.floor(((word.end - 1) / text.length) * n));
+    words.push({ text: word.text, start: offset + alignment.character_start_times_seconds[a]!, end: offset + alignment.character_end_times_seconds[b]! });
   }
   return words;
 }
@@ -67,7 +86,7 @@ function cutPiece(al: Alignment, keep: Keep, sp: Speech[string] | undefined, dur
   const chars = al.characters.join('');
   const i = keep.from ? chars.indexOf(keep.from) : 0;
   const j = keep.to ? chars.indexOf(keep.to, Math.max(0, i)) + keep.to.length - 1 : chars.length - 1;
-  if (i < 0 || j < i) throw new Error(`не нашёл кусок ${JSON.stringify(keep)} в «${chars}»`);
+  if (i < 0 || j < i) throw new Error(`no piece ${JSON.stringify(keep)} in «${chars}»`);
   const a = al.character_start_times_seconds[i]!;
   const b = al.character_end_times_seconds[j]!;
   const gaps = sp?.gaps ?? [];
@@ -129,11 +148,7 @@ export function estimateTimeline(lines: VoiceLine[], lang: Lang, pacing: Pacing)
     if (pacing.skip?.includes(l.id)) continue;
     t += preOf(pacing, lang, l.id);
     const len = Math.max(1.2, l.text.length / 15);
-    const words = [...l.text.matchAll(/\S+/g)].map((m) => ({
-      text: m[0],
-      start: t + (m.index! / l.text.length) * len,
-      end: t + ((m.index! + m[0].length) / l.text.length) * len,
-    }));
+    const words = wordsIn(l.text).map((word) => ({ text: word.text, start: t + (word.at / l.text.length) * len, end: t + (word.end / l.text.length) * len }));
     out.push({ id: l.id, text: l.text, start: t, end: t + len, audio: '', clip: [0, len], words, role: l.role });
     t += len;
   }
@@ -143,7 +158,7 @@ export function estimateTimeline(lines: VoiceLine[], lang: Lang, pacing: Pacing)
 export function cues(tl: Timeline) {
   const line = (id: string) => {
     const l = tl.lines.find((x) => x.id === id);
-    if (!l) throw new Error(`нет реплики ${id}`);
+    if (!l) throw new Error(`there is no line ${id}`);
     return l;
   };
   return {
@@ -154,7 +169,7 @@ export function cues(tl: Timeline) {
     // Время слова в реплике: первое слово, подходящее под любое из регулярных выражений.
     word: (id: string, ...patterns: RegExp[]) => {
       const w = line(id).words.find((x) => patterns.some((p) => p.test(x.text)));
-      if (!w) throw new Error(`в реплике ${id} нет слова ${patterns.join(' | ')}`);
+      if (!w) throw new Error(`line ${id} has no word ${patterns.join(' | ')}`);
       return w;
     },
   };

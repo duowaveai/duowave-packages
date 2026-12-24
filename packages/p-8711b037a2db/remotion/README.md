@@ -1,123 +1,97 @@
-# Картинка «Ленты» (Remotion)
+# The picture of the Feed
 
-Серии 9:16 (1080×1920, 30 кадров/с) рисуются кодом. Здесь — всё, что движок собирает и рендерит: облики,
-библиотека декораций, серия данными («Обычно»), серии режиссёра, копия для отправки. Сеть при рендере не нужна:
-шрифты — из `../assets/fonts/`, знак ДиВи рисуется кодом.
+Vertical episodes (1080×1920, 30 frames a second) are drawn by code with Remotion. This folder is everything the engine
+bundles and draws: looks, scenes, the episode made of data, the copy to send. Drawing needs no network: fonts are in
+`../assets/fonts/`, the sounds and the music are made by the engine right before the drawing.
 
 ```
-root.tsx          makeRoot(directed) — все композиции
-webpack.ts        webpackOverride: @feed → эта папка, модули — из node_modules пакета
-lib/              kit (субтитры, звук, камера, плёнка, ①②), stage (Shot, Card), timeline, episode, fonts
-looks/            шесть обликов: сцена-хук как мир (Scene) и образец (Hook); LOOKS — краски и рамка серии
-sets/             декорации: storozh/, kompas/, look/; catalog.ts → catalog.json; SETS, SetView
-data/             серия данными: types.ts (формат), times.ts (времена), DataEpisode.tsx
-share/            копия для отправки, знак, плашка, заставка, карточка
-examples/         14 серий теста как код режиссёра (образцы)
-dev-entry.tsx     точка входа для Studio: всё + 14 образцов
-dev/              smoke.mjs (проверка целиком), catalog.mjs, studio.config.js
+root.tsx       makeRoot(episodes made by code): every composition
+lib/           kit (subtitles, sound, camera, film), stage (Shot, Card), timeline, episode, say, fonts
+looks/         the looks: index.ts (LOOKS: paints, the frame of an episode), one file each with its sample scene
+scenes/        scenes made of data: SceneView draws them, paint.ts says how a look paints, Scene is for your code
+sets/          scenes made of code: storozh/ (glass), kompas/ (riso), look/ (the sample of each look)
+data/          an episode made of data: types.ts (the format), times.ts (when), DataEpisode.tsx
+share/         the copy to send, the mark, the plaque, the outro, the card
+examples/      episodes made by code, to learn from
+dev/           looking at scenes and stories while making them
 ```
 
-## Как зовёт движок
+## An episode made by code
 
-```js
-// точка входа (движок пишет сам)
-import { registerRoot } from 'remotion';
-import { makeRoot } from '<пакет>/remotion/root';
-import * as e0 from '<files>/episodes/storozh-08/code/Episode';
-registerRoot(makeRoot([e0]));
-
-// сборка: public-папка — папка серий; staticFile('<id>/…') = <files>/episodes/<id>/…
-await bundle({ entryPoint, publicDir: '<files>/episodes', webpackOverride, symlinkPublicDir: true });
-```
-
-`symlinkPublicDir: true` обязателен на macOS/Linux: без него сборка копирует всю папку серий (ролики по 20–80 МБ),
-а файлы, появившиеся после сборки (`episode.mp4`, кадр для карточки), рендер не увидит. На Windows папка
-копируется всегда — там собирать заново или класть новые файлы и в копию.
-
-| Композиция | inputProps | Что |
-|---|---|---|
-| `look-ink` … `look-ascii` | — | образец облика, 6 с; кадр 90 → `assets/looks/<id>.jpg` |
-| `<meta.id>` | — | серия режиссёра; длина — по озвучке, без озвучки — немой черновик |
-| `data` | `{ episode: DataEpisode }` | серия данными; длина — по озвучке |
-| `share` | `{ src, duration, choiceAt, lang }` | копия для отправки, длина `duration + 4 с`; рендер со `scale: 2/3` → 720p |
-| `mark` | `{ position: 'left' \| 'right' }` | знак, прозрачный PNG во весь кадр |
-| `plaque` | `{ lang }` | плашка «Пиши в комментариях: ① или ②», прозрачный PNG во весь кадр |
-| `outro` | `{ lang }` | заставка 4 с (без звуковой дорожки) |
-| `card` | `{ frame, title, n, q?, lang }` | карточка вместо ролика: кадр, «Название» · серия N, плашка, ДиВи |
-| `set` | `{ id, state?, spot?, fx?, fy?, s?, t? }` | кадр одной декорации — проверить состояние и ракурс |
-
-`src` и `frame` — пути в public-папке (`'storozh-01/episode.mp4'`); адрес, начинающийся с `/` или `http`, берётся как
-есть. Знак: 212×163, 0–5 с слева посередине (x 28, y 878), ровно с 5-й секунды справа ниже (x 840, y 1460);
-плашка — x 60, y 1436, с `choiceAt` до конца серии.
-
-**Что calculateMetadata кладёт в props** (движок читает `selectComposition(...).props`): у `data` и у каждой серии
-режиссёра — `tl`, `draft`, `choiceAt` (секунда, когда встают карточки развилки, или `null`) и `branchTimes`
-(`{ wrong: [начало, конец], right: [начало, конец] }` или `null`; начало — начало первой реплики ветки минус её пауза,
-конец — конец последней). У серии режиссёра они берутся из `meta.choiceLine` (карточки за 0,1 с до начала этой
-реплики) и `meta.branches`; у серии данными — из `choice` (по умолчанию последняя реплика) и `branches`.
-Ошибки серии данными (нет декорации, состояния, реплики) — исключение из calculateMetadata со списком по-русски.
-
-## Файлы серии
-
-`<id>/voice.<lang>.json` — `{ lang, lines: [{ id, text, speak?, role? }] }`; `role: "radio"` или `"phone"` —
-субтитр цветом акцента и шум рации под репликой. `<id>/audio/<lang>/<line>.json` — тайминги символов
-(формат ElevenLabs) и `durationSec`; `file` — имя звука (`"03.wav"` у голосов компьютера), по умолчанию
-`<line>.mp3`. `speech.json` — границы речи (необязательно). `<id>/sfx/<name>.wav` — базовые звуки.
-
-## Серия данными
-
-Формат — `data/types.ts` (`DataEpisode`). Кратко:
-
-- `shots[]` — план: `at` (реплика; склейка за 0,15 с до неё, первый план — с нуля), `set`, `state`, камера
-  `fx, fy, cy, s: [от, до]` (s ≥ 1) или готовый ракурс `spot` из каталога. Ещё `word` — склейка за 0,1 с до слова.
-- `events[]` — `at` + `word` (номер слова **с нуля**) + `shift`: `change` состояния за `over` с (0,6 по умолчанию;
-  декорация — `set` или та, на которой стоит план), `sfx` (+ `volume`), `fx`: `shake`, `flash`, `end` («КОНЕЦ» на
-  чёрном — после конца этой реплики, до перемотки или следующей реплики), `rewind` (за 0,25 с до реплики: кадр без
-  цвета, «◀◀», звук rewind — до следующей склейки), `hud` — новая плашка с этого момента.
-- `bed` — фон под всей серией (`"low"`, `"sea"`, `"wind"`…; или `{ name, volume, from, until }`); молчит во время
-  «КОНЕЦ» и перемотки. Перед карточками сами собой — `rise`, на карточках — `hit`.
-- `choice` — `q`, `a`/`b`: `title`, `price`, картинка — `set`, `state`, `spot` (или `fx, fy, s`); `at` — реплика,
-  с которой встают карточки (по умолчанию последняя). Цвета карточек и рамка — по облику (`LOOKS[look].ui`).
-- `branches` — `{ wrong, wrongLines: [первая, последняя], rightLines: [первая, последняя] }`: только для времён.
-- «ТВОЙ ВЫБОР» картинка не рисует никогда — это плеер.
-
-## Декорации
-
-`sets/catalog.json` — для подсказки модели: id → название, облик, что это, состояния (`about`, `default`, `min`,
-`max`) и готовые ракурсы (`spots`: `fx, fy, s`; первый — общий план и картинка карточки). Пишется из
-`sets/catalog.ts`: `node remotion/dev/catalog.mjs` (рядом пишется и `looks/catalog.json`).
-
-Добавить декорацию:
-
-1. Нарисовать мир 1080×1920 в своём облике — компонент со своими пропсами, id фильтров с префиксом `p`
-   (образцы — `sets/storozh/room.tsx`, `sets/kompas/ship.tsx`). Время — только из `t`, случайность — `rng(seed)`.
-2. Описать в `sets/catalog.ts`: id `<сериал>/<мир>`, `title`, `look`, `about`, `states` (только числа), `spots`.
-3. В `sets/<сериал>/index.tsx` — `def(id, ({ state, t, p }) => <Мир … />)` и экспорт компонента.
-4. `node remotion/dev/catalog.mjs`, проверить кадром: композиция `set` с `{ id, state }`.
-
-## Код режиссёра
-
-`<files>/episodes/<id>/code/Episode.tsx` (+ свои файлы рядом) экспортирует `meta: EpisodeMeta` (`id`, `lang`,
-`pacing`, `choiceLine?`, `branches?`) и `Episode: React.FC<EpisodeProps>` (`{ tl, draft }`). Библиотека — через
-псевдоним:
+`episodes/<id>/code/Episode.tsx` (and files of your own beside it) exports `meta` and `Episode`:
 
 ```tsx
-import { Film, Sfx, Subtitles, Voice, fonts, ramp, shake, useTime, Circled } from '@feed/lib/kit';
+import { Film, Music, Sfx, Subtitles, Voice, fonts, ramp, shake, useTime, Circled } from '@feed/lib/kit';
 import type { EpisodeMeta, EpisodeProps } from '@feed/lib/episode';
 import { cues } from '@feed/lib/timeline';
 import { Card, Shot } from '@feed/lib/stage';
-import { GlassRoom, DoorRoom, C } from '@feed/sets/storozh';     // миры компонентами
-import { SETS, SetView } from '@feed/sets';                       // или единым видом { state, t }
+import { LOOKS } from '@feed/looks';
+import { Scene } from '@feed/scenes';                       // scenes made of data, in any look
+import { GlassRoom, DoorRoom } from '@feed/sets/storozh';   // scenes made of code: worlds as components
+import { SetView } from '@feed/sets';                       // or any of them by its id
+
+export const meta: EpisodeMeta = { id: 'lamp-02', lang: 'en', pacing: { defaultPre: 0.3, pre: {}, endHold: 3.6 }, choiceLine: '09' };
+export const Episode: React.FC<EpisodeProps> = ({ tl, draft }) => { … };
 ```
 
-`react` и `remotion` берутся из пакета. Шрифты — только `fonts.*` (`display`, `ui`, `hand`, `pixel`, `serif`,
-`mono`): `@remotion/google-fonts` ходит в сеть. Образцы — `examples/` (14 серий теста).
+- `useTime()` is the second of the episode. When things happen comes from the lines: `const c = cues(tl)`, then `c.s('03')`
+  and `c.e('03')` are the start and the end of a line, `c.find('03', /^door/)?.start` a word of it.
+- `ramp(t, a, b)` goes from 0 to 1 between two moments, `shake(t, [moments])` gives `{ x, y }`.
+- `<Scene id="house/stairs" look="ink" t={t} spot="door" s={1.6} state={{ ajar: 1 }} />` is a scene made of data: its spots,
+  states and texts are in the list of scenes. `fx`, `fy`, `s`, `cy` move the camera instead of a spot, `close` is the
+  closest it comes, `texts` the words inside.
+- `<Shot fx={540} fy={900} s={1.4}>…</Shot>` puts a point of a world into the middle of the frame, for a world of your own or
+  one from `sets/`. A world is 1080×1920; `s` is never below 1.
+- `<Voice tl={tl} />`, `<Subtitles tl={tl} hideFrom={cards} look={LOOKS.ink.sub} />`, `<Film grain={0.03} />`.
+- `<Sfx at={c.s('04')} src={`${meta.id}/sfx/creak.wav`} volume={0.6} />`; a bed is the same with `loop` and `duck={speech}`.
+  `<Music src={`${meta.id}/sfx/music.wav`} speech={speech} lift={cards} />` is there when `episode.json` has `"music": "<mood>"`.
+- `<Card top={250} color={…} item={{ n: '①', title, price }} show={…}>picture</Card>` is a card of the fork, the second one at
+  `top={880}`. `meta.choiceLine` is the line the cards come with: 0.1 s before it.
+- After the first episode both ways are shown: `meta.branches = { wrong: 'a', wrongLines: ['02', '05'], rightLines: ['07', '10'] }`.
+- Fonts are only `fonts.display`, `ui`, `hand`, `pixel`, `serif`, `mono`. Chance is only `rng(seed)` from `@feed/scenes/lines.mjs`, time only
+  `t`: every frame is drawn by itself, in any order.
+- Keep what matters between 240 and 1420 from the top and left of 930: the buttons of the player are on the right.
 
-## Проверка
+The files of an episode: `voice.<language>.json` is `{ lang, lines: [{ id, text, speak?, speaker?, role? }] }`. `speaker` is the
+name of the one who says what stands in quotes, as the record of the series knows them: the engine finds a voice for them. A line
+with a `role` has its subtitle in the accent colour, `radio` and `phone` have a hiss under it. `audio/` and `sfx/` are made by the engine.
+
+## An episode made of data
+
+The format with all its words is `data/types.ts`, what the model is told is `../skill/writing/format.md`. Shots stand on lines
+and words: a cut is 0.15 s before a line and 0.1 s before a word. A state changes smoothly over `over` seconds. `end` puts THE END
+on black after its line, `rewind` winds back before its line. The mark “YOUR CHOICE” is the player's, no picture draws it.
+The episode carries its scenes whole (`scenes`): an update of the skill never changes one already made.
+
+## Compositions
+
+| Composition | inputProps | What |
+|---|---|---|
+| `data` | `{ episode }` | an episode made of data, as long as its voice; without a voice a silent draft |
+| `<meta.id>` | none | an episode made by code |
+| `look-<look>` | none | the look's own scene, 6 s, without words; a second of `look-papercut` tells whether the graphics card draws faster (`engine/drawer.mjs`) |
+| `set` | `{ id, state?, spot?, fx?, fy?, s?, t? }`, or `scene` and `look` instead of `id` | one scene |
+| `share` | `{ src, duration, choiceAt, lang }` | the copy to send, 4 s longer; drawn at `scale: 2/3` |
+| `mark`, `plaque`, `outro`, `card` | see `share/` | the parts of the copy and the card with a picture |
+
+`calculateMetadata` puts into the props what the engine reads: `choiceAt` (the second the cards come, or null), `branchTimes`
+(`{ wrong: [from, to], right: [from, to] }` or null), `shotTimes`. What does not fit together in an episode of data is an error
+with a list of what is wrong.
+
+## Adding
+
+- A scene made of data: `../skill/SKILL.md`, no code is needed.
+- A look: an entry in `../skill/looks/index.json` and `looks/info.ts`, a file with its sample here, its frame in `looks/index.ts`, how it
+  paints in `scenes/paint.ts` (`PAINTERS`, `MANNER`).
+- A scene made of code: a world 1080×1920 with an entry in `sets/catalog.ts`, then `node remotion/dev/catalog.mjs`.
+
+## Looking and checking
 
 ```bash
-node remotion/dev/smoke.mjs --episodes <series-feed>/feed/episodes --renders <series-feed>/feed/renders \
-  --browser <chrome-headless-shell> [--tmp <папка>]
-node node_modules/@remotion/cli/remotion-cli.js studio remotion/dev-entry.tsx \
-  --config remotion/dev/studio.config.js --public-dir <папка серий>
+node remotion/dev/scenes.mjs --scenes home/kitchen,kompas/deck --looks ink,riso --out <folder>   # stills of scenes
+node remotion/dev/scenes.mjs --samples                                                          # assets/looks/<look>.jpg
+node remotion/dev/storyboard.mjs --stories kompas --out <folder>                                # a still of every shot
+node tests/shoot.mjs --app . --out <folder> --lang ru --count 5 …                               # whole trials
+node tests/whole.mjs --app . --out <folder> --way later                                         # the ways of the app, drawn
+node --test tests/*.test.mjs
 ```

@@ -3,7 +3,9 @@
 // Композиция `data`, inputProps { episode: DataEpisode }; длина — по таймлайну.
 
 import type { Branches } from '../lib/timeline-core';
-import type { LookId } from '../looks/info';
+import type { FlatId, LookId } from '../looks/info';
+import type { SceneData, Texts } from '../scenes/SceneView';
+import type { PlaceData } from '../depth/place';
 
 export type { Branches };
 
@@ -44,7 +46,7 @@ export type DataEvent = {
   /** Новые числа состояния; меняются плавно за `over` секунд. */
   change?: StateMap;
   over?: number;
-  /** Звук из <id>/sfx/: hit, heart, rise, static, radio_on, crunch, rewind, wind, low, sea; громкость 0…1. */
+  /** Звук из <id>/sfx/ (engine/sound.mjs, SOUNDS); громкость 0…1. */
   sfx?: string;
   volume?: number;
   /**
@@ -109,4 +111,22 @@ export type DataEpisode = {
   choice?: DataChoice;
   /** «Обе ветки» (с серии 2): неверная ветка — реплики wrongLines[0..1], верная — rightLines[0..1]. */
   branches?: Branches;
+  /**
+   * Scenes drawn as data (skill/scenes) that this episode uses, whole: an update of the skill never changes an episode
+   * already made. A shot's `set` is looked for here first, then in the library's catalog.
+   */
+  scenes?: Record<string, SceneData>;
+  /** The same scenes as places (skill/places), when the look is one with depth: bodies, lamps, an eye for every spot. */
+  places?: Record<string, PlaceData>;
+  /** The look this episode is drawn in where a look with depth cannot be. */
+  flat?: FlatId;
+  /** Music under the whole episode: a mood of engine/music.mjs ("sneaky", "tender"…); none: no music. */
+  music?: string | null;
+  /**
+   * How the cards of the fork sound: "dark" (or nothing said): the rise and the hit of a scary story; "light": the
+   * music itself asks the question.
+   */
+  fork?: 'dark' | 'light';
+  /** Words inside the scenes: { "mars/porch": { "letter": "…" } }. */
+  texts?: Record<string, Texts>;
 };

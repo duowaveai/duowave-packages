@@ -1,0 +1,214 @@
+{
+ "about": "What code checks in every script, ours and the model's. «forbidden» are parts of words, by language: the platforms do not show such videos, and the feed does without them in every genre. «any» holds for every language.",
+ "lines": {
+  "least": 3,
+  "most": 16
+ },
+ "chars": {
+  "line": 300,
+  "episode": 1500,
+  "trial": 420
+ },
+ "trial": {
+  "lines": [
+   5,
+   8
+  ],
+  "shots": [
+   6,
+   10
+  ],
+  "seconds": [
+   20,
+   45
+  ]
+ },
+ "card": {
+  "title": 60,
+  "price": 160,
+  "question": 80
+ },
+ "forbidden": {
+  "any": [
+   "яндекс",
+   "\\bалис[аеуы]\\b",
+   "yandex"
+  ],
+  "ru": [
+   "умер",
+   "умир",
+   "смерт",
+   "м[её]ртв",
+   "убий",
+   "убит",
+   "убива",
+   "убьё",
+   "убьет",
+   "\\bубил",
+   "\\bубь",
+   "суицид",
+   "самоубий",
+   "\\bтруп(?!п)",
+   "погиб"
+  ],
+  "en": [
+   "\\bdie\\b",
+   "\\bdies\\b",
+   "\\bdied\\b",
+   "\\bdying\\b",
+   "\\bdeath",
+   "\\bdead\\b",
+   "\\bkill",
+   "\\bmurder",
+   "\\bsuicid",
+   "\\bcorpse"
+  ],
+  "de": [
+   "\\bsterb",
+   "\\bstirb",
+   "\\bstarb",
+   "\\bgestorben",
+   "\\btot\\b",
+   "\\btote[nrs]?\\b",
+   "\\btod",
+   "\\btöte",
+   "\\bgetötet",
+   "\\bmord",
+   "\\bermord",
+   "\\bumbring",
+   "\\bumgebracht",
+   "\\bselbstm[oö]rd",
+   "\\bsuizid",
+   "\\bleiche[n]?\\b"
+  ],
+  "es": [
+   "\\bmorir",
+   "\\bmuer[aet]",
+   "\\bmurió\\b",
+   "\\bmurier",
+   "\\bmatar",
+   "\\bmató\\b",
+   "\\basesin",
+   "\\bcadáver",
+   "\\bsuicid"
+  ],
+  "fr": [
+   "\\bmourir",
+   "\\bmour[aeiu]",
+   "\\bmeur[est]",
+   "\\bmorte?s?\\b",
+   "\\bmortel",
+   "\\btuer",
+   "\\btué",
+   "\\bassassin",
+   "\\bcadavre",
+   "\\bsuicid"
+  ],
+  "pt": [
+   "\\bmorrer",
+   "\\bmorre[u]?\\b",
+   "\\bmort[eoa]s?\\b",
+   "\\bmatar",
+   "\\bmatou\\b",
+   "\\bassassin",
+   "\\bcadáver",
+   "\\bsuicíd",
+   "\\bsuicid"
+  ],
+  "uk": [
+   "помер",
+   "помир",
+   "\\bвмер",
+   "\\bвмир",
+   "\\bумер",
+   "\\bумир",
+   "смерт",
+   "мертв",
+   "загину",
+   "\\bвбив",
+   "\\bвбит",
+   "\\bвб[’']?є",
+   "\\bубив",
+   "\\bубит",
+   "самогуб",
+   "\\bтруп(?!п)"
+  ],
+  "tr": [
+   "\\böl(?!ç)",
+   "\\bcinayet",
+   "\\bintihar",
+   "\\bceset",
+   "\\bcesed"
+  ],
+  "bn": [
+   "\\bমরা",
+   "\\bমরে",
+   "\\bমরব",
+   "\\bমরল",
+   "মারা যা",
+   "মারা গে",
+   "মৃত",
+   "মৃত্যু",
+   "মেরে ফেল",
+   "\\bখুন",
+   "হত্যা",
+   "\\bলাশ"
+  ],
+  "hi": [
+   "\\bमर(?:ना|ने|नी|ता|ती|ते|ा|ी|े|ेगा|ेगी|ेंगे)?\\b",
+   "\\bमौत",
+   "मृत्यु",
+   "\\bमृत",
+   "\\bमार (?:डाल|दिया|दे|गिरा)",
+   "क़त्ल",
+   "कत्ल",
+   "हत्या",
+   "ख़ुदकुशी",
+   "खुदकुशी",
+   "\\bलाश\\b",
+   "\\bलाशें\\b"
+  ],
+  "id": [
+   "\\bmati\\b",
+   "\\bmeninggal\\b",
+   "\\btewas\\b",
+   "\\bkematian",
+   "\\bmaut\\b",
+   "\\b(?:mem|di|pem|ter)?bunuh",
+   "\\bmayat"
+  ],
+  "tl": [
+   "\\b(?:ma|na)matay",
+   "\\bpatay\\b",
+   "\\bkamatayan",
+   "\\bpumatay",
+   "\\bpatayin",
+   "\\bpinatay",
+   "pakamatay",
+   "\\bbangkay"
+  ],
+  "ur": [
+   "\\bموت\\b",
+   "\\bمر (?:گی|گئ|جا|چک)",
+   "\\bمرن[اے]\\b",
+   "\\bمار ڈال",
+   "\\bقتل",
+   "خودکشی",
+   "\\bلاش\\b",
+   "\\bلاشیں\\b",
+   "\\bمردہ\\b",
+   "\\bجان لی"
+  ],
+  "vi": [
+   "\\bchết",
+   "\\bgiết",
+   "tử vong",
+   "\\btự tử",
+   "\\btự sát",
+   "\\bsát hại",
+   "\\bthiệt mạng",
+   "\\bmất mạng",
+   "\\bthi thể"
+  ]
+ }
+}

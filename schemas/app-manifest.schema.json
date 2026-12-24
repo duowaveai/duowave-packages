@@ -71,6 +71,16 @@
       "default": false,
       "description": "true — программа работает всё время, пока приложение включено: шлюз запускает её при включении и при своём старте и не выгружает за простой. Для приёмника, которого телефон находит сам (AirPlay). Шлюзы до 0.13.0 поле не знают — ставьте minGateway."
     },
+    "personal": {
+      "type": "boolean",
+      "description": "It keeps something of each person's own: the hub (0.43.0) tells it who opened it."
+    },
+    "connects": {
+      "type": "array",
+      "maxItems": 4,
+      "items": { "type": "string" },
+      "description": "The services of «Подключения» the person signs in to with their own account (hub 0.43.0)."
+    },
     "prefer": {
       "enum": ["home", "here"],
       "description": "home — в режиме «колонка + сервер» вызовы идут на компьютер, пока он на связи."
@@ -123,6 +133,16 @@
         "additionalProperties": false
       },
       "description": "Пакеты-пара: персонаж и его слово (позже — голос). Каждый называет другого; поставили один — пульт предлагает другой (шлюз 0.15.0)."
+    },
+    "content": {
+      "type": "object",
+      "required": ["id", "version"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "version": { "type": "string", "minLength": 1, "description": "Какие версии текстов читает приложение, например «^1»." }
+      },
+      "additionalProperties": false,
+      "description": "Тексты приложения, которые обновляются сами: пакет вида content из этой же ленты. Шлюз приносит его вместе с приложением и обновляет без вопроса; шлюзы раньше 0.43.0 поле пропускают."
     },
     "contributes": { "$ref": "#/$defs/contributes" }
   },

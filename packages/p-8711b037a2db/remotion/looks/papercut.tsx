@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, interpolate } from 'remotion';
 import { fonts, useTime } from '../lib/kit';
-import { G, H, TEXT, W, figurePath, nearTransform, snow, type HookState } from './scene';
+import { G, H, W, figurePath, nearTransform, snow, type HookState } from './scene';
 
 // Облик «вырезанная бумага»: всё в кадре — листы бумаги, вырезанные ножницами и положенные друг на друга. Ночь —
 // семейство синих бумаг, красная только фигура; золото — один акцент (шкала рации). Объём — только тенью листа на
@@ -118,7 +118,7 @@ export const PaperRibbon: React.FC<{ top?: number; color?: string; p?: string }>
   </svg>
 );
 
-/** Образец облика для знакомства (`look-papercut`). */
+/** Образец облика (`look-papercut`): только картинка, слов на ней нет. По нему же движок меряет видеокарту. */
 export const PapercutHook: React.FC = () => {
   const tRaw = useTime();
   const t = Math.floor(tRaw * 12) / 12;
@@ -127,19 +127,7 @@ export const PapercutHook: React.FC = () => {
     <AbsoluteFill style={{ background: C.sky }}>
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: '55% 40%' }}>
         <PapercutScene t={tRaw} />
-        <PaperRibbon />
       </AbsoluteFill>
-      <div style={{ position: 'absolute', left: 64, top: 246, display: 'flex', gap: 22, fontFamily: fonts.display, fontWeight: 800, fontSize: 40, letterSpacing: '0.05em', color: C.cream }}>
-        {TEXT.hud.map((s, i) => (
-          <span key={i} style={{ color: i === 2 ? C.gold : C.cream }}>
-            {i ? '· ' : ''}
-            {s}
-          </span>
-        ))}
-      </div>
-      <div style={{ position: 'absolute', left: 70, width: 850, top: 1296, textAlign: 'center', fontFamily: fonts.serif, fontWeight: 700, fontSize: 92, lineHeight: 1, letterSpacing: '0.02em', color: C.cream }}>
-        {TEXT.sub}
-      </div>
     </AbsoluteFill>
   );
 };

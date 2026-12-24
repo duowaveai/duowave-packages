@@ -13,6 +13,94 @@
   "thôi",
   "đủ rồi"
  ],
+ "cancel": [
+  "hủy",
+  "huỷ"
+ ],
+ "pause": [
+  "tạm dừng",
+  "tạm ngừng",
+  "dừng lại",
+  "chờ"
+ ],
+ "again": [
+  "lại từ đầu",
+  "từ đầu",
+  "xem lại",
+  "phát lại",
+  "chiếu lại",
+  "lần nữa",
+  "lặp lại"
+ ],
+ "back": [
+  "trước",
+  "quay lại",
+  "lùi",
+  "trở lại"
+ ],
+ "skip": [
+  "tiếp theo",
+  "tiếp",
+  "kế tiếp",
+  "bỏ qua",
+  "nữa",
+  "sau"
+ ],
+ "play": [
+  "tiếp tục",
+  "tiếp",
+  "phát",
+  "chạy",
+  "bật",
+  "mở"
+ ],
+ "sound": [
+  "tiếng",
+  "âm thanh"
+ ],
+ "mute": [
+  "tắt tiếng",
+  "tắt âm",
+  "im lặng",
+  "không tiếng",
+  "câm"
+ ],
+ "open": [
+  "mở",
+  "hiện",
+  "cho xem",
+  "cho tôi xem",
+  "hiển thị"
+ ],
+ "film": [
+  "video",
+  "phim",
+  "tập",
+  "clip",
+  "bảng",
+  "tin",
+  "cái",
+  "này",
+  "đó",
+  "đi",
+  "giúp",
+  "tôi",
+  "nhé",
+  "lên",
+  "ra",
+  "cho",
+  "hãy",
+  "lại",
+  "xem"
+ ],
+ "settings": [
+  "cài đặt",
+  "thiết lập"
+ ],
+ "mine": [
+  "của",
+  "danh sách"
+ ],
  "whatsNew": [
   "có gì mới",
   "có gì",
@@ -270,5 +358,119 @@
   "năm mươi": 50,
   "một trăm": 100,
   "trăm": 100
+ },
+ "voices": {
+  "who": [
+   "ai "
+  ],
+  "reads": [
+   "đọc",
+   "nói",
+   "lồng tiếng"
+  ],
+  "other": [
+   "khác",
+   "đổi",
+   "thay"
+  ],
+  "undo": [
+   "trả lại",
+   "như cũ",
+   "như trước",
+   "quay lại",
+   "hoàn tác"
+  ],
+  "too": [
+   "quá"
+  ],
+  "roles": [
+   "theo vai",
+   "nhiều giọng",
+   "giọng riêng"
+  ],
+  "single": [
+   "một giọng"
+  ],
+  "older": [
+   "già",
+   "lớn tuổi",
+   "đứng tuổi"
+  ],
+  "younger": [
+   "trẻ "
+  ],
+  "man": [
+   "nam ",
+   "đàn ông"
+  ],
+  "woman": [
+   "nữ",
+   "đàn bà"
+  ],
+  "child": [
+   "trẻ con",
+   "trẻ em",
+   "em bé",
+   "thiếu nhi"
+  ],
+  "merrier": [
+   "vui",
+   "sôi nổi",
+   "hào hứng"
+  ],
+  "calmer": [
+   "điềm tĩnh",
+   "bình tĩnh",
+   "nghiêm",
+   "nhẹ nhàng",
+   "dịu"
+  ],
+  "rougher": [
+   "khàn",
+   "thô",
+   "gằn",
+   "dữ"
+  ],
+  "lower": [
+   "trầm",
+   "thấp",
+   "ồm"
+  ],
+  "higher": [
+   "cao",
+   "the thé",
+   "chói"
+  ],
+  "filler": [
+   "làm",
+   "cho",
+   "hãy",
+   "để",
+   "của",
+   "là",
+   "hơn",
+   "một",
+   "chút",
+   "hơi",
+   "này",
+   "đó",
+   "nó",
+   "anh",
+   "cô",
+   "ông",
+   "bà",
+   "tôi",
+   "muốn",
+   "và",
+   "trong",
+   "tập",
+   "phim",
+   "bây",
+   "giờ",
+   "xin",
+   "được",
+   "thành",
+   "người"
+  ]
  }
 }
