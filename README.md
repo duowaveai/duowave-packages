@@ -168,7 +168,7 @@ forma, который пакет везёт собранным в WASM (`engine/
 
 Значок приложения, плагина, набора или карточки агента (`art/<id>.svg`: у Junie, Codex CLI, OpenCode, AirPlay и YouTube — знаки их владельцев из LobeHub Icons, MIT, и
 Simple Icons, CC0, на тёмной стеклянной плитке; у Factory Droid и у наборов — свои знаки; пути в SVG — с пробелами между числами,
-иначе ImageMagick (MSVG) их не читает) — `"icon": "avatar.webp"` в манифесте: квадратная WebP или PNG в `assets/` (128–1024
+иначе ImageMagick (MSVG) их не читает; у «Ленты» значок рисует `art/apps/feed.py` в Blender) — `"icon": "avatar.webp"` в манифесте: квадратная WebP или PNG в `assets/` (128–1024
 точек, до 256 КБ). Сборка кладёт её превью пакета (`preview.image`) — MagicPlace показывает её на карточке, а стол
 пульта — на ярлыке. Без значка — цветная плитка с первой буквой.
 
