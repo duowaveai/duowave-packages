@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "kind": "app",
+  "runtime": "process",
+  "id": "p-71c6c1e45cbf",
+  "version": "1.0.0",
+  "title": "Эй ДиВи",
+  "icon": "avatar.webp",
+  "description": "Слово, которым зовут дом. Можно сразу с просьбой: «Эй ДиВи, какая завтра погода». Когда отвечает персонаж со своим словом, дом ждёт его слово. Всё узнаётся на этом устройстве, звук комнаты никуда не уходит и не записывается. На компьютере слово слышно, пока в «Разговоре и слухе» включено «Микрофон всегда включён». Займёт 6 МБ памяти и до 14 МБ ОЗУ.",
+  "license": "Закрытая программа DuoWave. Открытые библиотеки внутри и данные, на которых обучена модель, названы в NOTICE",
+  "api": "^2",
+  "minGateway": "0.44.0",
+  "runs": [
+    "station",
+    "pc"
+  ],
+  "resident": true,
+  "targets": {
+    "darwin-arm64": {
+      "file": "bin/duowave-word-darwin-arm64",
+      "sha256": "c45d2617d4c87c8dfec9cd1d3bc8641ada32fba9563817e40618100f5478e64f"
+    },
+    "linux-aarch64": {
+      "file": "bin/duowave-word-linux-aarch64",
+      "sha256": "f16d6169546fc1c08080cf8b7de7e33f01c489386ca4255f33134c86fc1a1646"
+    },
+    "linux-x86_64": {
+      "file": "bin/duowave-word-linux-x86_64",
+      "sha256": "34763faf2c570d909b05433c1d49647d11c349a328638b20a31e65d877de1d9c"
+    },
+    "windows-x86_64": {
+      "file": "bin/duowave-word-windows-x86_64.exe",
+      "sha256": "696f5a717d3a8081a6aa64f51d89477618fc9d2a8c681edcf90c681436ea49c9"
+    }
+  },
+  "health": {
+    "path": "/health",
+    "intervalS": 15
+  },
+  "budget": {
+    "memoryMb": 14,
+    "storageMb": 1
+  },
+  "permissions": [
+    "call:system/mic",
+    "call:system/activator"
+  ],
+  "settings": [
+    {
+      "key": "sensitivity",
+      "type": "number",
+      "title": "Чувствительность",
+      "description": "0 — как обучено. Больше нуля: отзывается охотнее, но чаще зря. Меньше нуля: строже. Например 0.05 или −0.05. Действует после перезапуска приложения.",
+      "default": 0
+    },
+    {
+      "key": "computerGain",
+      "type": "number",
+      "title": "Усиление на компьютере",
+      "description": "Во сколько раз усилить звук микрофона компьютера. Например 3. Если слово не слышно, попробуйте 6. Если отзывается зря, попробуйте 2. На колонке не действует. Действует после перезапуска приложения.",
+      "default": 3
+    }
+  ],
+  "languages": [
+    "ru",
+    "en",
+    "bn",
+    "de",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "pt",
+    "tl",
+    "tr",
+    "uk",
+    "ur",
+    "vi"
+  ],
+  "locales": {
+    "en": {
+      "title": "Hey Deevi",
+      "description": "The word that calls the home. Say it with the request in one breath: “Hey Deevi, what's the weather tomorrow”. When a character with a word of its own answers, the home waits for that word. It is all recognized on this device: the room's sound goes nowhere and is not recorded. On a computer the word is heard while “Microphone always on” is on in “Talk and hearing”. Takes 6 MB of storage and up to 14 MB of RAM.",
+      "activators": {
+        "divi": {
+          "title": "Hey Deevi"
+        }
+      },
+      "settings": {
+        "sensitivity": {
+          "title": "Sensitivity",
+          "description": "0 is as trained. Above zero it answers more readily, but more often by mistake. Below zero it is stricter. For example 0.05 or −0.05. Takes effect after the app restarts."
+        },
+        "computerGain": {
+          "title": "Gain on a computer",
+          "description": "How many times to make the computer microphone's sound louder. For example 3. If the word is not heard, try 6. If it answers by mistake, try 2. Does nothing on a speaker. Takes effect after the app restarts."
+        }
+      }
+    },
+    "bn": {
+      "title": "Hey Deevi",
+      "description": "যে শব্দে বাড়িকে ডাকা হয়। অনুরোধের সঙ্গে এক নিঃশ্বাসে বলুন: “Hey Deevi, কাল আবহাওয়া কেমন থাকবে”। নিজের শব্দ আছে এমন চরিত্র উত্তর দিলে বাড়ি তার শব্দের অপেক্ষা করে। সবকিছু এই ডিভাইসেই চেনা হয়, ঘরের শব্দ কোথাও যায় না, রেকর্ডও হয় না। কম্পিউটারে শব্দটি শোনা যায় যতক্ষণ “কথা ও শোনা”-তে “মাইক্রোফোন সব সময় চালু” অন থাকে। ৬ MB স্টোরেজ আর ১৪ MB পর্যন্ত RAM লাগে।",
+      "activators": {
+        "divi": {
+          "title": "Hey Deevi"
+        }
+      },
+      "settings": {
+        "sensitivity": {
+          "title": "সংবেদনশীলতা",
+          "description": "0 মানে যেমন শেখানো হয়েছে। শূন্যের বেশি হলে সহজে সাড়া দেয়, তবে বেশি ভুলও করে। কম হলে কড়া। যেমন 0.05 বা −0.05। অ্যাপ আবার চালু হলে কার্যকর হয়।"
+        },
+        "computerGain": {
+          "title": "কম্পিউটারে শব্দ বাড়ানো",
+          "description": "কম্পিউটারের মাইক্রোফোনের শব্দ কত গুণ বাড়ানো হবে। যেমন 3। শব্দটি শোনা না গেলে 6 দিয়ে দেখুন। ভুল করে সাড়া দিলে 2 দিয়ে দেখুন। স্পিকারে কাজ করে না। অ্যাপ আবার চালু হলে কার্যকর হয়।"
+        }
+      }
+    },
+    "de": {
+      "title": "Hey Deevi",
+      "description": "Das Wort, mit dem Sie das Zuhause rufen, gern gleich mit der Bitte: „Hey Deevi, wie wird das Wetter morgen“. Antwortet eine Figur mit eigenem Wort, wartet das Zuhause auf ihres. Alles wird auf diesem Gerät erkannt, der Ton geht nirgendwohin und wird nicht aufgenommen. Am Computer wird das Wort gehört, solange unter „Sprechen und Hören“ „Mikrofon immer an“ eingeschaltet ist. Braucht 6 MB Speicher und bis zu 14 MB RAM.",
+      "activators": {
+        "divi": {
+          "title": "Hey Deevi"
+        }
+      },
+      "settings": {
+        "sensitivity": {
+          "title": "Empfindlichkeit",
+          "description": "0 ist wie trainiert. Über null reagiert es bereitwilliger, aber öfter grundlos. Unter null strenger. Zum Beispiel 0.05 oder −0.05. Wirkt nach dem Neustart der App."
+        },
+        "computerGain": {
+          "title": "Verstärkung am Computer",
+          "description": "Wie stark der Ton des Computermikrofons verstärkt wird. Zum Beispiel 3. Wird das Wort nicht gehört, versuchen Sie 6. Reagiert es grundlos, versuchen Sie 2. Am Lautsprecher ohne Wirkung. Wirkt nach dem Neustart der App."
+        }
+      }
+    },
+    "es": {
+      "title": "Hey Deevi",
+      "description": "La palabra que llama al hogar, con la petición de un tirón: «Hey Deevi, qué tiempo hará mañana». Cuando responde un personaje con palabra propia, el hogar espera la suya. Todo se reconoce en este dispositivo: el sonido de la habitación no va a ninguna parte ni se graba. En un equipo la palabra se oye mientras «Micrófono siempre encendido» esté activado en «Hablar y oír». Ocupa 6 MB de almacenamiento y hasta 14 MB de RAM.",
+      "activators": {
+        "divi": {
+          "title": "Hey Deevi"
+        }
+      },
+      "settings": {
+        "sensitivity": {
+          "title": "Sensibilidad",
+          "description": "0 es como se entrenó. Por encima de cero responde con más facilidad, pero más veces por error. Por debajo es más estricta. Por ejemplo 0.05 o −0.05. Se aplica al reiniciar la app."
+        },
+        "computerGain": {
+          "title": "Ganancia en un equipo",
+          "description": "Cuántas veces amplificar el sonido del micrófono del equipo. Por ejemplo 3. Si no se oye la palabra, prueba 6. Si responde por error, prueba 2. En un altavoz no hace nada. Se aplica al reiniciar la app."
+        }
+      }
+    },
+    "fr": {
+      "title": "Hey Deevi",
+      "description": "Le mot qui appelle la maison, avec la demande d'un seul souffle : « Hey Deevi, quel temps fera-t-il demain ». Quand un personnage qui a son propre mot répond, la maison attend le sien. Tout est reconnu sur cet appareil : le son de la pièce ne va nulle part et n'est pas enregistré. Sur un ordinateur, le mot est entendu tant que « Microphone toujours allumé » est activé dans « Parole et ouïe ». Prend 6 Mo de stockage et jusqu'à 14 Mo de RAM.",
+      "activators": {
+        "divi": {
+          "title": "Hey Deevi"
+        }
+      },
+      "settings": {
+        "sensitivity": {
+          "title": "Sensibilité",
+          "description": "0 : comme à l'entraînement. Au-dessus de zéro, répond plus volontiers, mais plus souvent par erreur. En dessous, plus strict. Par exemple 0.05 ou −0.05. Prend effet après le redémarrage de l'app."
+        },
+        "computerGain": {
+          "title": "Gain sur un ordinateur",
+          "description": "Combien de fois amplifier le son du micro de l'ordinateur. Par exemple 3. Si le mot n'est pas entendu, essayez 6. S'il répond par erreur, essayez 2. Sans effet sur une enceinte. Prend effet après le redémarrage de l'app."
+        }
+      }
+    },
+    "hi": {
+      "title": "Hey Deevi",
+      "description": "वह शब्द जिससे घर को बुलाते हैं। इसे अपनी बात के साथ एक साँस में कहिए: “Hey Deevi, कल मौसम कैसा रहेगा”। जब अपने शब्द वाला किरदार जवाब देता है, तो घर उसी के शब्द का इंतज़ार करता है। सब कुछ इसी डिवाइस पर पहचाना जाता है, कमरे की आवाज़ कहीं नहीं जाती और रिकॉर्ड नहीं होती। कंप्यूटर पर शब्द तब सुना जाता है जब “बातचीत और सुनना” में “माइक्रोफ़ोन हमेशा चालू” ऑन हो। 6 MB स्टोरेज और 14 MB तक RAM लेता है।",
+      "activators": {
+        "divi": {
+          "title": "Hey Deevi"
+        }
+      },
+      "settings": {
+        "sensitivity": {
+          "title": "संवेदनशीलता",
+          "description": "0 यानी जैसा सिखाया गया। शून्य से ऊपर जल्दी जवाब देता है, पर ज़्यादा बार गलती से। शून्य से नीचे सख़्त। जैसे 0.05 या −0.05। ऐप दोबारा शुरू होने पर लागू होता है।"
+        },
+        "computerGain": {
+          "title": "कंप्यूटर पर आवाज़ बढ़ाना",
+          "description": "कंप्यूटर के माइक्रोफ़ोन की आवाज़ कितने गुना बढ़ानी है। जैसे 3। शब्द सुनाई न दे तो 6 आज़माइए। गलती से जवाब दे तो 2 आज़माइए। स्पीकर पर असर नहीं होता। ऐप दोबारा शुरू होने पर लागू होता है।"
+        }
+      }
+    },
+    "id": {
+      "title": "Hey Deevi",
+      "description": "Kata untuk memanggil rumah, bisa langsung dengan permintaan: “Hey Deevi, besok cuacanya bagaimana”. Kalau yang menjawab karakter dengan katanya sendiri, rumah menunggu kata itu. Semuanya dikenali di perangkat ini: suara ruangan tidak ke mana-mana dan tidak direkam. Di komputer kata ini didengar selama “Mikrofon selalu aktif” menyala di “Bicara dan mendengar”. Memakai penyimpanan 6 MB dan RAM sampai 14 MB.",
+      "activators": {
+        "divi": {
+          "title": "Hey Deevi"
+        }
+      },
+      "settings": {
+        "sensitivity": {
+          "title": "Kepekaan",
+          "description": "0 berarti seperti saat dilatih. Di atas nol lebih mudah menyahut, tetapi lebih sering keliru. Di bawah nol lebih ketat. Misalnya 0.05 atau −0.05. Berlaku setelah aplikasi dimulai ulang."
+        },
+        "computerGain": {
+          "title": "Penguatan di komputer",
+          "description": "Berapa kali suara mikrofon komputer dikuatkan. Misalnya 3. Kalau kata tidak terdengar, coba 6. Kalau menyahut keliru, coba 2. Tidak berpengaruh di speaker. Berlaku setelah aplikasi dimulai ulang."
+        }
+      }
+    },
+    "pt": {
+      "title": "Hey Deevi",
+      "description": "A palavra que chama a casa, com o pedido de uma vez só: “Hey Deevi, como vai estar o tempo amanhã”. Quando responde um personagem com palavra própria, a casa espera a dele. Tudo é reconhecido neste aparelho: o som do ambiente não vai para lugar nenhum nem é gravado. No computador, a palavra é ouvida enquanto “Microfone sempre ligado” estiver ativado em “Conversa e escuta”. Ocupa 6 MB de armazenamento e até 14 MB de RAM.",
+      "activators": {
+        "divi": {
+          "title": "Hey Deevi"
+        }
+      },
+      "settings": {
+        "sensitivity": {
+          "title": "Sensibilidade",
+          "description": "0 é como foi treinada. Acima de zero responde com mais facilidade, mas mais vezes por engano. Abaixo é mais rigorosa. Por exemplo 0.05 ou −0.05. Vale depois de reiniciar o app."
+        },
+        "computerGain": {
+          "title": "Ganho no computador",
+          "description": "Quantas vezes amplificar o som do microfone do computador. Por exemplo 3. Se a palavra não for ouvida, tente 6. Se responder por engano, tente 2. Na caixa de som não faz nada. Vale depois de reiniciar o app."
+        }
+      }
+    },
+    "tl": {
+      "title": "Hey Deevi",
+      "description": "Ang salitang tumatawag sa Home. Sabihin ito kasama ng hiling: “Hey Deevi, ano ang panahon bukas”. Kapag Character na may sariling salita ang sumasagot, iyon ang hinihintay ng Home. Dito sa device na ito kinikilala ang lahat: hindi pupunta kahit saan ang tunog ng kuwarto at hindi nare-record. Sa computer, naririnig ito habang naka-on ang “Laging naka-on ang mikropono” sa “Pagsasalita at pandinig”. Gumagamit ng 6 MB na storage at hanggang 14 MB na RAM.",
+      "activators": {
+        "divi": {
+          "title": "Hey Deevi"
+        }
+      },
+      "settings": {
+        "sensitivity": {
+          "title": "Sensitivity",
+          "description": "0 ang ayon sa training. Kapag mas mataas sa zero, mas madaling sumagot pero mas madalas magkamali. Kapag mas mababa, mas istrikto. Halimbawa 0.05 o −0.05. Gagana pagkatapos i-restart ang App."
+        },
+        "computerGain": {
+          "title": "Lakas sa computer",
+          "description": "Ilang ulit palalakasin ang tunog ng mikropono ng computer. Halimbawa 3. Kung hindi naririnig ang salita, subukan ang 6. Kung sumasagot nang mali, subukan ang 2. Walang epekto sa speaker. Gagana pagkatapos i-restart ang App."
+        }
+      }
+    },
+    "tr": {
+      "title": "Hey Deevi",
+      "description": "Evi çağıran kelime. İsteğinizle birlikte tek nefeste söyleyin: “Hey Deevi, yarın hava nasıl”. Kendi kelimesi olan bir karakter cevap veriyorsa ev onun kelimesini bekler. Her şey bu cihazda tanınır: odanın sesi hiçbir yere gitmez ve kaydedilmez. Bilgisayarda kelime, “Konuşma ve duyma” içinde “Mikrofon hep açık” açıkken duyulur. 6 MB depolama ve en çok 14 MB RAM kullanır.",
+      "activators": {
+        "divi": {
+          "title": "Hey Deevi"
+        }
+      },
+      "settings": {
+        "sensitivity": {
+          "title": "Hassasiyet",
+          "description": "0, eğitildiği gibidir. Sıfırın üstünde daha kolay cevap verir ama daha sık yanılır. Altında daha katıdır. Örneğin 0.05 ya da −0.05. Uygulama yeniden başlayınca geçerli olur."
+        },
+        "computerGain": {
+          "title": "Bilgisayarda kazanç",
+          "description": "Bilgisayar mikrofonunun sesi kaç kat güçlendirilsin. Örneğin 3. Kelime duyulmuyorsa 6 deneyin. Boş yere cevap veriyorsa 2 deneyin. Hoparlörde etkisi yoktur. Uygulama yeniden başlayınca geçerli olur."
+        }
+      }
+    },
+    "uk": {
+      "title": "Гей ДіВі",
+      "description": "Слово, яким кличуть дім. Можна одразу з проханням: «Гей ДіВі, яка завтра погода». Коли відповідає персонаж зі своїм словом, дім чекає на його слово. Усе розпізнається на цьому пристрої, звук кімнати нікуди не йде й не записується. На комп'ютері слово чути, поки в «Розмова і слух» увімкнено «Мікрофон завжди ввімкнений». Займе 6 МБ пам'яті та до 14 МБ ОЗП.",
+      "activators": {
+        "divi": {
+          "title": "Гей ДіВі"
+        }
+      },
+      "settings": {
+        "sensitivity": {
+          "title": "Чутливість",
+          "description": "0 — як навчено. Більше нуля: відгукується охочіше, але частіше даремно. Менше нуля: суворіше. Наприклад 0.05 або −0.05. Діє після перезапуску додатка."
+        },
+        "computerGain": {
+          "title": "Підсилення на комп'ютері",
+          "description": "У скільки разів підсилити звук мікрофона комп'ютера. Наприклад 3. Якщо слово не чути, спробуйте 6. Якщо відгукується даремно, спробуйте 2. На колонці не діє. Діє після перезапуску додатка."
+        }
+      }
+    },
+    "ur": {
+      "title": "Hey Deevi",
+      "description": "وہ لفظ جس سے گھر کو بلاتے ہیں۔ اسے اپنی بات کے ساتھ ایک ہی سانس میں کہیں: ”Hey Deevi، کل موسم کیسا رہے گا“۔ جب اپنے لفظ والا کردار جواب دے تو گھر اسی کے لفظ کا انتظار کرتا ہے۔ سب کچھ اسی ڈیوائس پر پہچانا جاتا ہے، کمرے کی آواز کہیں نہیں جاتی اور ریکارڈ نہیں ہوتی۔ کمپیوٹر پر لفظ تب سنا جاتا ہے جب ”بات چیت اور سننا“ میں ”مائیکروفون ہمیشہ چالو“ آن ہو۔ 6 MB اسٹوریج اور 14 MB تک RAM لیتا ہے۔",
+      "activators": {
+        "divi": {
+          "title": "Hey Deevi"
+        }
+      },
+      "settings": {
+        "sensitivity": {
+          "title": "حساسیت",
+          "description": "0 یعنی جیسے سکھایا گیا۔ صفر سے اوپر جلدی جواب دیتا ہے، مگر زیادہ بار غلطی سے۔ صفر سے نیچے سخت۔ مثلاً 0.05 یا −0.05۔ ایپ دوبارہ شروع ہونے پر لاگو ہوتا ہے۔"
+        },
+        "computerGain": {
+          "title": "کمپیوٹر پر آواز بڑھانا",
+          "description": "کمپیوٹر کے مائیکروفون کی آواز کتنے گنا بڑھانی ہے۔ مثلاً 3۔ لفظ سنائی نہ دے تو 6 آزمائیں۔ غلطی سے جواب دے تو 2 آزمائیں۔ اسپیکر پر اثر نہیں ہوتا۔ ایپ دوبارہ شروع ہونے پر لاگو ہوتا ہے۔"
+        }
+      }
+    },
+    "vi": {
+      "title": "Hey Deevi",
+      "description": "Từ để gọi ngôi nhà, nói liền với điều bạn cần: “Hey Deevi, ngày mai thời tiết thế nào”. Khi nhân vật có từ riêng trả lời, ngôi nhà chờ từ của nhân vật đó. Mọi thứ được nhận dạng trên thiết bị này: âm thanh trong phòng không đi đâu và không được ghi lại. Trên máy tính, từ được nghe khi “Micrô luôn bật” đang bật trong “Nói chuyện và thính giác”. Chiếm 6 MB bộ nhớ lưu trữ và tối đa 14 MB RAM.",
+      "activators": {
+        "divi": {
+          "title": "Hey Deevi"
+        }
+      },
+      "settings": {
+        "sensitivity": {
+          "title": "Độ nhạy",
+          "description": "0 là như khi huấn luyện. Lớn hơn 0 thì dễ đáp hơn nhưng hay nhầm hơn. Nhỏ hơn 0 thì chặt hơn. Ví dụ 0.05 hoặc −0.05. Có hiệu lực sau khi ứng dụng khởi động lại."
+        },
+        "computerGain": {
+          "title": "Khuếch đại trên máy tính",
+          "description": "Khuếch đại âm thanh micrô của máy tính bao nhiêu lần. Ví dụ 3. Nếu không nghe thấy từ, thử 6. Nếu đáp nhầm, thử 2. Không có tác dụng trên loa. Có hiệu lực sau khi ứng dụng khởi động lại."
+        }
+      }
+    }
+  },
+  "contributes": {
+    "activators": [
+      {
+        "id": "divi",
+        "title": "Эй ДиВи",
+        "heard": [
+          "эй диви",
+          "диви",
+          "эй деви",
+          "ей диви",
+          "гей діві",
+          "діві",
+          "hey deevi",
+          "hey divi",
+          "hey dee vee",
+          "hey dv",
+          "deevi",
+          "divi"
+        ]
+      }
+    ],
+    "characterWords": true,
+    "panel": {
+      "calls": [
+        "clips"
+      ]
+    }
+  }
+}

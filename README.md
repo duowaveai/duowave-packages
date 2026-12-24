@@ -37,9 +37,21 @@ work/                     черновики голосов (варианты, �
 
 ## Персонажи
 
-The catalog has no characters at the moment. The four Russian-only ones (Артур, Ковчег, Палыч, Бублик) were taken
-out on 19.12.2026 before the launch: the catalog's characters come in several languages from now on (the gateway's
-`docs/plans/catalog-before-launch.md`). Copies already installed stay where they are.
+One package holds a character for every language it speaks: its nature, its lines, its voice and the word that calls it.
+
+| id пакета | Персонаж | По-русски и по-английски | Кто это |
+|---|---|---|---|
+| `p-401d9b3a0ef6` | `palych` | Кузьмич / Rusty | ворчливый мастер на все руки |
+| `p-6dbdfc39330b` | `arthur` | Альфред / Alfred | дворецкий с туманным прошлым |
+| `p-c6f8c56befc2` | `kovcheg` | Ева / Eve | бортовой компьютер, для которого дом это звёздный корабль |
+| `p-e1d3a85be838` | `bublik` | Бублик / Catsby | кот, который назначил себя директором |
+
+All four speak the 14 languages of the panel, with a name that is at home in each, by the gateway's ready voices, and
+answer to the home's own word («Эй ДиВи», `p-71c6c1e45cbf`). Version 2.0.0 takes the place of the Russian-only 1.x that
+left the catalog on 19.12.2026: the package's id and the character's id inside stayed, so a copy already installed becomes
+the new one with an update. Their portraits are drawn by scripts:
+`Blender -b -P art/characters/<персонаж>.py -- <out.png> 1024 64`, then `cwebp -q 90` at 512×512. All four are Deevi's
+kin: a capsule for a body and two dark capsules for eyes (`art/characters/kin.py`).
 
 Полный id персонажа в шлюзе — `<пакет>:<персонаж>`, например `p-0123456789ab:arthur` (id пакета случайный, id
 персонажа внутри — читаемый). Персонаж без голоса (`voices: {}`, `samples: []`) говорит запасным встроенным голосом
@@ -59,9 +71,19 @@ out on 19.12.2026 before the launch: the catalog's characters come in several la
 - `voices` — снимки голоса по id модели (`omnivoice`, `cosyvoice3`): `{file, model}`, где `model` — ревизия весов;
   `ref` — образец WAV и его слова, из которых шлюз переснимет голос под другую ревизию.
 
+Персонаж говорит на нескольких языках, когда у языка свой характер: `locales.<код>.characters.<id>` с полем `prompt`.
+Рядом с ним `tones.<id>.lines` (строка для каждого положения, по порядку), `samples`, `fallbackVoice`, `voices`, `ref`.
+Голос нужен для тех же моделей, что и у языка источника, иначе фразы скажет голос источника. Без `prompt` запись только
+переводит карточку. Сборка пишет языки персонажа в поле `speaks` ленты, по нему пульт решает, кому его предложить.
+Такой пакет ставят шлюзы с версии `KITS_GATEWAY` (`tools/check.mjs`).
+
+Слово персонажа (`word`: `title`, `heard`, `model`) лежит в том же пакете, на каждый язык своё. Слышит его приложение слова
+дома, поэтому второй программы персонажу не нужно. Нет своего слова, и персонажа зовут словом дома. Подробно —
+[docs/character.md](docs/character.md), «Языки» и «Слово».
+
 Пределы (проверяет `tools/check.mjs`): промт — до 4000 знаков; аватар — WebP или PNG, квадрат, до 256 КБ; фраз-
-пробников — не больше трёх, Opus до 64 КБ каждая; пакет целиком — меньше 1 МБ; все пути — внутри `assets/`, без `..`
-и ссылок; SVG нельзя; только `manifest.json` и `assets/` — никакого кода; в текстах нет «Алисы» и «Яндекса».
+пробников — не больше трёх на язык, Opus до 64 КБ каждая; модель слова — до 1 МБ; пакет целиком — до 8 МБ, манифест — до
+256 КБ (больше 64 КБ, только если `minGateway` не ниже `KITS_GATEWAY`); все пути — внутри `assets/`, без `..` и ссылок; SVG нельзя; только `manifest.json` и `assets/` — никакого кода; в текстах нет «Алисы» и «Яндекса».
 
 Промт описывает только персонажа: кто он, как говорит, в каком роде, чего никогда не делает. Строку про слово-
 активацию колонки и правила речи (коротко, без списков, числа словами) шлюз добавляет сам.
@@ -160,6 +182,10 @@ packages/<id>/
 — `sh apps/airplay/build.sh <этот каталог>/packages/p-4db294c19645` в репозитории шлюза: файл, версия и SHA-256 в
 манифесте обновятся сами. Каждая версия добавляет в историю git около 11 МБ. Значок — `art/p-4db294c19645.svg` (знак
 AirPlay из Simple Icons, CC0), `node tools/avatars.mjs p-4db294c19645` кладёт его в `assets/avatar.webp`.
+
+«Эй ДиВи» — `packages/p-71c6c1e45cbf/` (своя программа, `runs: ["station", "pc"]`): слово, которым зовут дом. С
+`characterWords: true` она же слышит слова персонажей, одно слово за раз: модель приходит из пакета персонажа, который
+отвечает. Исходник закрыт, данные для обучения свободные (`NOTICE`), на чём проверено — `README.md` пакета.
 
 «3D-модели» — `packages/p-549df03648cf/` (Node, `runs: ["pc"]`, GPL-3.0-or-later): модели по словам на движке
 forma, который пакет везёт собранным в WASM (`engine/`, без импортов: ни файлов, ни сети). Откуда движок и как его

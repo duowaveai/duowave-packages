@@ -31,15 +31,20 @@ export const LIMITS = {
   sampleBytes: 64 * 1024, // одна фраза-пробник, Opus
   samples: 3, // фраз-пробников у персонажа
   packageBytes: 1024 * 1024, // пакет без кода целиком (распакованный) — меньше 1 МБ
+  characterBytes: 8 * 1024 * 1024, // a character's package: it carries voices and words for every language of its own
   files: 500, // файлов в архиве (предел установщика шлюза)
   pathBytes: 100, // путь в архиве: поле name заголовка ustar
-  manifestBytes: 64 * 1024, // manifest.json (MAX_MANIFEST реестра шлюза)
+  manifestBytes: 256 * 1024, // manifest.json (MAX_MANIFEST реестра шлюза)
+  oldManifestBytes: 64 * 1024, // the same before KITS_GATEWAY: a bigger manifest needs a minGateway that reads it
   titleChars: 80,
   descriptionChars: 500,
   licenseChars: 200,
   authorChars: 80,
   lineChars: 300, // строка регулятора тона
   sampleTextChars: 200,
+  wordChars: 40, // a word that wakes the home, as people say it (MAX_WORD in contributes.rs)
+  wordHeard: 12, // ways recognition may write it (MAX_HEARD in ear/word.rs)
+  wordBytes: 1024 * 1024, // its model (MAX_WORD_MODEL)
 };
 
 /** Пределы пакета с кодом: установщик и манифест шлюза (install.rs, manifest.rs), «Лимиты» docs/plugins/AUTHORING.md. */
@@ -62,6 +67,43 @@ export const CODE_LIMITS = {
 };
 /** Бюджет, когда манифест его не называет (manifest.rs, bus/providers/files.rs APP_FOLDER_MB, tasks DEFAULT_AT_ONCE). */
 export const BUDGET_DEFAULTS = { memoryMb: 4, storageMb: 1, filesMb: 64, tasks: 1 };
+
+/**
+ * The first gateway that reads a character in several languages, the word it is called by, and a manifest over 64 KB
+ * (docs/plans/catalog-before-launch.md, stage 1).
+ */
+export const KITS_GATEWAY = '0.44.0';
+/**
+ * The languages a character's package speaks as itself: its source, then those with a kit (`prompt` in
+ * `locales.<code>.characters.<id>`). `languages` also names those its card is only translated into.
+ */
+export function speaksOf(manifest) {
+  const source = manifest.languages?.[0] ?? 'ru';
+  const kits = Object.entries(manifest.locales ?? {})
+    .filter(([code, texts]) => code !== source && Object.values(texts?.characters ?? {}).some((kit) => typeof kit?.prompt === 'string'))
+    .map(([code]) => code);
+  return [source, ...kits];
+}
+
+/** Whether a character needs `KITS_GATEWAY`: it speaks several languages, or brings the word it is called by. */
+export function needsKits(manifest) {
+  const kits = Object.values(manifest.locales ?? {}).flatMap((texts) => Object.values(texts?.characters ?? {}));
+  const words = [...(Array.isArray(manifest.contributes?.characters) ? manifest.contributes.characters : []), ...kits];
+  return speaksOf(manifest).length > 1 || words.some((c) => c?.word !== undefined);
+}
+/**
+ * The words that wake the home for a package, by language, as people say them: of a character (`word`, its kits') or of an
+ * app (`contributes.activators`, the first one). The catalog names them, so the panel need not look for them in titles.
+ */
+export function wordsOf(manifest) {
+  const source = manifest.languages?.[0] ?? 'ru';
+  const first = manifest.kind === 'character' ? manifest.contributes?.characters?.[0] : manifest.contributes?.activators?.[0];
+  const words = { [source]: manifest.kind === 'character' ? first?.word?.title : first?.title };
+  for (const [code, texts] of Object.entries(manifest.locales ?? {})) {
+    words[code] = manifest.kind === 'character' ? texts?.characters?.[first?.id]?.word?.title : texts?.activators?.[first?.id]?.title;
+  }
+  return Object.fromEntries(Object.entries(words).filter(([, title]) => typeof title === 'string' && title.trim()));
+}
 
 /**
  * Виды пакетов шлюза (`gateway/src/plugins/manifest.rs`). Карточка подключения (`connection`) и набор (`set`) тоже
@@ -115,17 +157,59 @@ export const RESIDENT_MIN_GATEWAY = '0.13.0';
 export const PLATFORMS = ['darwin-arm64', 'darwin-x86_64', 'linux-aarch64', 'linux-x86_64', 'windows-x86_64'];
 /** Модели голоса, под которые пакет может нести снимки; неизвестные шлюз пропускает. */
 export const ENGINES = {
+  voxtream3: { title: 'VoXtream3', diskMb: 3800 },
   omnivoice: { title: 'OmniVoice', diskMb: 4000 },
   cosyvoice3: { title: 'CosyVoice 3', diskMb: 10000 },
   voxcpm: { title: 'VoxCPM 2', diskMb: 9500 },
 };
-/** Встроенные голоса шлюза (`gateway/src/models/showcase.json`), годные в запасной, и их пол. */
+/**
+ * The gateway's ready voices a character can stand in with where its own cannot be, and their gender: the Russian ones
+ * (`showcase.json`), then those of the Piper registry (`piper-<locale>-<name>-<quality>`). `any`: its language has no
+ * ready voice of the other gender, so there is nothing better to name.
+ */
 export const FALLBACK_VOICES = {
+  'pokka-mini/ru': 'male',
+  'pokka-mini/ru-f': 'female',
+  'pokka-mini/en-us-f': 'female',
+  'pokka-mini/en-us-m2': 'male',
+  'pokka-mini/en-gb-m3': 'male',
+  'supertonic-3/uk-f5': 'female',
+  'supertonic-3/uk-m1': 'male',
+  'supertonic-3/uk-m4': 'male',
+  'supertonic-3/uk-m5': 'male',
   'piper-denis': 'male',
   'piper-dmitri': 'male',
   'piper-ruslan': 'male',
   'piper-irina': 'female',
+  'piper-en_GB-alba-medium': 'female',
+  'piper-en_GB-cori-medium': 'female',
+  'piper-en_GB-northern_english_male-medium': 'male',
+  'piper-en_US-bryce-medium': 'male',
+  'piper-en_US-kathleen-medium': 'female',
+  'piper-en_US-mike-medium': 'male',
+  'piper-en_US-norman-medium': 'male',
+  'piper-bn_BD-google-medium': 'any',
+  'piper-de_DE-kerstin-medium': 'female',
+  'piper-de_DE-thorsten-medium': 'male',
+  'piper-es_AR-daniela-high': 'female',
+  'piper-es_ES-davefx-medium': 'male',
+  'piper-fr_FR-gilles-low': 'male',
+  'piper-fr_FR-siwis-medium': 'female',
+  'piper-hi_IN-priyamvada-medium': 'female',
+  'piper-hi_IN-rohan-medium': 'male',
+  'piper-id_ID-news_tts-medium': 'any',
+  'piper-pt_BR-cadu-medium': 'any',
+  'piper-pt_BR-faber-medium': 'any',
+  'piper-tr_TR-dfki-medium': 'any',
+  'piper-uk_UA-mykyta-high': 'male',
+  'piper-uk_UA-oleksa-high': 'male',
+  'piper-uk_UA-tetiana-high': 'female',
+  'piper-ur_PK-aegis_female-medium': 'female',
+  'piper-ur_PK-fasih-medium': 'male',
+  'piper-vi_VN-vais1000-medium': 'any',
 };
+/** Languages with no ready voice of their own: an English one reads them (`default_voice_for` in models_service.rs). */
+const READ_BY_ENGLISH = ['tl'];
 export const GENDERS = ['male', 'female', 'any'];
 export const VOICE_ORIGINS = ['synthetic', 'consent'];
 
@@ -393,8 +477,8 @@ export function voiceOrigins() {
   return feedConfig().own ? [...VOICE_ORIGINS, 'unknown'] : VOICE_ORIGINS;
 }
 
-/** Что может лежать в assets/: картинки, звук, снимки голоса. SVG — нет (скрипт в пульте). */
-const ASSET_EXTENSIONS = new Set(['.webp', '.png', '.opus', '.wav', '.pt']);
+/** Что может лежать в assets/: картинки, звук, снимки голоса, модель слова. SVG — нет (скрипт в пульте). */
+const ASSET_EXTENSIONS = new Set(['.webp', '.png', '.opus', '.wav', '.pt', '.bin']);
 /** Файлы кода: бывают только у приложений и плагинов. */
 const CODE_EXTENSIONS = new Set(['.js', '.mjs', '.cjs', '.ts', '.tsx', '.jsx', '.json', '.wasm']);
 /** Картинки пакета с кодом: внутри не должно оказаться SVG под чужим расширением. */
@@ -648,7 +732,7 @@ export function checkPackage(dir) {
     }
     if (file.path.startsWith('assets/')) {
       if (ext === '.svg' || ext === '.svgz') errors.push(`${file.path}: SVG в пакете нельзя — переведите в WebP или PNG`);
-      else if (!ASSET_EXTENSIONS.has(ext)) errors.push(`${file.path}: такой файл в assets/ не нужен (есть .webp .png .opus .wav .pt)`);
+      else if (!ASSET_EXTENSIONS.has(ext)) errors.push(`${file.path}: такой файл в assets/ не нужен (есть .webp .png .opus .wav .pt .bin)`);
       else if (looksLikeSvg(readFileSync(file.abs))) errors.push(`${file.path}: внутри SVG`);
     }
   }
@@ -658,8 +742,9 @@ export function checkPackage(dir) {
     if (texts.length > CONTENT_LIMITS.files) errors.push(`content/: файлов ${texts.length}, а можно до ${CONTENT_LIMITS.files}`);
     const bytes = texts.reduce((sum, file) => sum + file.size, 0);
     if (bytes > CONTENT_LIMITS.bytes) errors.push(`content/: ${(bytes / 1024 / 1024).toFixed(1)} МБ, а можно до ${CONTENT_LIMITS.bytes / 1024 / 1024} МБ`);
-  } else if (manifest && !code && result.bytes >= LIMITS.packageBytes) {
-    errors.push(`пакет весит ${(result.bytes / 1024).toFixed(0)} КБ — должен быть меньше ${LIMITS.packageBytes / 1024} КБ`);
+  } else if (manifest && !code) {
+    const most = kind === 'character' ? LIMITS.characterBytes : LIMITS.packageBytes;
+    if (result.bytes >= most) errors.push(`пакет весит ${(result.bytes / 1024).toFixed(0)} КБ — должен быть меньше ${most / 1024} КБ`);
   }
   if (files.length > LIMITS.files) errors.push(`файлов ${files.length} — не больше ${LIMITS.files}`);
 
@@ -752,6 +837,9 @@ export function checkPackage(dir) {
     }
   }
   if (manifest.minGateway !== undefined && !isSemver(manifest.minGateway)) errors.push('minGateway: версия шлюза вида 0.2.0');
+  else if (manifestFile.size > LIMITS.oldManifestBytes && compareSemver(manifest.minGateway ?? '0.0.0', KITS_GATEWAY) < 0) {
+    errors.push(`minGateway: manifest.json больше ${LIMITS.oldManifestBytes / 1024} КБ читают шлюзы с ${KITS_GATEWAY}, назовите эту версию`);
+  }
   const contributes = manifest.contributes;
   if (contributes !== undefined && (typeof contributes !== 'object' || contributes === null || Array.isArray(contributes))) {
     errors.push('contributes: объект');
@@ -815,7 +903,130 @@ export function checkPackage(dir) {
   if (kind === 'set') result.skillTexts = checkSet(manifest, files, errors);
 
   // ---- персонаж ----
+  if (kind === 'character' && needsKits(manifest) && isSemver(manifest.minGateway) && compareSemver(manifest.minGateway, KITS_GATEWAY) < 0) {
+    warnings.push(`minGateway ${manifest.minGateway}: шлюзы раньше ${KITS_GATEWAY} знают только язык источника и не знают слов персонажа, в ленте будет ${KITS_GATEWAY}`);
+  }
   if (kind === 'character') {
+    /** What a character and its kit in another language are both made of: phrases to listen to, voices, a recording. */
+    const checkSamples = (c, where) => {
+      if (!Array.isArray(c.samples)) errors.push(`${where}.samples: список фраз-пробников (может быть пустым)`);
+      else {
+        if (c.samples.length > LIMITS.samples) errors.push(`${where}.samples: не больше ${LIMITS.samples}`);
+        c.samples.forEach((sample, s) => {
+          const sat = `${where}.samples[${s}]`;
+          if (!sample || typeof sample !== 'object') return errors.push(`${sat}: объект`);
+          if (text(sample.text, `${sat}.text`, LIMITS.sampleTextChars)) foreign(sample.text, `${sat}.text`);
+          const path = asset(sample.file, `${sat}.file`);
+          if (path) {
+            const buf = readAsset(path);
+            if (!isOpus(buf)) errors.push(`${sat}.file: только Opus (Ogg)`);
+            if (buf.length > LIMITS.sampleBytes) errors.push(`${sat}.file: ${(buf.length / 1024).toFixed(0)} КБ — не больше ${LIMITS.sampleBytes / 1024} КБ`);
+          }
+        });
+      }
+    };
+    /** `code`: the language of these texts. A voice of another language would read them with its own sounds. */
+    const checkFallback = (c, where, gender, code) => {
+      const voice = c.fallbackVoice;
+      const speaks = typeof voice === 'string' ? (/^(?:piper-([a-z]{2,3})_[A-Z]{2}-|(?:pokka-mini|supertonic-3)\/([a-z]{2})(?:-|$))/.exec(voice)?.slice(1).find(Boolean) ?? 'ru') : null;
+      const other = FALLBACK_VOICES[voice];
+      if (typeof voice !== 'string' || !voice.trim()) {
+        errors.push(`${where}.fallbackVoice: id готового голоса шлюза, например pokka-mini/ru или piper-en_GB-alba-medium`);
+      } else if (speaks !== code && !(speaks === 'en' && READ_BY_ENGLISH.includes(code))) {
+        errors.push(`${where}.fallbackVoice «${voice}»: голос говорит на «${speaks}», а тексты на «${code}»`);
+      } else if (!other) {
+        warnings.push(`${where}.fallbackVoice «${voice}»: такого готового голоса не знаю — без него шлюз возьмёт обычный голос языка`);
+      } else if (other !== 'any' && gender !== 'any' && other !== gender) {
+        warnings.push(`${where}.fallbackVoice «${voice}»: голос другого пола, чем gender`);
+      }
+    };
+    /** The word that wakes the home for the character (`word` in contributes.rs): the home's word app hears it. */
+    const checkWord = (c, where) => {
+      if (c.word === undefined) return;
+      const at = `${where}.word`;
+      if (!isObject(c.word)) return errors.push(`${at}: объект {title, heard, model}`);
+      unknownKeys(c.word, ['title', 'heard', 'model'], at, errors);
+      if (text(c.word.title, `${at}.title`, LIMITS.wordChars)) foreign(c.word.title, `${at}.title`);
+      checkHeard(c.word.heard, at, errors);
+      const path = asset(c.word.model, `${at}.model`);
+      if (!path) return;
+      const model = readAsset(path);
+      if (extname(path) !== '.bin' || model.toString('latin1', 0, 4) !== 'KWB1') errors.push(`${at}.model: модель слова — файл .bin (KWB1)`);
+      if (model.length > LIMITS.wordBytes) errors.push(`${at}.model: ${(model.length / 1024).toFixed(0)} КБ — не больше ${LIMITS.wordBytes / 1024} КБ`);
+    };
+    const checkVoices = (c, where) => {
+      const voices = c.voices;
+      if (!voices || typeof voices !== 'object' || Array.isArray(voices)) errors.push(`${where}.voices: объект по id модели (может быть пустым)`);
+      else {
+        for (const [engine, voice] of Object.entries(voices)) {
+          const vat = `${where}.voices.${engine}`;
+          if (!/^[a-z0-9][a-z0-9-]{0,31}$/.test(engine)) errors.push(`${vat}: id модели — [a-z0-9-]`);
+          else if (!(engine in ENGINES)) warnings.push(`${vat}: модель не знаю — шлюзы, которые тоже не знают, её пропустят`);
+          if (!voice || typeof voice !== 'object') {
+            errors.push(`${vat}: объект {file, model}`);
+            continue;
+          }
+          text(voice.model, `${vat}.model`, 64);
+          const path = asset(voice.file, `${vat}.file`);
+          if (path) {
+            if (extname(path) !== '.pt') errors.push(`${vat}.file: снимок — файл .pt`);
+            else if (!isZip(readAsset(path))) errors.push(`${vat}.file: не zip torch.save — шлюз читает снимки только с weights_only=True`);
+          }
+        }
+      }
+    };
+    const checkRef = (c, where) => {
+      if (c.ref !== undefined) {
+        if (!c.ref || typeof c.ref !== 'object') errors.push(`${where}.ref: объект {file, text}`);
+        else {
+          const path = asset(c.ref.file, `${where}.ref.file`);
+          if (path && !isWav(readAsset(path))) errors.push(`${where}.ref.file: только WAV`);
+          if (text(c.ref.text, `${where}.ref.text`, 500)) foreign(c.ref.text, `${where}.ref.text`);
+        }
+      } else if (Object.keys(c.voices ?? {}).length > 0) {
+        warnings.push(`${where}: снимки есть, а ref нет — под новую ревизию модели шлюз голос не переснимет`);
+      }
+    };
+    /**
+     * The character in the package's other languages (`locales.<code>.characters.<id>`). With a `prompt` it is a kit:
+     * the character speaks that language as itself, with its own lines, phrases and voice. Without one the entry only
+     * translates what the panel shows.
+     */
+    const checkKits = (c, where) => {
+      for (const [code, texts] of Object.entries(manifest.locales ?? {})) {
+        const kit = texts?.characters?.[c.id];
+        if (!kit || typeof kit !== 'object') continue;
+        const at = `${where}, locales.${code}`;
+        if (kit.prompt === undefined) {
+          const extra = ['samples', 'voices', 'ref', 'fallbackVoice', 'word'].filter((key) => kit[key] !== undefined);
+          if (extra.length) errors.push(`${at}: ${extra.join(', ')} без prompt — персонаж говорит на языке, только когда у языка свой характер`);
+          continue;
+        }
+        if (text(kit.prompt, `${at}.prompt`, LIMITS.promptChars)) foreign(kit.prompt, `${at}.prompt`);
+        for (const tone of Array.isArray(c.tones) ? c.tones : []) {
+          const lines = kit.tones?.[tone?.id]?.lines;
+          const tat = `${at}.tones.${tone?.id}.lines`;
+          if (!Array.isArray(lines) || lines.length !== tone?.options?.length) {
+            errors.push(`${tat}: строка для каждого положения, по порядку (их ${tone?.options?.length ?? 0})`);
+            continue;
+          }
+          lines.forEach((line, l) => {
+            if (text(line, `${tat}[${l}]`, LIMITS.lineChars)) {
+              foreign(line, `${tat}[${l}]`);
+              if (/\n/.test(line)) errors.push(`${tat}[${l}]: одна строка`);
+            }
+          });
+        }
+        if (kit.samples !== undefined) checkSamples(kit, at);
+        else if (c.samples?.length) warnings.push(`${at}: нет samples — до установки прозвучат фразы на языке источника`);
+        if (kit.fallbackVoice !== undefined) checkFallback(kit, at, c.gender, code);
+        checkWord(kit, at);
+        if (kit.voices !== undefined) checkVoices(kit, at);
+        if (kit.ref !== undefined) checkRef(kit, at);
+        const silent = Object.keys(c.voices ?? {}).filter((engine) => !kit.voices?.[engine]);
+        if (silent.length) warnings.push(`${at}: нет снимка голоса для ${silent.join(', ')} — фразы скажет голос источника`);
+      }
+    };
     const characters = contributes?.characters;
     if (!Array.isArray(characters) || characters.length === 0) {
       errors.push('contributes.characters: список персонажей, хотя бы один');
@@ -881,60 +1092,12 @@ export function checkPackage(dir) {
           });
         }
 
-        if (!Array.isArray(c.samples)) errors.push(`${where}.samples: список фраз-пробников (может быть пустым)`);
-        else {
-          if (c.samples.length > LIMITS.samples) errors.push(`${where}.samples: не больше ${LIMITS.samples}`);
-          c.samples.forEach((sample, s) => {
-            const sat = `${where}.samples[${s}]`;
-            if (!sample || typeof sample !== 'object') return errors.push(`${sat}: объект`);
-            if (text(sample.text, `${sat}.text`, LIMITS.sampleTextChars)) foreign(sample.text, `${sat}.text`);
-            const path = asset(sample.file, `${sat}.file`);
-            if (path) {
-              const buf = readAsset(path);
-              if (!isOpus(buf)) errors.push(`${sat}.file: только Opus (Ogg)`);
-              if (buf.length > LIMITS.sampleBytes) errors.push(`${sat}.file: ${(buf.length / 1024).toFixed(0)} КБ — не больше ${LIMITS.sampleBytes / 1024} КБ`);
-            }
-          });
-        }
-
-        if (typeof c.fallbackVoice !== 'string' || !c.fallbackVoice.trim()) {
-          errors.push(`${where}.fallbackVoice: id встроенного голоса шлюза (${Object.keys(FALLBACK_VOICES).join(', ')})`);
-        } else if (!(c.fallbackVoice in FALLBACK_VOICES)) {
-          warnings.push(`${where}.fallbackVoice «${c.fallbackVoice}»: такого встроенного голоса не знаю — шлюз возьмёт похожий по gender`);
-        } else if ((c.gender === 'male' || c.gender === 'female') && FALLBACK_VOICES[c.fallbackVoice] !== c.gender) {
-          warnings.push(`${where}.fallbackVoice «${c.fallbackVoice}»: голос другого пола, чем gender`);
-        }
-
-        const voices = c.voices;
-        if (!voices || typeof voices !== 'object' || Array.isArray(voices)) errors.push(`${where}.voices: объект по id модели (может быть пустым)`);
-        else {
-          for (const [engine, voice] of Object.entries(voices)) {
-            const vat = `${where}.voices.${engine}`;
-            if (!/^[a-z0-9][a-z0-9-]{0,31}$/.test(engine)) errors.push(`${vat}: id модели — [a-z0-9-]`);
-            else if (!(engine in ENGINES)) warnings.push(`${vat}: модель не знаю — шлюзы, которые тоже не знают, её пропустят`);
-            if (!voice || typeof voice !== 'object') {
-              errors.push(`${vat}: объект {file, model}`);
-              continue;
-            }
-            text(voice.model, `${vat}.model`, 64);
-            const path = asset(voice.file, `${vat}.file`);
-            if (path) {
-              if (extname(path) !== '.pt') errors.push(`${vat}.file: снимок — файл .pt`);
-              else if (!isZip(readAsset(path))) errors.push(`${vat}.file: не zip torch.save — шлюз читает снимки только с weights_only=True`);
-            }
-          }
-        }
-
-        if (c.ref !== undefined) {
-          if (!c.ref || typeof c.ref !== 'object') errors.push(`${where}.ref: объект {file, text}`);
-          else {
-            const path = asset(c.ref.file, `${where}.ref.file`);
-            if (path && !isWav(readAsset(path))) errors.push(`${where}.ref.file: только WAV`);
-            if (text(c.ref.text, `${where}.ref.text`, 500)) foreign(c.ref.text, `${where}.ref.text`);
-          }
-        } else if (voices && Object.keys(voices).length > 0) {
-          warnings.push(`${where}: снимки есть, а ref нет — под новую ревизию модели шлюз голос не переснимет`);
-        }
+        checkSamples(c, where);
+        checkFallback(c, where, c.gender, manifest.languages?.[0] ?? 'ru');
+        checkWord(c, where);
+        checkVoices(c, where);
+        checkRef(c, where);
+        if (name) checkKits(c, where);
 
         if (!voiceOrigins().includes(c.voiceOrigin)) {
           errors.push(
@@ -2118,6 +2281,7 @@ function checkCode(m, kind, files, result, foreign) {
   // ---- настройки и вклады ----
   const settings = checkSettings(m.settings, errors);
   checkContributes(m.contributes, permissions, settings, errors);
+  checkWordTitles(m, errors);
   checkDownloads(m, errors);
 
   // MIDI-клавиатура подключается к компьютеру: приложение, что её слушает, работает там.
@@ -2256,6 +2420,30 @@ function checkCompanions(manifest, errors) {
   });
 }
 
+/** `heard` of a word: how recognition may write it (`heard()` in the gateway's ear/word.rs). */
+function checkHeard(heard, at, errors) {
+  if (heard === undefined) return;
+  const fits = Array.isArray(heard) && heard.every((word) => typeof word === 'string' && chars(word) <= LIMITS.wordChars);
+  if (!fits || heard.length > LIMITS.wordHeard) errors.push(`${at}: heard — слова, как их пишет распознавание, до ${LIMITS.wordHeard} по ${LIMITS.wordChars} знаков`);
+}
+
+/** The app's words in other languages: `locales.<code>.activators.<id>.title` (`Manifest::word_in` of the gateway). */
+function checkWordTitles(manifest, errors) {
+  const ids = new Set((Array.isArray(manifest.contributes?.activators) ? manifest.contributes.activators : []).map((word) => word?.id));
+  for (const [code, texts] of Object.entries(isObject(manifest.locales) ? manifest.locales : {})) {
+    if (texts?.activators === undefined) continue;
+    const at = `locales.${code}.activators`;
+    if (!isObject(texts.activators)) {
+      errors.push(`${at}: объект «id слова → {title}»`);
+      continue;
+    }
+    for (const [id, word] of Object.entries(texts.activators)) {
+      if (!ids.has(id)) errors.push(`${at}.${id}: такого слова нет в contributes.activators`);
+      else if (!trimmed(word?.title) || chars(word.title) > LIMITS.wordChars) errors.push(`${at}.${id}.title: слово, как его говорят, до ${LIMITS.wordChars} знаков`);
+    }
+  }
+}
+
 /** `contributes` пакета с кодом (`contributes()` и `bus_spec()` шлюза). */
 function checkContributes(value, permissions, settings, errors) {
   if (value === undefined || !isObject(value)) return; // «contributes: объект» уже сказано
@@ -2268,6 +2456,10 @@ function checkContributes(value, permissions, settings, errors) {
 
   // Свои слова, что будят колонку (`activators()` шлюза): id, слово как его говорят, как пишет распознавание, персонаж.
   const activators = list('activators');
+  // The home's word app: it hears the word of the character who answers in place of its own (src/plugins/words.rs).
+  if (value.characterWords !== undefined && (typeof value.characterWords !== 'boolean' || !activators.length)) {
+    errors.push('contributes.characterWords: true — у приложения с activators, которое слышит и слова персонажей');
+  }
   if (activators.length && !asks(permissions, 'system/activator', 'call')) errors.push('contributes.activators: нужна связь call:system/activator');
   if (activators.length > 4) errors.push('contributes.activators: до 4 слов');
   const words = new Set();
@@ -2279,9 +2471,7 @@ function checkContributes(value, permissions, settings, errors) {
     words.add(id);
     const title = typeof item?.title === 'string' ? item.title.trim() : '';
     if (!title || [...title].length > 40) errors.push(`${at}: title — слово, как его говорят, до 40 знаков`);
-    if (item?.heard !== undefined && !(Array.isArray(item.heard) && item.heard.every((word) => typeof word === 'string'))) {
-      errors.push(`${at}: heard — список слов, как их пишет распознавание`);
-    }
+    checkHeard(item?.heard, at, errors);
     if (item?.character !== undefined && (typeof item.character !== 'string' || !/^[a-z][a-z0-9-]*:[a-z0-9_-]+$/.test(item.character))) {
       errors.push(`${at}: character — «<пакет>:<персонаж>»`);
     }

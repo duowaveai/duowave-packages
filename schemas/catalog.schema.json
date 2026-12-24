@@ -160,6 +160,19 @@
           "items": { "type": "string", "pattern": "^[a-z]{2,3}$" },
           "description": "Языки пакета, первый — язык title и description (манифест languages)."
         },
+        "speaks": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[a-z]{2,3}$" },
+          "description": "The languages a character speaks as itself, its source first. `languages` also names those its card is only translated into."
+        },
+        "word": {
+          "type": "object",
+          "description": "The word that wakes the home, as people of each language say it: a character's or an app's own. The gateway from 0.44.0 shows the one of the person's language, else the English one, else the first.",
+          "propertyNames": { "pattern": "^[a-z]{2,3}$" },
+          "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 40 }
+        },
+        "characterWords": { "const": true, "description": "The home's word app: it also hears the words that characters bring." },
         "locales": {
           "type": "object",
           "description": "Название и описание на других языках: по коду языка {title, description}, и названия загрузок — {downloads: {id: название}}. Шлюз показывает пакет на языке человека, нет перевода — по-английски; MagicPlace ищет по всем языкам.",

@@ -407,6 +407,10 @@
             "additionalProperties": false
           }
         },
+        "characterWords": {
+          "type": "boolean",
+          "description": "The home's word app (the gateway from 0.44.0): it hears the word of the character who answers in place of its own, and asks which at its start (system/activator, words). Its words in other languages are locales.<code>.activators.<id>.title."
+        },
         "panel": { "type": "object", "description": "Часть пульта: calls, cards, разделы окна — docs/plugins/AUTHORING.md, «Пульт»." },
         "themes": { "type": "array" },
         "characters": { "type": "array" }

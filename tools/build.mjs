@@ -41,6 +41,7 @@ import {
   CONTENT_GATEWAY,
   PAGES_GATEWAY,
   checkLinks,
+  KITS_GATEWAY,
   checkPackage,
   codeMinGateway,
   compareSemver,
@@ -50,6 +51,9 @@ import {
   packageDirs,
   plural,
   report,
+  needsKits,
+  speaksOf,
+  wordsOf,
 } from './check.mjs';
 import { readTarGz, tarGz } from './tar.mjs';
 
@@ -526,6 +530,9 @@ function main() {
     if (r.code && (!minGateway || compareSemver(minGateway, codeMinGateway(m)) < 0)) minGateway = codeMinGateway(m);
     if ((m.kind === 'connection' || m.kind === 'set') && compareSemver(minGateway, CONNECTIONS_GATEWAY) < 0) minGateway = CONNECTIONS_GATEWAY;
     const faces = facesOf(r);
+    const speaks = m.kind === 'character' ? speaksOf(m) : undefined;
+    if (speaks && needsKits(m) && compareSemver(minGateway, KITS_GATEWAY) < 0) minGateway = KITS_GATEWAY;
+    const words = wordsOf(m);
     const addedAt = addedAtOf(args.src, m.id);
     const downloads = downloadsOf(m);
 
@@ -538,6 +545,12 @@ function main() {
       // Языки пакета и его название с описанием на них (манифест `languages`, `locales`): каталог шлюза показывает
       // пакет на языке человека, нет перевода — по-английски.
       ...(Array.isArray(m.languages) ? { languages: m.languages } : {}),
+      // The languages a character speaks as itself: the panel offers it by them, not by the card's translations.
+      ...(speaks ? { speaks } : {}),
+      // The word it wakes the home by, as people of each language say it: a character's or an app's own. The home's word
+      // app also hears the characters' ones (the gateway from 0.44.0; older ones look for the word in the title).
+      ...(Object.keys(words).length ? { word: words } : {}),
+      ...(m.contributes?.characterWords === true ? { characterWords: true } : {}),
       ...(m.locales && typeof m.locales === 'object' ? { locales: catalogLocales(m.locales, downloads) } : {}),
       api: m.api,
       runs: m.runs,

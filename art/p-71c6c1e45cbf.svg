@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Hey Deevi: the word that calls the home</title>
+  <!-- DuoWave's own mark (Deevi) with the sound of a call on both sides. Plain fills and strokes only: ImageMagick (MSVG)
+       draws no gradients, and a stroke needs its stroke-opacity. -->
+  <rect width="512" height="512" fill="#151A12"/>
+  <g transform="translate(94.72 94.72) scale(1.26)">
+    <path fill="#B6F36A" d="M116 40H140A68 68 0 0 1 208 108V148A68 68 0 0 1 140 216H116A68 68 0 0 1 48 148V108A68 68 0 0 1 116 40Z"/>
+    <path fill="#0B0F0A" d="M81.2 110A16.8 16.8 0 0 1 114.8 110V138A16.8 16.8 0 0 1 81.2 138ZM141.2 110A16.8 16.8 0 0 1 174.8 110V138A16.8 16.8 0 0 1 141.2 138Z"/>
+  </g>
+  <g fill="none" stroke="#B6F36A" stroke-linecap="round" stroke-width="18">
+    <path stroke-opacity="1" d="M112 196A96 96 0 0 0 112 316"/>
+    <path stroke-opacity="1" d="M400 196A96 96 0 0 1 400 316"/>
+    <path stroke="#66813F" stroke-opacity="1" d="M68 160A152 152 0 0 0 68 352"/>
+    <path stroke="#66813F" stroke-opacity="1" d="M444 160A152 152 0 0 1 444 352"/>
+  </g>
+</svg>

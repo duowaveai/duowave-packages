@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://duowave.app/packages/schemas/character-manifest.schema.json",
   "title": "Манифест пакета-персонажа DuoWave",
-  "description": "manifest.json пакета вида character: характер, голос и оформление. Пакет — manifest.json и assets/, кода нет. Пути файлов — внутри assets/. Остальные проверки (размеры файлов, их типы, пакет меньше 1 МБ, чужие названия в текстах) делает tools/check.mjs.",
+  "description": "manifest.json пакета вида character: характер, голос и оформление. Пакет — manifest.json и assets/, кода нет. Пути файлов — внутри assets/. Остальные проверки (размеры файлов, их типы, вес пакета, чужие названия в текстах) делает tools/check.mjs.",
   "type": "object",
   "required": ["schema", "kind", "id", "version", "api", "title", "description", "runs", "license", "contributes"],
   "properties": {
@@ -38,7 +38,31 @@
         },
         "additionalProperties": false
       },
-      "description": "Пакеты-пара: персонаж и его слово (позже — голос). Каждый называет другого; поставили один — пульт предлагает другой (шлюз 0.15.0)."
+      "description": "Пакеты-пара: персонаж и приложение, которое слышит его слово (`word`). Поставили один — пульт предлагает другой (шлюз 0.15.0)."
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z]{2,3}$" },
+      "description": "The package's languages; the first one is the language of title, description and contributes, the others are in locales."
+    },
+    "locales": {
+      "type": "object",
+      "description": "The card in other languages, and the character in them (the gateway from 0.44.0): by the language's code.",
+      "propertyNames": { "pattern": "^[a-z]{2,3}$" },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "characters": {
+            "type": "object",
+            "propertyNames": { "pattern": "^[a-z](?:[a-z0-9-]{0,30}[a-z0-9])?$" },
+            "additionalProperties": { "$ref": "#/$defs/kit" }
+          }
+        }
+      }
     },
     "contributes": {
       "type": "object",
@@ -68,6 +92,57 @@
       "pattern": "^(?!/)(?!.*\\\\)(?!(?:.*/)?\\.{1,2}(?:/|$))(?!.*//)[^\\u0000]+$"
     },
     "text": { "type": "string", "minLength": 1 },
+    "word": {
+      "type": "object",
+      "required": ["title", "model"],
+      "description": "The word that wakes the home for the character (the gateway from 0.44.0). The home's word app («Эй ДиВи», characterWords) hears it in place of its own while the character answers.",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The word as people say it." },
+        "heard": {
+          "type": "array",
+          "maxItems": 12,
+          "items": { "type": "string", "maxLength": 40 },
+          "description": "Ways speech recognition may write it: they leave the text of the command."
+        },
+        "model": { "$ref": "#/$defs/asset", "description": "The trained model of the word (KWB1, .bin), up to 1 MB." }
+      },
+      "additionalProperties": false
+    },
+    "kit": {
+      "type": "object",
+      "description": "The character in this language. With `prompt` it speaks the language as itself: its own lines (needed for every tone), samples, voices, the voice that stands in and the word. Without `prompt` only its card is translated.",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "tones": {
+          "type": "object",
+          "description": "By the tone's id. The options and the lines go in the order of the source's options.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string", "minLength": 1, "maxLength": 40 },
+              "options": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 30 } },
+              "lines": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 300, "pattern": "^[^\\n]*$" } }
+            },
+            "additionalProperties": false
+          }
+        },
+        "samples": { "$ref": "#/$defs/character/properties/samples" },
+        "fallbackVoice": { "$ref": "#/$defs/character/properties/fallbackVoice" },
+        "voices": { "$ref": "#/$defs/character/properties/voices" },
+        "ref": { "$ref": "#/$defs/character/properties/ref" },
+        "word": { "$ref": "#/$defs/word" }
+      },
+      "additionalProperties": false,
+      "dependentRequired": {
+        "samples": ["prompt"],
+        "fallbackVoice": ["prompt"],
+        "voices": ["prompt"],
+        "ref": ["prompt"],
+        "word": ["prompt"]
+      }
+    },
     "character": {
       "type": "object",
       "required": ["id", "gender", "color", "avatar", "prompt", "tones", "samples", "fallbackVoice", "voices", "voiceOrigin"],
@@ -137,8 +212,9 @@
         "fallbackVoice": {
           "type": "string",
           "minLength": 1,
-          "description": "id встроенного голоса шлюза (piper-denis, piper-dmitri, piper-ruslan, piper-irina): им персонаж говорит, пока своего голоса нет."
+          "description": "id готового голоса шлюза на языке этих текстов (pokka-mini/ru, piper-en_GB-alba-medium): им персонаж говорит, где своего голоса нет."
         },
+        "word": { "$ref": "#/$defs/word" },
         "voices": {
           "type": "object",
           "description": "Снимки голоса по id модели (omnivoice, cosyvoice3, …). Неизвестные модели шлюз пропускает.",
