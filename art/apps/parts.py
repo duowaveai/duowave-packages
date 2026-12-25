@@ -1,4 +1,4 @@
-"""What the apps' icons share: our Deevi as a toy, a paper plane, a cloud and a tile's sky. Built on the portraits' kit."""
+"""What the apps' icons share: our Deevi as a toy, a paper plane, a ribbon, a cloud and a tile's sky. Built on the portraits' kit."""
 import math
 import os
 import sys
@@ -92,6 +92,35 @@ def plane(near, far, keel, at=(0, 0, 0), scale=1.0, turn=(0, 0, 0), thick=0.05):
          sheet([nose, (tail + 0.12, 0, -0.72), (tail + 0.3, 0.16, 0.02)], keel, thick))
     holder.location, holder.rotation_euler, holder.scale = at, turn, (scale,) * 3
     return holder
+
+
+def rounded(corners):
+    """A closed line through the corners — (x, z, how round) — each turned softly."""
+    path, count = [], len(corners)
+    for index, (x, z, soft) in enumerate(corners):
+        corner = Vector((x, 0, z))
+        before, after = (Vector((corners[i][0], 0, corners[i][1])) for i in (index - 1, (index + 1) % count))
+        a, b = corner + (before - corner).normalized() * soft, corner + (after - corner).normalized() * soft
+        path += [(1 - k) ** 2 * a + 2 * (1 - k) * k * corner + k ** 2 * b for k in (step / 16 for step in range(17))]
+    return path
+
+
+def ribbon(path, material, wide=0.62, thick=0.2):
+    """A glossy band standing on edge along a closed line."""
+    points, faces, count = [], [], len(path)
+    for at, spot in enumerate(path):
+        points += [(spot.x, -wide, spot.z), (spot.x, wide, spot.z)]
+        after = (at + 1) % count
+        faces.append((at * 2, after * 2, after * 2 + 1, at * 2 + 1))
+    mesh = bpy.data.meshes.new("ribbon")
+    mesh.from_pydata(points, [], faces)
+    obj = bpy.data.objects.new("ribbon", mesh)
+    bpy.context.collection.objects.link(obj)
+    body = obj.modifiers.new("thick", "SOLIDIFY")
+    body.thickness, body.offset = thick, 0
+    cut = obj.modifiers.new("soft", "BEVEL")
+    cut.width, cut.segments, cut.limit_method = 0.07, 5, "ANGLE"
+    return put(obj, material)
 
 
 def cloud(at, scale, material):
